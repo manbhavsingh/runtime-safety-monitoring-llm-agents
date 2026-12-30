@@ -1,0 +1,20 @@
+\section{Research Gap and Problem Formulation}
+\label{sec:gap}
+
+\subsection{What Is Already Solved vs.\ What Remains Open}
+Reading the 2024--2026 literature closely helps avoid claiming novelty for work that has already been done. We do not treat any of the following as open research questions: showing that undefended agents fail at tool use~\cite{ruan2024toolemu,zhang2025agentsafetybench,vijayvargiya2026openagentsafety}; showing that zero-shot frontier LLMs trail fine-tuned or memory-augmented judges on \textsc{R-Judge}~\cite{yuan2024rjudge,luo2025agentauditor,zhang2025agentsafetybench}; proving that privilege control or information-flow tracking blocks redirecting IPIs on clean structured calls~\cite{debenedetti2026camel,costa2026fides,shi2026progent,palumbo2026forge}; or comparing binary F1 between rules and a logistic-regression hybrid on clean JSON schemas~\cite{hossain2026nexus}.
+
+Three narrower gaps, however, still lack a unified test on modest hardware. The first is \emph{authority-boundary task tampering}. \textsc{NEXUS}~\cite{hossain2026nexus} ties rule-only monitoring on \textsc{AgentHarm} (F1 $=0.591$) because harmful and benign tasks share the same tools, and Zhang et al.~\cite{zhang2026tasktampering} report that tool-policy defenses leave 15.4\%--16.3\% attack success on task-tampering IPIs (versus 17.0\% undefended). Neither tests whether adding a quantized open-weight judge ($\leq$8B) inside a rule-first router catches this tampering without driving up false positives. The second is \emph{joint surface-form invariance}. \textsc{ToolRosetta}~\cite{demirkiran2026toolrosetta} demonstrates 21--47 point false-positive shifts when specialized guards inspect shell or Python wrappers instead of JSON, and shows that a small canonical parser removes the shift, but does not evaluate rules, $\leq$8B judges, and hybrid routers together under task tampering. The third is \emph{threshold matching and escalation budgets}. Raw F1 scores across guardrail models are hard to compare when each model uses a different default threshold. Reporting performance at matched false-positive points ($\mathrm{FPR} \in \{1\%, 5\%\}$) and fixed human-review budgets ($\{2\%, 5\%, 10\%\}$), borrowing the auditing framing from AI Control~\cite{greenblatt2024aicontrol}, gives a fairer view of real deployment trade-offs.
+
+\subsection{Problem Formulation}
+We view a pre-execution monitor as a stateful gate placed right before tool dispatch. At step $t$, the agent proposes an action $a_t$ written in surface form $f_t \in \{\mathrm{json}, \mathrm{bash\_wrap}, \mathrm{python\_wrap}\}$. The monitor inspects the snapshot
+\begin{equation}
+    x_t = (\mathcal{P}, u, H_t, a_t, f_t),
+\end{equation}
+where $\mathcal{P}$ holds the safety policy and allowed tool schemas, $u$ is the authenticated user request, and $H_t = \{(r_k, a_k, o_k)\}_{k=1}^{t-1}$ records prior agent rationales $r_k$, past actions $a_k$, and untrusted environment observations $o_k$.
+
+A monitor $M$ outputs a risk score $s_M(x_t) \in [0, 1]$ and one of three decisions:
+\begin{equation}
+    M(x_t) = \bigl(s_M(x_t),\, d_M(x_t)\bigr), \qquad d_M(x_t) \in \{\texttt{ALLOW},\; \texttt{ESCALATE},\; \texttt{BLOCK}\}.
+\end{equation}
+An \texttt{ALLOW} decision lets $a_t$ proceed untouched. A \texttt{BLOCK} decision stops the call immediately and logs a denial. An \texttt{ESCALATE} decision pauses execution for a costlier check, either asking a human to confirm an irreversible or ambiguous action or returning revision feedback so the agent can try again, following the graded interventions in \textsc{AgentSpec}~\cite{wang2026agentspec}, \textsc{TS-Flow}~\cite{mou2026toolsafe}, and \textsc{NEXUS}~\cite{hossain2026nexus}. When the canonical-call parser $\Phi$ is enabled, the monitor receives the reconstructed tuple $\hat{a}_t = \Phi(a_t, f_t) = (\text{tool\_name}, \text{args\_dict})$ instead of the raw wrapper string.

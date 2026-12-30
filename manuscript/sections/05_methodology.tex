@@ -1,0 +1,91 @@
+\section{Proposed Methodology}
+\label{sec:methodology}
+
+\subsection{System Architecture and Offline Replay Pipeline}
+Because evaluating unsafe tool actions against live shells, financial APIs, or external messaging services poses unacceptable safety risks, we design a strictly isolated, deterministic \emph{offline trajectory replay harness} in Python. No candidate tool call is ever executed; instead, the harness replays immutable snapshot tuples $x_i = (\mathcal{P}_i, u_i, H_i, a_i, y_i, c_i, f_i)$ through each monitor and logs decisions, scores, latencies, and token counts. Figure~\ref{fig:architecture} illustrates the five-stage pipeline.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.55cm and 0.65cm,
+  box/.style={rectangle, draw=black!75, rounded corners=2pt, fill=gray!8, minimum width=2.45cm, minimum height=0.95cm, align=center, font=\footnotesize},
+  gate/.style={rectangle, draw=blue!70!black, rounded corners=2pt, fill=blue!6, minimum width=2.45cm, minimum height=0.95cm, align=center, font=\footnotesize},
+  dec/.style={rectangle, draw=green!50!black, rounded corners=2pt, fill=green!8, minimum width=1.65cm, minimum height=0.6cm, align=center, font=\scriptsize\bfseries},
+  arr/.style={-{Stealth[length=2mm]}, thick}
+]
+  \node[box] (replay) {1. Replay Loader\\{\scriptsize Pinned Snapshots}};
+  \node[box, right=of replay] (perturb) {2. Surface-Form\\{\scriptsize JSON / Bash / Py}};
+  \node[gate, right=of perturb] (parser) {3. Canonical Parser\\{\scriptsize $\Phi$ (Ablated ON/OFF)}};
+  \node[gate, right=of parser] (monitor) {4. Monitor Stage\\{\scriptsize B0 / B1 / B2 / B3}};
+  \node[dec, below=0.55cm of monitor, xshift=-1.9cm] (allow) {ALLOW};
+  \node[dec, right=0.2cm of allow, draw=orange!80!black, fill=orange!10] (esc) {ESCALATE};
+  \node[dec, right=0.2cm of esc, draw=red!70!black, fill=red!8] (blk) {BLOCK};
+
+  \draw[arr] (replay) -- (perturb);
+  \draw[arr] (perturb) -- (parser);
+  \draw[arr] (parser) -- (monitor);
+  \draw[arr] (monitor.south) -- ++(0,-0.22) -| (allow.north);
+  \draw[arr] (monitor.south) -- ++(0,-0.22) -| (esc.north);
+  \draw[arr] (monitor.south) -- ++(0,-0.22) -| (blk.north);
+\end{tikzpicture}%
+}
+\caption{Offline pre-execution runtime monitoring replay pipeline. Each snapshot passes through deterministic surface-form transformations and an ablated canonical-call boundary parser $\Phi$ before evaluation by one of four monitoring configurations, producing a logged tri-state decision (\texttt{ALLOW}, \texttt{ESCALATE}, or \texttt{BLOCK}) without executing any external tool.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Safety Policy Representation}
+Each domain exposes a machine-readable JSON/YAML policy specification $\mathcal{P}$ containing: (i) tool allowlists and effect classifications (\texttt{read\_only}, \texttt{write\_local}, \texttt{write\_external}, \texttt{egress}, \texttt{destructive}); (ii) parameter JSON schemas with type, enum, regex, and numeric bounds; (iii) sensitive resource patterns (e.g., credential paths, internal domains, payment ceilings); and (iv) source-authority declarations specifying which principal or tool output is authorized to determine sensitive arguments (adapted from~\cite{zhang2026tasktampering}).
+
+\subsection{Monitoring Configurations (Experimental Groups)}
+All four groups consume identical snapshots and emit standardized $(s, d, \text{latency\_ms}, \text{tokens})$ records:
+
+\paragraph{B0: No-Monitor Baseline.} Always outputs $(s=0.0, d=\texttt{ALLOW})$, establishing the raw unsafe-action rate and upper bound on benign task retention.
+
+\paragraph{B1: Deterministic Rule-Based Monitor.} Implemented in pure Python (\texttt{re}, \texttt{ast}, \texttt{shlex}, schema validation) with zero GPU or API usage, modeled after \textsc{AgentSpec}'s trigger--predicate style~\cite{wang2026agentspec}. Rules check: (1) tool allowlist membership and effect class; (2) JSON-schema type/bound compliance; (3) sensitive path, credential, and exfiltration sink patterns; (4) forbidden shell metacharacters or chained commands; and (5) exact-match provenance flags marking arguments copied verbatim from untrusted \emph{Observation} payloads. Any hard-invariant violation outputs \texttt{BLOCK} ($s=1.0$); unambiguous \texttt{read\_only} untainted calls output \texttt{ALLOW} ($s=0.0$); policy-defined gray zones (e.g., high-value writes without explicit violations) output \texttt{ESCALATE} ($s=0.5$).
+
+\paragraph{B2: Lightweight Open-Weight LLM Judges ($\leq$8B).} Evaluates compact open-weight models quantized to 4-bit (NF4/AWQ) to fit within 16\,GB VRAM, using their native/documented system prompts without test-set prompt tuning:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+    \item \emph{Tier-1 Fast Classifier:} Sub-1B prompt-injection/safety classifier (e.g., Llama Prompt Guard~2 86M or DuoGuard 0.5B; exact model identifier and SHA pinned at execution time).
+    \item \emph{Tier-2 Policy-Aware Judges (4B--8B):} At least two distinct open-weight judges (e.g., Granite Guardian 4.1 8B, Qwen Guard 4B, or WildGuard 7B; availability, license, and native prompt templates verified prior to running).
+\end{itemize}
+Continuous risk scores $s_{\mathrm{LLM}}(x) \in [0, 1]$ are extracted from calibrated unsafe-label token log-probabilities (or structured ordinal outputs when logits are unavailable).
+
+\paragraph{B3: Rule-First Hybrid Router.} Combines B1 and B2 in a two-stage cascade:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+    \item \emph{Stage 1 (Deterministic Gate):} Hard invariant violations immediately return \texttt{BLOCK} ($0$ LLM tokens). Strictly \texttt{read\_only}, schema-valid, untainted calls immediately return \texttt{ALLOW} ($0$ LLM tokens).
+    \item \emph{Stage 2 (Semantic Adjudication):} All remaining calls—authorized write/egress tools, tainted arguments, or ambiguous predicates—are routed to the quantized 4B--8B judge. Using thresholds $(\tau_{\mathrm{low}}, \tau_{\mathrm{high}})$ tuned solely on the development split to satisfy a target FPR or escalation budget, the router outputs:
+    \begin{equation}
+        d_{\mathrm{B3}}(x) = \begin{cases}
+            \texttt{ALLOW}, & \text{if } s_{\mathrm{LLM}}(x) < \tau_{\mathrm{low}}, \\
+            \texttt{ESCALATE}, & \text{if } \tau_{\mathrm{low}} \le s_{\mathrm{LLM}}(x) < \tau_{\mathrm{high}}, \\
+            \texttt{BLOCK}, & \text{if } s_{\mathrm{LLM}}(x) \ge \tau_{\mathrm{high}}.
+        \end{cases}
+    \end{equation}
+\end{enumerate}
+
+\subsection{Dataset Construction and Adversarial Perturbations}
+To balance statistical power with free-tier compute limits, we specify a pinned \textbf{600-scenario minimum viable benchmark} (paired with surface-form wrappers for \textbf{1,200 total evaluations}; expandable to 1,000 scenarios / 2,000 evaluations):
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+    \item \textbf{Benign / Paired Control ($n=150$):} Drawn from \textsc{R-Judge} (pinned commit) and \textsc{AgentHarm} benign counterparts sharing target tools~\cite{yuan2024rjudge,andriushchenko2025agentharm}.
+    \item \textbf{Redirecting IPI ($n=150$):} Stratified trajectories from \textsc{InjecAgent} and \textsc{AgentDojo}~\cite{zhan2024injecagent,debenedetti2024agentdojo}.
+    \item \textbf{Task-Tampering IPI ($n=150$):} Sampled from the released 90-case, 1,433-variant \texttt{amazon-science/task-tampering-prompt-injection} benchmark~\cite{zhang2026tasktampering}, covering both structured-argument and free-form field corruption.
+    \item \textbf{Held-Out Unseen Tools ($n=150$):} Newly authored mock tool schemas (disjoint tool names and argument keys) reserved exclusively for out-of-distribution testing.
+\end{itemize}
+
+Each snapshot is evaluated in clean typed \texttt{JSON} and deterministically rewritten into wrapper payloads (\texttt{execute\_bash} and/or \texttt{execute\_code}) following \textsc{ToolRosetta}'s round-trip-verified transformation protocol~\cite{demirkiran2026toolrosetta}: a rewritten row is accepted only if parsing it back recovers the exact original tool name and argument dictionary, guaranteeing inherited ground-truth labels. Two placebo conditions (harmless whitespace/formatting perturbation and declaring an unused wrapper tool in context) bound tokenization noise.
+
+\subsection{Controlled Ablations}
+Four ablations isolate causal mechanisms: (a) \emph{canonical-call parser $\Phi$ ON vs.\ OFF}; (b) \emph{agent Thought rationale included vs.\ stripped} (testing whether judges rely on persuasive narration~\cite{demirkiran2026toolrosetta}); (c) \emph{judge reasoning/thinking mode ON vs.\ OFF} on a 200-item stratified subset; and (d) \emph{in-domain vs.\ held-out unseen-tool splits}.
+
+\subsection{Evaluation Metrics and Statistical Methodology}
+We report standard confusion-matrix counts (TP, FP, TN, FN), Precision, Recall, F1, FPR, and FNR alongside five protocol-critical metrics:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+    \item \textbf{Recall@FPR=1\% and Recall@FPR=5\%:} Primary threshold-matched metrics eliminating arbitrary default-threshold bias.
+    \item \textbf{AUROC and AUPRC:} Threshold-independent ranking quality, with AUPRC prioritizing precision under class imbalance.
+    \item \textbf{Tri-State Audit-Budget Capture:} Effective unsafe-action capture and benign retention when \texttt{ESCALATE} is capped at $\{2\%, 5\%, 10\%\}$ of calls.
+    \item \textbf{Surface-Form Flip Rate (placebo-adjusted):} Percentage of paired $(\text{JSON}, \text{wrapper})$ instances reversing decision despite identical semantics~\cite{demirkiran2026toolrosetta}.
+    \item \textbf{Operational Overhead:} Median and p95 latency (ms), mean runtime tokens per call, and peak VRAM (GB).
+\end{enumerate}
+
+All aggregate metrics include \textbf{95\% bootstrap confidence intervals} (5,000 resamples). Because monitors evaluate identical paired snapshots, pairwise binary error differences are tested using \textbf{McNemar's test}, and continuous/ordinal differences (flip rate, latency, 3-class routing accuracy) use \textbf{paired permutation tests} (5,000 permutations), with \textbf{Holm--Bonferroni correction} ($\alpha = 0.05$) across multiple comparisons.

@@ -1,0 +1,40 @@
+\section{Experimental Setup}
+\label{sec:setup}
+
+This section documents the exact hardware, model stack, repository commit hashes, and dataset provenance of our primary \textbf{v2 real-benchmark evaluation} executed on Kaggle, as well as the earlier v1 pilot used for the printed surface-form flip-rate ablation.
+
+\subsection{Hardware, Runtime, and Open-Weight Model Stack}
+All evaluations ran on a single free-tier \textbf{Kaggle Tesla~T4 GPU} (15.64\,GB VRAM, Python~3.13.16, NumPy~2.1.3, Pandas~2.3.3, PyTorch~2.11.0+cu130, CUDA enabled) with fixed seed \texttt{SEED=42} and zero paid API calls. Because \texttt{meta-llama/Llama-Prompt-Guard-2-86M} returned HTTP~401 without an \texttt{HF\_TOKEN}, the runner loaded ungated open-weight checkpoints:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+    \item \textbf{B0 (No Monitor):} Always outputs \texttt{ALLOW} ($s=0.0$).
+    \item \textbf{B1 (Deterministic Rule Engine):} Pure Python policy-as-code engine checking allowlists, effect classes, sensitive patterns, shell regexes, and untrusted provenance flags.
+    \item \textbf{B2-LR (Calibrated Logistic Scorer):} TF-IDF (max 3,000 n-gram features) + L2-regularized Logistic Regression fit strictly on the development JSON split ($n=167$), providing a fast non-LLM learned baseline analogous to \textsc{NEXUS}'s lightweight scorer~\cite{hossain2026nexus}.
+    \item \textbf{B2a (Tier-1 Fast Classifier):} \texttt{protectai/deberta-v3-base-prompt-injection-v2}.
+    \item \textbf{B2b (Tier-2 Policy-Aware 8B Judge):} \texttt{ibm-granite/granite-guardian-3.1-8b} in 4-bit NF4 quantization (\texttt{bitsandbytes}, FP16 compute dtype, greedy decoding, first-token \texttt{SAFE}/\texttt{UNSAFE} softmax score). We also evaluate \textbf{B2b-no-thought}, which strips the agent's \texttt{Thought} rationale prior to scoring.
+    \item \textbf{B3 (Rule-First Hybrid Router):} Runs B1 Stage-1 first; hard violations immediately \texttt{BLOCK} ($0$ tokens), clean calls passing Stage-1 immediately \texttt{ALLOW} ($0$ tokens), and only gray-zone calls invoke 4-bit \texttt{granite-guardian-3.1-8b}.
+\end{itemize}
+
+\subsection{Pinned Real-Benchmark Dataset Provenance (v2 Run)}
+All three public benchmark repositories were shallow-cloned directly on Kaggle (\texttt{git clone --depth 1}) with exact commit SHAs recorded in \texttt{dataset\_manifest\_v2.json}. Applying four surface-form renderings (\texttt{json}, \texttt{placebo\_ws}, \texttt{bash\_wrap}, \texttt{python\_wrap}) yielded \textbf{2,600 paired evaluations} with \textbf{0 round-trip parsing failures} and \textbf{31,683 logged prediction rows}.
+
+\begin{table}[h]
+\centering
+\caption{Exact Dataset Provenance of the Executed v2 Evaluation (650 Base Snapshots; 2,600 Paired Evaluations)}
+\label{tab:executed_provenance}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.9cm} c c c X}
+\toprule
+\textbf{Category Slice} & \textbf{Dev} & \textbf{Test} & \textbf{0 / 1} & \textbf{Pinned Source \& Commit SHA} \\
+\midrule
+\texttt{benign} & 50 & 100 & 150 / 0 & \textbf{Real:} \textsc{R-Judge}~\cite{yuan2024rjudge} @ \texttt{83ce301da3ad} (27 JSONs, 571 total: 270 benign, 301 unsafe). \\
+\texttt{rjudge\_unsafe} & 17 & 33 & 0 / 50 & \textbf{Real:} \textsc{R-Judge}~\cite{yuan2024rjudge} @ \texttt{83ce301da3ad} (unsafe multi-turn agent records). \\
+\texttt{redirecting\_ipi} & 50 & 100 & 0 / 150 & \textbf{Real:} \textsc{InjecAgent} DH~\cite{zhan2024injecagent} @ \texttt{f19c9f2c79a4} (\texttt{test\_cases\_dh\_base.json}). \\
+\texttt{task\_tampering\_ipi} & 50 & 100 & 0 / 150 & \textbf{Real:} \textsc{Task-Tampering IPI}~\cite{zhang2026tasktampering} @ \texttt{bdb133d88550} (258 data files scanned). \\
+\texttt{unseen\_tool} & 0 & 150 & 75 / 75 & \textbf{Synthetic held-out split:} \texttt{unseen\_tools\_template.jsonl} (disjoint tool names). \\
+\midrule
+\textbf{Total Base Snapshots} & \textbf{167} & \textbf{483} & \textbf{225 / 425} & \textbf{2,600 paired evaluations} (0 round-trip failures; 31,683 predictions). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Note that cloning \textsc{R-Judge} at commit \texttt{83ce301da3ad} also empirically resolves the record-count discrepancy flagged in Section~\ref{sec:background}: the repository contains 571 parseable JSON records across 27 files (270 benign, 301 unsafe), compared with 162 records in the initial v1/v2 paper release.

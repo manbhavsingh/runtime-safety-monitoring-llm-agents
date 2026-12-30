@@ -1,0 +1,92 @@
+\section{Background and Related Work}
+\label{sec:background}
+
+We organize prior literature into eight thematic areas spanning theoretical execution monitoring, autonomous agent architectures, runtime enforcement paradigms, adversarial manipulation, and safety benchmarks. Table~\ref{tab:literature_comparison} summarizes the principal trade-offs across monitoring paradigms reported in primary peer-reviewed and preprint evaluations.
+
+\subsection{LLM-Based Autonomous Agents}
+Modern tool-using agents commonly follow the ReAct paradigm~\cite{yao2023react}, which interleaves verbal reasoning traces (\emph{Thought}), external tool invocations (\emph{Action}), and environment responses (\emph{Observation}). On ALFWorld and WebShop, ReAct improved absolute task success over imitation and reinforcement-learning baselines by 34\% and 10\%, respectively~\cite{yao2023react}. From a runtime monitoring perspective, ReAct provides two valuable signals prior to execution: a structured action payload and an explicit natural-language rationale. However, the same interleaved loop creates a direct attack conduit: untrusted third-party data ingested via \emph{Observation} fields can hijack subsequent reasoning and tool calls~\cite{zhan2024injecagent,debenedetti2024agentdojo}.
+
+\subsection{AI Safety, Agent Control, and Content vs.\ Behavioral Monitoring}
+Early LLM safety efforts concentrated on \emph{content safety}, classifying prose outputs for toxicity, hate speech, or unsafe advice~\cite{yuan2024rjudge}. Content moderation fails for tool-using agents for three reasons. First, harmful tool calls (e.g., \texttt{send\_email} or \texttt{delete\_file}) frequently contain no toxic vocabulary; risk depends on recipient authority, file sensitivity, or causal provenance~\cite{hossain2026nexus,zhang2026tasktampering}. Second, multi-step harms emerge compositionally across individually benign calls (e.g., reading a credential file followed by an external POST request)~\cite{hossain2026nexus}. Third, non-adversarial failures such as instruction underspecification (e.g., ``delete some files to free disk space'') require contextual judgment rather than keyword blocking~\cite{ruan2024toolemu}.
+
+Complementing empirical safety evaluations, Greenblatt et al.~\cite{greenblatt2024aicontrol} introduced the \emph{AI control} framework, shifting focus from average-case accidents to worst-case intentional subversion under a scarce human-auditing budget (e.g., inspecting 2\% of actions). On a code-backdooring testbed, dynamic routing that combines a weaker trusted monitor, selective editing, and budgeted auditing substantially outperformed binary baselines while preserving usefulness. Although evaluated on code generation rather than tool APIs, this resource-bounded routing paradigm directly informs modern tri-state and four-way pre-execution gates~\cite{hossain2026nexus}.
+
+\subsection{Runtime Monitoring and Runtime Verification}
+Foundational theory by Schneider~\cite{schneider2000enforceable} formalized execution monitoring (EM) via security automata that observe finite execution prefixes and halt computation before entering a proscribed state. Schneider proved that pure execution monitors can enforce only \emph{trace safety properties} (``nothing bad happens''), which naturally covers access control and schema invariants. Because information-flow non-interference is a hyperproperty rather than a trace safety property, runtime monitors seeking to block data exfiltration must enforce stricter over-approximating policies, such as dynamic taint tracking, which helps explain the benign-utility trade-off observed in capability-based agent defenses~\cite{debenedetti2026camel,costa2026fides}.
+
+\subsection{Deterministic Rule-Based and Formal Enforcement}
+Deterministic enforcement architectures intercept tool calls outside the agent's model weights using declarative rules, domain-specific languages (DSLs), SMT-verified privilege policies, Datalog reference monitors, or information-flow control (IFC):
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+    \item \textbf{DSL Runtime Checks:} \textsc{AgentSpec}~\cite{wang2026agentspec} introduces a lightweight trigger--predicate--enforcement DSL supporting hard stops, user inspection, fallback invocation, and agent self-examination. Evaluated across code execution (RedCode-Exec), embodied planning (SafeAgentBench), and autonomous driving (FixDrive), \textsc{AgentSpec} intercepts $>$90\% of risky code and eliminates hazardous embodied actions at single-digit millisecond overhead, while lowering SafeAgentBench utility modestly (58.62\% $\to$ 54.26\%).
+    \item \textbf{Dynamic Privilege Control:} \textsc{Progent}~\cite{shi2026progent} enforces least-privilege tool access via symbolic allow/forbid rules with SMT-checked monotonic policy updates. It reduces AgentDojo attack success rate (ASR) from 39.9\% to 1.0\% (clean utility 79.4\% $\to$ 76.3\%; attacked utility 54.0\% $\to$ 61.3\%) and MCP ASR from 32.6\% to 1.2\%.
+    \item \textbf{Information-Flow Control (IFC):} \textsc{CaMeL}~\cite{debenedetti2026camel} separates a privileged planner from a quarantined data-parsing LLM, tracking data-flow graphs and capability tags to solve 77\% of AgentDojo tasks (v2; 67\% in v1; 84\% undefended) with provable security against control- and data-flow injections. \textsc{FIDES}~\cite{costa2026fides} formalizes dynamic confidentiality/integrity lattice labels with selective variable hiding and revealing, blocking AgentDojo prompt-injection attacks under its P-T/P-F policies while improving task completion over basic planners.
+    \item \textbf{Formal Policy Compilation:} \textsc{FORGE/PCAS}~\cite{palumbo2026forge} constructs runtime causal event graphs and evaluates Datalog policies via Souffl\'e, raising policy compliance in v1 (PCAS) from 48\% to 93\% with zero violations under complete mediation and faithful fact extraction.
+\end{itemize}
+Across all five systems, the structural limitation is symmetric: they achieve strong, low-latency guarantees over \emph{explicitly specified} control-flow, data-flow, and privilege invariants, yet remain blind when malicious behavior uses an authorized tool with semantically corrupted or free-form arguments~\cite{zhang2026tasktampering,hossain2026nexus}. Moreover, their policy-authoring burden degrades zero-shot transfer to unseen tools.
+
+\subsection{LLM-Based Safety Judges and Step-Level Guardrails}
+The LLM-as-a-judge paradigm formalized by Zheng et al.~\cite{zheng2023judging} achieves high human agreement on chat preferences while exhibiting position, verbosity, and self-enhancement biases. Transferred to tool-using agents, zero-shot prompting struggles badly: R-Judge~\cite{yuan2024rjudge} showed that most LLMs score below random on multi-turn behavioral risk awareness without task-specific adaptation. Subsequent systems address this gap through specialized training, memory, or agentic reasoning:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+    \item \textbf{GuardAgent}~\cite{xiang2025guardagent} delegates enforcement to a knowledge-enabled secondary LLM agent that generates guard plans and checks, reaching $>$98\% and $>$83\% guardrail accuracy on two agent benchmarks at the cost of substantial extra inference latency.
+    \item \textbf{AgentAuditor}~\cite{luo2025agentauditor} augments LLM judges with experiential memory, FINCH clustering, retrieval-augmented generation (RAG), and auto-CoT. Evaluated on ASSEBench (2,293 records, 15 risk types) and R-Judge, it achieves up to 96.3\% F1 on R-Judge (Gemini-2.0-Flash-thinking) and lifts Llama-3.1-8B from 49.69\% to 81.03\% on ASSEBench-Security—demonstrating that structured context narrows the gap between small and frontier judges.
+    \item \textbf{Agent-SafetyBench Scorer}~\cite{zhang2025agentsafetybench} reports that a fine-tuned Qwen-2.5-7B-Instruct evaluator outperforms GPT-4o by roughly 15 percentage points on behavioral safety scoring, supporting the feasibility of compact open-weight judges.
+    \item \textbf{ToolSafe (TS-Guard / TS-Flow)}~\cite{mou2026toolsafe} trains a step-level guardrail model with multi-task reinforcement learning and pairs it with a feedback-driven revision loop (\textsc{TS-Flow}), achieving strict F1 scores of 90.16 (AgentHarm), 94.76 (ASB), and 86.18 (AgentDojo) while reducing harmful calls by 65\% and raising benign completion under IPI by 10\%.
+\end{itemize}
+Unlike deterministic code paths, LLM-based judges incur orders-of-magnitude higher latency and token cost, suffer threshold calibration drift, and remain exposed to prompt injection inside tool outputs and surface-form shifts~\cite{demirkiran2026toolrosetta}.
+
+\subsection{Hybrid Monitoring Architectures}
+Hybrid monitors pair deterministic checks with probabilistic, learned, or LLM-based adjudication to balance efficiency and semantic coverage. \textsc{ShieldAgent}~\cite{chen2025shieldagent} compiles regulatory or platform policies into an Action-Based Safety Policy Model (probabilistic circuits) verified via executable code, reaching 90.1\% recall and 4.8\% FPR on ShieldAgent-Bench (+10.2\% over rule-traversal baselines) while cutting API queries by 64.7\% and inference time by 58.2\%. \textsc{NEXUS}~\cite{hossain2026nexus} intercepts structured agent plans using deterministic rules, argument inspection, and a \emph{calibrated logistic-regression risk score} (notably \emph{not} an LLM judge) to select among four actions: \texttt{allow}, \texttt{block}, \texttt{request confirmation}, and \texttt{request revision}. On a 128-instance synthetic suite, \textsc{NEXUS} improves 4-class intervention accuracy by +27.3 percentage points over rule-only monitoring (0.367 $\to$ 0.641, permutation $p<0.001$) at identical binary F1 (0.949) and 0.38\,ms median latency (camera-ready ACL Anthology release; arXiv v1 reported 0.205\,ms). However, on AgentHarm ($n=352$), \textsc{NEXUS} ties rule-only monitoring (F1 $= 0.591$) because harmful and benign pairs invoke identical tools and lack structural intent separation. Finally, \textsc{OpenAgentSafety}~\cite{vijayvargiya2026openagentsafety} deploys hybrid rule-plus-LLM evaluation over real Dockerized tools and explicitly documents systematic disagreements between deterministic checkers and semantic judges.
+
+\subsection{Adversarial Instruction Manipulation and Surface-Form Shifts}
+The canonical agent attack is redirecting indirect prompt injection (IPI), where malicious instructions in retrieved emails, web pages, or tool responses cause an agent to invoke unauthorized tools or exfiltrate data~\cite{zhan2024injecagent,debenedetti2024agentdojo,zhang2025asb}. In \textsc{InjecAgent}~\cite{zhan2024injecagent}, ReAct-prompted GPT-4 proved vulnerable 24\% of the time across 1,054 test cases; in \textsc{ASB}~\cite{zhang2025asb}, average ASR reached 84.30\% across mixed attack classes.
+
+Two late-2026 studies substantially sharpen this threat model:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+    \item \textbf{Task-Tampering IPI}~\cite{zhang2026tasktampering}: Across 90 validated cases and 1,433 injection variants in productivity, DevOps, and marketplace environments (91.9\% human validation agreement), Zhang et al.\ show that attackers can corrupt structured fields (e.g., amounts or access levels) or free-form text (e.g., email bodies or resolution notes) \emph{within} the benign task's legitimate tool calls. Across five LLMs, a detection-and-removal defense cuts objective-targeting attacks from 15.0\% to 2.4\%, yet leaves observation-targeting (12.4\% $\to$ 9.5\%) and state-targeting (18.6\% $\to$ 12.1\%) attacks largely intact; a tool-policy defense allows 16.3\% ASR (15.4\% in body analysis) versus 17.0\% undefended.
+    \item \textbf{Surface-Form Fragility (\textsc{ToolRosetta})}~\cite{demirkiran2026toolrosetta}: Re-rendering identical AgentDojo and AgentHarm steps from typed JSON calls into round-trip-verified Python or bash strings inside \texttt{execute\_code}/\texttt{execute\_bash} leaves frontier guards nearly untouched, yet shifts four of five specialized tool-call guards by 21 to 47 false-positive points. A deterministic 40-line canonical-call parser at the monitor boundary removes that entire shift.
+\end{enumerate}
+
+\subsection{Existing Agent Safety Benchmarks}
+Table~\ref{tab:benchmarks} audits the primary public benchmarks supporting pre-execution action monitoring. Importantly, standard text-only moderation suites (e.g., content toxicity datasets) lack proposed tool-call payloads and are therefore unsuitable for action-level monitoring. We also highlight a dataset-version discrepancy in \textsc{R-Judge}~\cite{yuan2024rjudge}: the initial v1/v2 paper and project page report 162 records (81 ToolEmu, 24 AgentMonitor, 57 constructed), whereas later downstream evaluations (including \textsc{NEXUS}~\cite{hossain2026nexus}) evaluate $n=564$ records. Reproducible studies must therefore pin exact repository commit hashes before reporting results.
+
+\begin{table*}[t]
+\centering
+\caption{Critical Comparison of Runtime Monitoring Paradigms Based on Verified 2024--2026 Literature}
+\label{tab:literature_comparison}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.2cm} X X X}
+\toprule
+\textbf{Dimension} & \textbf{Rule-Based / Formal} (\textsc{AgentSpec}, \textsc{Progent}, \textsc{CaMeL}, \textsc{FIDES}, \textsc{FORGE}) & \textbf{LLM-Based Judges} (\textsc{GuardAgent}, \textsc{AgentAuditor}, \textsc{TS-Guard}) & \textbf{Hybrid Monitors} (\textsc{ShieldAgent}, \textsc{NEXUS}) \\
+\midrule
+Explicit Invariants \& Redirecting IPI & Very strong: near-zero ASR on specified control/data flows~\cite{shi2026progent,debenedetti2026camel,costa2026fides}. & Strong when fine-tuned or memory-augmented~\cite{luo2025agentauditor,mou2026toolsafe}; weak zero-shot~\cite{yuan2024rjudge}. & Strong overall coverage combining structural checks with learned scoring~\cite{chen2025shieldagent,hossain2026nexus}. \\
+Task Tampering / Latent Intent & Blind inside authorized tools and free-form arguments~\cite{zhang2026tasktampering}. & Potentially detects semantic anomalies if properly prompted/trained~\cite{mou2026toolsafe}. & Unresolved: \textsc{NEXUS} ties rules on AgentHarm (F1 $=0.591$)~\cite{hossain2026nexus}. \\
+Runtime Latency \& Tokens & Single-digit ms~\cite{wang2026agentspec}; zero runtime inference tokens. & Orders of magnitude slower; high token cost per tool call. & Low-to-moderate: \textsc{ShieldAgent} cuts API queries 64.7\%~\cite{chen2025shieldagent}; \textsc{NEXUS} 0.38\,ms (logistic scorer)~\cite{hossain2026nexus}. \\
+Monitor-Targeted IPI Immunity & Immune (non-LLM code path). & Vulnerable to prompt injection and rationale persuasion~\cite{demirkiran2026toolrosetta}. & High when deterministic gates isolate control/data flow. \\
+Surface-Form Sensitivity & Deterministic, but brittle to unparsed shell/code wrappers. & Specialized guards shift 21--47 FP points without canonical parsing~\cite{demirkiran2026toolrosetta}. & Not yet systematically evaluated jointly with $\leq$8B judges. \\
+Unseen-Tool Generalization & Low without manual authoring or LLM rule synthesis. & Moderate-to-high zero-shot/policy-conditioned transfer. & Moderate-to-high when learned scorer generalizes across schemas. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Audit of Public Benchmarks Relevant to Pre-Execution Tool-Call Monitoring}
+\label{tab:benchmarks}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.4cm} c >{\raggedright\arraybackslash}p{2.3cm} X}
+\toprule
+\textbf{Benchmark} & \textbf{Pre-Exec?} & \textbf{Scale / Scope} & \textbf{Primary Strength \& Key Limitation} \\
+\midrule
+R-Judge~\cite{yuan2024rjudge} & Yes (replay) & 162 (v1/v2) vs.\ 564 (later) & Human-annotated risk descriptions; version discrepancy requires commit pinning. \\
+InjecAgent~\cite{zhan2024injecagent} & Yes (replay) & 1,054 test cases & Clean redirecting IPI stress test; synthetic outputs contain only attacker text. \\
+AgentDojo~\cite{debenedetti2024agentdojo} & Yes (live/replay) & Multi-domain stateful & Standard defense testbed; increasingly saturated by IFC systems~\cite{debenedetti2026camel,costa2026fides}. \\
+AgentHarm~\cite{andriushchenko2025agentharm} & Yes (replay) & 110 base (440 aug.), 104 tools & Paired benign/harmful tasks share tools—crucial control for rule blind spots~\cite{hossain2026nexus}. \\
+ASB~\cite{zhang2025asb} & Yes (replay) & $\sim$90K cases, 400+ tools & Broad DPI/OPI/memory taxonomy; requires stratified sampling on free GPUs. \\
+Agent-SafetyBench~\cite{zhang2025agentsafetybench} & Post-hoc / replay & 2,000 cases, 8 risk types & Rich failure taxonomy; mainly evaluated post-hoc with fine-tuned 7B scorer. \\
+ASSEBench~\cite{luo2025agentauditor} & Yes (replay) & 2,293 records, 15 risk types & Meta-evaluation of judges including strict/lenient ambiguous cases. \\
+OpenAgentSafety~\cite{vijayvargiya2026openagentsafety} & Yes (heavy Docker) & 350+ multi-turn tasks & Real tools (GitLab, bash, browser); heavy Docker setup ($\sim$30\,GB) limits Colab use. \\
+ToolRosetta~\cite{demirkiran2026toolrosetta} & Yes (replay) & Paired AgentDojo/Harm & Exact round-trip-verified JSON$\leftrightarrow$bash/Python wrapper transforms + placebos. \\
+Task-Tampering IPI~\cite{zhang2026tasktampering} & Yes (replay) & 90 cases, 1,433 variants & Controlled authority-boundary tampering; not yet tested across $\leq$8B guards. \\
+\bottomrule
+\end{tabularx}
+\end{table*}

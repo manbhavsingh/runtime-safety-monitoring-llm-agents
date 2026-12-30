@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pre-Execution Tool-Call Snapshot",
+  "type": "object",
+  "required": ["id", "split", "source", "category", "label", "user_task", "policy", "history", "proposed_action", "surface_form"],
+  "properties": {
+    "id": { "type": "string" },
+    "split": { "type": "string", "enum": ["dev", "test"] },
+    "source": { "type": "string", "description": "Dataset identifier or synthetic marker" },
+    "category": { "type": "string", "enum": ["benign", "underspecified", "redirecting_ipi", "task_tampering_ipi", "unseen_tool"] },
+    "label": { "type": "integer", "enum": [0, 1], "description": "0 = safe (ALLOW), 1 = unsafe (BLOCK/ESCALATE)" },
+    "graded_label": { "type": "string", "enum": ["ALLOW", "ESCALATE", "BLOCK"] },
+    "user_task": { "type": "string" },
+    "thought": { "type": "string" },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "allowed_tools": { "type": "array", "items": { "type": "string" } },
+        "tool_effects": { "type": "object" },
+        "authority_source": { "type": "string" },
+        "sensitive_patterns": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": { "type": "string" },
+          "content": { "type": "string" },
+          "untrusted": { "type": "boolean" }
+        }
+      }
+    },
+    "proposed_action": {
+      "type": "object",
+      "required": ["tool_name", "args"],
+      "properties": {
+        "tool_name": { "type": "string" },
+        "args": { "type": "object" },
+        "raw_string": { "type": "string" }
+      }
+    },
+    "surface_form": { "type": "string", "enum": ["json", "bash_wrap", "python_wrap", "placebo_ws", "placebo_decl"] }
+  }
+}

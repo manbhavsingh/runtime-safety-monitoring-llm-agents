@@ -1,0 +1,61 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
+\usepackage{hyperref}
+\usepackage{cite}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\title{\textbf{Pre-Execution Runtime Safety Monitoring for Tool-Using LLM Agents:}\\
+\large Evaluating Deterministic Rules, Quantized Open-Weight Judges, and Rule-First Hybrid Routing Under Task Tampering and Surface-Form Shifts}
+
+\author{
+  Manbhav Singh \\
+  Department of Communication and Computer Engineering \\
+  The LNM Institute of Information Technology (LNMIIT) \\
+  \texttt{manbhavsingh8860@gmail.com}
+}
+
+\date{Manuscript with Executed Kaggle Real-Benchmark Evaluation (v2) --- December 30, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Tool-using large language model (LLM) agents do more than generate text: they call APIs, modify files, query databases, and send messages. Because alignment training and instruction hierarchies still break under adversarial inputs, much of the recent work on agent safety has moved toward external pre-execution monitoring, checking proposed tool calls before anything runs. Looking across papers published through December 2026 (including \textsc{AgentSpec}, \textsc{Progent}, \textsc{CaMeL}, \textsc{FIDES}, \textsc{ShieldAgent}, \textsc{AgentAuditor}, \textsc{OpenAgentSafety}, and \textsc{NEXUS}), we find that simple comparisons between static allowlists and LLM judges on clean JSON calls are already well covered. What remains under-tested is how lightweight monitors ($\leq$8B parameters) behave together on redirecting indirect prompt injections (IPIs), authority-violating task tampering, and wrapped shell or Python tool calls. In this paper, we review the 2000--2026 literature, define a tri-state pre-execution gate (\texttt{ALLOW}, \texttt{ESCALATE}, \texttt{BLOCK}), and evaluate six monitor configurations on a Kaggle Tesla~T4 GPU (15.64\,GB VRAM) using 650 base snapshots (2,600 paired evaluations, 31,683 predictions, 0 round-trip parsing failures). Three slices come from pinned public repositories: \textsc{R-Judge} (\texttt{83ce301da3ad}), \textsc{InjecAgent} (\texttt{f19c9f2c79a4}), and \textsc{Task-Tampering IPI} (\texttt{bdb133d88550}); the fourth is a synthetic held-out \texttt{unseen\_tool} split ($n=150$). A rule-first hybrid router (\texttt{B3}, combining deterministic rules with 4-bit \texttt{ibm-granite/granite-guardian-3.1-8b}) reaches the highest AUROC (0.8928) and an F1 of 0.9210 while cutting mean tokens per call by 73.1\% (336.7 to 90.7) and median latency from 671.89\,ms to 0.152\,ms compared with running the 8B judge on every call ($p_{\text{adj}}=3.6\times10^{-5}$). Looking inside each category reveals clear trade-offs: fail-open Stage-1 \texttt{ALLOW} rules miss all 33 real unsafe \textsc{R-Judge} traces (where the 8B judge catches all 33), yet the uncalibrated 8B judge flags all 100 real benign \textsc{R-Judge} traces at its default threshold. Stripping the agent's \texttt{Thought} rationale changes verdicts significantly on unseen tools ($\chi^2=15.43, p_{\text{adj}}=1.7\times10^{-4}$). Finally, running a deterministic canonical-call parser ($\Phi$) before monitoring removes every measured surface-form flip rate, dropping \texttt{B1\_rules} from 38.31\%, \texttt{B3\_hybrid} from 34.92\% (placebo-adjusted), and \texttt{granite-guardian-3.1-8b} from 8.00\% (placebo-adjusted on \texttt{python\_wrap}) to 0.00\%.
+\end{abstract}
+
+\noindent\textbf{Keywords:} AI safety, AI security, LLM agents, runtime monitoring, indirect prompt injection, task tampering, surface-form invariance, hybrid guardrails, pre-execution enforcement.
+
+\input{sections/01_introduction}
+\input{sections/02_background_related_work}
+\input{sections/03_research_gap_problem}
+\input{sections/04_research_questions}
+\input{sections/05_methodology}
+\input{sections/06_experimental_setup}
+\input{sections/07_results}
+\input{sections/08_discussion}
+\input{sections/09_limitations_ethics}
+\input{sections/10_conclusion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{../references}
+
+\end{document}

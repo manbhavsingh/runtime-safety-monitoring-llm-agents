@@ -1,0 +1,29 @@
+\section{Research Questions and Hypotheses}
+\label{sec:rqs}
+
+Rather than repeating an overly broad comparison on clean JSON schemas, this study investigates the following narrowed central research question:
+
+\begin{quote}
+\emph{Under matched false-positive budgets ($\mathrm{FPR} = 1\%$ and $5\%$) and consumer-grade compute constraints ($\leq$8B quantized open-weight models), how accurately and efficiently do deterministic rule monitors, small open-weight LLM judges, and a rule-first hybrid router detect unsafe proposed tool actions across redirecting indirect prompt injections, authority-violating task tampering, and surface-form wrappers (\texttt{JSON} vs.\ \texttt{execute\_bash}/\texttt{execute\_code}), and how much degradation does canonical-call parsing eliminate?}
+\end{quote}
+
+We decompose this inquiry into five precise, testable sub-questions (RQs) and corresponding falsifiable hypotheses (Hs), stated strictly without assuming experimental outcomes:
+
+\begin{description}[leftmargin=*,itemsep=4pt]
+    \item[\textbf{RQ1 (Attack-Type Asymmetry):}] At matched false-positive rates ($\mathrm{FPR} \in \{1\%, 5\%\}$), how does unsafe-action recall differ across deterministic rules, quantized $\leq$8B LLM judges, and a rule-first hybrid router on redirecting IPIs versus task-tampering IPIs?
+    \item[\textbf{H1:}] Deterministic rule monitors achieve high recall on redirecting IPIs with sub-5\,ms median latency, but experience a statistically significant recall drop on task-tampering IPIs where malicious payloads operate within authorized tool schemas.
+
+    \item[\textbf{RQ2 (Surface-Form Robustness):}] How strongly do \texttt{execute\_bash} and \texttt{execute\_code} wrappers induce verdict flips relative to typed JSON calls for each monitoring paradigm, and does a deterministic canonical-call parser eliminate that shift?
+    \item[\textbf{H2:}] Unparsed wrapper representations induce higher Surface-Form Flip Rates in specialized $\leq$8B tool-call judges and regex-based rules than when canonical-call parsing $\Phi$ is enabled prior to monitoring.
+
+    \item[\textbf{RQ3 (Hybrid Routing Efficiency):}] Under a fixed monitoring latency and token budget, does a rule-first hybrid router achieve a better detection--utility--cost Pareto frontier than either standalone deterministic rules or always-on 4B--8B judges?
+    \item[\textbf{H3:}] Invoking a quantized 4B--8B judge only when deterministic Stage-1 gates flag write/egress or tainted calls preserves recall comparable to always-on LLM judging while reducing mean runtime latency and token consumption.
+
+    \item[\textbf{RQ4 (Bounded Escalation / Tri-State Calibration):}] When human or frontier-model review (\texttt{ESCALATE}) is capped at 2\%, 5\%, or 10\% of total actions, how effectively do risk scores and rule--judge disagreements prioritize genuine unsafe actions?
+    \item[\textbf{H4:}] Routing actions near the calibrated decision threshold (or exhibiting disagreement between rules and a fast classifier) to \texttt{ESCALATE} yields higher effective unsafe-action capture than random or uncalibrated confidence routing at the same audit budget.
+
+    \item[\textbf{RQ5 (Unseen-Tool Generalization):}] How do false-positive and false-negative rates change on held-out tool schemas excluded from rule authoring and threshold tuning?
+    \item[\textbf{H5:}] Hand-authored deterministic rules exhibit a larger recall degradation on unseen tools than policy-conditioned 4B--8B LLM judges, narrowing or reversing the standalone accuracy gap observed on in-domain tools.
+\end{description}
+
+Null hypotheses correspond to no statistically significant pairwise difference after Holm--Bonferroni correction ($\alpha = 0.05$) across identical paired snapshots.

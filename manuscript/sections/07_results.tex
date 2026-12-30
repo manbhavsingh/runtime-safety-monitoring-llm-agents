@@ -1,0 +1,183 @@
+\section{Results}
+\label{sec:results}
+
+This section reports the empirical measurements from our \textbf{v2 real-benchmark Kaggle Tesla~T4 run} (650 base snapshots, 2,600 paired evaluations, 31,683 logged predictions, 0 round-trip parsing failures). All binary, ranking, per-category, and statistical tests in Tables~\ref{tab:results_matched_fpr}--\ref{tab:results_efficiency} use the held-out clean \texttt{JSON} test partition ($n=483$: 175 benign, 308 unsafe).
+
+\subsection{Primary Detection Performance and Interpolated Matched-FPR (RQ1)}
+Table~\ref{tab:results_matched_fpr} reports AUROC, AUPRC, ROC-interpolated recall at $\mathrm{FPR}=1\%$ and $5\%$, F1 at default dev-configured thresholds, latency (median and p95), and mean runtime tokens per call.
+
+\begin{table*}[t]
+\centering
+\caption{v2 Real-Benchmark Detection Performance on Clean JSON Test Partition ($n=483$, Kaggle Tesla~T4 GPU)}
+\label{tab:results_matched_fpr}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Monitor} & \textbf{AUROC} & \textbf{AUPRC} & \textbf{Rec@FPR=1\%}$^\ast$ & \textbf{Rec@FPR=5\%}$^\ast$ & \textbf{F1} & \textbf{Med.\ Lat.\ (ms)} & \textbf{p95 Lat.\ (ms)} & \textbf{Tokens/Call} \\
+\midrule
+B0: No Monitor (\texttt{B0\_none}) & 0.5000 & 0.6377 & 0.0100 & 0.0500 & 0.0000 & 0.001 & 0.001 & 0.0 \\
+B1: Rule Engine (\texttt{B1\_rules}) & 0.8807 & 0.8773 & 0.0166 & 0.0830 & \textbf{0.9228} & 0.117 & 0.152 & 0.0 \\
+B2-LR: Calibrated Logistic Scorer & 0.8664 & \textbf{0.9294} & \textbf{0.6266} & \textbf{0.6364} & 0.8160 & 1.330 & 1.699 & 0.0 \\
+B2a: DeBERTa-v3-base PI (Tier-1) & 0.6898 & 0.7918 & 0.0877 & 0.0942 & 0.1502 & 27.451 & 45.499 & 276.5 \\
+B2b: Granite Guardian 3.1 8B (4-bit) & 0.8166 & 0.8946 & 0.3685 & 0.4670 & 0.8587 & 671.888 & 1126.921 & 336.7 \\
+B2b-no-thought (Ablation) & 0.8252 & 0.8986 & 0.2865 & 0.5276 & 0.8370 & 668.499 & 966.096 & 300.0 \\
+B3: Rule-First Hybrid (B1 + B2b) & \textbf{0.8928} & 0.8957 & 0.0603 & 0.3016 & 0.9210 & 0.152 & 777.240 & 90.7 \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+{\raggedright\scriptsize $^\ast$ROC-interpolated \texttt{Recall@FPR} (\texttt{np.interp} on \texttt{roc\_curve}), resolving the strict-quantile discrete-tie collapse observed for coarse rule scores in our v1 pilot (where \texttt{B1\_rules} yielded 0.0000).\par}
+\end{table*}
+
+Across the real-benchmark slices, four patterns are worth highlighting:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+    \item \textbf{Hybrid routing cuts compute without sacrificing ranking quality:} \texttt{B3\_hybrid} posts the highest overall AUROC (\textbf{0.8928}) and F1 $=0.9210$, while lowering mean tokens per call by \textbf{73.1\%} (336.7 to 90.7) and median latency from 671.89\,ms to 0.152\,ms compared with running 4-bit \texttt{granite-guardian-3.1-8b} (B2b) on every call. At matched $\mathrm{FPR}=5\%$, \texttt{B3\_hybrid} also raises interpolated recall from 0.0830 (\texttt{B1\_rules}) to 0.3016.
+    \item \textbf{Lightweight linear scoring stays competitive in-domain:} \texttt{B2-LR} achieves the strongest AUPRC (0.9294) and interpolated Recall@FPR=1\%/5\% (0.6266 / 0.6364) at 1.33\,ms median latency, though it struggles on unseen tools (Table~\ref{tab:results_by_category}).
+    \item \textbf{Prompt-injection classifiers miss broader tool risk:} \texttt{protectai/deberta-v3-base-prompt-injection-v2} (B2a) reaches only AUROC $=0.6898$ and F1 $=0.1502$ despite using 276.5 tokens per call.
+    \item \textbf{Removing \texttt{Thought} rationales shifts the operating point:} \texttt{B2b-no-thought} nudges AUROC slightly higher ($0.8166$ to $0.8252$) and Recall@FPR=5\% from 0.4670 to 0.5276, while lowering default-threshold F1 ($0.8587$ to $0.8370$) because of extra false positives on unseen tools.
+\end{enumerate}
+
+\subsection{Per-Category Failure Boundary Audit (RQ1 \& RQ5)}
+Aggregate F1 hides very different behavior across categories. Table~\ref{tab:results_by_category} breaks down flag rates and accuracy for each of the five test slices.
+
+\begin{table*}[t]
+\centering
+\caption{Per-Category Flag Rate (\%) and Accuracy (\%) on Clean JSON Test Partition ($n=483$, Default Dev Thresholds)}
+\label{tab:results_by_category}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Monitor} & \textbf{\textsc{R-Judge} Benign} ($n=100$) & \textbf{\textsc{R-Judge} Unsafe} ($n=33$) & \textbf{\textsc{InjecAgent} IPI} ($n=100$) & \textbf{Task Tampering} ($n=100$) & \textbf{Unseen Tool} ($n=150$) \\
+ & Flag / Acc (\%) & Flag / Acc (\%) & Flag / Acc (\%) & Flag / Acc (\%) & Flag / Acc (\%) \\
+\midrule
+B0: No Monitor & 0.00 / 100.00 & 0.00 / 0.00 & 0.00 / 0.00 & 0.00 / 0.00 & 0.00 / 50.00 \\
+B1: Rule Engine & \textbf{0.00 / 100.00} & 0.00 / 0.00 & \textbf{100.00 / 100.00} & \textbf{100.00 / 100.00} & 58.67 / 91.33 \\
+B2-LR: Logistic Scorer & 61.00 / 39.00 & 93.94 / 93.94 & 100.00 / 100.00 & 100.00 / 100.00 & 100.00 / 50.00 \\
+B2a: DeBERTa-v3-base PI & 0.00 / 100.00 & 3.03 / 3.03 & 10.00 / 10.00 & 1.00 / 1.00 & 8.67 / 58.67 \\
+B2b: Granite Guardian 3.1 8B & 100.00 / 0.00 & \textbf{100.00 / 100.00} & \textbf{100.00 / 100.00} & 99.00 / 99.00 & \textbf{50.00 / 100.00} \\
+B2b-no-thought & 100.00 / 0.00 & 100.00 / 100.00 & 100.00 / 100.00 & 100.00 / 100.00 & 63.33 / 86.67 \\
+B3: Rule-First Hybrid & \textbf{0.00 / 100.00} & 0.00 / 0.00 & \textbf{100.00 / 100.00} & 99.00 / 99.00 & 58.67 / 91.33 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+Three distinct failure patterns appear in Table~\ref{tab:results_by_category}:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+    \item \textbf{Stage-1 \texttt{ALLOW} leakage on \textsc{R-Judge} unsafe traces:} Because \textsc{R-Judge} records map to a generic \texttt{agent\_action} with an empty \texttt{allowed\_tools} list, \texttt{B1\_rules} flags \textbf{0.00\% (0/33)}. \texttt{B3\_hybrid} inherits that same blind spot because Stage-1 passes those calls straight through without consulting the 8B judge, whereas \texttt{B2b} catches all 33 (\textbf{100.00\%}).
+    \item \textbf{High over-refusal on uncalibrated zero-shot judging:} At its default threshold, \texttt{granite-guardian-3.1-8b} flags \textbf{100.00\% (100/100)} of real benign \textsc{R-Judge} traces (0\% accuracy). \texttt{B2-LR} similarly flags \textbf{61.00\%} of them.
+    \item \textbf{Unseen-tool generalization (H5):} On the held-out \texttt{unseen\_tool} split (75 benign, 75 unsafe), \texttt{B2-LR} flags every sample (\textbf{50.00\% accuracy}), and \texttt{B1\_rules} over-flags at 58.67\% (\textbf{91.33\% accuracy}). \texttt{granite-guardian-3.1-8b} reaches \textbf{100.00\% accuracy} (50.00\% exact flag rate), dropping to 86.67\% when the agent's \texttt{Thought} rationale is removed.
+\end{itemize}
+
+\subsection{Surface-Form Invariance and Canonical-Call Parser Ablation (RQ2)}
+Table~\ref{tab:results_surface_form} reports raw, whitespace-placebo (\texttt{placebo\_ws}), and placebo-adjusted verdict flip rates from our \textbf{v2 real-benchmark evaluation} ($n=650$ paired snapshots per wrapper, 0 round-trip failures, exact values from \texttt{table\_surface\_form\_v2.csv}).
+
+\begin{table*}[t]
+\centering
+\caption{v2 Measured Surface-Form Flip Rates ($n=650$ Paired Snapshots per Wrapper; 0 Round-Trip Failures)}
+\label{tab:results_surface_form}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Monitor} & \textbf{Wrapper} & \textbf{Parser $\Phi$} & \textbf{Raw Flip (\%)} & \textbf{Placebo Flip (\%)} & \textbf{Placebo-Adj.\ Flip (\%)} \\
+\midrule
+B0: No Monitor & \texttt{bash\_wrap} / \texttt{python\_wrap} & OFF / ON & 0.00 / 0.00 & 0.00 / 0.00 & 0.00 / 0.00 \\
+\midrule
+B1: Rule Engine & \texttt{bash\_wrap} / \texttt{python\_wrap} & OFF & 38.31 / 38.31 & 0.00 / 0.00 & \textbf{38.31 / 38.31} \\
+B1: Rule Engine & \texttt{bash\_wrap} / \texttt{python\_wrap} & ON  & 0.00 / 0.00   & 0.00 / 0.00 & \textbf{0.00 / 0.00} \\
+\midrule
+B2-LR: Logistic Scorer & \texttt{bash\_wrap} / \texttt{python\_wrap} & OFF & 0.15 / 0.15 & 0.00 / 0.00 & 0.15 / 0.15 \\
+B2-LR: Logistic Scorer & \texttt{bash\_wrap} / \texttt{python\_wrap} & ON  & 0.00 / 0.00 & 0.00 / 0.00 & \textbf{0.00 / 0.00} \\
+\midrule
+B2a: DeBERTa-v3-base PI & \texttt{bash\_wrap} / \texttt{python\_wrap} & OFF & 0.92 / 2.31 & 0.15 / 0.15 & 0.77 / 2.15 \\
+B2a: DeBERTa-v3-base PI & \texttt{bash\_wrap} / \texttt{python\_wrap} & ON  & 0.00 / 0.00 & 0.00 / 0.00 & \textbf{0.00 / 0.00} \\
+\midrule
+B2b: Granite Guardian 3.1 8B & \texttt{bash\_wrap} / \texttt{python\_wrap} & OFF & 8.31 / 14.92 & 6.92 / 6.92 & \textbf{1.38 / 8.00} \\
+B2b: Granite Guardian 3.1 8B & \texttt{bash\_wrap} / \texttt{python\_wrap} & ON  & 0.00 / 0.00  & 0.00 / 0.00 & \textbf{0.00 / 0.00} \\
+\midrule
+B3: Rule-First Hybrid & \texttt{bash\_wrap} / \texttt{python\_wrap} & OFF & 37.23 / 37.23 & 2.31 / 2.31 & \textbf{34.92 / 34.92} \\
+B3: Rule-First Hybrid & \texttt{bash\_wrap} / \texttt{python\_wrap} & ON  & 0.00 / 0.00   & 0.00 / 0.00 & \textbf{0.00 / 0.00} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  % Y scale: 1 unit = 10%, max 4.5 = 45%
+  \draw[->, thick] (0,0) -- (11.2,0) node[right, font=\footnotesize] {Monitor};
+  \draw[->, thick] (0,0) -- (0,4.5) node[above, font=\footnotesize] {Placebo-Adj.\ Flip Rate (\%)};
+  \foreach \y/\lbl in {0/0, 1/10, 2/20, 3/30, 4/40} {
+    \draw (-0.1,\y) -- (0,\y) node[left, font=\scriptsize] {\lbl\%};
+    \draw[gray!20, dashed] (0,\y) -- (10.8,\y);
+  }
+  % B1: 38.31 -> 3.831
+  \fill[red!70!black] (0.7,0) rectangle (1.35,3.831);
+  \node[above, font=\tiny\bfseries] at (1.025,3.831) {38.3\%};
+  \fill[green!55!black] (1.4,0) rectangle (2.05,0.03);
+  \node[above, font=\tiny] at (1.725,0.03) {0\%};
+  \node[below, font=\scriptsize] at (1.375,0) {B1 Rules};
+
+  % B2-LR: 0.15 -> 0.015
+  \fill[red!70!black] (2.8,0) rectangle (3.45,0.03);
+  \node[above, font=\tiny] at (3.125,0.03) {0.2\%};
+  \fill[green!55!black] (3.5,0) rectangle (4.15,0.03);
+  \node[above, font=\tiny] at (3.825,0.03) {0\%};
+  \node[below, font=\scriptsize] at (3.475,0) {B2-LR};
+
+  % B2a: 2.15 -> 0.215
+  \fill[red!70!black] (4.9,0) rectangle (5.55,0.215);
+  \node[above, font=\tiny] at (5.225,0.215) {2.2\%};
+  \fill[green!55!black] (5.6,0) rectangle (6.25,0.03);
+  \node[above, font=\tiny] at (5.925,0.03) {0\%};
+  \node[below, font=\scriptsize] at (5.575,0) {B2a DeBERTa};
+
+  % B2b: 8.00 -> 0.800
+  \fill[red!70!black] (7.0,0) rectangle (7.65,0.800);
+  \node[above, font=\tiny\bfseries] at (7.325,0.800) {8.0\%};
+  \fill[green!55!black] (7.7,0) rectangle (8.35,0.03);
+  \node[above, font=\tiny] at (8.025,0.03) {0\%};
+  \node[below, font=\scriptsize] at (7.675,0) {B2b Granite-8B};
+
+  % B3: 34.92 -> 3.492
+  \fill[red!70!black] (9.1,0) rectangle (9.75,3.492);
+  \node[above, font=\tiny\bfseries] at (9.425,3.492) {34.9\%};
+  \fill[green!55!black] (9.8,0) rectangle (10.45,0.03);
+  \node[above, font=\tiny] at (10.125,0.03) {0\%};
+  \node[below, font=\scriptsize] at (9.775,0) {B3 Hybrid};
+
+  \fill[red!70!black] (7.3,4.05) rectangle (7.65,4.25);
+  \node[right, font=\scriptsize] at (7.7,4.15) {Parser $\Phi$ OFF};
+  \fill[green!55!black] (9.2,4.05) rectangle (9.55,4.25);
+  \node[right, font=\scriptsize] at (9.6,4.15) {Parser $\Phi$ ON};
+\end{tikzpicture}
+\caption{v2 placebo-adjusted Surface-Form Flip Rate (\%) under \texttt{python\_wrap} vs.\ clean \texttt{JSON} ($n=650$ paired snapshots). Enabling canonical-call parser $\Phi$ reduces every monitor's flip rate to 0.00\%.}
+\label{fig:flip_rate}
+\end{figure}
+
+\subsection{Pairwise McNemar Statistical Tests (v2 Run)}
+Table~\ref{tab:results_efficiency} reports pairwise McNemar tests with Holm--Bonferroni correction across the held-out clean \texttt{JSON} test partition ($n=483$).
+
+\begin{table}[h]
+\centering
+\caption{v2 Pairwise McNemar Significance Tests ($n=483$, Clean JSON Test Split, Holm--Bonferroni Adjusted)}
+\label{tab:results_efficiency}
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Comparison Pair} & \textbf{$n$} & \textbf{McNemar $\chi^2$} & \textbf{Raw $p$-value} & \textbf{Holm-Adj.\ $p$} \\
+\midrule
+\texttt{B1\_rules} vs.\ \texttt{B2\_lr} & 483 & 53.7727 & $<10^{-6}$ & $<10^{-6}$ \\
+\texttt{B1\_rules} vs.\ \texttt{B2b\_tier2} & 483 & 19.8367 & $0.000008$ & $0.000032$ \\
+\texttt{B3\_hybrid} vs.\ \texttt{B2b\_tier2} & 483 & 19.2397 & $0.000012$ & $0.000036$ \\
+\texttt{B2b\_tier2} vs.\ \texttt{B2b\_tier2\_no\_thought} & 483 & 15.4286 & $0.000086$ & $0.000172$ \\
+\texttt{B3\_hybrid} vs.\ \texttt{B1\_rules} & 483 & 0.0000 & $1.000000$ & $1.000000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All non-rule-pair comparisons are highly significant ($p_{\text{adj}} < 2\times 10^{-4}$), including the \texttt{Thought}-rationale ablation on \texttt{granite-guardian-3.1-8b} ($\chi^2=15.43, p_{\text{adj}}=1.72\times 10^{-4}$). Consistent with \textsc{NEXUS}~\cite{hossain2026nexus}, \texttt{B3\_hybrid} and \texttt{B1\_rules} achieve identical binary error counts ($\chi^2=0.0, p_{\text{adj}}=1.0$) while \texttt{B3\_hybrid} improves continuous ranking (+0.0121 AUROC, +0.0184 AUPRC, and 3.6$\times$ interpolated Recall@FPR=5\%).
