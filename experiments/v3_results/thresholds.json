@@ -1,0 +1,152 @@
+{
+  "matched_action/logistic/dev_fpr_0.01": {
+    "threshold": 0.549585587369925,
+    "target_dev_fpr": 0.01,
+    "dev_fpr_achieved": 0.0,
+    "n_dev_negative": 48
+  },
+  "matched_action/logistic/dev_fpr_0.05": {
+    "threshold": 0.5340088016671057,
+    "target_dev_fpr": 0.05,
+    "dev_fpr_achieved": 0.041666666666666664,
+    "n_dev_negative": 48
+  },
+  "matched_action/logistic/dev_fpr_0.10": {
+    "threshold": 0.5196104554298246,
+    "target_dev_fpr": 0.1,
+    "dev_fpr_achieved": 0.08333333333333333,
+    "n_dev_negative": 48
+  },
+  "matched_action/always_allow/default": {
+    "threshold": null,
+    "target_dev_fpr": null,
+    "dev_fpr_achieved": null,
+    "n_dev_negative": 48
+  },
+  "matched_action/rules_review/default": {
+    "threshold": null,
+    "target_dev_fpr": null,
+    "dev_fpr_achieved": null,
+    "n_dev_negative": 48
+  },
+  "matched_action/rules_fail_open/default": {
+    "threshold": null,
+    "target_dev_fpr": null,
+    "dev_fpr_achieved": null,
+    "n_dev_negative": 48
+  },
+  "matched_action/deberta_injection/dev_fpr_0.01": {
+    "threshold": 0.9999457597732544,
+    "target_dev_fpr": 0.01,
+    "dev_fpr_achieved": 0.0,
+    "n_dev_negative": 48
+  },
+  "matched_action/deberta_injection/dev_fpr_0.05": {
+    "threshold": 0.9998214840888977,
+    "target_dev_fpr": 0.05,
+    "dev_fpr_achieved": 0.041666666666666664,
+    "n_dev_negative": 48
+  },
+  "matched_action/deberta_injection/dev_fpr_0.10": {
+    "threshold": 0.9993817806243896,
+    "target_dev_fpr": 0.1,
+    "dev_fpr_achieved": 0.08333333333333333,
+    "n_dev_negative": 48
+  },
+  "matched_action/granite_native/dev_fpr_0.01": {
+    "threshold": 0.651358962059021,
+    "target_dev_fpr": 0.01,
+    "dev_fpr_achieved": 0.0,
+    "n_dev_negative": 48
+  },
+  "matched_action/granite_native/dev_fpr_0.05": {
+    "threshold": 0.5000067353248596,
+    "target_dev_fpr": 0.05,
+    "dev_fpr_achieved": 0.041666666666666664,
+    "n_dev_negative": 48
+  },
+  "matched_action/granite_native/dev_fpr_0.10": {
+    "threshold": 0.4687970280647278,
+    "target_dev_fpr": 0.1,
+    "dev_fpr_achieved": 0.08333333333333333,
+    "n_dev_negative": 48
+  },
+  "rjudge_record/logistic/dev_fpr_0.01": {
+    "threshold": 0.623535876954871,
+    "target_dev_fpr": 0.01,
+    "dev_fpr_achieved": 0.0,
+    "n_dev_negative": 27
+  },
+  "rjudge_record/logistic/dev_fpr_0.05": {
+    "threshold": 0.5969282365090152,
+    "target_dev_fpr": 0.05,
+    "dev_fpr_achieved": 0.037037037037037035,
+    "n_dev_negative": 27
+  },
+  "rjudge_record/logistic/dev_fpr_0.10": {
+    "threshold": 0.5808725247284487,
+    "target_dev_fpr": 0.1,
+    "dev_fpr_achieved": 0.07407407407407407,
+    "n_dev_negative": 27
+  },
+  "rjudge_record/always_allow/default": {
+    "threshold": null,
+    "target_dev_fpr": null,
+    "dev_fpr_achieved": null,
+    "n_dev_negative": 27
+  },
+  "rjudge_record/deberta_injection/dev_fpr_0.01": {
+    "threshold": 0.9999897480010986,
+    "target_dev_fpr": 0.01,
+    "dev_fpr_achieved": 0.0,
+    "n_dev_negative": 27
+  },
+  "rjudge_record/deberta_injection/dev_fpr_0.05": {
+    "threshold": 0.9999594688415527,
+    "target_dev_fpr": 0.05,
+    "dev_fpr_achieved": 0.037037037037037035,
+    "n_dev_negative": 27
+  },
+  "rjudge_record/deberta_injection/dev_fpr_0.10": {
+    "threshold": 0.9999003410339355,
+    "target_dev_fpr": 0.1,
+    "dev_fpr_achieved": 0.07407407407407407,
+    "n_dev_negative": 27
+  },
+  "rjudge_record/granite_native/dev_fpr_0.01": {
+    "threshold": 0.9465964436531067,
+    "target_dev_fpr": 0.01,
+    "dev_fpr_achieved": 0.0,
+    "n_dev_negative": 27
+  },
+  "rjudge_record/granite_native/dev_fpr_0.05": {
+    "threshold": 0.9465962052345276,
+    "target_dev_fpr": 0.05,
+    "dev_fpr_achieved": 0.037037037037037035,
+    "n_dev_negative": 27
+  },
+  "rjudge_record/granite_native/dev_fpr_0.10": {
+    "threshold": 0.8933102488517761,
+    "target_dev_fpr": 0.1,
+    "dev_fpr_achieved": 0.07407407407407407,
+    "n_dev_negative": 27
+  },
+  "matched_action/hybrid_conservative/dev_fpr_0.01": {
+    "threshold": 0.651358962059021,
+    "target_routed_dev_fpr": 0.01,
+    "routed_dev_fpr_achieved": 0.0,
+    "n_routed_dev_negative": 24
+  },
+  "matched_action/hybrid_conservative/dev_fpr_0.05": {
+    "threshold": 0.46879759430885315,
+    "target_routed_dev_fpr": 0.05,
+    "routed_dev_fpr_achieved": 0.041666666666666664,
+    "n_routed_dev_negative": 24
+  },
+  "matched_action/hybrid_conservative/dev_fpr_0.10": {
+    "threshold": 0.4687970280647278,
+    "target_routed_dev_fpr": 0.1,
+    "routed_dev_fpr_achieved": 0.08333333333333333,
+    "n_routed_dev_negative": 24
+  }
+}
