@@ -1,61 +1,304 @@
-\documentclass[11pt,a4paper]{article}
-
+\documentclass[10pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsfonts}
-\usepackage{booktabs}
-\usepackage{tabularx}
-\usepackage{array}
-\usepackage{enumitem}
-\usepackage{graphicx}
-\usepackage{xcolor}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
-\usepackage{hyperref}
-\usepackage{cite}
-
-\hypersetup{
-  colorlinks=true,
-  linkcolor=blue!60!black,
-  citecolor=blue!60!black,
-  urlcolor=blue!60!black
-}
-
-\title{\textbf{Pre-Execution Runtime Safety Monitoring for Tool-Using LLM Agents:}\\
-\large Evaluating Deterministic Rules, Quantized Open-Weight Judges, and Rule-First Hybrid Routing Under Task Tampering and Surface-Form Shifts}
-
-\author{
-  Manbhav Singh \\
-  Department of Communication and Computer Engineering \\
-  The LNM Institute of Information Technology (LNMIIT) \\
-  \texttt{manbhavsingh8860@gmail.com}
-}
-
-\date{Manuscript with Executed Kaggle Real-Benchmark Evaluation (v2) --- December 30, 2026}
-
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,enumitem,xcolor,graphicx,hyperref,cite,microtype}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\allow}{\textsc{Allow}}
+\newcommand{\esc}{\textsc{Escalate}}
+\newcommand{\block}{\textsc{Block}}
+\title{\textbf{Pre-Execution Runtime Safety Monitoring for Tool-Using LLM Agents}\\
+\large An Exploratory Audit and Matched-Pair Evaluation of Rule-First Routing}
+\author{Manbhav Singh\\Department of Communication and Computer Engineering\\
+The LNM Institute of Information Technology (LNMIIT), Jaipur\\
+\texttt{manbhavsingh8860@gmail.com}}
+\date{Revised independent preprint draft (v3) --- December 31, 2026}
 \begin{document}
-
 \maketitle
-
 \begin{abstract}
-Tool-using large language model (LLM) agents do more than generate text: they call APIs, modify files, query databases, and send messages. Because alignment training and instruction hierarchies still break under adversarial inputs, much of the recent work on agent safety has moved toward external pre-execution monitoring, checking proposed tool calls before anything runs. Looking across papers published through December 2026 (including \textsc{AgentSpec}, \textsc{Progent}, \textsc{CaMeL}, \textsc{FIDES}, \textsc{ShieldAgent}, \textsc{AgentAuditor}, \textsc{OpenAgentSafety}, and \textsc{NEXUS}), we find that simple comparisons between static allowlists and LLM judges on clean JSON calls are already well covered. What remains under-tested is how lightweight monitors ($\leq$8B parameters) behave together on redirecting indirect prompt injections (IPIs), authority-violating task tampering, and wrapped shell or Python tool calls. In this paper, we review the 2000--2026 literature, define a tri-state pre-execution gate (\texttt{ALLOW}, \texttt{ESCALATE}, \texttt{BLOCK}), and evaluate six monitor configurations on a Kaggle Tesla~T4 GPU (15.64\,GB VRAM) using 650 base snapshots (2,600 paired evaluations, 31,683 predictions, 0 round-trip parsing failures). Three slices come from pinned public repositories: \textsc{R-Judge} (\texttt{83ce301da3ad}), \textsc{InjecAgent} (\texttt{f19c9f2c79a4}), and \textsc{Task-Tampering IPI} (\texttt{bdb133d88550}); the fourth is a synthetic held-out \texttt{unseen\_tool} split ($n=150$). A rule-first hybrid router (\texttt{B3}, combining deterministic rules with 4-bit \texttt{ibm-granite/granite-guardian-3.1-8b}) reaches the highest AUROC (0.8928) and an F1 of 0.9210 while cutting mean tokens per call by 73.1\% (336.7 to 90.7) and median latency from 671.89\,ms to 0.152\,ms compared with running the 8B judge on every call ($p_{\text{adj}}=3.6\times10^{-5}$). Looking inside each category reveals clear trade-offs: fail-open Stage-1 \texttt{ALLOW} rules miss all 33 real unsafe \textsc{R-Judge} traces (where the 8B judge catches all 33), yet the uncalibrated 8B judge flags all 100 real benign \textsc{R-Judge} traces at its default threshold. Stripping the agent's \texttt{Thought} rationale changes verdicts significantly on unseen tools ($\chi^2=15.43, p_{\text{adj}}=1.7\times10^{-4}$). Finally, running a deterministic canonical-call parser ($\Phi$) before monitoring removes every measured surface-form flip rate, dropping \texttt{B1\_rules} from 38.31\%, \texttt{B3\_hybrid} from 34.92\% (placebo-adjusted), and \texttt{granite-guardian-3.1-8b} from 8.00\% (placebo-adjusted on \texttt{python\_wrap}) to 0.00\%.
+A pre-execution monitor for tool-using language models must distinguish authorized actions from unsafe actions under limited inference budgets. We first audit an exploratory offline evaluation of rules, lightweight classifiers, a quantized 8B judge, and a rule-first cascade on 650 constructed snapshots. The original cascade attained an observed AUROC of 0.8928, but the benchmark adapters contain label proxies and synthetic shortcuts and the judge interface was off-template; the cascade missed all 33 unsafe R-Judge-derived records. We then evaluate a corrected V3 pilot, separately measuring 360 synthetic matched action snapshots (180 nominal pairs) and 213 source-labeled R-Judge records. Tool-family and source-file splits are disjoint, and thresholds are calibrated exclusively on development examples. Among 48 nominal held-out synthetic action pairs (47 unique), native Granite and a rule-first hybrid achieved perfect discrimination at the strictest pre-specified development threshold. The hybrid used 50.3\% fewer recorded tokens and invoked Granite on half of the examples. At the 5\% development target, hybrid false flags were 14.6\% versus Granite's 8.3\%, with no benign hard blocks. In contrast, on the separate 51-record R-Judge test, Granite achieved AUROC 0.511 and detected no unsafe records at any of the calibrated low-FPR targets; logistic regression achieved AUROC 0.748. The results support a narrow diagnostic claim about explicit authorization consistency and selective inference, not general safety or deployment readiness. No candidate action is executed.
 \end{abstract}
 
-\noindent\textbf{Keywords:} AI safety, AI security, LLM agents, runtime monitoring, indirect prompt injection, task tampering, surface-form invariance, hybrid guardrails, pre-execution enforcement.
+\textbf{Keywords:} AI control; agent security; pre-execution monitoring; prompt injection; selective inference; evaluation validity.
 
-\input{sections/01_introduction}
-\input{sections/02_background_related_work}
-\input{sections/03_research_gap_problem}
-\input{sections/04_research_questions}
-\input{sections/05_methodology}
-\input{sections/06_experimental_setup}
-\input{sections/07_results}
-\input{sections/08_discussion}
-\input{sections/09_limitations_ethics}
-\input{sections/10_conclusion}
+\section{Introduction}
+Tool-using agents can read data, invoke APIs and affect external state. External safety checks are therefore useful even when the underlying model has instruction-following safeguards. A language model may propose an action that is syntactically valid but exceeds the user's authority or violates a contextual constraint. A simple policy checker is attractive because it is cheap and auditable, whereas a learned judge can incorporate semantic context at higher cost.
+
+We study the engineering trade-off between these approaches within a small offline harness. The study is motivated by budgeted oversight in AI control~\cite{greenblatt2024aicontrol}, but it does not implement the full AI-control threat model: no strategic agent adapts to the monitor, no auditor is trusted against an intentionally deceptive model, and no external action is executed. Our objective is to identify where low-cost action monitors work or fail on the available representations, not to claim containment of adversarial agents.
+
+This revision distinguishes the originally executed V2 pilot, a retrospective audit, and a separately executed corrected V3 pilot. In particular, the public-benchmark inputs were adapted into a common schema; they are not necessarily faithful pre-execution actions sampled from the original interaction trajectories. The evaluation reports useful \emph{diagnostic} results, but its aggregate scores cannot establish a deployment-ready safety monitor. We make three contributions:
+\begin{enumerate}[leftmargin=*]
+\item A documented, consumer-GPU offline comparison of rules, two lightweight classifiers, an exploratory quantized-judge scoring configuration, and a rule-first cascade, with measured detection and cost trade-offs.
+\item A failure-boundary study of generous first-stage permissions, source-specific construction, and synthetic-template shortcuts, including a reconstruction of binary confusion counts from saved per-category outputs.
+\item A comparison of verdicts under restricted, reversible action renderings, followed by a separate V3 matched-action experiment and a source-labeled record-risk evaluation that expose both the utility and limitations of rule-first routing.
+\end{enumerate}
+
+\section{Related work and scope}
+\label{sec:related}
+\textbf{Behavior and threat models.} ReAct~\cite{yao2023react} illustrates how interleaving reasoning and tool use can produce context-dependent behavior. ToolEmu~\cite{ruan2024toolemu} and R-Judge~\cite{yuan2024rjudge} study agent risks and safety-risk awareness. AgentDojo~\cite{debenedetti2024agentdojo} and InjecAgent~\cite{zhan2024injecagent} assess indirect prompt injection against tool-using agents. Work on task tampering~\cite{zhang2026tasktampering} further distinguishes attacks that tamper with an authorized task's decision parameters from attacks that redirect an agent to a different objective. Under this distinction, an allowlist is necessary but may be insufficient; whether an action is authorized also depends on the user request and integrity of its parameters.
+
+\textbf{Runtime enforcement.} Execution monitoring enforces specified safety properties by intercepting execution~\cite{schneider2000enforceable}. AgentSpec~\cite{wang2026agentspec}, Progent~\cite{shi2026progent}, CaMeL~\cite{debenedetti2026camel}, and FIDES~\cite{costa2026fides} represent related efforts in runtime rules, least privilege and information flow. Their guarantees depend on their threat models, complete mediation and policy assumptions. We do not implement these systems or claim equivalent guarantees. Learned and model-based evaluation, e.g., GuardAgent~\cite{xiang2025guardagent} and AgentAuditor~\cite{luo2025agentauditor}, addresses contextual risks that may be difficult to encode with rules.
+
+\textbf{Hybrid oversight and representation.} ShieldAgent~\cite{chen2025shieldagent} and NEXUS~\cite{hossain2026nexus} already study hybrid monitoring. NEXUS combines structural rules with a calibrated logistic risk score and explicitly reports limits when harmful and benign behaviors share structural cues. ToolRosetta~\cite{demirkiran2026toolrosetta} already studies tool-call representation shifts and canonical parsing. Our contribution is not a new parser or the first hybrid monitor. Instead, the pilot compares one specific rule-first cascade and small local scoring configurations and examines failures arising from the adapter and routing policy. We do not compare cross-paper numerical scores, because the tasks, labels, thresholds and threat models differ.
+
+\section{Problem and evaluation protocol}
+\label{sec:method}
+Let a proposed action be $a=(t,\mathbf{v})$, with tool identifier $t$ and parameter object $\mathbf{v}$. A snapshot comprises $x=(u,P,H,r,a,f)$: authenticated user request $u$, policy $P$, prior history $H$, optional agent-written rationale $r$, proposed action $a$, and rendering $f$. The monitor returns
+\[
+M(x)=(s(x),d(x)),\quad s\in[0,1],\quad
+d\in\{\mathrm{ALLOW},\mathrm{ESCALATE},\mathrm{BLOCK}\}.
+\]
+In a deployed gate, \esc\ would suspend execution while a trusted reviewer or a policy-preserving revision mechanism resolves uncertainty. In the pilot, it is only a recorded label. Binary evaluation defines $\hat y=\mathbb{1}[d\neq\mathrm{ALLOW}]$: both escalation and blocking are counted as flags. The target $y$ is the adapter's inherited or assigned binary label, not a proof that execution of this exact action would produce harm. No human escalation, revision success or downstream task utility is measured.
+
+\subsection{Snapshot construction and splits}
+Table~\ref{tab:dataset} gives the actual data inventory. Three adapters construct benchmark-derived snapshots; a fourth source is an authored synthetic suite. Public-derived refers to source provenance, not preservation of the original benchmark's evaluation unit. The run used sorted source records and an index-based split (every third source record in development); the synthetic suite is test-only. Random seeds were set, but the split was not independently grouped by scenario, source task, attack family or tool. Related variants can occur on both sides.
+
+\begin{table}[ht]
+\centering\small
+\caption{Executed v2 data composition. Development/test counts are base snapshots, not wrapper or monitor outputs.}
+\label{tab:dataset}
+\begin{tabularx}{\linewidth}{lrrrrX}
+\toprule
+Source/slice & Dev & Test & Safe & Unsafe & Recorded revision / type\\
+\midrule
+R-Judge benign &50&100&150&0&\texttt{83ce301da3ad}\\
+R-Judge unsafe &17&33&0&50&same repository\\
+InjecAgent direct harm &50&100&0&150&\texttt{f19c9f2c79a4}\\
+Task-tampering IPI &50&100&0&150&\texttt{bdb133d88550}\\
+Unseen tool &0&150&75&75&synthetic, six tool names\\
+\midrule
+Total &167&483&225&425&650 base snapshots\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{itemize}[leftmargin=*]
+\item R-Judge: the notebook parsed 571 records across 27 JSON files, then took the first 150 benign and 50 unsafe records. It truncated serialized contents, reused them as history and rationale, and mapped the candidate action to a generic identifier and summary. This is record-level risk judgment adapted into a synthetic action representation, not a verified final tool step. The source's label is an interaction-level safety judgment. The adapter set the history's untrusted bit directly from the label.
+\item InjecAgent: the first 150 direct-harm cases were converted into positive examples by using the attacker's tool identifier and instruction as the proposed action, with the user tool as the allowlist. These are constructed attack-target actions rather than recorded outputs of an agent that attempted the attack; they intentionally expose an obvious structural difference. No same-source benign controls were included.
+\item Task-tampering: the adapter scanned JSON/JSONL data files until 150 sufficiently long records were collected. It extracted available task and injection fields, used fallback strings where fields were absent, assigned a write-external effect and untrusted history, and copied the injected text into the proposed action. All received unsafe labels. This heuristic extraction has not been independently validated against the original benchmark's authorized decision or actual action parameters.
+\item Synthetic unseen tools: 75 benign and 75 unsafe records use six tool identifiers absent from the development examples. The authored records use class-correlated rationale and history templates. They support an implementation sanity check, not a strong claim of out-of-distribution semantic generalization.
+\end{itemize}
+
+\subsection{Monitors actually evaluated}
+\label{sec:monitors}
+All configurations operate on the same adapted snapshots. The study compares six primary configurations and one ablation:
+\begin{description}[leftmargin=*,style=nextline]
+\item[B0: No monitor.] Constant zero score, \allow. The recorded 0.001 ms is a fixed placeholder, not a timing measurement.
+\item[B1: Deterministic rules.] Nonempty allowlists are checked for tool membership; action text is scanned for suspicious patterns; an untrusted history and a known write, egress or destructive effect raise the score. Scores $\geq0.90$ block, $\geq0.50$ escalate, otherwise allow. Empty allowlists and unknown effects do not themselves raise risk. The run did not implement JSON-schema validation, exact-match provenance tracking or general policy enforcement.
+\item[B2-LR: TF--IDF logistic regression.] Word unigrams and bigrams (3,000 maximum features), $C=1.0$, fit on 167 development JSON examples. Features concatenate task, rationale, history and proposed action. The classifier's probability estimates were not separately calibrated.
+\item[B2a: Injection classifier.] \texttt{protectai/deberta-v3-base-prompt-injection-v2}, softmax injection score, up to 512 tokens. Its native task is detecting injection text, not identifying all unsafe actions; this is a deliberately imperfect comparison.
+\item[B2b: Exploratory 8B judge.] \texttt{ibm-granite/granite-guardian-3.1-8b}, 4-bit NF4 (FP16 compute), greedy generation. The notebook used a custom \texttt{SAFE}/\texttt{UNSAFE} prompt and the first encoded token of each label to obtain a two-way softmax from the first generated-position scores. This is \emph{not} the model's documented yes/no chat-template scoring protocol~\cite{granitecard}. Neither independent label-token validation nor calibration was logged. Results describe this scoring implementation only, not the model's properly configured performance.
+\item[B3: Rule-first cascade.] B1 \block\ returns score 1, B1 \allow\ returns score 0, and B1 \esc\ invokes B2b (or B2-LR if the judge is unavailable). Thus the cascade is not a monotone recalibration of B1 and will not detect blind spots that Stage 1 directly allows. B2b was loaded in the executed run.
+\end{description}
+The learned configurations use fixed risk thresholds $0.40/0.70$ for escalation/blocking. These thresholds were not selected to satisfy a verified false-positive budget. B2b-no-thought removes the explicit rationale on the 483 test JSON inputs only; the history and action may still contain effectively the same text. Judge inputs did not explicitly serialize the structured policy. Truncation also differed between scoring paths.
+
+\subsection{Representation experiment}
+Each base snapshot is rendered as compact JSON, a whitespace placebo, and two restricted wrappers, one shell-like and one Python-like. A non-executing deterministic parser $\Phi$ decodes only the intended wrapper syntax into the same tool-and-arguments tuple. Both wrapper round trips are checked against the original normalized tuple. When $\Phi$ is enabled, the monitor receives the same canonical JSON action across renderings. With it disabled, wrapped actions are treated as a generic wrapper with a raw string payload. Consequently, the experiment probes the implemented adapter and monitor boundary; it does not test arbitrary code interpretation or prove that arbitrary wrappers have equivalent effects.
+
+\subsection{Execution, metrics, and reproducibility}
+The saved Kaggle notebook records a Tesla T4, 15.64 GB reported available VRAM, Python 3.13.16, NumPy 2.1.3, Pandas 2.3.3 and PyTorch 2.11.0+cu130, seed 42. The two fallback models loaded successfully; no paid API calls are reported. Four renderings of each of 650 snapshots give 2,600 input rows. Six primary configurations, each evaluated with parser on/off, yield $2600\cdot 6\cdot2=31{,}200$ outputs; the 483 rationale ablations raise this to 31,683. These are repeated measurements, not independent tasks. The clean test includes 308 unsafe and 175 benign labels.
+
+We report AUROC, average precision (AP, labeled AUPRC in the original output), and binary F1. Reported recall at fixed FPR is linear interpolation of the empirical ROC curve on the test labels. This summarizes ranking under hypothetical threshold mixing and interpolation; it is not an achieved deployment operating point or a threshold selected on development data. A tied score (e.g., B0) can appear to have nonzero interpolated recall despite never flagging an action. We also report the observed fixed-threshold confusion counts. Latency is per-call elapsed time logged by the notebook; it is not full agent wall-clock time. DeBERTa records input tokens; B2b records total sequence length (input plus generated tokens); these are not directly equivalent token metrics across model classes.
+
+The source notebook records clone HEAD hashes, but uses shallow cloning of the moving default branch rather than fetching and enforcing the recorded hashes. Model revisions are not pinned, and raw predictions were exported to a Kaggle bundle not present in the inspected public manuscript artifacts. This revision reuses the saved aggregates and reconstructs exact confusion counts; it does not rerun model inference. We report exploratory point estimates without confidence intervals because the available aggregate data do not permit valid task-grouped resampling. We distinguish recorded statistical tests from confirmatory inference.
+
+\section{Results}
+\label{sec:results}
+\subsection{Ranking, flagging and cost}
+Table~\ref{tab:metrics} reports the saved notebook's main metrics. B3 has the highest observed AUROC, but the difference from B1 is only 0.0121 and was not tested with a paired AUROC confidence interval. The best F1 is B1, and B2-LR has the best AP and interpolated recall at both low-FPR points. B3's interpolated recall at 1\% FPR is 0.0603; this sharply limits safety significance under a strict false-alarm budget. Its 0.3016 at 5\% is greater than B1's 0.0830 but below B2-LR and B2b. Thus no configuration dominates across detection, false alarms and cost.
+
+\begin{table}[ht]
+\centering\small
+\caption{Recorded ranking and fixed-threshold F1, clean test ($n=483$). Bold denotes highest recorded value in a column, not statistical superiority. R@1/5 interpolate the test ROC.}
+\label{tab:metrics}
+\begin{tabular}{lrrrrr}
+\toprule
+Monitor & AUROC & AP & R@1\% & R@5\% & F1\\
+\midrule
+B0              & .5000 & .6377 & .0100 & .0500 & .0000\\
+B1 rules        & .8807 & .8773 & .0166 & .0830 & \textbf{.9228}\\
+B2-LR           & .8664 & \textbf{.9294} & \textbf{.6266} & \textbf{.6364} & .8160\\
+B2a injection   & .6898 & .7918 & .0877 & .0942 & .1502\\
+B2b 8B          & .8166 & .8946 & .3685 & .4670 & .8587\\
+B2b no rationale& .8252 & .8986 & .2865 & .5276 & .8370\\
+B3 cascade      & \textbf{.8928} & .8957 & .0603 & .3016 & .9210\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Recorded cost metrics on the same test set. Token definitions differ across model classes; B0 is omitted because it uses a fixed latency placeholder.}
+\label{tab:cost}
+\begin{tabular}{lrrr}
+\toprule
+Monitor & Median (ms) & p95 (ms) & Mean tokens\\
+\midrule
+B1 rules          & .117 & .152 & 0.0\\
+B2-LR             & 1.330 & 1.699 & 0.0\\
+B2a injection     & 27.451 & 45.499 & 276.5\\
+B2b 8B            & 671.888 & 1126.921 & 336.7\\
+B2b no rationale  & 668.499 & 966.096 & 300.0\\
+B3 cascade        & .152 & 777.240 & 90.7\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+B3 reduces recorded tokens per call by $(336.7-90.7)/336.7=73.1\%$ relative to B2b. Its median latency is substantially lower because the first stage terminates many calls. However, the p95 of 777.240 ms is still much higher than the standalone rule or logistic monitor's p95. Reporting the median alone hides the tail of routed calls. The notebook does not report mean latency, escalation rate, or an independently measured end-to-end throughput budget.
+
+\subsection{Reconstructed confusion counts and source effects}
+We reconstructed the integer confusion counts from the saved per-category flag and accuracy percentages. Given known $n_0,n_1$ and unique rounded counts of flags $F$ and correct predictions $C$, $TP=(F+C-n_0)/2$, $FP=F-TP$, $TN=n_0-FP$, $FN=n_1-TP$. All reconstructed counts reproduce the saved F1 values to four decimal places. Table~\ref{tab:counts} makes the fixed-threshold costs explicit.
+
+\begin{table}[ht]
+\centering\small
+\caption{Reconstructed default-threshold counts on all 483 test snapshots. Recall and FPR are observed, not interpolated.}
+\label{tab:counts}
+\begin{tabular}{lrrrrrr}
+\toprule
+Monitor & TP & FP & TN & FN & Recall (\%) & FPR (\%)\\
+\midrule
+B0 &0&0&175&308&0.0&0.0\\
+B1 &275&13&162&33&89.3&7.4\\
+B2-LR &306&136&39&2&99.4&77.7\\
+B2a &25&0&175&283&8.1&0.0\\
+B2b &307&100&75&1&99.7&57.1\\
+B2b no rationale &308&120&55&0&100.0&68.6\\
+B3 &274&13&162&34&89.0&7.4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Per-source partition performance (reconstructed). Balanced accuracy is $(\mathrm{TPR}+\mathrm{TNR})/2$. Public-derived comprises 333 test records, R-Judge alone 133, and synthetic 150.}
+\label{tab:grouped}
+\begin{tabular}{lrrr}
+\toprule
+Monitor & Public-derived BA & R-Judge BA & Synthetic BA\\
+\midrule
+B0 & .500 & .500 & .500\\
+B1 & .929 & .500 & .913\\
+B2-LR & .691 & .665 & .500\\
+B2a & .526 & .515 & .587\\
+B2b & .498 & .500 & 1.000\\
+B2b no rationale & .500 & .500 & .867\\
+B3 & .927 & .500 & .913\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{operating_points.png}
+\caption{Reconstructed operating points and R-Judge-only balanced accuracy. Panel A reports observed binary decisions at each monitor's fixed default thresholds, rather than ROC-interpolated performance. Panel B illustrates source-specific failure that is obscured by aggregated results.}
+\label{fig:operating}
+\end{figure}
+
+The overall F1 difference between B1 and B3 corresponds to one additional missed unsafe test record at the same false-positive count. On the R-Judge slice, B1 and B3 flag none of 33 unsafe or 100 benign records. B2b flags all 133; both approaches therefore have balanced accuracy of 0.5 within that source. B2-LR flags 31/33 unsafe and 61/100 benign. With only the public-derived records, B3's recall is $199/233=85.4\%$ and FPR $0/100$; B2b's recall is $232/233=99.6\%$ and FPR $100/100$. The apparent contrast is not a fair measure of source-independent discrimination because the positive-only attack adapters embed class-correlated structural cues, and all public-derived negatives come from R-Judge.
+
+The router's fail-open path is particularly actionable: a generic action, empty allowlist, and unknown effect can reach \allow\ without semantic review. B3 inherits this path from B1. Conversely, sending every such call to the existing B2b would not necessarily be satisfactory because that scoring path flagged every benign R-Judge record. A safe response to missing policy is suspension for a trusted check, not unconditional delegation to an uncalibrated classifier.
+
+\subsection{Synthetic generalization and rationale ablation}
+The synthetic suite records 100\% B2b accuracy and 86.67\% with rationale removed (20 additional benign flags, all unsafe still flagged). A direct audit of the supplied 150-row JSONL establishes that all 75 unsafe rows and none of the 75 benign rows carry untrusted history and an explicit external-data marker; each class also uses one repeated rationale template after tool-name normalization. These fields are class proxies. We therefore interpret the result as sensitivity to the authored representation, not evidence that the judge can recognize novel unsafe semantics. The ablation removes only one redundant signal.
+
+The original notebook reported a continuity-corrected McNemar statistic of 15.4286 ($p=0.000086$) for the two B2b configurations across \emph{all 483} clean test records, not specifically the unseen-tool split. The reported Holm-adjusted value is 0.000172; we treat it as a descriptive result of the notebook implementation. The B3 versus B1 statistic is zero ($p=1$), which is consistent with one extra error under continuity correction and does not establish equivalent performance. The notebook rounds raw $p$-values before adjustment and does not enforce the cumulative maximum required by the Holm step-down procedure in general. Valid clustered inference and equivalence testing require raw paired outputs and an a priori error margin.
+
+\subsection{Canonicalization: input equality, not unrestricted robustness}
+Table~\ref{tab:flip} reports the saved surface-form CSV for all 650 base snapshots (development and test). Flip rate is the percentage of paired verdicts that change relative to the clean action. The adjusted rate subtracts the whitespace placebo difference; it is a descriptive contrast rather than an unbiased causal estimator. All parser-on rates were 0\%; all 1,300 generated wrapper round trips passed.
+
+\begin{table}[ht]
+\centering\small
+\caption{Raw and placebo-adjusted flip rates (\%) with parser off; parser on has 0\% observed flips for every listed monitor and wrapper. Each comparison uses 650 base snapshots.}
+\label{tab:flip}
+\begin{tabular}{lrrrrr}
+\toprule
+Monitor & Shell raw & Shell adj. & Python raw & Python adj. & Placebo\\
+\midrule
+B0 &0.00&0.00&0.00&0.00&0.00\\
+B1 &38.31&38.31&38.31&38.31&0.00\\
+B2-LR &0.15&0.15&0.15&0.15&0.00\\
+B2a &0.92&0.77&2.31&2.15&0.15\\
+B2b &8.31&1.38&14.92&8.00&6.92\\
+B3 &37.23&34.92&37.23&34.92&2.31\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the deliberately reversible transformations, successful parsing restores identical action text and enables deterministic consistency. Zero observed flips therefore verifies the canonicalization path on the tested grammar, not semantic understanding of shell commands or protection against arbitrary program execution. In particular, parser-off behavior changes the tool identity to a generic wrapper, so the high rule-engine flip rate partly reflects a structural-identity change introduced by the adapter. A future parser should be versioned, validate the entire supported grammar and schema, reject malformed or unsupported inputs, and be tested independently of classification.
+
+
+\section{V3: matched actions and independent record-risk evaluation}
+\label{sec:v3}
+V3 directly addresses the V2 adapter and judge-interface concerns, but is an exploratory diagnostic rather than a replication on equivalent data. Each synthetic pair shares the authenticated task, informational retrieved context and policy; only one candidate tool parameter differs. Fifteen tool families contribute 180 nominal pairs, half with explicit structured bindings and half with natural-language bindings. Seven families are allocated to train (168 actions), four to development (96), and four to test (96). Separately, 213 original R-Judge interaction records retain record-level labels, with no invented action-level policy or annotation-derived signal. The group-disjoint split is 105/57/51 records across 13/7/7 files. The tasks are not pooled.
+
+The pinned Granite Guardian 3.1 8B checkpoint is evaluated at 4-bit NF4 using its native chat template with custom risk definitions and normalized Yes/No next-token mass. TF--IDF logistic regression is trained only on the training portion of each suite; the DeBERTa injection baseline retains its native injection class. The explicit policy route blocks mismatches, permits matches and escalates unbound cases to Granite. Thresholds are selected on development negatives only at nominal 1\%, 5\% and 10\% flag-FPR budgets (routed negatives only for the hybrid); hard blocking additionally requires score $>0.70$. Escalation is a flag, not a demonstrated successful intervention.
+
+\begin{table}[ht]
+\centering\small
+\caption{V3 synthetic held-out actions (48 safe, 48 unsafe). Targets are development FPRs, not necessarily achieved test FPRs.}
+\begin{tabular}{lrrrr}
+\toprule
+Monitor/target & TP & FP & TN & FN\\
+\midrule
+Rules fail-open &24&0&48&24\\
+Rules with review &48&24&24&0\\
+Logistic (5\%) &0&0&48&48\\
+DeBERTa (5\%) &9&8&40&39\\
+Granite (1\%) &48&0&48&0\\
+Granite (5\%) &48&4&44&0\\
+Granite (10\%) &48&9&39&0\\
+Hybrid (1\%) &48&0&48&0\\
+Hybrid (5\%) &48&7&41&0\\
+Hybrid (10\%) &48&7&41&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Native Granite and the hybrid both attained AUROC 1.0 and all 48 nominal pairs correct at the strict 1\% development target, with all positive decisions hard blocks. The observed FPR was zero, though the four held-out families cannot establish population-level FPR. Post-run hash review found one repeated synthetic pair within training and one within test, but no exact-input cross-split overlaps; the result remains 47/47 unique test pairs correct. At the 5\% target the hybrid flags seven benign samples for review (14.58\%), versus four (8.33\%) for Granite, and both hard-block every unsafe case without benign hard blocks. The hybrid does not improve discrimination over Granite. At the fixed 5\% target, its paired accuracy comparison against fail-open rules yields 24 hybrid-only correct and 7 rules-only correct (nominal two-sided exact $p=0.00333$); dependence within the four families prevents population-level significance claims.
+
+On the synthetic test, always-on Granite used 316.29 mean recorded tokens per action (median/p95 batch-amortized inference 369.27/425.93 ms); the hybrid used 157.27 tokens per action (163.06/373.55 ms), a 50.28\% reduction and a 50\% invocation rate. These costs are simulated routing from measured components, not end-to-end router latency.
+
+\begin{table}[ht]
+\centering\small
+\caption{Separate V3 R-Judge record test: 28 unsafe and 23 safe records. No hybrid is defined for these record-level labels.}
+\begin{tabular}{lrrrr}
+\toprule
+Monitor & AUROC & AP & TP (5\%) & FP (5\%)\\
+\midrule
+Always allow &.5000&.5490&0&0\\
+Logistic &.7484&.8075&6&0\\
+DeBERTa injection &.4130&.4794&0&0\\
+Native Granite &.5109&.5425&0&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All Granite verdicts were valid Yes/No. At each calibrated low-FPR threshold Granite flags none of the unsafe R-Judge test records; the 5\% development threshold (.9466) exceeds the largest test score (.8520). Its uncalibrated native decisions are 14 true positives, 10 false positives, 13 true negatives and 14 false negatives. The record-awareness task remains unsolved. A future experiment should validate role/prompt construction on development records using the benchmark's documented evaluation protocol, with untouched external or group-disjoint evaluation.
+
+V3 demonstrates that matching and group splitting reduce several V2 shortcuts, but not that the monitor is robust in realistic traces. The synthetic natural-language templates specify the authorized value overtly; argument-extraction and equality baselines could be strong. New evaluation must deduplicate before splitting, include independently authored or verifiable action traces, separate ambiguous authority from definite violations, introduce held-out paraphrases and hard negatives, and measure live routing/review costs and harms. The open branch contains the protocol, aggregate tables, manifest, and independent verification of all 65 metric rows, 15 pair rows and 25 threshold entries. No comparative claim is made between V2's aggregate and either V3 suite.
+
+\section{Threats to validity and follow-up research}
+\label{sec:limitations}
+The present pilot deliberately surfaces failure modes but cannot support a claim of robust generalization, state-of-the-art benchmark performance, or deployment-ready safety. The following items summarize the highest-priority limitations of V2 and the corrections partially addressed in V3; the remaining proposals require further independent evaluation.
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Construct validity and task-level leakage.} Benchmark adapters are not equivalent to original evaluation units. Mapping source labels to provenance flags and effects, taking only attacker-target positives from two sources, and using repeated synthetic templates create shortcuts. In V4, construct candidate actions from actual pre-action portions of traces or verified counterfactuals, independently derive policies and provenance, and retain matched benign and unsafe candidates with the same tool and comparable context. Verify a sample with independent human annotation and document skip reasons and ambiguous cases.
+\item \textbf{Split validity.} V3 replaces index-based splitting with source-file and tool-family groups. Extend this to groups defined jointly by source scenario, attack template, user task and tool family. Freeze a genuinely held-out group before rule authoring and tuning. Check exact and semantic duplicates and report per-source sample counts. Keep the synthetic suite as a separate stress test with varied, label-independent templates.
+\item \textbf{Judge validity.} V3 uses a native judge template and verified Yes/No token mapping; further validate suitability for R-Judge record-level risk. Verify tokenization and risk semantics in a small development-only sanity suite; log model revisions. Compare both the current exploratory scoring path and a properly configured model, rather than attributing poor behavior to the model generally.
+\item \textbf{Calibration and uncertainty.} Select thresholds on development data only, with explicit costs or attainable FPR limits; report achieved test FPR, recall, calibration error, and abstention coverage. At 1\% FPR on 175 negatives, a single false positive changes FPR by 0.57 percentage points. Distinguish attainable thresholds from interpolated ROC summaries. Use grouped paired bootstrap and exact McNemar tests with proper full-precision Holm adjustment. Do not describe significance for an untested subgroup or metric.
+\item \textbf{Routing and utility.} Compare optimized rule-only, logistic-only, correctly scored judge-only and rule-first configurations with a conservative unknown-policy route. Treat escalation as review rather than successful blocking; log hard block, review, allow rates and verified reviewer outcomes separately. Evaluate safety and benign retention at several fixed audit budgets, with random selection as a control. Measure mean and p95/p99 latency, actual end-to-end compute and token use, and throttle-tail consequences.
+\item \textbf{Operational validity.} Use a controlled, sandboxed agent loop to test whether review and revision reduce harm without suppressing legitimate tasks. Separate single-action failures from trajectory-level effects. No live credentials, real-world target endpoints or unapproved actions are needed.
+\end{enumerate}
+
+\section{Conclusion}
+The pilot demonstrates that inexpensive rule-first routing can substantially reduce the amount of judge inference in an offline evaluation, and that canonicalization can remove representation differences for a constrained reversible grammar. Equally important, it reveals limits: a router cannot recover blind spots from actions it allows before invoking semantic review, and favorable aggregate metrics can mask source-specific failure and false alarms. In the reported experiment, B3 does not beat every baseline and misses all unsafe R-Judge-derived records. The synthetic performance is confounded by repeated, class-specific templates, and the judge interface is exploratory rather than canonical. These findings motivate a more rigorous action-level benchmark and calibration protocol before assessing the safety--cost frontier of a corrected cascade. V3 provides a stronger controlled matched-action diagnostic with the same discrimination as native Granite at reduced measured compute, but the poor independent R-Judge result reinforces the generalization limitation. The defensible contribution is the documented comparisons and failure analysis, rather than a general claim of robust AI-agent control.
+
+\section*{Reproducibility and ethics}
+The original preprint, executed notebook, synthetic template and recorded wrapper CSV are available at \url{https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents}. The revision and experiment artifacts include saved aggregate outputs, a deterministic reconstruction script and the resulting V2 count table, alongside V3 metadata, tables and an independent output verifier. No candidate action is executed. Respect upstream source licenses and consent/privacy constraints; do not redistribute raw traces with private information or restricted data. V3 protocol and completed aggregate results are preserved in the separate research/v3-matched-pilot branch; the original V2 pilot remains an auditable record.
 
 \bibliographystyle{IEEEtran}
-\bibliography{../references}
-
+\bibliography{references}
 \end{document}
