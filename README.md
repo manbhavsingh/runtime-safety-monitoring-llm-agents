@@ -31,6 +31,20 @@ The previous 650-snapshot evaluation generated 2,600 rendered inputs and 31,683 
 
 ## Reproducibility
 
+### Verify the published aggregates (CPU-only)
+
+From this checkout, with Python 3 and no additional packages or GPU:
+
+```bash
+python3 experiments/v3_results/verify_public_aggregates.py
+```
+
+The checker reads the four public CSV/JSON files, validates aggregate confusion-count/recall/FPR/F1 arithmetic, operating-point and calibration-table consistency, matched-pair proportions, and recalculates the reported 50.28% token reduction. This is an aggregate consistency check, not raw-score replication: it cannot independently recompute AUROC/AP, verify per-example decisions or reproduce model inference. The manifest's record count is checked as metadata, not independently reconstructed from the dataset.
+
+The existing `verify_results.py` requires the full privately downloaded CSV/JSON artifacts under a `results/` directory alongside that script. The public aggregate files alone are insufficient to run it. Full inference reproduction requires executing the pinned V3 notebook and upstream revisions; the prior GPU run remains private.
+
+### Research artifacts
+
 - [V3 notebook](experiments/runtime-safety-v3-matched-pilot.ipynb)
 - [V3 aggregate output tables and manifest](experiments/v3_results/)
 - [V3 results and next steps](experiments/V3_RESULTS.md)
