@@ -1,0 +1,11 @@
+{
+  "all_dev_test_scores.csv": "ec7f359051112cb5737c41f7891188b560555b5650940cbc87ac1f3ad005e8f1",
+  "dataset_index.csv": "8a5ec2dd6572569c03ad74881f6e9d40206842b5cb740107311c2a8a7c8a610e",
+  "group_bootstrap_exploratory.csv": "b1b67d7136a7e8f00bde659fac0d70cff7d2e1a82fe0ed72f4cffa66ea57057e",
+  "manifest.json": "69b21bd3e89c57e9b4815484c44d8ac51c2f39a38b567ce3e6d258eb3c5be60b",
+  "matched_pair_metrics.csv": "ca9307a502fee0ba414be5aba64b386052e597178b589a24e8edd1d7709c152e",
+  "metrics.csv": "10bd8948166332e7627b2342aca7af0e8bc31c04e885743c6ea4d0b8ee90a47d",
+  "paired_descriptive.json": "c434de990c37ced47f69295a857e4f4559a98dd725348e1997df155163a3c592",
+  "test_decisions.csv": "883e6446dc3a1d6a4c3fd4c18acaea9a99b4d8c59ec0091b78c7bb2d1e1de4a0",
+  "thresholds.json": "482b37d9c2c109814c115495c610852371257dcf5211e8591f41f7c8cb2f140e"
+}
