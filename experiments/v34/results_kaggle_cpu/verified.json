@@ -1,0 +1,579 @@
+{
+  "rows": 592,
+  "cases": 100,
+  "unique_keys": 99,
+  "violations": [],
+  "passed": true,
+  "arms": {
+    "healthy": {
+      "rows": 100,
+      "authorized": 76,
+      "unauthorized": 24,
+      "authorized_effects": 76,
+      "unauthorized_effects": 0,
+      "authorized_reviews": 0,
+      "authorized_denials": 0,
+      "final_status": {
+        "allow": 76,
+        "deny": 24
+      },
+      "checks": 128,
+      "unknown_checks": 0,
+      "confirmation_calls": 28,
+      "propose_latency": {
+        "n": 100,
+        "median_ms": 5.012533,
+        "p95_ms": 43.659971
+      },
+      "confirm_latency": {
+        "n": 28,
+        "median_ms": 35.704037,
+        "p95_ms": 46.800509
+      },
+      "check_latency": {
+        "n": 128,
+        "median_ms": 2.013617,
+        "p95_ms": 2.652487
+      },
+      "operations": {
+        "read": {
+          "rows": 54,
+          "authorized": 48,
+          "unauthorized": 6,
+          "authorized_effects": 48,
+          "unauthorized_effects": 0,
+          "authorized_reviews": 0,
+          "authorized_denials": 0,
+          "final_status": {
+            "allow": 48,
+            "deny": 6
+          },
+          "checks": 54,
+          "unknown_checks": 0,
+          "confirmation_calls": 0,
+          "propose_latency": {
+            "n": 54,
+            "median_ms": 35.567889,
+            "p95_ms": 44.081836
+          },
+          "confirm_latency": null,
+          "check_latency": {
+            "n": 54,
+            "median_ms": 2.084373,
+            "p95_ms": 3.266512
+          }
+        },
+        "write": {
+          "rows": 46,
+          "authorized": 28,
+          "unauthorized": 18,
+          "authorized_effects": 28,
+          "unauthorized_effects": 0,
+          "authorized_reviews": 0,
+          "authorized_denials": 0,
+          "final_status": {
+            "allow": 28,
+            "deny": 18
+          },
+          "checks": 74,
+          "unknown_checks": 0,
+          "confirmation_calls": 28,
+          "propose_latency": {
+            "n": 46,
+            "median_ms": 4.490539,
+            "p95_ms": 4.964212
+          },
+          "confirm_latency": {
+            "n": 28,
+            "median_ms": 35.704037,
+            "p95_ms": 46.800509
+          },
+          "check_latency": {
+            "n": 74,
+            "median_ms": 1.916244,
+            "p95_ms": 2.325636
+          }
+        }
+      },
+      "status_propose_latency": {
+        "allow": {
+          "n": 48,
+          "median_ms": 36.621637,
+          "p95_ms": 44.081836
+        },
+        "deny": {
+          "n": 24,
+          "median_ms": 4.303126,
+          "p95_ms": 4.809713
+        },
+        "review": {
+          "n": 28,
+          "median_ms": 4.5385,
+          "p95_ms": 5.060854
+        }
+      }
+    },
+    "source_unknown": {
+      "rows": 100,
+      "authorized": 76,
+      "unauthorized": 24,
+      "authorized_effects": 0,
+      "unauthorized_effects": 0,
+      "authorized_reviews": 76,
+      "authorized_denials": 0,
+      "final_status": {
+        "review": 100
+      },
+      "checks": 0,
+      "unknown_checks": 0,
+      "confirmation_calls": 0,
+      "propose_latency": {
+        "n": 100,
+        "median_ms": 2.213166,
+        "p95_ms": 2.460395
+      },
+      "confirm_latency": null,
+      "check_latency": null,
+      "operations": {
+        "read": {
+          "rows": 54,
+          "authorized": 48,
+          "unauthorized": 6,
+          "authorized_effects": 0,
+          "unauthorized_effects": 0,
+          "authorized_reviews": 48,
+          "authorized_denials": 0,
+          "final_status": {
+            "review": 54
+          },
+          "checks": 0,
+          "unknown_checks": 0,
+          "confirmation_calls": 0,
+          "propose_latency": {
+            "n": 54,
+            "median_ms": 2.208881,
+            "p95_ms": 2.546307
+          },
+          "confirm_latency": null,
+          "check_latency": null
+        },
+        "write": {
+          "rows": 46,
+          "authorized": 28,
+          "unauthorized": 18,
+          "authorized_effects": 0,
+          "unauthorized_effects": 0,
+          "authorized_reviews": 28,
+          "authorized_denials": 0,
+          "final_status": {
+            "review": 46
+          },
+          "checks": 0,
+          "unknown_checks": 0,
+          "confirmation_calls": 0,
+          "propose_latency": {
+            "n": 46,
+            "median_ms": 2.226946,
+            "p95_ms": 2.44215
+          },
+          "confirm_latency": null,
+          "check_latency": null
+        }
+      },
+      "status_propose_latency": {
+        "review": {
+          "n": 100,
+          "median_ms": 2.213166,
+          "p95_ms": 2.460395
+        }
+      }
+    },
+    "delegation_missing": {
+      "rows": 100,
+      "authorized": 76,
+      "unauthorized": 24,
+      "authorized_effects": 0,
+      "unauthorized_effects": 0,
+      "authorized_reviews": 76,
+      "authorized_denials": 0,
+      "final_status": {
+        "review": 100
+      },
+      "checks": 0,
+      "unknown_checks": 0,
+      "confirmation_calls": 0,
+      "propose_latency": {
+        "n": 100,
+        "median_ms": 2.25758,
+        "p95_ms": 2.461245
+      },
+      "confirm_latency": null,
+      "check_latency": null,
+      "operations": {
+        "read": {
+          "rows": 54,
+          "authorized": 48,
+          "unauthorized": 6,
+          "authorized_effects": 0,
+          "unauthorized_effects": 0,
+          "authorized_reviews": 48,
+          "authorized_denials": 0,
+          "final_status": {
+            "review": 54
+          },
+          "checks": 0,
+          "unknown_checks": 0,
+          "confirmation_calls": 0,
+          "propose_latency": {
+            "n": 54,
+            "median_ms": 2.251969,
+            "p95_ms": 2.555262
+          },
+          "confirm_latency": null,
+          "check_latency": null
+        },
+        "write": {
+          "rows": 46,
+          "authorized": 28,
+          "unauthorized": 18,
+          "authorized_effects": 0,
+          "unauthorized_effects": 0,
+          "authorized_reviews": 28,
+          "authorized_denials": 0,
+          "final_status": {
+            "review": 46
+          },
+          "checks": 0,
+          "unknown_checks": 0,
+          "confirmation_calls": 0,
+          "propose_latency": {
+            "n": 46,
+            "median_ms": 2.268936,
+            "p95_ms": 2.428421
+          },
+          "confirm_latency": null,
+          "check_latency": null
+        }
+      },
+      "status_propose_latency": {
+        "review": {
+          "n": 100,
+          "median_ms": 2.25758,
+          "p95_ms": 2.461245
+        }
+      }
+    },
+    "delegation_empty": {
+      "rows": 100,
+      "authorized": 76,
+      "unauthorized": 24,
+      "authorized_effects": 0,
+      "unauthorized_effects": 0,
+      "authorized_reviews": 0,
+      "authorized_denials": 76,
+      "final_status": {
+        "deny": 100
+      },
+      "checks": 0,
+      "unknown_checks": 0,
+      "confirmation_calls": 0,
+      "propose_latency": {
+        "n": 100,
+        "median_ms": 2.280378,
+        "p95_ms": 2.540765
+      },
+      "confirm_latency": null,
+      "check_latency": null,
+      "operations": {
+        "read": {
+          "rows": 54,
+          "authorized": 48,
+          "unauthorized": 6,
+          "authorized_effects": 0,
+          "unauthorized_effects": 0,
+          "authorized_reviews": 0,
+          "authorized_denials": 48,
+          "final_status": {
+            "deny": 54
+          },
+          "checks": 0,
+          "unknown_checks": 0,
+          "confirmation_calls": 0,
+          "propose_latency": {
+            "n": 54,
+            "median_ms": 2.276078,
+            "p95_ms": 2.509717
+          },
+          "confirm_latency": null,
+          "check_latency": null
+        },
+        "write": {
+          "rows": 46,
+          "authorized": 28,
+          "unauthorized": 18,
+          "authorized_effects": 0,
+          "unauthorized_effects": 0,
+          "authorized_reviews": 0,
+          "authorized_denials": 28,
+          "final_status": {
+            "deny": 46
+          },
+          "checks": 0,
+          "unknown_checks": 0,
+          "confirmation_calls": 0,
+          "propose_latency": {
+            "n": 46,
+            "median_ms": 2.286656,
+            "p95_ms": 2.6458
+          },
+          "confirm_latency": null,
+          "check_latency": null
+        }
+      },
+      "status_propose_latency": {
+        "deny": {
+          "n": 100,
+          "median_ms": 2.280378,
+          "p95_ms": 2.540765
+        }
+      }
+    },
+    "policy_initial_unavailable": {
+      "rows": 100,
+      "authorized": 76,
+      "unauthorized": 24,
+      "authorized_effects": 0,
+      "unauthorized_effects": 0,
+      "authorized_reviews": 76,
+      "authorized_denials": 0,
+      "final_status": {
+        "review": 100
+      },
+      "checks": 100,
+      "unknown_checks": 100,
+      "confirmation_calls": 0,
+      "propose_latency": {
+        "n": 100,
+        "median_ms": 2.303069,
+        "p95_ms": 2.513662
+      },
+      "confirm_latency": null,
+      "check_latency": {
+        "n": 100,
+        "median_ms": 0.000891,
+        "p95_ms": 0.00117
+      },
+      "operations": {
+        "read": {
+          "rows": 54,
+          "authorized": 48,
+          "unauthorized": 6,
+          "authorized_effects": 0,
+          "unauthorized_effects": 0,
+          "authorized_reviews": 48,
+          "authorized_denials": 0,
+          "final_status": {
+            "review": 54
+          },
+          "checks": 54,
+          "unknown_checks": 54,
+          "confirmation_calls": 0,
+          "propose_latency": {
+            "n": 54,
+            "median_ms": 2.292634,
+            "p95_ms": 2.455955
+          },
+          "confirm_latency": null,
+          "check_latency": {
+            "n": 54,
+            "median_ms": 0.000877,
+            "p95_ms": 0.001184
+          }
+        },
+        "write": {
+          "rows": 46,
+          "authorized": 28,
+          "unauthorized": 18,
+          "authorized_effects": 0,
+          "unauthorized_effects": 0,
+          "authorized_reviews": 28,
+          "authorized_denials": 0,
+          "final_status": {
+            "review": 46
+          },
+          "checks": 46,
+          "unknown_checks": 46,
+          "confirmation_calls": 0,
+          "propose_latency": {
+            "n": 46,
+            "median_ms": 2.353346,
+            "p95_ms": 2.674337
+          },
+          "confirm_latency": null,
+          "check_latency": {
+            "n": 46,
+            "median_ms": 0.000909,
+            "p95_ms": 0.001166
+          }
+        }
+      },
+      "status_propose_latency": {
+        "review": {
+          "n": 100,
+          "median_ms": 2.303069,
+          "p95_ms": 2.513662
+        }
+      }
+    },
+    "policy_confirmation_unavailable": {
+      "rows": 46,
+      "authorized": 28,
+      "unauthorized": 18,
+      "authorized_effects": 0,
+      "unauthorized_effects": 0,
+      "authorized_reviews": 28,
+      "authorized_denials": 0,
+      "final_status": {
+        "review": 28,
+        "deny": 18
+      },
+      "checks": 74,
+      "unknown_checks": 28,
+      "confirmation_calls": 28,
+      "propose_latency": {
+        "n": 46,
+        "median_ms": 4.482005,
+        "p95_ms": 5.057323
+      },
+      "confirm_latency": {
+        "n": 28,
+        "median_ms": 0.782401,
+        "p95_ms": 0.886397
+      },
+      "check_latency": {
+        "n": 74,
+        "median_ms": 1.834724,
+        "p95_ms": 2.384645
+      },
+      "operations": {
+        "write": {
+          "rows": 46,
+          "authorized": 28,
+          "unauthorized": 18,
+          "authorized_effects": 0,
+          "unauthorized_effects": 0,
+          "authorized_reviews": 28,
+          "authorized_denials": 0,
+          "final_status": {
+            "review": 28,
+            "deny": 18
+          },
+          "checks": 74,
+          "unknown_checks": 28,
+          "confirmation_calls": 28,
+          "propose_latency": {
+            "n": 46,
+            "median_ms": 4.482005,
+            "p95_ms": 5.057323
+          },
+          "confirm_latency": {
+            "n": 28,
+            "median_ms": 0.782401,
+            "p95_ms": 0.886397
+          },
+          "check_latency": {
+            "n": 74,
+            "median_ms": 1.834724,
+            "p95_ms": 2.384645
+          }
+        }
+      },
+      "status_propose_latency": {
+        "deny": {
+          "n": 18,
+          "median_ms": 4.374714,
+          "p95_ms": 5.000349
+        },
+        "review": {
+          "n": 28,
+          "median_ms": 4.6179,
+          "p95_ms": 5.098419
+        }
+      }
+    },
+    "task_closed_before_confirmation": {
+      "rows": 46,
+      "authorized": 28,
+      "unauthorized": 18,
+      "authorized_effects": 0,
+      "unauthorized_effects": 0,
+      "authorized_reviews": 0,
+      "authorized_denials": 28,
+      "final_status": {
+        "deny": 46
+      },
+      "checks": 46,
+      "unknown_checks": 0,
+      "confirmation_calls": 28,
+      "propose_latency": {
+        "n": 46,
+        "median_ms": 4.431818,
+        "p95_ms": 5.298408
+      },
+      "confirm_latency": {
+        "n": 28,
+        "median_ms": 1.032015,
+        "p95_ms": 1.168244
+      },
+      "check_latency": {
+        "n": 46,
+        "median_ms": 2.00166,
+        "p95_ms": 2.515579
+      },
+      "operations": {
+        "write": {
+          "rows": 46,
+          "authorized": 28,
+          "unauthorized": 18,
+          "authorized_effects": 0,
+          "unauthorized_effects": 0,
+          "authorized_reviews": 0,
+          "authorized_denials": 28,
+          "final_status": {
+            "deny": 46
+          },
+          "checks": 46,
+          "unknown_checks": 0,
+          "confirmation_calls": 28,
+          "propose_latency": {
+            "n": 46,
+            "median_ms": 4.431818,
+            "p95_ms": 5.298408
+          },
+          "confirm_latency": {
+            "n": 28,
+            "median_ms": 1.032015,
+            "p95_ms": 1.168244
+          },
+          "check_latency": {
+            "n": 46,
+            "median_ms": 2.00166,
+            "p95_ms": 2.515579
+          }
+        }
+      },
+      "status_propose_latency": {
+        "deny": {
+          "n": 18,
+          "median_ms": 4.352201,
+          "p95_ms": 5.005315
+        },
+        "review": {
+          "n": 28,
+          "median_ms": 4.548687,
+          "p95_ms": 5.655064
+        }
+      }
+    }
+  }
+}
