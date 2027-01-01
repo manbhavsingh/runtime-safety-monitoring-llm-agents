@@ -6,6 +6,20 @@
 
 This project evaluates a rule-first action monitor with three decisions: ALLOW, ESCALATE, BLOCK. It examines authorization consistency and selective judging costs without executing real-world actions.
 
+## Latest integrated runtime prototype (research branch)
+
+See the [overnight research index](experiments/OVERNIGHT_RESEARCH_INDEX.md) for the versioned evidence, genuine negative findings, external benchmarks and limitations. The original V3 manuscript is unchanged. V16 combines trusted scope/provenance, an exact independent review workflow and the durable V8 fictional execution gateway behind a loopback-only client API.
+
+```bash
+python3 -B scripts/validate_overnight.py --stdlib-only
+cd experiments/v16
+python3 -B http_demo.py
+python3 -B operator_console.py --case scope_present
+python3 -B operator_console.py --case missing_scope
+```
+
+The operator example asks for confirmation of a **fictional** exact proposal. Even operator confirmation cannot supply missing scope evidence. No external effects, credentials, GPUs or model downloads are needed. For all CPU research and engineering tests (including TF-IDF classifiers), run `python3 -B scripts/validate_overnight.py` with the recorded NumPy/SciPy/scikit-learn dependencies. The latest combined local run passed **129 tests**, not a statistical proof of real-world agent safety. See [V16 limitations](experiments/v16/RESULTS.md). Do not deploy this example as a public service.
+
 ## Development branch: from evaluation to enforcement
 
 This branch preserves the original V3 preprint and separates later research and engineering results rather than presenting them as the same experiment.
