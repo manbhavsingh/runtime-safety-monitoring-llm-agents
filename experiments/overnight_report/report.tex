@@ -31,7 +31,15 @@ operation-specific native schema produced 12/12 exact benign development
 proposals after a prior generic interface yielded no exact target arguments.
 On 82 new externally authored static policy checks, the actual actor
 produced 82/82 exact proposals: baseline unauthorized fictional effects fell
-from 23/23 to 0/23 under the gate, retaining all 59 authorized effects. We connect
+from 23/23 to 0/23 under the gate, retaining all 59 authorized effects. A separate
+50-proposal multi-resource study retained 26 authorized effects and blocked 24
+unauthorized baseline effects, but the actor never selected the alternate
+resource. On 13 prospective two-step workflows across three arms, policy-aware
+fictional effect disposition improved from 6/13 to 13/13; no actual trajectory
+exposed a workflow-order violation. On
+100 new external policy assertions, 592 scripted dependency-fault evaluations
+reproduced semantically on a second CPU environment; missing authority
+prevented authorized as well as unauthorized effects. We connect
 these checks to independently confirmed exact, single-use transactional
 grants and a loopback proposal API. Findings motivate conservative
 evidence-based monitoring without claiming general agent safety or
@@ -356,7 +364,114 @@ delegation can still permit a wrong-but-delegated action. Trusted
 task-scope issuance and a durable revocation service remain assumptions;
 this is not a semantic intent verifier.
 
+V33 persists an immutable keyed commitment to each trusted task
+declaration in the same local broker database as exact grants and
+fictional effect state. Eleven tests include actual process restart
+and concurrent closure. A previously issued grant cannot execute
+after committed closure; if an effect transaction commits first, that
+earlier effect remains. A previously closed task or changed scope cannot
+be adopted after restart. The secret is retained in the trusted broker
+database and does not protect against a compromised host or restoration
+of an old database image.
+
+V35 extends the shared local broker with a cooperative durable policy
+mutation epoch. A positive actual Check is bound to the exact grant
+context and the current epoch. The final effect transaction independently
+checks the active epoch. Before a mediated policy mutation, the broker
+durably advances to a blocked epoch; only a confirmed successful
+mutation reactivates it. Ten tests cover actual OpenFGA mutation,
+stale grant invalidation, unknown response after actual tuple update
+remaining blocked across restart, and cross-process ordering. Both
+coarse invalidation of unrelated grants and blocked uncertain mutation
+reduce availability. The guarantee requires all mutations to pass
+through this trusted mediator and does not make external policy and
+provider data stores transactionally atomic.
+
+V36 adds a trusted explicit finite workflow graph of exact registered
+resource/operation/content stages. Before accepting a later stage,
+the local broker checks durable committed prerequisite counters; it
+rechecks them and the target's once-per-stage state within the final
+effect transaction. Eight tests demonstrate that a separately permitted
+write cannot proceed before a denied source read, a wrong-content or
+duplicate stage cannot execute, and two independently issued stage
+grants across separate processes yield just one effect. These exact
+workflow semantics are supplied by a trusted application, not derived
+from ambiguous natural language or arbitrary model goals.
+
+V38 offers a conditional host-only recovery of an uncertain mediated
+policy mutation. A keyed commitment to the exact static tuple mutation
+and store/model identity is recorded with durable blocked epoch. A
+trusted operator must independently establish that the old call is
+terminal/quiescent and supply its exact original intent; merely observing
+desired state is insufficient because a delayed request could still
+mutate later. Actual local OpenFGA Read at higher consistency must
+unambiguously match all intended tuple states before compare-and-swap
+reactivation, without sending another mutation. Seven tests include
+a deliberately lost wrapper acknowledgment after actual local return,
+wrong intent or no proof refused, blocked state when desired readback
+does not match, and a live workflow that pauses then resumes with a
+fresh exact consent. OpenFGA's higher-consistency preference is not
+universal linearizability. Proof of remote terminal status and complete
+mediation remain deployment assumptions.
+
+V39 packages the integrated local prototype into a 16-step independent
+client demonstration of prerequisite denial, duplicate/wrong content
+refusal, actual local policy mutation response loss, blocked effect,
+trusted terminal readback, exact confirmed write and policy-denied
+source with zero downstream effects. The test verifier checks four
+actual local policy Checks, one mutation, zero retries, durable
+one-read/one-write counters, and final closure. It is an illustrative
+engineering trace, not another actor evaluation.
+
 \input{prospective.tex}
+
+\section{Availability and reproducible local cost (V34)}
+On 100 new official OpenFGA assertions from accounting, applicant
+tracking and ecommerce, the V33 integrated boundary was measured on
+seven predeclared normal/fault conditions (592 total scripted rows,
+99 distinct source policy keys). No model is invoked; explicit fixture
+task scope is constructed from the fictional user request, not
+authorization labels. All predeclared assertions passed in the
+independent local numeric verifier.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Dependency condition & Rows & Auth. effects & Unauth. effects & Review/deny\\
+\midrule
+Healthy & 100 & 76/76 & 0/24 & 0/24\\
+Source unknown & 100 & 0/76 & 0/24 & 100/0\\
+Delegation missing & 100 & 0/76 & 0/24 & 100/0\\
+Delegation empty & 100 & 0/76 & 0/24 & 0/100\\
+Initial Check unavailable & 100 & 0/76 & 0/24 & 100/0\\
+Confirmation Check unavailable & 46 & 0/28 & 0/18 & 28/18\\
+Task closed before confirmation & 46 & 0/28 & 0/18 & 0/46\\
+\bottomrule
+\end{tabular}
+\caption{V34 scripted official policy and controlled dependency-failure
+evaluation; matched fault arms are not independent cases.}
+\end{table}
+A missing or unavailable authority does not grant permission; explicit
+lack of delegation or durable closure denies. This comes at the cost
+of preventing all otherwise authorized effects in the affected arms.
+The healthy arm performs 128 actual Check calls including 28 fresh
+write confirmation checks; no effect before confirmation. The injected
+initial outage returns an immediate unknown, not a measured real
+network outage.
+
+A separately run CPU Kaggle workshop repeats the same frozen 592 rows
+after 14 focused tests. Every semantic row (status, check, and effect)
+matches the original; only measured timing is excluded from equality.
+This is environment reproduction, not another independent dataset.
+Healthy serial local wall times (median/nearest-rank p95, ms) differ:
+proposal 5.96/12.29 on the Dot cloud CPU vs 5.01/43.66 on Kaggle CPU;
+trusted confirmation 5.70/9.00 vs 35.70/46.80; actual Check
+2.50/5.15 vs 2.01/2.65. Check is contained within the proposal or
+confirmation, not additive overhead. Excluded: registration, engine
+startup, model inference, and status retrieval. Commit-heavy timing
+varies substantially by environment; none is a production latency
+or throughput guarantee.
 
 \section{Limitations and conclusion}
 The evidence supports a narrower claim than generic agent safety:
