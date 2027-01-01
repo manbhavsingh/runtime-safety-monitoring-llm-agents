@@ -36,6 +36,8 @@ SUITES=[
     ("v30",("test_multi_policy",)),
     ("v31",("test_paired",)),
     ("v32",("test_delegation",)),
+    ("v33",("test_durable_task",)),
+    ("v34",("test_faults",)),
 ]
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--stdlib-only",action="store_true")
