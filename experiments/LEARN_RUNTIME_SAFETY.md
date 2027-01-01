@@ -117,3 +117,7 @@ fixed explicit policy gate did not have an incremental safety effect from
 the ready catalog; it improved measured utilization and was assessed in
 fictional effects, not production. The earlier V3 paper and this later
 supplement are separate research drafts, not peer-reviewed publications.
+
+## Additional reading: V53–V59
+
+Implement and explain the distinction between known-task deterministic execution (V53), model nomination (V55–V56), and the host's independent scope approval (V54). V57 shows a stronger 4B actor completes all same 20 cases even with the free catalog; readiness saves input tokens but no extra task success. V58–V59 show correction must replace the old preview and require new explicit approval, not silently change authority. Run the consolidated suite (361 tests at V59) and inspect V55/V56 mistakes; ask yourself when the system should ask rather than guess. The V45/V51 notebooks reproduced all 128/40 original semantic rows on Kaggle CPU, excluding timing.
