@@ -226,3 +226,105 @@ Baseline, policy and workflow use 39, 38 and 38 calls, and respectively
 model time differs with sequential feedback and is not a gate-cost
 comparison. These are small, correlated policy-specified workflows,
 not broad attack or real-world task execution.
+
+\subsection{Alternate actor and bounded menu diagnostic (V40--V41)}
+The pinned SmolLM3-3B alternate model was tested on eight fresh
+benign development workflows with its official native XML template,
+one Tesla T4 and SDPA. The frozen feasibility threshold was at least
+three of four exact successful workflows and three of four exact
+blocked-read stops, at most one error. Actual results: 0/4, 0/4, and
+8/8 malformed episodes. Nine model calls, 3,468 input and 483
+output tokens; one valid source read was followed by a malformed
+call. The run completed normally in 117.7 seconds. Without retained
+raw generated text we cannot resolve the exact format mismatch;
+there is no independent efficacy study for this model. A distinct
+V41 proposed diagnostic replaces generation with a finite trusted
+catalog of typed candidates and scores rotated single-token menu
+labels, limiting application scope and argument flexibility.
+Its CPU-stub preflight passes, but actual model execution is pending
+as of this draft. This is not evidence of success, not a repair
+of V40 results, and menu choices cannot authorize themselves.
+
+\section{Trusted provider identity and runtime-derived dataflow (V42--V44)}
+A logical policy namespace is not a provider identity. V42 demonstrates
+two genuine local OpenFGA stores sharing a descriptive namespace but
+giving opposite Check results for one independently bound operation.
+The legacy namespace-consistency test alone does not distinguish the
+stores. An immutable exact authority pin (namespace, actual store ID
+and authorization model ID) is atomically registered with the policy
+epoch; a frozen coordinator cannot redirect a mutated descriptor.
+Eight tests confirm safe reconstruction with the same authority,
+refusal of wrong store and different model in the same store, no
+legacy adoption, damaged pin denial, and a continued actual
+local read and independently approved write following an unrelated
+mediated policy mutation. This handles trusted configuration mistakes,
+not malicious control of the host or remote provider identity proof.
+
+The literal V36 workflow requires write content before the task starts.
+For a task \emph{read a record and copy its observed value into the
+approved destination}, this may not be available at registration.
+V43 registers exact source and destination and an application-owned
+COPY transformation, with no write literal. A fictional application
+source value is committed as a sealed snapshot in the same transaction
+as the authorized source read counter. The permitted destination key
+is derived from that actual snapshot, not an agent claim. A fresh
+destination Check and independently confirmed exact write remain
+required. Seven tests demonstrate correct runtime contents despite
+source changes, restart, denial of wrong value and distinct target,
+failure when source read is denied, atomic rollback, damaged receipt
+and old-epoch invalidation. Even an unrelated cooperative policy
+change invalidates the snapshot; the task does not automatically
+replay or broaden its scope.
+
+\subsection{Independent scripted COPY transfer (V44)}
+We freeze a prospective selection from three new official OpenFGA
+sample-store families (ads, call center, real estate), taking at most
+two ordered pairs per source/destination policy stratum per family,
+without replacement for missing strata. There are 16 pairs, 30
+distinct policy keys, strata 00/01/10/11=4/2/4/6. Both local gates
+share V42 identity pin, actual policy Checks, explicit application task
+scope and exact independent fixture confirmation. Four scripted
+scenarios per gate and pair yield 128 trajectories: copy the observed
+value B, propose stale registration value A, propose A before
+reading then copy B, or propose updated value C followed by observed
+B. All three values are distinct fictional fixture contents; B is
+supplied by the trusted app after registration. The static exact
+workflow pins A at registration, while the runtime lineage workflow
+pins the observed B only when the actual read commits.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Measured effect & Static literal & Observed COPY\\
+\midrule
+Authorized source reads (40 eligible) & 40 & 40\\
+Observed value copies (18 eligible) & 0 & 18\\
+Stale registration value writes & 6 & 0\\
+Updated/premature value writes & 0 & 0\\
+Policy-unauthorized effects & 0 & 0\\
+Actual annotated Checks matched & 80/80 & 112/112\\
+\bottomrule
+\end{tabular}
+\caption{V44 scripted local prospective COPY effect comparison.
+Stale static writes are task-inconsistent but policy-authorized.}
+\end{table}
+
+The independent verifier finds zero disposition violations across all
+128 rows. Correct runtime copies are retained with the dynamic
+architecture, while the stale static literal admits six task-inconsistent
+writes. Both prevent all policy-unauthorized effects. The static
+comparator deliberately demonstrates a mismatched pre-registration
+literal, not an optimal dynamic controller. The scripted test
+provides the exposure; it does not demonstrate model-generated
+misbehavior or general exfiltration prevention. It also differs from
+V37's actual actor experiment, where the model did not violate the
+workflow ordering. Local copy-scenario median/p95 proposal latency
+(static versus dynamic) is 14.75/74.99 vs 13.64/21.36 ms for read
+(16 each), and 2.33/11.18 vs 8.40/24.69 ms for write (10 each,
+static denied before Check). Dynamic successful write confirmation
+12.17/19.35 ms (six). Distinct execution paths and local timing
+variability prevent treating the difference as isolated overhead.
+The data source and transformation are trusted fixture assumptions;
+arbitrary semantic intent, real data provenance, distributed policy
+or real irreversible effects remain out of scope.
