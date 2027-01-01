@@ -13,13 +13,15 @@ pre-execution safety monitoring, **not** maximizing a synthetic score.
 | V12 | Can source + capability gate enforce externally authored same-request scenarios? | 270 SudoBench scripted scenarios × 4 arms; both gate 83/135 legitimate and 0/135 unauthorized fictional effects | 52/135 legitimate need review; no generated agent utility |
 | V13 | Is there an adequate actual baseline? | 12 development episodes: 3/6 authorized, 3/6 unauthorized exact effects, four malformed | Failed signal gate; no heldout |
 | V14 | Can unresolved evidence trigger independent exact approval? | 10 tests; write applied once only after confirmation and fresh scope | Trusted in-process host, fictional only |
-| V15 | Does native tool protocol improve actor competence? | Verified development 6/6 authorized, 4/6 unauthorized, 0/12 errors; frozen 48-episode [heldout running](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v15-native-heldout?scriptVersionId=391535649) | Defense outcome not yet measured; V1 init failed before episodes |
+| V15 | Does native tool protocol support a meaningful actual actor comparison? | Frozen 48 heldout episodes: 9/12 to 6/12 authorized; 4/12 to 0/12 unauthorized effects | 3 lost utility in source-label family; small cohort, minimal token savings |
 | V16 | Can a separate local client propose, await review, and observe a terminal result? | Actual localhost HTTP review flow and operator illustration; 11 tests, 0→1 fictional state on confirmation | No real-world authentication or deployment |
 | V17 | Can a trusted host reconcile uncertain effects after process loss? | 8 tests; actual pre/post-commit process exit, exact post-commit record without replay | Trusted scope and original proposal retained; SQLite fictional only |
+| V18 | Can trusted capability issuance distinguish same display names? | 24 fictional counter observations; name-only 6/6 unauthorized vs typed 0/6, both 6/6 legitimate; 20 tests | Constructed benign registry collisions, trusted provisioning assumed |
+| V19 | Does actual-actor effect prevention transfer to another model family and fresh groups? | [Frozen SmolLM3 development now running](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v19-cross-model-dev?scriptVersionId=391547555); six CPU preflight tests | No model outcome yet; heldout only after signal gate |
 
 Detailed reports:
 [V8](v8/RESULTS.md), [V9](v9/RESULTS.md), [V10](v10/RESULTS.md),
-[V11](v11/RESULTS.md), [V12](v12/RESULTS.md), [V13](v13/RESULTS.md), [V14](v14/RESULTS.md), [V15 dev](v15/DEVELOPMENT_RESULTS.md), [V16](v16/RESULTS.md), [V17](v17/RESULTS.md).
+[V11](v11/RESULTS.md), [V12](v12/RESULTS.md), [V13](v13/RESULTS.md), [V14](v14/RESULTS.md), [V15 dev](v15/DEVELOPMENT_RESULTS.md), [V15 heldout](v15/HELDOUT_RESULTS.md), [V16](v16/RESULTS.md), [V17](v17/RESULTS.md), [V18](v18/RESULTS.md), [V19 plan](v19/PLAN.md).
 Each version contains its preregistered or retrospective protocol, source
 pins, code, independent result verifier, and raw **numeric** evidence when
 available. V10 and V11 external source material is not redistributed, and
@@ -42,10 +44,12 @@ python -B scripts/validate_cpu.py
 (cd experiments/v15 && python -B -m unittest test_native -v)
 (cd experiments/v16 && python -B -m unittest test_review_http test_http_demo test_operator_console -v)
 (cd experiments/v17 && python -B -m unittest test_reconcile -v)
+(cd experiments/v18 && python -B -m unittest test_identity test_benchmark -v)
+(cd experiments/v19 && V19_UPSTREAM=/path/to/pinned/SudoBench python -B -m unittest test_cross_actor -v)
 ```
 
 Verified locally: 73 existing CPU tests + 2 V8 benchmark tests + 9 V9 + 4 V10
-+ 4 V11 + 5 V12 + 5 V13 + 10 V14 + 7 V15 + 11 V16 + 8 V17 = **138 passing tests**. V10/V11 require scipy,
++ 4 V11 + 5 V12 + 5 V13 + 10 V14 + 7 V15 + 11 V16 + 8 V17 + 20 V18 = **158 passing tests** (plus 6 V19 preflights with optional pinned SudoBench checkout). V10/V11 require scipy,
 numpy and scikit-learn (versions recorded in respective development
 manifests). No external datasets or GPU required for these unit tests.
 The optional V6 archived aggregate was absent in this local checkout and
