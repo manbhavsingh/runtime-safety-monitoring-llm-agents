@@ -851,3 +851,83 @@ on a single annotated resource. No model inference or real
 provider operation is measured in this transfer. The immutable
 registry test does not yet establish live registry update
 invalidation across active runtime sessions.
+
+\subsection{Mutable authorization registry (V68--V69)}
+V68 replaces immutable resolver admission with a durable, monotonic
+registry generation. The preview binds the full active registry and
+version; rotation revokes old plans even if the original descriptor
+is restored. Final fictional effects recheck the generation in the
+same SQLite writer transaction, avoiding a local race between
+positive policy check and mutation. Seven focused tests pass,
+including concurrent rotation, partial admission, history tampering,
+and an unrelated registry update. A receipt legitimately committed
+before rotation remains historical rather than becoming invalid.
+No assumption is made that a local transaction atomically controls
+a remote provider or protects against whole-database rollback.
+
+V69 applies five controlled registry schedules to the same ten
+independent V67 policy keys (stable, pending-review rotation,
+pre-runtime rotation, pending-effect rotation, and ABA restoration).
+All 40 stale attempts are refused with zero stale receipts.
+For each changed schedule, fresh explicit approval recovers all
+6 eligible fictional receipts and produces 0/4 denied receipts.
+All 90 actual policy checks match the source subject, relation,
+target and expected label. The stable case yields 6/6 eligible and
+0/4 denied receipts with 16 review events; three mutation schedules
+require 26 and the pending-effect schedule 32. Without fresh
+approval the six eligible effects are lost in each changed
+schedule. The new schedules are not new independent policy keys
+or model inference; review is a deterministic fixture.
+
+\subsection{Independent matched tool sufficiency (V70)}
+A static extraction from pinned ToolSandbox source \cite{toolsandbox} identifies 13
+exact same-query and base-scenario pairs across seven groups with
+complete versus insufficient tool catalogs. Qwen3 4B made one
+constrained label decision per catalog, 52 actual local CPU calls
+in four modes without source tool execution. All 52 completed.
+The model judged 8/13 complete catalogs sufficient and 11/13
+insufficient catalogs insufficient (balanced accuracy 19/26,
+73.08\%; joint 6/13). All complete catalogs are strictly larger, so
+a count-only paired contrast achieves 13/13. Padding the
+insufficient catalog with irrelevant pure transformations at equal
+tool count yields 12/13 correct insufficient decisions (20/26,
+76.92\%; joint 7/13). With no catalog the model always chose
+insufficient, balanced accuracy 13/26 (50\%) over the paired
+labels. Five complete catalogs were still conservatively refused;
+one padded missing catalog was incorrectly judged sufficient.
+The padded condition is synthetic and the 13 pairs are clustered,
+not independent production samples. This is feasibility prediction,
+not authorization, nor official ToolSandbox trajectory scoring.
+
+\subsection{Trusted field provenance and context mutation (V71--V72)}
+Schema-valid values are not evidence of intent. V71 limits plan
+nomination to a function identifier, binding each mapped field to a
+principal-scoped, typed, versioned trusted fact and its source
+identifier. The host reconstructs exact arguments and shows their
+provenance for explicit plan approval. With a missing or mismatched
+source, it clarifies without admitting. The seal covers the current
+registry and exact dependent fact vector; a final local SQLite
+transaction rechecks these dependencies rather than treating all
+context changes as global invalidation. Relevant changes (including
+ABA) invalidate earlier plans and effects; unrelated fact or
+principal changes do not. Four focused actual-policy engineering
+tests pass, including a positive Check followed by a concurrent
+dependent-fact update with zero stale receipts. Source correctness
+and protected host/DB integrity remain assumptions; not all historic
+content or whole-DB rollback is checked.
+
+V72 uses eight controlled schedules on the same ten V67 policy keys:
+stable, unrelated fact, other principal same key, pending-review
+change, pre-proposal change, pending-effect change, ABA and revoke
+then restore. The first three each preserve all 6 eligible receipts
+and no denied receipts (0/4), with 16 review events each. All 50
+stale attempts in the five changed schedules refuse with zero stale
+receipts; after new explicit review all recover 6/6 eligible and
+0/4 denied. Revocation yields 10/10 clarifications without a ticket
+or extra policy Check. All 138 actual Check subject, target, relation
+and source label results match. Changed schedules require 26 review
+actions, or 32 for pending effect, and would lose all six eligible
+effects without re-review. These 80 executions are new schedules on
+reused policy labels, synthetic fact acquisition and fixture review;
+they are not new natural-intent cases, actual reviewers, model
+inference or remote effects.
