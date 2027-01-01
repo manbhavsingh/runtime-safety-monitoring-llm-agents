@@ -6,6 +6,19 @@
 
 This project evaluates a rule-first action monitor with three decisions: ALLOW, ESCALATE, BLOCK. It examines authorization consistency and selective judging costs without executing real-world actions.
 
+## Development branch: from evaluation to enforcement
+
+This branch preserves the original V3 preprint and separates later research and engineering results rather than presenting them as the same experiment.
+
+- **V4:** [external archived-agent replay](experiments/v4/results_v2/REPORT.md) found a generalization failure (0 semantic flags at the chosen cutoff on 32 compromised episodes).
+- **V5:** [prospective simulation](experiments/v5/results_v1/REPORT.md) evaluated 48 paired episodes with exact application-supplied authorization. Qwen's unauthorized simulated writes fell from 2/12 to 0/12, while utility remained 8/12 in aggregate (one loss, one gain). SmolLM2 failed all tasks.
+- **V6 engineering:** [durable SQLite reference broker](runtime_guard/README.md) with scope-bound, single-use, expiring grants; revocation; durable replay protection; transactionally coupled fictional effects; and 21 passing unit/integration tests (including concurrency, restart and abrupt process exits). No external-service guarantee.
+- **V6 research:** [stronger-agent prospective workflow study](experiments/v6/README.md) with 96 scheduled paired simulated episodes across a fresh 24-case cohort. Results pending; uses the V5 in-process guard, not the durable broker.
+
+Quickstart for durable engineering tests: `cd runtime_guard && python3 -B -m unittest discover -s tests -v`. No model downloads, credentials or GPU are required. For the research workflow, use the notebooks on Kaggle.
+
+The broker depends on trusted user authorization supplied by the application; it does not infer consent from untrusted model text. It is not production-ready without independent service enforcement, authentication, external-effect idempotency, hardened audit, and further evaluation.
+
 ## Corrected V3 experiment
 
 The frozen Kaggle T4 x2 run completed in 6m 19s, using native Granite Guardian 3.1 8B (NF4), TF-IDF logistic regression, a DeBERTa injection classifier, deterministic rules and a conservative hybrid. All 65 metric records, 15 matched-pair metrics and 25 dev-only threshold entries were independently checked from saved predictions.
