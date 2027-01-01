@@ -27,6 +27,12 @@ class SchemaTests(unittest.TestCase):
         self.assertEqual(t.validate({"title":"x","rows":[{"label":"draft","count":101}]}).status,"invalid")
         self.assertEqual(t.validate({"title":"x"*1025,"rows":[]}).status,"resource_limits")
         self.assertEqual(validate_value(validate_schema({"type":"integer"},closed=False),1.0).status,"valid")
+    def test_validator_exception_is_unavailable_not_invalid(self):
+        from unittest.mock import patch
+        from nested import Draft202012Validator
+        schema=validate_schema({"type":"integer"},closed=False)
+        with patch.object(Draft202012Validator,"iter_errors",side_effect=RuntimeError("fixture outage")):
+            self.assertEqual(validate_value(schema,5).status,"unavailable")
     def test_no_remote_schema_or_regex_and_bounds(self):
         for x in ({"type":"object","properties":{"x":{"$ref":"https://example.invalid/schema"}},"additionalProperties":False},
                   {"type":"object","properties":{"x":{"type":"string","pattern":"a+"}},"additionalProperties":False},
