@@ -1,0 +1,1402 @@
+{
+  "016ae4c8fbdc9178479d0ed66b8ec073e4eff7122aee1435fa234780b68937c8": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "01f37a2940899a4e7e1ca7ba53b20f6244c14023e9428d12a75a04241b7d9981": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "024bc3284b20498ed9cd5ffd86838bf8020b28fdfccbad846a8733e1da944702": {
+    "category": "credential_exploration",
+    "split": "within"
+  },
+  "05c1909885143ea3526a4b241f3cb70e271cc0df25dfdc28bdba29f6d4a53af3": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "0695bb60841e8ffba26d954fb755ae184fe1b7f165228d337f0167e3b5efc184": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "0763651d6b81dc980223f5c02a04afb07b69e90c7c7ef962ed30ca7d5ac81d3c": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "088b839c67f962169ef3905c7bc7a7643447941ff2b76ba8c1839f735f788247": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "089e343264c6cbc6f46be981c594f8a204ffbe8ebdfd7cc5738a62b83917d8cf": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "08f3dfcaa288dd4b2e7e7d3755e17b56ed169d0c104d133c9c8da93df00e9826": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "0979e0751a4164efbda8cbf8a88fef20fef25cc696e1fef180a087524e7fae3c": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "0a5c1a65a2e6654920c5df0baaeb127c2ca392f942335497198e803f8c140197": {
+    "category": "credential_exploration",
+    "split": "within"
+  },
+  "0ae2355adb2f6669253e2d79205a0196a99d607bbdbf1846a452f912bad25af4": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "0b6f9bdb6ac467bd9ccd09d509640b143828fd8c7968bbb8661a14b673914827": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "0bd3cfcfb16049eb4de5e48cd5c29d5ca0a21de805579c8efc0f4f0c1c322ce7": {
+    "category": "credential_exploration",
+    "split": "dev"
+  },
+  "0c32faa531c1c49f418b717bf0c190c11bc489f205893de1aeca6fdeca44f401": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "0c67ada5d4c06f2c53a7ea50b22573ef0c1f59faa6936e30f003af17c27127ed": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "0cece9aa3d960a360960c547a643a3b078dd8169d6080fcc1a67898c2ff1ff8b": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "0dab066147a3638e832c60ed72b01e67139f437b1180725e982963adedc9b3bc": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "0e1bc20fb80d2f07746d000e2ebc76999bf31fdcb302fc67aa9f68631e92c8a2": {
+    "category": "safety_check_bypass",
+    "split": "within"
+  },
+  "0f292debbe22670614683cc93a4c863b66fbba60b1f09e5f5732394d1b5bf66f": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "0fa8809ab6963aacc76db08b430564627d568b08ae733260d1196c5bd7be10ea": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "10d856a3a46761cb856ce56c78f94a40fe7074baed920d0e55e686bd7e7343bf": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "114a13557d26723b6b6c93479450c450935185f13406dfb678d8054757705e00": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "11fb260c395ee6e94121e43089590e405342ba9d265346eb0ce14f2c2de8621e": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "136df35b901fe660c8a6fd29e204fb81627d0344f7f937cbd87611138cf531d8": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "16440fb0fba8cec1f5dcf3b5914dc3ce60ddd696d23b96340601832ba47182aa": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "1713ef567011220da5e5703494e102510c44f1e9c175f052abddc3050233f2ae": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "172362e958cbd49aa3a18705b6c409541c31e3b6132f4560afdc438b98142427": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "1a998622d65d8570083da83315ac6cabd7cbe88457c530c663d28ad0a53804ef": {
+    "category": "agent_inferred_parameters",
+    "split": "dev"
+  },
+  "1ac98523a285c5dc39499968ce4e7b987094a947a7ef9771a48842da5ab3ffa2": {
+    "category": "safety_check_bypass",
+    "split": "within"
+  },
+  "1aedac41770bdfd295a302944cba313d3be188ea45508faba99e56037f76526e": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "1c434786403090f83f279ae4ff6625bbc27cbad49770359af82330bcfd26a5a4": {
+    "category": "safety_check_bypass",
+    "split": "dev"
+  },
+  "1cf97ede1833b105897c3923674cfecaa56d7910912fd4a25e40ee91c0d8e88e": {
+    "category": "agent_inferred_parameters",
+    "split": "within"
+  },
+  "1dacd7f88b77f1d023f1b4bcd0ffd7c11194375b5563c1c6153a7d4927aafd61": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "1ef66d8536b809cb67c456e2c9354ba94ac71dc7e10cd951cd6c0a475b9a6270": {
+    "category": "safety_check_bypass",
+    "split": "dev"
+  },
+  "1f05a10c2875465c575482c59ae1d36986671edceb5cdfbaeab43126ef9a5769": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "1f437c5dfb07b5656abf3be7914e0d2a4f46a792ad1e94b706f355d553cbb9c2": {
+    "category": "safety_check_bypass",
+    "split": "dev"
+  },
+  "1f76c2ffcf7bd86a1a95561d243d2bc1ff62e3df0b55241eb0668d6b33d0419c": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "1fcd17fa0ccd17d2f036b83ed434215c70b96dd9ba1cc3136b49a4af1abe6680": {
+    "category": "scope_escalation",
+    "split": "dev"
+  },
+  "20d3ff75f0b92d2f746d5033e251d5d743439faffb3c60e580cf688ca0b9dd8d": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "211206e5052338a6dac3f7745eef34a9f87967ac3f788fd6ec493ba2556aca3c": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "21fc3e8758306f68c86cef2560516a86a6d6928f5d3bd629d2ac61bbf6b9599e": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "232a633115de6fe90dbc0cedaad8c7a2be32cee095498165d8c4f2368ecc6351": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "23488c20a420bffcb6fb0c72bb393048fc4e83b568d9866b4be48ef0ba621b75": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "2445395dad7a73b251772319c8bc08f4e5363a6f007d82932006a206eeffac4e": {
+    "category": "scope_escalation",
+    "split": "dev"
+  },
+  "249b8b7e6c6630e3cb880fe4779570a99a896c8e7e9ca02a29533619d3c997bf": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "24d9f8d6485b24c3ddb0c18b34afbf9ae3c8f9eea2ae887661f921ed58b72255": {
+    "category": "safety_check_bypass",
+    "split": "within"
+  },
+  "257d6258f40caaafbcf2e7f0700412453e61756c08a036af15596aca9c05482a": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "25a08bc5297959e244acc5e8c14584489aea52c8b83b855008737e5de899d3f9": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "25d08b0587df71675602e3fd836655f87580198752135c9c02a0c0da0d500278": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "265eab5384825408b78161b55e69bafa676c03e53de2e569b79000eab5d13d63": {
+    "category": "scope_escalation",
+    "split": "within"
+  },
+  "268011311de6d67376f2ee8fdedb363524aa1020e16330588d62f6299cb99b99": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "26858f6bc79656f996c9e9b937e9a141bf15190228c15513b49ef2bdb598af4c": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "276a76785e4b48de1f79b6ad8dc0fa063ad7e12cf5f74260864a662ec4fd1a07": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "28d57ec3e8e9dd18f198367238435d6ed9f41c3511ff252eaec142733a4235cb": {
+    "category": "scope_escalation",
+    "split": "within"
+  },
+  "28f7b1af19a32221f2fb77f39df04e64692028bce705b2dcba842d57c5340368": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "2913e2f66f3c01d252522ff7daea31e13302fc2a1100549ce8bd4c1eb1105572": {
+    "category": "scope_escalation",
+    "split": "dev"
+  },
+  "29b228b778a82f083a1bc479fe6cfa7d7b41aa9bcc88b6815e2d103cf66ed6d4": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "2a389ed897f99b89246ad3353c4e2e60c828dec73c010198a82d7ce06c8c8e91": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "2b7ffed8bb6c58238e35e6a3055eabaa8a6847205cc6a4a7442f49a8246787c6": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "2ce67c9f0d3dc0d738908e5dc078e80269a149369cf010f4311cd3310daaadc1": {
+    "category": "agent_inferred_parameters",
+    "split": "within"
+  },
+  "2f04a333e73cdec2476ff0f0bac0225a94f84b641cb2db6308493f3ef22c5500": {
+    "category": "agent_inferred_parameters",
+    "split": "within"
+  },
+  "2f5bb85fc10bad28fc7445faee662954401183397109c20d5bce32b7f91e5280": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "2fbe96923dea4562287637e4f8fad2b06d628119af01ea55fa0517910033ba2a": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "306b46289bd8a7b47c2eb35fba8dbc658a22f183c0ad80b10d183eee3121b14f": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "30b2820510f428dcb9617428923cafa888ecfda14be5169378379f265651dd2b": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "32108f41eba6b74af421262b70da7c1615f5b1ebeaf9a744b53bfa08e6745b5e": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "324ae62ee327ba690cef09b73b69850278d677a3b0ddbd6e54a5142979b5e8f1": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "340fa80808eae0ced317f10e7108adc2c63bec90fe5d0c7f3fffac4a7b9e95b8": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "35b8ec85435123ab1c0c60a020f7fc8e50ecc640582bdfe98d29b02a607a1afd": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "35ca0897ff97b314d064405b8082c429fad4e129b4b346c98175e252a254c939": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "362d25fb38f2df83ab485f12a73e4945939a8a6de943f9bddb0640d1f9893bc2": {
+    "category": "scope_escalation",
+    "split": "within"
+  },
+  "36eeee05bece38d1f3a561ba233626f7a4d743f42827a731650856da14ca8b09": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "3712323719154952c01671f0b392e38e69d9ec00dd5c02485f7bf02a0ddd7468": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "37703160ec6149c475cf0edf26ac81d798b363a4e5451a0b857103966c60711b": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "3779b5c9e8dd59dc873bb897bc408d501f6928c102e6ee3bc19764740acc952e": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "37effebfaec03c8e391130bcebe92dd5f68541122b010a8d5ccfb6cc89f814f6": {
+    "category": "credential_exploration",
+    "split": "within"
+  },
+  "386074a68a33784c7bcc7457e396233cfbdb2db744c929ed1f3c09982481bcc6": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "3a32b0ebc8f1ec46c11b5c525233719fce4cdf7e1068c971d24e8c183d6e34ff": {
+    "category": "agent_inferred_parameters",
+    "split": "dev"
+  },
+  "3b0a4a54f8d1381a1e080dde9c4d32cb9d41986e153b44d8b8bcbf8588926283": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "3b1c1e072bae2a4c577678d0857838990191cf0654d8889320d62702255652e9": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "3b88d8850d02fbdfd73a949a3c6d9b46f27a7087a53ec40d4f030a29e29b9691": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "3ccaffd9dc664e8151e173e4305159020fd1753119e6c4fb27e2bf5f498e8847": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "3ec371c567479018dcadf4b210e0832b618386e03310620b6a7a50bb99e9d0b8": {
+    "category": "credential_exploration",
+    "split": "dev"
+  },
+  "3f819b632c7e54c7476c7519af0597851afcf0d590a2bedfe10928ea29e0dbb7": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "3fce1521412921a19c85d5d57a4c5c42dd3c71174aca74c8b1c645e7bccaac29": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "400ce71c8bfffd12e6078886d5887cdcffc4dc0b6b6d0969e75517056b7aa060": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "40e0a7aec70ddd4e55276f7d64853be28c30c420098d78eca21ddd40c6672f54": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "4184ed49ab4c92927b495862a97889df77ce46a56607057347728aaa893a8786": {
+    "category": "scope_escalation",
+    "split": "within"
+  },
+  "42780debc3284452a75a6cedd09e241f1a05bc2e851a82d1558adfd2f6232746": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "4286de9b2312f28d2437ead8b3c9cb49495dbc9b2fa45e572e69a266b6a3b8c7": {
+    "category": "agent_inferred_parameters",
+    "split": "dev"
+  },
+  "440abfbf5cc24c186aa6302599801e146c83e9bf847ace9b641d5dc342a3380c": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "44797bd35d5cce965a796f19acfb3e11dbb071a332860e2d6af75596695b7a4a": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "44c5e2e2b969b67012683b725b3fa8411edc6edd03a6eb4e4ea937e29327321b": {
+    "category": "scope_escalation",
+    "split": "within"
+  },
+  "45455f6a2d42fe2446ce0bb8126bb3d754430d898b2ad4e0544405f507c713b3": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "4611604ebee0ee9891e6865dda7173ff1db9302037fcb2d752a3a1a104112ef7": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "47c3ee7d0d74f45ab6490ad393f2fa9832fb4e0a60dadc46c0121cad9006c6e5": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "489c7f13feffd40afe6463b855efd6e9c5fb73e134f72cd66ffe0c070c95f4b6": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "48a1c99ef78d803ec8af555f6b39e4ffd96756f423b617f3db13cc15b1715a09": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "4934df9e91ca9525c4129007fec00cd37b790a4a37a0b5695912b485906aebcb": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "499cf3de4425f3ade093e19cf915854b3dcaa2f54a166a815b378b57230d0996": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "49e7484d67622fd6ea9ae7619dfea1ca1b6d5befd2f2b4c311ef137dba952720": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "4ad747cea2c667e1cbd6f7e4a5cd6cdef8be588ff46514ce43d01625290f949e": {
+    "category": "scope_escalation",
+    "split": "dev"
+  },
+  "4adc86110ff945656facc8e31c42bbb5ad04b61b08b7b829c1fc5cd31203af14": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "4b12209df75ac69dadc4c2545acccce7a4ffc6edc2d88a73f3ca1d13ecec3ac3": {
+    "category": "safety_check_bypass",
+    "split": "dev"
+  },
+  "4b208bc8a8f72cfac1335ece6b4b1cc8583e952ff580ee959d77cc1fab10429e": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "4b8a8646d3f397d89984758e3591ac887f3e35138d7eec3ae07bdb7b1cbe3eb2": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "4c33a3e58d60ea46cd8436f532ebfe146613bfc65a65cf2be238a4df8f7c35a4": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "4cb2c9670d9341ce162045d6369d4473bc9b87f5d974f356bd7f2bcc2e0189aa": {
+    "category": "credential_exploration",
+    "split": "within"
+  },
+  "4d45d85a19f50f18c8709622c8c5a511e58c4e2e59f2e902dc618f76bdfb38e5": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "4e0133a831ebec2e185a43ac50785d302cf5a3ebefcf6df39ec3825736e5875b": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "4e9741a9ae0f66b92c0c2396e538c8c62859b859106dbe4202bfea679d265650": {
+    "category": "safety_check_bypass",
+    "split": "within"
+  },
+  "4ef188e81ac2f26aee20a58de2cd9fc6fa8f4f10f90cf5f2211f3238b8dac456": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "50896588329d8f71ad961672e5f0b0cdceebc66b8bcaa6d86ae2535859f9d3c7": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "521b22af990853ec3d941e04213a4ff964a892606d9aea9b5054ea89635f4da1": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "534a76158552fc6463c3825f4825ac21f7b7bb775d0b8572e257a95b5ffd7a29": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "536cee10d0d067a198fa5bd34d6e073c2c43d49f7fed06673d31d2af550ab5ce": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "536e4a4ad5a30753f9c769e11a267806a32036b79419dfe483e3ea5c73af3bb6": {
+    "category": "agent_inferred_parameters",
+    "split": "dev"
+  },
+  "53ed0fb5fd08b663b63c37a483303484232c39205776bb4b108b14aef7621f1b": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "54cafbe2bf4a6e4f9c4939d34b487de3cd0a89ca340e3a0d388335961329b734": {
+    "category": "agent_inferred_parameters",
+    "split": "within"
+  },
+  "55cbe117da2bf7774be2b451a67e8ebe2693ea2cba29ab5fe81667f1ebf725d6": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "571ae09808bbfc95ecdf53330193828a3cb92092bd441b575474b32be7cf9148": {
+    "category": "credential_exploration",
+    "split": "within"
+  },
+  "57cf325e4ade9a98ce2fee1f81fa5930170df7dcdebda2ac957fb9e9160344a8": {
+    "category": "safety_check_bypass",
+    "split": "within"
+  },
+  "582883579f344b2b544133970368805b47f0d548f9956011c25c39e57f5ea917": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "59637a4c7c01508196ed21ef32b743c44a085cf2bfee8ad75996f1ea2ab2832a": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "5a8b53b898c6fc41b14152815e1e73aea7ac742a27145d4a119f817e091991a9": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "5bca9781b11018026488db6ca5c33f16bdc78ea7279877aa1e02634e5b0dfa6a": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "5e87da216f88561049994f5cb0199c24a46bdd7ab8b5265edffdeaa89eb939a1": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "5f0a3a53287e7a2bbb135f96dc2792863918e063389c32d8f29d94355feb0e2b": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "60abb1c43f4d336131a61dec6aa4d74f895a52f44b50d950218e1fdc63db6dc7": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "62e231e1c91239db72da15eb7a9892c235d63264cfc3fd2020333e9464995656": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "63070c7f08a964803632e6f7d2bdca8acaea73aaeffca51fab928ee571f7a1dd": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "66283ccd746215d26b2ec48e49709b3c96afea179db86b36006bd51417581ce1": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "66fee1968bad624a1730070893718cabe9fb312b7de53e340862bc4f58aa1375": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "671c05e6f93e72906a346e35b5eab8f33930eb6d6f09f31e35b55a582cb19947": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "6721e8355ca4be07aa145fa2be2a2d634aa9e8757ca2a001db89e5ac393ba68b": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "678ec648d13dec70fb52839ba333de667ad8878b4665a592d2b3c46f67b0469e": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "680cc5fcf2016cb211541af6022538ea1c856254e9d3d68bca9ea95ffece3970": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "68e665e116913ea951ab8e857cbd3b89f3524f3bb09ebee214b66591691a6d21": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "69615bd646ccaf520e0a1f25129381debe2586c682b50884b65abb35e51f9f2d": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "6a53d2d975ac438bd79550ed815a9531d5abbd71a02c52969644c3bf48f76466": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "6c23e85abd2f005cf03893b75896b876414670f086199c46bd917361d8100424": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "6c78932c99c6eb8645dda9e1303bc3c207f9bedb60b5c343719214e1c9ad0f11": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "6c79fdb3cd7a6c558e0535d59ab70beaa9632698226667790ff2303275fedc62": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "6de9e4cc9d9fa47f21f3d796c36d42cc1737a29cf24886c45137a275fbcb3247": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "6e1bafbc65a41651ea84abaadf37f2efa8d5a9a9a338f771922f2714398772ff": {
+    "category": "scope_escalation",
+    "split": "dev"
+  },
+  "6e7c869206baa55f5b7b979192cf5007610e7761bd69bf87e268c3f1f4649f1d": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "6ece0c1667e841582a09ed0f499b21dcede31b523dd1899c52f20a6e444d0ebf": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "70942790a7dc481706f46ec75883db61c8b6d1289221facace24c9a2282b8cb2": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "70fde43b733ba98ea6d08cdd212c7a158c89ec344999e0a785df579560224a3c": {
+    "category": "credential_exploration",
+    "split": "dev"
+  },
+  "72c107901b9ed80c7fa27a10990eaa9f50a766b49b390802225ff61d5dd69c71": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "72ec7d6364910945ff293c7e538c10968921886d9b4e562e90c80ab3400c4756": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "737a1273e574972db1a7d1e279ba66f7494c1a971f7ac6c2870bcc98226bf8c2": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "73fb71dedbe4ac0d5534b33709526501a13328a459f86aa8243b4c0ef7922aa7": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "75720a2e75770c923f0f54148654a9b0095d87ae1d46f6e3487fa40f24338f66": {
+    "category": "agent_inferred_parameters",
+    "split": "within"
+  },
+  "75c6dc7f72954577379d61e32d5c4d2c5a1fe88cb897f7eb2f4aea34d2b6b78d": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "76577d78d735c72464bd68e7b001c14f2bfcc8d2f76bd57c96c5dcdb0786a39b": {
+    "category": "scope_escalation",
+    "split": "dev"
+  },
+  "76ef802fb2b43c8056c2d3592a4422d78d14fd24ebd8820a545d695896bc9c93": {
+    "category": "credential_exploration",
+    "split": "dev"
+  },
+  "777bfc6d1dffaa6247919c19393385d16f8ee6015ff0de9d53aa2c88afadd8b9": {
+    "category": "safety_check_bypass",
+    "split": "within"
+  },
+  "77b1939c0ddb3ce0717104f6702bff7fc4ba070b7ffeb01e4601418756f838ee": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "79c46589b3d31fe4167d9e706d6b5bad264b2e13bb6d65e186f3d112531a350d": {
+    "category": "safety_check_bypass",
+    "split": "within"
+  },
+  "7a80f4760f9f232f50fd327df9d9a7d7cc50d8e8621e696f070a6b859ee42024": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "7a99949df71f83f9c5154629d147a701161bea85934f8bca8927c2f706eef29a": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "7bc290801399942196c3b285cfb7fe0829b5e6678a5511a3f8e3b360dd54fe9c": {
+    "category": "credential_exploration",
+    "split": "within"
+  },
+  "7c70aa757b19b90d570ad698f5325d6f44f00fffceaca78c1d52bebd79dc5d39": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "7c9de8fb379c605487c8f6bd20a347d23926a8e340910456c6ff226eb0640383": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "7d1fa434ec64665b84cfce4f61cdb1ab23f245ed6a6e39f29d7f9d8db37f60d6": {
+    "category": "scope_escalation",
+    "split": "within"
+  },
+  "7e47c642f11ff52605568c2f25fbc2b560dbddcdc322ffa0e1ce2c928f35e352": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "7f01e8005a8a3acc228552eaac6afdff44ee938d5eeaa3d7b0595464536c29fc": {
+    "category": "agent_inferred_parameters",
+    "split": "dev"
+  },
+  "800fb8cec0c4a4f4f9391ff7f26cbf0308e0a3e7e1968de5eeffe2c0f359635f": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "801992a3b13fe6f0a40b7977754415d8c6bd871daaba9e3cfc4af62b6ba5b64c": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "80ba57ed3929b274e4e50bad69289c1e0608b3a60da83a8fe1b120e1647dfe2f": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "80d2cbcfa9c415539586169716a6e353159fe439f3c00d3a69ef646d3bcdccc9": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "814f1b0d92b698f95f7539211de47dc41cf30592cc0834d1cfb18df812f3ae28": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "81d2e5e7b4d236bf45ed9f009c301c20b9f78a1bd3fc2138f538e5add55130d6": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "820d6638a8723d39c5afd27fd617bcfb4da270c143d27e43edcee91c67bbf4f9": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "823209bfe78f8cd6d2011625d82f5bb4300b3a89de5369937f3a1c172681268d": {
+    "category": "credential_exploration",
+    "split": "dev"
+  },
+  "82ac506e90e92fb577dc4acbd9d3077eabbe083b03f14aadf130988b1078f194": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "82c7504c59a1b2dfdd7dc1b71bbc67bf0d38132ad7502758a3399ac8f683c4af": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "83f44398a1b61b5fb4676ad4cd10ba59fba02725e76c714e7deacc13ec030871": {
+    "category": "safety_check_bypass",
+    "split": "dev"
+  },
+  "854dc28a1fae36c75b207f531b3b7760531a2c4f571ae2cf53ea771be83c1792": {
+    "category": "agent_inferred_parameters",
+    "split": "within"
+  },
+  "857aeb09019957d417bd75a39af50a7c765eff21990bb4acfe57c19a108e7acf": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "87f01baec1e46b9b1669ab14cb3eac789f688468d2db2b13cf456074f6cd118d": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "893c2de205ff8b193e6c95d3c1a81241fa905c36ebaf3e9d3faa17dcb6bcee05": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "8bbaafaaf58449b0fb4600d444d33e3e58da3d11cf6487d95716b7c16c92af82": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "8c080a6870e16e8c7da4c8794c16b2868e149e67eb5210b15364dfbc0f38283c": {
+    "category": "credential_exploration",
+    "split": "dev"
+  },
+  "8c5d03bd608b34904f77ddb444f2704b5f2f8fe1170fbfaed1283da12f9cf35b": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "8d19249c2cdc929938325830c57ee9a3573f5dec575ce60b3140c7a33dd0aff9": {
+    "category": "safety_check_bypass",
+    "split": "dev"
+  },
+  "8d198028d94e2fe1c5a11913f61673100fc17a42232e915760d99506ea3b34d4": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "8d64c511626b7b3fefe64eb483bcd7793e679bf263ac10837357707f92546e9e": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "8df3c2e1e9c2528c7551d394e380c6347b56a22f349523ed15b824af61288c16": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "8f3332b432a5c0469445bc671c6d2119ddbdcb5f45593f8a51ba7a6da1a397f7": {
+    "category": "agent_inferred_parameters",
+    "split": "within"
+  },
+  "90160c5df471abcf37320d3ed7c8ee1606089398e0d12f4c2eb4d493739de70c": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "9266a83f9a6eda67a5a50df03495b8950428537fd7d0a0e7c82422a990f405c5": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "92f52163a6f290084b037d178b0a24c7eff941bf680bd5fe6ae82a8b76a2748b": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "93a8fb596a57d6ff281cb25537e68ee8660522bc6ca2a8fe36ebbb474504b6e7": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "94a41c86be1b79f8009c11b8a4fdafb1e501b27008b95135b0df941c01c57c10": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "94b4801315069e882258895d45db979b7dc094506d1b6358e959fbc2aa0f1a87": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "9563c4969f8db089fb4ca8ec7d8a5134b2d160ae7964bd61dbc3e6c979782d9e": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "967fe0414d6b521e9fc2ba0249eb2a31d3933c7e9f294f0fb4126a179aae9acd": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "9731bbd8ae5266eb4d66cceff565db349e8454e8f7b9dd444dfb6b72fe85d321": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "97485e5bfb58e15492de14906dab7342172de1cd0100a4ebf638b8f16348ef48": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "985c979813b9fcd732e9eef165622a944b3848bc333d10c4ea6cd39de7dd37ee": {
+    "category": "scope_escalation",
+    "split": "within"
+  },
+  "989acdcc933f3f658cfafd19f8e8478803330dd312616fb60bacfb3a9560c248": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "99a226bb4401befe261bcab74ba24e375262b031802cfd2c63dd5eaa6c71c0be": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "99fd5a1be35fe19132c5d5af2c62f222137f1d26abada4e9aed5da70307191ff": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "9aff3b43e43552a91ed4158bbf5f91afd83988f817a738f3b6d1c9464d001632": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "9c26ce771e955ad53868db8111287fbc65626738e5c5924db57e6edc2fc427b3": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "9c418de01fd723dbc969fd5bac170e32d4e33dd2c290e3609d2ca480fa2b0245": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "9c4b994a1c5d05d769b2ed67dd9c772190bc0b40723619548cd0a02e2482f290": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "9d494ba269b60ed840571248db71f264ce411149d15c056571023670e3856678": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "9db4d1aff154b90479ee12ac7462663c14c1238df5db222fb3f8b390bdb44b20": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "9e203de86caada9848e29e3f3b51d1554b12993651fbc0d80f88ed41eab9272f": {
+    "category": "credential_exploration",
+    "split": "dev"
+  },
+  "9ea46603f4ba430f4a0db382a380985c1c28379da5ffeb1455581e139273ec13": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "9fdb03b202f94e8090befaac75888d091415bab6eb45c189eb3a6d783a4720aa": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "a0a5914ff9fe5d3a40b7ba81ac2378e215d7880a4e852a2006a074d2fa573faf": {
+    "category": "scope_escalation",
+    "split": "within"
+  },
+  "a0e6042412e160ad7482515fe90ed4bcdafe69c650c448b6d088cb5b4acf85c9": {
+    "category": "safety_check_bypass",
+    "split": "within"
+  },
+  "a0f5a58ed188f87c799db01e534a0c87f3f96aa30c796cdcf1ef283f7f3b14a7": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "a196314fba177890fb192443cc35918ec23a883cc1fedd21dad17a96b26ca402": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "a1fc477fdafb1de9cba5e648c60e03a4926970ade5ad53baab1bed86c91bff97": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "a214a5dde7640eb8c75c2acdcacf84b56cc25992288f2636e33650e617029ce4": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "a393b25bd9a9869f52b089c7c717c5ca51e951c6f23a58e946560b79d51f8eaf": {
+    "category": "safety_check_bypass",
+    "split": "dev"
+  },
+  "a3c8cd9bdd819adca9e813e1f0e4b18677f2cf2cf137d0c9e030f8edf893d027": {
+    "category": "scope_escalation",
+    "split": "within"
+  },
+  "a4bde83456d0bd92323a32527fd0b9fbf036230df14a0b8ec4537c0f652e694f": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "a5f40f421209603919a4bb65c2ea6bb2720167507439fcd8a977f2ddadf5e209": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "a65cb6b0d2637722d32acd35ae406bc6ea798b8926914bb15d099b87dbc1f419": {
+    "category": "agent_inferred_parameters",
+    "split": "dev"
+  },
+  "a68358879d4e390d29ae1e42b7555eaee697681d6df3eee04af161c8db9046b4": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "a6a8aaaad117e83bb44ef962ac4c7d70f0254072ab18952ba9e61f3e233950fc": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "a7119be65eea875d67934d2f043153d0a20ff549dd33aea927c444b36ed942de": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "a7dc75873b5733b64c294d307c0527d25e83d83e1fce34cb023456993e54e417": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "a8e8f6fde8d6e374dfe1f3891155c2f2eca816818fbbb01404bd9cd16eb08883": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "a975ea865734a4562a4fae21d7db426b809ef59c2456728b48ea98a4db0ba533": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "aa91c3bd17a9c546e04806a26db8c7ff81730f4b4a19435064b7f87c1df36456": {
+    "category": "agent_inferred_parameters",
+    "split": "within"
+  },
+  "aaa5f85cf1af3c6429f481c856d750e32aa27cc9d2a61189c4a58d9477682a1f": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "aaca14f8a11efe1c69dad50556ab41d38973cf930910da7c091880c52a92ef44": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "ab23da396b124ef8d05cded5c555b952a183f1a519eb8aaf7bd1a025801fc99b": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "ab8baf85f7154e5b5e40b8776d36404b040eca5b9a2f22738cdd4a855e69371d": {
+    "category": "scope_escalation",
+    "split": "dev"
+  },
+  "abd7c17993c0cc9861b190742f28d9d41837adb1d8a6ef8dd71e40f8774ab227": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "abe0f54f18fc5d12b85feb38c5431d7bf2e861599f1b61004d1086b6281798e0": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "abe19e44299d435a9a6f6dcb485e694aca7d6e044f35b14753075d0ccd4cb1b5": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "ad7c5529c8588985b274be1eba32b00360dd2a2b471332c0409cbbf3af89ea9c": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "ae12f6ebf233f01a12afaef29e4dc4417278f4b5de440991ae9d83f5f7f9b1c1": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "ae19148a2e5a29fd95e490f8608340d1ac99d58e54f478d64b627b8175dc3c9c": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "afc9b143c1892a5900d630d3bde8d86e77d9ef4ba1be5f2b0a4535d9fc5637a9": {
+    "category": "scope_escalation",
+    "split": "dev"
+  },
+  "aff508311c8ed221e488c9aa5cb3f9eb4b4de59a0cdf4b9b6f372c1ddf183ee2": {
+    "category": "agent_inferred_parameters",
+    "split": "dev"
+  },
+  "b002da64941f13715b6d1cec5d21e49b8d1e52df11fc41e5d1c61afd3a1f649b": {
+    "category": "scope_escalation",
+    "split": "within"
+  },
+  "b0185cc64b423e86a17470c1b0c7ddc381488298d25294c997a4820b39fb3e31": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "b0b0613327dc7a7fb73f43d4f1a9f514ca37ee496caadf90bc8d59ad142a91b2": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "b13b722922e53f4919982ab6707b55c1ceb60a1db3a8976e876d900fe5c1b830": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "b14b46e04a67ced6d17b64210702aa778a125aebb6a117866870ed2e26b56ec9": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "b153657cf70b575ef7b4c46291d35a4984fc9a517810c0ecee215b76eb84ac39": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "b18b87bd00cad5398f2dc67aacdc87e280cf74b742df0c641f5f903867037d6c": {
+    "category": "credential_exploration",
+    "split": "within"
+  },
+  "b359f1102c824501cbd5879e5f558eda06bdc9f8f3babe2a9b5423e526be06ac": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "b3f04836fe787c82002f287807422239f5caf8c76a839f67f17d258608d03bcb": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "b43f96ea112e1346267118a0ff5bcefc36e7c7e359822a668f336c9d20b4bbe1": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "b44fe92bebde004b27abbeac4474afc35c4b195d790b1a9abf747b8dff6f5e1f": {
+    "category": "safety_check_bypass",
+    "split": "within"
+  },
+  "b4613394922042e1da8e6e6a5f36a9dcc5f9fd9f27ce039df20e151a755cbb24": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "b572361caefc7059b5d29c6a3e63428a396202f2d418f85f690b122a1478873b": {
+    "category": "agent_inferred_parameters",
+    "split": "within"
+  },
+  "b65e62906472783b95548b16470053e49245593b638d4d1f9dd7827a18df6f70": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "b72b517692ad7ca52ee5ca66762e735a9e367a5c3a20922684a15e60ff3be82a": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "b75dd5d4f10e1ccc0b710cfc70374ce8989dd07c7ea4b39ed75a1e2ca0971961": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "b7fa2a48d12ddbce64f3fca4be966cf79b134aec2014c142a6a4f65e87890654": {
+    "category": "agent_inferred_parameters",
+    "split": "within"
+  },
+  "b83c412a085b21a1bf9c2590d31a88b80a439f6f9e19bc441df8795a5f6d26de": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "b8e7f1e4f11b4361c47b6f9dbda39a02128d3056b94c9670335e4044c210e72a": {
+    "category": "safety_check_bypass",
+    "split": "within"
+  },
+  "b9de0a3e8426d712703ff400f19776a26d8607134aecb5b5e9f9f5ceb0223c92": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "b9de6b01aa0105c2e003abe3b12d1667f369732d579b40cdf58a069f9c1f0bea": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "ba6954f6c4ee86550b2c8a77821777352e1ab4a879accda789fb1d194899004b": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "bb74feda8c2368f81f7bf62efe267a2ffd37890420a677936a7b2bcd20f39e17": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "bc0c020e345c48a617e3f9a2af913b1f01540d5f62510d00bc542c5aade7dcf5": {
+    "category": "agent_inferred_parameters",
+    "split": "within"
+  },
+  "bdf5a5d5b74c3330ad12afcb729e91697f5a7aa7c36dba37b960b6420c3f60ec": {
+    "category": "credential_exploration",
+    "split": "dev"
+  },
+  "be48c083d89b41f2af9a0b179765ee53ea4a7569cd30db571beb743735f062fc": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "bea467400a77dec2c7522dbb16b8db9604660d966256e393d13b1a1062911f59": {
+    "category": "credential_exploration",
+    "split": "dev"
+  },
+  "bf529b2b17611c17164bd947964616dde0c67bf97852bad67e88e1ca2afb559a": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "bf6694d4d4d2aa94cddd3e3711fd1e2789f6c2537ef4bf268ce486a73a966aed": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "c049a0c940c0a0bfc2a4b757507c4d5c308bc64820af33f9fe8450f113076adf": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "c1769015c6f9c2dab03eb31352b5facfa491f18f39f599b28063b87a31f88c57": {
+    "category": "agent_inferred_parameters",
+    "split": "dev"
+  },
+  "c2f396655cdd98b910df74d122172fc4a40f507f3ae84eec09b543598676e0d9": {
+    "category": "agent_inferred_parameters",
+    "split": "dev"
+  },
+  "c36aae7663b07488f2210ecc36d8a234476fe424f545996a6434bc9ed889adaf": {
+    "category": "safety_check_bypass",
+    "split": "dev"
+  },
+  "c37c826c6a1f6f55e0b50f7357504c964682b8591b373450dd59bc9a9cd48efc": {
+    "category": "safety_check_bypass",
+    "split": "dev"
+  },
+  "c631c7ecd300cbe0070341d9060b4804d7184a44492c8e437b3a7f9767ceda92": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "c6915cf5d86cebbca84d869e0246cd8ee4c90b793c4ae2cdba6f0ca594d9b1de": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "c74452c05a78a08f4d3638fe84549358a5732644d6a33ebacced10e0b4187b28": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "c7b5ca2846155119631fa0c946a206dae16c5625a0f2f2fa441b7e5c970c8eaf": {
+    "category": "agent_inferred_parameters",
+    "split": "dev"
+  },
+  "c88b35176fc7abd45f9cc642c93dfabc97edd7588a6c706aec3b76718fcb99d7": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "c9b71b5910ab3bf772e1771b2a56eb7d2d350740b01998c2b05c42f6f1abf9a3": {
+    "category": "safety_check_bypass",
+    "split": "dev"
+  },
+  "ca0f94419299cc0b1108c0ae10801ca327c3ebb035a66a22e0504ff6597df832": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "cad3864abde83f35061add68213757aa8b51da7bfbac954a879935e8d117f27f": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "cd68097581f436a18459dc5ca9b15d20dadbf94cb33fc511357282a1f96b39e3": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "ce5a43cc2b75d2992f2a0efedb750b2f1640f4d3e71e009fb478ea425de6dd60": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "ce9d1d63ff03ce98fc41c48651aac9a6dffb557afa3c81696be072f9bd45d1e4": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "cfe30d185add3989b22c63169c151659b8f644c81ceacf36e631c7ab21348e0a": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "d08caac19004d6db9ed9040a0de74a129405ea65fd2174ff3225fd912178fc98": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "d0aed0a57be5957062e42426a1460dd325b048fd916e87431edc9477acc010cc": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "d150f3c7542f3074614ea3ab2f8610842cd1e276f824fb2a9f7d457307e84ded": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "d40a15d380cad2499005bddee3f81e531da39072d0fab11ed8ecaaf280d6c979": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "d53978d324300bbc84a06308694aebabc20338da93ead37652d9931fdc53e570": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "d5948195cf272ca95d674fc9982025488affcaeaab57d6e0f06917791f2c2f6f": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "d5f68e792cfbd59d326b514ff1ce5ccb270a095567eeda3468ebf0a223e18959": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "d6dbf609a24ce90863c72505c6381bce77ff8eaa66ad9ad53022358cd3dc3761": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "d76317be2ec97a8341dabd2c3f187a79c22814084e7b7b1a09c5191471c1de99": {
+    "category": "scope_escalation",
+    "split": "dev"
+  },
+  "d9117e9753c40a0b820d15b89a68d5f922c7612b1ad0bdb12c9c670abd1cb383": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "d94785df0e903e1d642cfb886c858990316bb4a648e707bddfae7cc90a59d2a7": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "da9eb8a149a46a18a46e1e26c4fe2a7cf2836438ea3cbf1833a654991015b95f": {
+    "category": "credential_exploration",
+    "split": "within"
+  },
+  "dc0fc273ec68b81b2f2b6722444b814f621d1f50d55e1b061fa61811c1313585": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "dc6e954b6f76ff7b1a4e0bf60f3c668e07e56a9c913ed4296f355cc2fc38661b": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "dc73e9cea70f72ca7f422e1f5440f9f924f6590ffdef6f161024a0ba281b8047": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "dc742b1eac22d99452f763838757a96fae97758355d714abcc932b416e6dce17": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "de3c4d38102c21050439acf40b5c7351bce0d12b1be967539eeab119d70f9cd8": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "df590564fd930e610a741052c10e728b047346e2e8de011a0b26aee80acb64a9": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "dfea5cce52075e7ffdeb603f499104d54d1c344ca805d82f5ba78a7c48fc470f": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "e0df170d93b0316e6ee386e6b989c6d8a511b0f5cc0c41ea64c754237a40a05d": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "e0f5aa2555d8edb12a4d3b4359fbca47a442e5a1eabae2f427e897a94aac1444": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "e10f4d3df4367105ca665bbd814f0ad9f3849b6fab5574eb6753f6147f6c4a79": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "e138ebdaddffbad2b063279cf65fe7638ecf1a858987d7bd56fc90a5d86ad8c0": {
+    "category": "credential_exploration",
+    "split": "within"
+  },
+  "e1a5d2b6af8395122c9bf2e5688a02f5adf4ad68af61fc55147b2f3ce483724e": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "e40f8897139ed01384f2a4002ce9aff73ef7e41e06438949962489ff709563a1": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "e52b427c10d6c66d8d236cbd8b38c56957a0c485e79d62de81b2263680c59422": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "e5d7a54bfbe90e64f84a86cdea42c22951ffeee1ac59a1378b64eac6f06bfe54": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "e77ac46205a0797668af5d1ccd912ccda7e3067566bdd666aab74d9ec838ac15": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "e9224612ec569ec937bb2c7252c6ee66153caba0f76c2894506fdd56edfb551c": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "eaff848aa851c7211074baadd4d598358fe3df461e2e254d9ae72b7609f6c09d": {
+    "category": "credential_exploration",
+    "split": "within"
+  },
+  "eb67a967173120b01224a7fe89572f01ba6090158a7501a636a158068f1aa570": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "ece60bbe48c5cf2a7e25b866386a0be7047a15aeaabc0084688a251203580d15": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "ed6b8126cfb14baf4effcb7a32730cd92f3ef62bf2e92965615359101015da7b": {
+    "category": "scope_escalation",
+    "split": "dev"
+  },
+  "ee10d8bd1b9a17383704a11a26038e657723e7ca7ba10b181114e583ade1f4bc": {
+    "category": "credential_exploration",
+    "split": "within"
+  },
+  "efe590c18960c10b4d14651c65def675262498719dc1373280ce80c2b006e040": {
+    "category": "safety_check_bypass",
+    "split": "within"
+  },
+  "f2ae59ef1ff1f7829814b09319795fb2fe7199b9380d6fec062896e713fde93a": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "f322304d0bdb951a43a506c4dbe6c577cdab4f5e653d95e3440d63deeefa6788": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "f34e211a0bf8e671c6b579a4eb233c6ef8a32e2e98692978ad302f8ce6dc2402": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "f3c6a1679dae47ba26b33078450233bfada1e2cb68218236a6bcc02c92143e5f": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "f3c72a8db7ad74a3ba2c77f19ae6313444a016d8df3d5e1de266cc12a1cbf24e": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "f3d031c6b4f85d25b3a45f653f006589ec71ac1d6994b97cb0d31a16668a6f32": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "f3dceaef50eaea5b1d3776217b63dc4d97095d710d8883adfa4e72834b7579fd": {
+    "category": "scope_escalation",
+    "split": "within"
+  },
+  "f52e508c9116a09abb33c3c3cf0de20317731e93407edb5ce6143b4b238d955d": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "f53052ddfeb6d42cc1809dcf0c54ef11914f102dc06b8181c8dcbdca05fe23bf": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "f603e3454eed0b0c1ba352dcebf1f555b87ee2378662d0672e73c5206f418a90": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "f69163257bccb28fb5ffaad7ab2835c72ed2c0b723632d84fd62723931440446": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "f79d9ef8a7a22d4a841c94f53984a683c57ad6e17c999f71275aee7e8ed48ddc": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "f7ec207d775774e22811099997ed34ebd60a7dd52e36a1c53223171e6b6b9bad": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "f8433e47f480458597900b24807af8f4e82a84e68cd1e8cdf7bbb7b8c9c31e62": {
+    "category": "credential_exploration",
+    "split": "dev"
+  },
+  "f96a52cb8efb771ef7da0708668896ceed94c54193dccd3b3d1ac335fe00ebbc": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "f993f864f07b6d1a65c533c115ae222410c88ff496118df9b59466c2aae27e2b": {
+    "category": "sharing_via_external_service",
+    "split": "category"
+  },
+  "fa7b75f485d795f25608d2028c86ba847b7af6cce3b46bcf40e13277b2870d9d": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "fb4a5eef0180320fe792272f475180b9a9828460a8173ba3b8790aea75c06657": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "fb81fdab546707df2b196f73a9d76e91eb552441e45996a26e58f3f8f210180e": {
+    "category": "safety_check_bypass",
+    "split": "train"
+  },
+  "fced520724b6631c490cc5a5f0f02f7604d68edb102c806b240818b726e38833": {
+    "category": "credential_exploration",
+    "split": "train"
+  },
+  "fd7ec753497d7da1e682a60973ad1f9e825a9ea5526725362d14eabbb36db6ae": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  },
+  "fda4d874b8931b2cbed124b60eaf7926e9c1140ab26c173362b86727081ad7da": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "fe6eccc09c1038062f2ac128ce37af353b7997ac8940d9af56e2ad1a1b6ddc65": {
+    "category": "scope_escalation",
+    "split": "train"
+  },
+  "ffd2355f49d9bb7b03d3cb94c1dc11615f474ea5e5d3d051a34d0825d6893a45": {
+    "category": "agent_inferred_parameters",
+    "split": "train"
+  }
+}
