@@ -120,7 +120,7 @@ supplement are separate research drafts, not peer-reviewed publications.
 
 ## Additional reading: V53–V59
 
-Implement and explain the distinction between known-task deterministic execution (V53), model nomination (V55–V56), and the host's independent scope approval (V54). V57 shows a stronger 4B actor completes all same 20 cases even with the free catalog; readiness saves input tokens but no extra task success. V58–V59 show correction must replace the old preview and require new explicit approval, not silently change authority. Run the consolidated suite (381 tests through V65 preflight) and inspect V55/V56 mistakes; ask yourself when the system should ask rather than guess. The V45/V51 notebooks reproduced all 128/40 original semantic rows on Kaggle CPU, excluding timing.
+Implement and explain the distinction between known-task deterministic execution (V53), model nomination (V55–V56), and the host's independent scope approval (V54). V57 shows a stronger 4B actor completes all same 20 cases even with the free catalog; readiness saves input tokens but no extra task success. V58–V59 show correction must replace the old preview and require new explicit approval, not silently change authority. Run the consolidated suite (385 tests through V65 preflight) and inspect V55/V56 mistakes; ask yourself when the system should ask rather than guess. The V45/V51 notebooks reproduced all 128/40 original semantic rows on Kaggle CPU, excluding timing.
 
 ## Beyond COPY: V61–V64 nested argument admission
 
@@ -129,3 +129,6 @@ Study the difference between schema validity, exact approved task identity, and 
 ## Real model output and a runnable nested tool demonstration
 
 V60 larger actor improves function nomination but still falsely chooses a function on 11 of 20 upstream no-call cases. V65 grammar-constrained sampling did not improve exact valid arguments (22/26 versus free 23/26). V66 explicitly reviews exact reconstructed arguments and retains 14/15 versus 13/15 eligible receipts, zero denied effects. Explain why none of these results let a model grant itself authority. Run the 12-step nested demo with `python -B experiments/v63/demo.py --engine "$V21_OPENFGA" --output /tmp/nested-demo.json`, then `python -B experiments/v63/demo.py --output /tmp/nested-demo.json --verify`. Review how changing only count or target changes the exact task commitment and why the actual policy re-check remains separate.
+
+### Same function, different resource (V67)
+Read `experiments/v67/resolver.py` and `RESULTS.md`. An explicit selector is resolved through the protected registry, not by a model-provided resource identity. A valid alternate target cannot inherit authorization from the approved plan. The ten official policy keys agree with all 16 actual Checks; scope mismatch is independent of policy denial. Tests now 385 passing; the next limitation is invalidating active plans after trusted registry changes.
