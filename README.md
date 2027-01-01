@@ -13,19 +13,20 @@ This project evaluates a rule-first action monitor with three decisions: ALLOW, 
 The later work pivots from a statistical monitor into a **pre-execution policy and task-delegation boundary**. It separates model-generated tool calls, independently trusted authority, and exact execution. The original V3 preprint is preserved; later versions have different datasets, assumptions and evaluation units.
 
 ```text
-untrusted model proposal
+untrusted model nomination (never authority)
   -> strict schema + authenticated session
-  -> host-owned resource identity + explicit task delegation
-  -> optional explicit workflow prerequisites
-  -> pinned actual store/model identity + current policy epoch
-  -> explicit ready-stage candidates + observed-data field projection
-  -> fresh actual local OpenFGA Check
-  -> independent exact write consent + fresh Check
-  -> durable exact grant / policy epoch / task closure / receipt
-  -> single SQLite fictional effect transaction
+  -> host-owned typed leased facts + exact resource/registry
+  -> explicit plan and provider preview approval
+  -> exact candidate proposal + fresh actual local OpenFGA Check
+  -> independent effect consent + fresh Check
+  -> local durable exact grant / context fence / signed outbox intent
+  -> optional explicitly approved closed-actor delivery handoff
+  -> protected worker + fresh policy/context Check
+  -> independent fictional provider CAS / expiry / idempotency
+  -> signed exact historical receipt or unknown
 ```
 
-V54–V59 add separate exact plan admission, semantic nomination (model or lexical), and explicit host correction/clarification that supersedes a wrong pending review without approving the new one. V61–V64 generalize from a fixed COPY into closed, bounded typed/nested tool-intent admission that preserves exact schema and argument commitments, with full host-only review and independent policy. The host issues identity, task scope and workflow; the model cannot grant itself authority. The model is not a trustworthy consent oracle. Policy and task intent remain distinct. Missing evidence reviews; explicit permission failure or out-of-scope candidate denies.
+V54–V59 add separate exact plan admission, semantic nomination (model or lexical), and explicit host correction/clarification that supersedes a wrong pending review without approving the new one. V61–V64 generalize from a fixed COPY into closed, bounded typed/nested tool-intent admission that preserves exact schema and argument commitments, with full host-only review and independent policy. V67–V77 add resource resolution, versioned trusted source facts, leases, and an explicit asynchronous handoff to a separate conditional fictional provider. The local outbox is not a remote effect. The host issues identity, task scope and workflow; the model cannot grant itself authority. The model is not a trustworthy consent oracle. Policy and task intent remain distinct. Missing evidence reviews; explicit permission failure or out-of-scope candidate denies.
 
 ### Key results, with denominators and limitations
 
