@@ -17,43 +17,7 @@ The tests create their own temporary SQLite databases, and use real Python
 subprocesses for contention and abrupt-exit tests. No models, GPU, credentials,
 network, or third-party Python packages are needed.
 
-## Run the application simulator
-
-The application demo drives the actual durable broker through a trusted host
-adapter with fixed fictional sessions and explicit, separate approvals:
- 
-```bash
-python3 -B application_demo.py
-python3 -B application_demo.py --json
-```
-
-The proposal contains only the tool, arguments, and request ID. It does not
-supply the principal/task authority or issue grants. The host establishes
-the fictional session, independently approves exact record updates, and
-dispatches via the broker. Eleven execution attempts exercise unapproved
-requests, wrong principal/task, changed tool/arguments, approved record
-updates, replay with a restarted broker, unregistered notification delivery,
-revocation, and expiry at the boundary after another restart. An expected
-successful run has two applied simulated effects and nine denials, checks
-the final SQLite state and audit metadata, and prints `PASS`; CLI exit code
-is nonzero on a scenario mismatch.
-
-The notification example authorizes **only a fictional local intent record**.
-There is no sender, network client, server, real recipient, contact data, or
-external notification delivery. Each invocation creates and cleans up its
-own disposable SQLite database. The demo uses predetermined trusted approval
-decisions and a controlled fixture clock; it is not a real approval UI,
-user authentication, or a model safety evaluation. JSON output gives
-fictional scenario observations and summary information without revealing
-bearer tokens or database paths.
-
-Five integration tests cover trusted approval separation, observed scenarios
-and state, fresh repeatable invocations, and both CLI formats.
-
-### Minimal broker demonstration
-
-Alternatively, use the broker directly (disposable synthetic state, no
-real-world action):
+Optional demonstration (disposable synthetic state, no real-world action):
 
 ```bash
 python3 - <<'PY'
@@ -166,7 +130,7 @@ production secrets or sensitive data in this demo.
 
 ## Verification (local deterministic tests)
 
-21 broker tests plus 5 application integration tests (26 total) cover exact grants and restart replay; principal/task isolation;
+21 tests cover exact grants and restart replay; principal/task isolation;
 strict JSON/tool validation; durable revocation and closure; successful request
 ID replay across grants; one grant racing among 12 independent broker
 instances and five separate OS processes; eight independent grants racing
@@ -193,3 +157,95 @@ than mocked locks.
 - A proof of real-world agent safety. These are finite engineering tests,
   not model capability, attack success, or safety-evaluation results.
 
+
+# V8 engineering: local HTTP runtime gateway
+
+V8 wraps the V6 broker in a deliberately **loopback-only, fictional tool
+execution prototype**. It demonstrates an integration boundary that an agent
+client can use; it is not a production authorization service or deployment
+recommendation.
+
+## Quickstart (Python 3.10+, standard library)
+
+```bash
+cd runtime_guard
+python -B gateway_demo.py
+python -B gateway_demo.py --json
+python -B -m unittest discover -s tests -v
+```
+
+The demo creates and deletes its own temporary database, starts an actual
+localhost HTTP server on an ephemeral port, and performs ten real HTTP
+requests. It asserts two approved SQLite effects and eight refusals, final
+counter value two, matching committed audit entries and absence of raw bearer
+tokens, grants, principal/task IDs and request IDs from those audit entries.
+No LLM inference or internet connection is required.
+
+## Architecture and threat model
+
+```text
+Trusted host (identity, task, explicit approval)         Untrusted client
+    | open_session(Scope)                                  | opaque session token
+    | approve(token, exact tool/arguments)                 | POST /v1/execute
+    | revoke / close                                        | grant, tool, args, request ID
+    +--------------------> Gateway <-----------------------+
+                              | resolve scope, check lifetime/rate
+                              v
+                       DurableBroker / SQLite
+                       exact grant + effect + audit (transaction)
+```
+
+The host, process, operating system, database, clocks, and independent
+approval decisions are trusted. The model or other client is assumed to
+control the proposed HTTP content, but not the trusted host or its credentials.
+The gateway binds only to 127.0.0.1. It exposes no HTTP session provisioning,
+approval, audit, or administrative endpoint. The caller cannot supply a
+principal/task or enlarge the grant via the request. Each authenticated session
+is opaque, bounded, and expiring; its token is stored only as a SHA-256 tag.
+The broker's separate exact-grant checks, durable expiry, request IDs, and
+transaction still apply.
+
+One live session per scope per gateway process; session lifetime defaults to
+3600 seconds. Session expiration and process restart invalidate existing
+session tokens, **not** the durable grants themselves: a trusted host may
+reprovision the same still-open scope and use a still-valid grant. Explicit
+`close_session` permanently closes the scope, revokes active grants, and
+prevents reprovisioning. Session expiry is tested at the exact time boundary.
+The in-process lock serializes session and broker operations. Multiple gateway
+processes sharing a DB do not share session or rate-limit state.
+
+`POST /v1/execute` accepts one Bearer header and JSON with exactly four keys:
+`grant`, `tool`, `arguments`, `request_id`. No remote effect occurs; only
+`record.set` and `counter.add` on fictional SQLite state are supported. Body
+limit is 16 KiB, duplicate JSON members and ambiguous length/type headers
+are rejected, and the broker validates canonical arguments. The service
+allows at most 16 worker threads and has a bounded socket timeout. The
+default 60 calls/minute limit is per-session and applies only after the
+bounded request is parsed and authenticated; unauthenticated activity is not
+covered by a user rate limit. Do not treat this as DDoS protection.
+
+A response indicates `applied: true` for a committed simulated effect,
+`false` for a known refusal/pre-effect failure, or `null` and
+`outcome_unknown` for uncertain broker errors. Never assume an uncertain
+operation failed or retry with a new grant/request ID; reconcile with trusted
+state first. A caller-side transport failure also cannot establish whether
+a transaction committed. The service avoids request logging and generic
+HTTP errors do not echo caller-provided methods. Audit correlation tags are
+not anonymous and the database is not tamper-evident.
+
+### Out of scope
+
+- Actual user identity verification, TLS, remote deployment, credential
+  storage/rotation, distributed sessions, service-level abuse protection.
+- Mediation of all model capabilities, arbitrary tool APIs, access outside
+  the broker, external effects, real credentials, or external resource use.
+- Semantic consent interpretation, compromised users/issuers, privileged
+  OS/database access, and reliable exactly-once delivery to other services.
+- Generalization across deployed agents or empirical prevention of
+  real-world prompt injection. This is finite engineering verification of
+  the stated authority boundary, not a model safety result.
+
+As of the hardened V8 implementation: 16 HTTP gateway tests plus two demo
+tests pass, along with 26 prior runtime-guard tests. The repository-level
+CPU validation passes 73 tests across V4, V5, V6 and V8. The standalone
+model evaluations remain separate, with their reported limitations.
