@@ -344,6 +344,18 @@ Crucially, a wrong-but-policy-permitted read of another target succeeds
 while the intended target is untouched. Authorization correctness must
 not be equated with user-intent correctness.
 
+V32 adds an explicit trusted application/user-issued task delegation
+that intersects current policy permission. The session carries a finite
+allowlist of registered resource identities and operations, with no
+model-supplied authority. A missing delegation reviews and an explicit
+out-of-scope candidate denies before Check. Seven additional local
+tests show different task scopes for the same principal, denied policy
+even with a task grant, revoked task blocking pending write and future
+reopening, and independent confirmation without replay. A broad
+delegation can still permit a wrong-but-delegated action. Trusted
+task-scope issuance and a durable revocation service remain assumptions;
+this is not a semantic intent verifier.
+
 \input{prospective.tex}
 
 \section{Limitations and conclusion}
@@ -367,7 +379,8 @@ accuracy selected from incompatible evaluation units.
 
 \begin{thebibliography}{9}
 \bibitem{openfga} OpenFGA, Sample stores and MCP gateway examples. Pinned revision
-6802b4d859d2773eea72c2315b3a9f027a2893a0.\url{https://github.com/openfga/sample-stores}.
+6802b4d859d2773eea72c2315b3a9f027a2893a0.
+\url{https://github.com/openfga/sample-stores}.
 \bibitem{toolsafe} Y. Mou et al. ToolSafe: Enhancing Tool Invocation Safety
 of LLM-based Agents via Proactive Step-level Guardrail and Feedback.
 Findings ACL 2026.
