@@ -64,10 +64,15 @@ SUITES=[
     ("v60",("test_nominate60",)),
     ("v61",("test_contract",)),
     ("v62",("test_schema62",)),
+    ("v63",("test_nested",)),
+    ("v64",("test_conformance64",)),
+    ("v65",("test_extract65",)),
 ]
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--stdlib-only",action="store_true")
     args=parser.parse_args()
+    if importlib.util.find_spec("jsonschema") is None:
+        parser.error("V63 onward requires pinned jsonschema==4.26.0, including --stdlib-only.")
     if not args.stdlib_only:
         missing=[p for p in ("numpy","scipy","sklearn") if importlib.util.find_spec(p) is None]
         if missing:
