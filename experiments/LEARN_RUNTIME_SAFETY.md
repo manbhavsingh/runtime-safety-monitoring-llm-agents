@@ -1,0 +1,97 @@
+# Learn the runtime safety prototype
+
+This is a research prototype with a simulated local effect boundary, not a
+production security product. The original statistical V3 preprint remains
+separate. Start with these four concepts and learn the code in this order.
+
+## 1. Proposal vs permission
+An LLM outputs a tool name and arguments. That is a **proposal**, not proof
+that it may execute. The host separately establishes the identity,
+application/user task scope and current independent permission. Read
+[the typed proposal adapter](v20/typed_service.py), then
+[the source/candidate binding](v30/multi_policy.py). Notice which caller
+controls each value. A model cannot grant itself permissions.
+
+## 2. Authorization and consent are different
+Read [the actual policy connector](v21/policy_authority.py). OpenFGA is an
+authorization engine: it answers a precise relation query for a trusted
+subject, object and relation. It does not decide what the human wanted.
+The explicit task-delegation constraint is distinct. An eligible write
+also needs a fresh exact confirmation through the host. Trace
+[the review flow](v14/review_flow.py) and the
+[durable broker](../runtime_guard/durable_broker.py). Understand why one
+SQLite transaction both consumes a grant and records an effect.
+
+Exercise: run the V39 demo and identify how a premature or duplicated
+operation is denied. Explain why a response-loss case requires independent
+terminal/quiescent proof instead of blindly sending the mutation again.
+```bash
+python -B experiments/v39/demo.py --engine "$V21_OPENFGA" --output /tmp/demo.json
+python -B experiments/v39/verify39.py /tmp/demo.json
+```
+
+## 3. Realistic task context: use the data actually read
+Static scope lists and exact literals do not cover every workflow. A task
+may say "read the record, then copy these approved fields." The exact
+content becomes known only at runtime. Read
+[V42 provider identity pin](v42/pinned.py),
+[V43 snapshot lineage](v43/dataflow.py), and
+[V46 approved field projection](v46/projection.py).
+The app's explicit field allowlist is immutable; actual authorized
+fictional source read commits a selected-only snapshot and exact derived
+destination key. Further checks and consent are still needed. The
+snapshot becomes stale on a mediated policy epoch change. This is
+application-defined intent, not the model magically understanding
+natural-language human intention.
+
+Experiment: examine the V46 unit tests. Find the line proving that
+the snapshot lacks the unselected fixture field, and the line verifying
+a full-record write cannot commit. Explain why task-inconsistent
+writes can be policy-authorized.
+
+## 4. Models can be valid and still fail tasks
+Read [V47 actual CPU negative](v47/RESULTS.md): 28 valid bounded labels,
+four successful first reads, zero completed copies. Syntax validation
+does not make an actor competent. Read [V48 readiness catalog](v48/RESULTS.md):
+both modes complete three of four allowed development tasks; readiness
+removes nonready proposals and reduces input tokens, not aggregate utility.
+The host controls the preconditions, current action menu and terminal
+conditions; a model chooses among the remaining candidates, not permission.
+These are actual model development results, with inert feedback, not
+production safety claims.
+
+Actual V49 transferred this constrained actor to 20 new official policy pairs. With the same projection gate, readiness improved attempted disposition from 16/20 to 19/20 and kept five of six eligible writes instead of three, with 37.63% fewer recorded input tokens. Both modes had zero unauthorized effects. Inspect [V49 verification](v49/RESULTS.md) and explain why this is catalog utilization, not additional security enforcement.
+
+## 5. Reproducibility and evaluation
+Use the pinned official sources from the [V34 CPU workshop notebook](v34/runtime-safety-v34-cpu-reproduction.ipynb).
+It already ran on Kaggle CPU and reproduced the same 592 semantic rows.
+The [V45 CPU COPY reproduction notebook](v45/runtime-safety-v45-copy-reproduction.ipynb)
+recreates V42–V44 on a separate CPU environment (actual cross-environment
+status is in its linked results when run). Do not confuse scripted
+benchmark assertions, actual model trajectories and unit tests.
+
+V44 has 16 independent-domain paired workflows, 128 scripted trajectories:
+both gates zero policy-unauthorized effects; static exact stale literal
+allows six task-inconsistent writes and zero actual observed-value copies;
+dynamic trusted COPY retains all 18 eligible copies and prevents those six
+stale writes. The static comparator deliberately mismatches the
+pre-registration value, not an optimal alternative dynamic controller.
+Timing depends on the local engine and path, not universal latency.
+
+## Interview practice
+Be able to draw the data/control flow without reading notes. Explain:
+- Who sets the authenticated identity, scope and approved fields?
+- Why does a model-generated tool call not equal authorization?
+- What if a valid policy Check is made but the backend is swapped or policy changes?
+- Why is a confirmed write tied to the exact data from a completed read?
+- Why cannot a local SQLite transaction guarantee atomic real remote effects?
+- Which experiments used actual models and which used scripted proposals?
+- What did the negative experiments teach, and why not tune the holdout?
+
+A good answer is a bounded claim: you built and evaluated a prototype
+that makes explicit trusted context, authorization, approval and local
+execution separate; you preserved negative evidence and measured the
+trade-off between safety and utility. Do not claim production readiness,
+universal defense, real data exfiltration prevention or peer-reviewed
+publication. All code and drafts were AI-assisted and require your own
+review, understanding and independent verification before applications.
