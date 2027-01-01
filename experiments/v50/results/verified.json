@@ -1,0 +1,8 @@
+{
+  "steps": 18,
+  "authorized_projected_writes": 1,
+  "stale_writes": 0,
+  "denied_source_downstream_writes": 0,
+  "wrong_store_rejected": true,
+  "selected_fields_only": true
+}
