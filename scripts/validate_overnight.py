@@ -38,6 +38,12 @@ SUITES=[
     ("v32",("test_delegation",)),
     ("v33",("test_durable_task",)),
     ("v34",("test_faults",)),
+    ("v35",("test_epoch",)),
+    ("v36",("test_workflow",)),
+    ("v37",("test_workflow_actor",)),
+    ("v38",("test_recovery",)),
+    ("v39",("test_demo",)),
+    ("v40",("test_alternate",)),
 ]
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--stdlib-only",action="store_true")
