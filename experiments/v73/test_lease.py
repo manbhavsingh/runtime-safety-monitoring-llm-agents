@@ -117,4 +117,73 @@ class LeaseTests(unittest.TestCase):
         with sqlite3.connect(self.db) as c:c.execute("DELETE FROM context_clock_v73")
         b2=self.new_broker();self.assertIsNone(b2.current_ref(self.p,"target"))
         self.assertFalse(b2.approved_context(p))
+    def test_fact_provenance_and_no_actor_args(self):
+        q=self.propose();self.assertEqual(q["missing"],["/target","/update"]);self.assertNotIn("ticket",q)
+        self.assertEqual(self.propose(body={"function":ALIAS,"arguments":{"target":"alpha","update":V}})["status"],"deny")
+        self.fact("target","alpha","user_input","user.form",p=self.other)
+        self.fact("draft",V,"user_input","user.form")
+        self.fact("target","alpha","user_input","user.form")
+        self.assertEqual(self.propose()["missing"],["/update"])
+        self.fact("draft",V,"observed_state","app.read",n=1)
+        q=self.propose();v=self.h.inspect(self.t,q["ticket"]);self.assertEqual(v.preview["provenance"]["update"]["source_id"],"app.read")
+        self.assertIsNone(self.h.approve(self.t,q["ticket"],fingerprint=v.plan.registry.fingerprint,confirmed=True))
+        p=self.approved();rt,s,tok,co,checks=self.runtime(p)
+        q=self.act(s,tok,{"target":"beta","update":V});self.assertEqual(q["status"],"deny");self.assertEqual(checks,[])
+        q=self.act(s,tok);v=rt.inspect(tok,q["ticket"]);self.assertEqual(v.preview["provenance"]["update"]["version"],2)
+        self.assertTrue(rt.confirm(tok,q["ticket"],fingerprint=v.fingerprint,confirmed=True).applied)
+        self.assertEqual(self.receipt(p),1)
+        self.assertEqual(self.propose(self.o)["missing"],["/update"])
+        for f in self.db.parent.glob("ctx.sqlite*"):self.assertNotIn(V["value"].encode(),f.read_bytes())
+        self.assertNotIn(V["value"],json.dumps(self.b.audit_events()))
+    def test_selective_invalidation_and_aba(self):
+        self.seed();p=self.approved();rt,s,tok,co,checks=self.runtime(p)
+        self.fact("unrelated",123,"observed_state","app.read")
+        self.assertTrue(self.b.approved_context(p))
+        q=self.act(s,tok);rv=rt.inspect(tok,q["ticket"])
+        self.fact("draft",{"label":"draft","value":"new fictional context"},"observed_state","app.read",n=1)
+        self.assertFalse(rt.confirm(tok,q["ticket"],fingerprint=rv.fingerprint,confirmed=True).applied)
+        self.assertEqual(self.receipt(p),0)
+        pending=self.propose();v=self.h.inspect(self.t,pending["ticket"])
+        self.fact("draft",V,"observed_state","app.read",n=2)
+        self.assertIsNone(self.h.approve(self.t,pending["ticket"],fingerprint=v.fingerprint,confirmed=True))
+        self.assertFalse(self.b.approved_context(p))
+        fresh=self.approved();r,s,t,co,checks=self.runtime(fresh)
+        q=self.act(s,t);v=r.inspect(t,q["ticket"])
+        self.assertTrue(r.confirm(t,q["ticket"],fingerprint=v.fingerprint,confirmed=True).applied)
+        self.assertEqual(self.receipt(fresh),1)
+        self.assertFalse(RegistryBroker(self.db,self.authority).approved_resolved(fresh.registry))
+    def test_revocation_and_malformed_history(self):
+        self.seed();p=self.approved()
+        self.assertEqual(self.b.revoke_fact(self.p,"draft",expected_version=1),2)
+        self.assertFalse(self.b.approved_context(p));self.assertEqual(self.propose()["missing"],["/update"])
+        self.assertIsNone(self.b.publish_fact(self.p,"draft",V,source="observed_state",source_id="app.read",expected_version=0))
+        self.fact("draft",V,"observed_state","app.read",n=2)
+        fresh=self.approved()
+        with sqlite3.connect(self.db) as c:c.execute("DELETE FROM context_fact_history_v73 WHERE key=? AND version=3",("draft",))
+        self.assertFalse(self.b.approved_context(fresh));self.assertEqual(self.propose()["missing"],["/update"])
+    def test_fact_update_in_policy_check_window(self):
+        self.seed();p=self.approved();rt,s,tok,co,checks=self.runtime(p);q=self.act(s,tok);v=rt.inspect(tok,q["ticket"])
+        old=co.check;arrived=threading.Event();release=threading.Event();res=[]
+        def paused(q):
+            ans=old(q);arrived.set()
+            if not release.wait(5):raise RuntimeError("fixture timeout")
+            return ans
+        co.check=paused
+        t=Thread(target=lambda:res.append(rt.confirm(tok,q["ticket"],fingerprint=v.fingerprint,confirmed=True)));t.start()
+        try:
+            self.assertTrue(arrived.wait(5))
+            b2=self.new_broker();self.fact("draft",{"label":"new","value":"fictional"},"observed_state","app.read",n=1,broker=b2,attach=False)
+        finally:release.set();t.join(5)
+        self.assertFalse(t.is_alive());self.assertFalse(res[0].applied);self.assertEqual(self.receipt(p),0)
+        self.assertEqual(checks,[True,True])
+
+    def test_previous_context_broker_cannot_activate_lease_plan(self):
+        self.seed();p=self.approved()
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parent.parent/"v71"))
+        from context71 import FactBroker as OldBroker
+        old=OldBroker(self.db,self.authority)
+        self.assertNotEqual(old.task_status(p.inner.task),"active")
+        self.assertFalse(RegistryBroker(self.db,self.authority).approved_resolved(p.registry))
 if __name__=="__main__":unittest.main()
+
