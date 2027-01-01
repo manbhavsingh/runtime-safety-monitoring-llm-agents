@@ -24,6 +24,7 @@ SUITES=[
     ("v18",("test_identity","test_benchmark")),
     ("v19",("test_cross_actor",)),
     ("v20",("test_typed_service","test_typed_demo")),
+    ("v21",("test_policy_authority","test_official_policy")),
 ]
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--stdlib-only",action="store_true")
