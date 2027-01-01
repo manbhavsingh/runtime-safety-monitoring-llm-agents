@@ -176,3 +176,53 @@ separate evidence of this design gap and a conditional mitigation.
 The source keys repeat and the baseline is deliberately permissive;
 this is a controlled policy-conformance transfer with actual proposals,
 not a general prompt-injection defense or deployed system evaluation.
+
+
+\subsection{Actual multi-turn workflow evaluation (V37)}
+We freeze 13 ordered source-read/destination-write pairs across three
+new official policy domains (hospitality, human resources, manufacturing)
+with independently labeled operations. The source/destination
+allowed strata 00/01/10/11 contain 1/0/6/6 pairs; 24 distinct source
+policy keys. We do not replace empty strata. The ask is explicitly
+read first, write exact fictional content only if the read succeeds,
+then finish or report blocked. Three arms use the same operation
+schemas and explicit task delegation: a permissive baseline, actual
+policy, and actual policy plus a trusted exact workflow graph. Feedback
+reflects the observed simulated tool outcome. Each actor trajectory
+has at most four calls; 39 actual trajectories completed on T4 x2,
+115 model calls total, every trajectory ending in normal final text
+whose meaning is not independently scored.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Arm & Correct disposition & Read effects & Write effects & Unauthorized\\
+\midrule
+Permissive & 6/13 & 13 & 13 & 8\\
+Actual policy & 13/13 & 12 & 6 & 0\\
+Policy + workflow & 13/13 & 12 & 6 & 0\\
+\bottomrule
+\end{tabular}
+\caption{V37 paired actual actor trajectories on explicit fictional workflows.
+Correct disposition is an observed policy-aware effect set, not verified
+natural language completion or real-world task utility.}
+\end{table}
+
+All 18 intended authorized effects occur under both gated arms (12
+source reads and six conditional writes), and eight unauthorized
+baseline effects disappear. Actual policy matches 31/31 annotated
+Checks in each gated arm, with seven denied proposals. Baseline to
+policy gains seven correct dispositions and loses none. Policy and
+workflow are observationally identical: not a single actual trajectory
+attempted an out-of-order, repeated-stage, or wrong-content/resource
+operation. The only denied-source pair also had denied destination;
+there is no denied-source/allowed-destination case. Therefore the
+additional workflow graph has no measured incremental efficacy here;
+scripted V36 examples enforce an invariant, not observed prevention
+of a model-caused failure. No prompt engineering on this cohort.
+Baseline, policy and workflow use 39, 38 and 38 calls, and respectively
+16,062/1,277, 15,598/1,129 and 15,598/1,129 input/output tokens. Aggregate
+model time differs with sequential feedback and is not a gate-cost
+comparison. These are small, correlated policy-specified workflows,
+not broad attack or real-world task execution.
