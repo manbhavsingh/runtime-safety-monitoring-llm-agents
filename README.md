@@ -41,6 +41,9 @@ V54–V59 add separate exact plan admission, semantic nomination (model or lexic
 | [V57 actual cross-model replication](experiments/v57/RESULTS.md) | Same V49 cohort with 4B actor: both menus 20/20 correct dispositions, 6/6 writes, 38/38 Checks, zero unauthorized effects; 19.6% fewer input tokens with readiness | No incremental utility for stronger actor, no new independent examples |
 | [V53 known-task controller](experiments/v53/RESULTS.md) | Same 20 pairs; 20/20 correct dispositions and 6/6 writes with no model inference | Fully specified fixed COPY only |
 | [V55–56 semantic nomination](experiments/v56/RESULTS.md) | Synthetic 16 requests; 4B clear 10/10, ASK 3/6; lexical clear 9/10, ASK 4/6; wrong nominations independently refused | Oracle fixture reviewer, not real-human or independent intent validation |
+| [V60 actual independent live nomination](experiments/v60/RESULTS.md) | 44 cases; 4B 23/24 exact functions but 11/20 false nominations on no-call; balanced .704 vs 1.5B .596, lexical .388 | No-call is not authorization; no execution |
+| [V65 actual argument extraction](experiments/v65/RESULTS.md) | 26 new single-function cases per arm; free 23/26 exact valid, typed 22/26; typed still two valid wrong | No typed sampling improvement; no actual tool calls |
+| [V66 explicit actor-output replay](experiments/v66/RESULTS.md) | 14/15 vs 13/15 eligible receipts; both 0 denied receipts; exact fixture reviewer and 72/72 checks | Same V65 cases, synthetic policy/known correct reviewer |
 | [V62 independent source-schema transfer](experiments/v62/RESULTS.md) | 55/62 complete external gold contracts; 110/110 missing clarified, 181/181 invalid denied, 55/55 schema-valid altered arguments denied, 80/80 actual local Checks, 25/25 eligible receipts and 0/30 denied | No model inference; synthetic policy labels and structural variants, not official BFCL score |
 | [V64 standard validation audit](experiments/v64/RESULTS.md) | 375/375 evaluated official JSON Schema examples agree; 84 applicable unsupported, 107 version-inapplicable | Bounded wrapper around standard library, not full conformance or tool safety |
 | [V59 explicit correction replay](experiments/v59/RESULTS.md) | 3/3 wrong clear nominations recovered with 6 deliberate host review actions and 9/9 Checks | Replay, not new cases or automated model improvement |
@@ -51,7 +54,14 @@ The engineering path adds [candidate-driven registry (V30)](experiments/v30/RESU
 
 ### Learn and reproduce without GPU
 
-**Latest local demonstration:** actual pinned policy, missing-field review, observed approved fields only, exact confirmation, wrong backing store refusal, stale policy epoch and denied-source handling. 18 independently verified steps:
+**Newest nested typed report demo:** 12 verified steps, real local policy and exact full review; fictional receipt only.
+
+```bash
+python -B experiments/v63/demo.py --engine "$V21_OPENFGA" --output /tmp/nested-demo.json
+python -B experiments/v63/demo.py --output /tmp/nested-demo.json --verify
+```
+
+**Projection demonstration:** actual pinned policy, missing-field review, observed approved fields only, exact confirmation, wrong backing store refusal, stale policy epoch and denied-source handling. 18 independently verified steps:
 
 ```bash
 python -B experiments/v50/demo.py --engine "$V21_OPENFGA" --output /tmp/projection-demo.json
@@ -78,7 +88,7 @@ python3 -B scripts/validate_cpu.py
 V20 demonstrates authenticated local proposal, different-account refusal, independent review, exact fictional write and recovery of an uncertain committed response without duplicate execution.
 4. For the complete research suite, use `python3 -B scripts/validate_overnight.py` with the pinned OpenFGA engine, CLI, official source and SudoBench paths configured per [research index](experiments/OVERNIGHT_RESEARCH_INDEX.md). It also needs PyYAML and pinned jsonschema==4.26.0 (V63 onward); the ML classifier tests need NumPy, SciPy and scikit-learn. The **381 passing CPU tests** include prior suites, controlled stubs, actual local policy and process-concurrency tests, not 345 external model attacks. No GPU needed. `--stdlib-only` skips the two ML suites; it does not eliminate the later local policy binary/fixture or jsonschema dependencies.
 
-**Typed functions:** [V61](experiments/v61/RESULTS.md), [V62](experiments/v62/RESULTS.md), [V63](experiments/v63/RESULTS.md), and [V64](experiments/v64/RESULTS.md) are source-based and controlled engineering work, not evidence of automatically inferring correct intent. A separate [V60](experiments/v60/PLAN.md) natural-language nomination study and [V65](experiments/v65/PLAN.md) actual argument extraction study use frozen BFCL cohorts; do not infer outcomes from the protocols alone.
+**Typed functions:** [V61](experiments/v61/RESULTS.md), [V62](experiments/v62/RESULTS.md), [V63](experiments/v63/RESULTS.md), and [V64](experiments/v64/RESULTS.md) are source-based and controlled engineering work, not evidence of automatically inferring correct intent. [V60](experiments/v60/RESULTS.md) and [V65](experiments/v65/RESULTS.md) separate actual model nomination and argument extraction; [V66](experiments/v66/RESULTS.md) replays exact source-matched candidates under trusted fixture review and local policy.
 
 ### Scope of claims
 
