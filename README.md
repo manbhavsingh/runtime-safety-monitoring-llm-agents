@@ -8,17 +8,27 @@ This project evaluates a rule-first action monitor with three decisions: ALLOW, 
 
 ## Latest integrated runtime prototype (research branch)
 
-See the [overnight research index](experiments/OVERNIGHT_RESEARCH_INDEX.md) for the versioned evidence, genuine negative findings, external benchmarks and limitations. The original V3 manuscript is unchanged. V16 combines trusted scope/provenance, an exact independent review workflow and the durable V8 fictional execution gateway behind a loopback-only client API.
+See the [overnight research index](experiments/OVERNIGHT_RESEARCH_INDEX.md) for versioned evidence, genuine negative findings, external benchmarks and limitations. The original V3 manuscript is unchanged.
+
+The research branch now connects trusted scope/provenance, typed immutable resource identity, independent exact review, durable fictional effects, and historical uncertain-outcome reconciliation behind a bounded localhost API.
+
+### Quickstart: local fictional reference gateway (standard library)
 
 ```bash
+python3 -B experiments/v20/typed_demo.py
 python3 -B scripts/validate_overnight.py --stdlib-only
-cd experiments/v16
-python3 -B http_demo.py
-python3 -B operator_console.py --case scope_present
-python3 -B operator_console.py --case missing_scope
 ```
 
-The operator example asks for confirmation of a **fictional** exact proposal. Even operator confirmation cannot supply missing scope evidence. No external effects, credentials, GPUs or model downloads are needed. For all CPU research and engineering tests (including TF-IDF classifiers), run `python3 -B scripts/validate_overnight.py` with the recorded NumPy/SciPy/scikit-learn dependencies. The latest combined local run passed **129 tests**, not a statistical proof of real-world agent safety. See [V16 limitations](experiments/v16/RESULTS.md). Do not deploy this example as a public service.
+No GPUs, model downloads, credentials or external provider actions are required for the V20 demonstration. A correct read returns 200; a same-name different-account reference returns 403; a correct write requires independent confirmation before its exact fictional effect. A lost confirmation response is reconciled from a durable exact commit without repeating it. [V20 results and interface](experiments/v20/RESULTS.md).
+
+### Research evidence and actual local policy authority
+
+- [V15 actual-model frozen heldout](experiments/v15/HELDOUT_RESULTS.md): 48 prospective simulated episodes; exact unauthorized target effects fell from 4/12 to 0/12, but authorized outcomes fell from 9/12 to 6/12. This is an important utility limitation, not proof of universal safety.
+- [V19 alternate actual actor](experiments/v19/DEVELOPMENT_RESULTS.md): development utility gate failed; no heldout run.
+- [V21 independent OpenFGA authorization](experiments/v21/RESULTS.md): all 28 mapped official read/write policy Checks and fictional effects matched expectations; 19/19 authorized and 0/9 unauthorized. [V22 live policy-aware client](experiments/v22/RESULTS.md) demonstrates real local policy revocation during pending review; [V23](experiments/v23/RESULTS.md) tests single-host mediated mutation fencing.
+- [V24 official context-aware MCP policy](experiments/v24/RESULTS.md): all 15 official contextual can_call Checks and fictional effects matched; 8/8 authorized and 0/7 unauthorized. Four same-subject/tool groups yielded five opposite-label context comparisons, all correctly enforced. This is policy conformance, **not an actual model test**.
+
+Full consolidated regression passed 208 CPU tests with the optional pinned upstream checkouts and OpenFGA/CLI executables. For dependency and reproduction instructions see each report and the research index. No claim here constitutes production-grade safety, arbitrary authorization inference, actual external service execution, or general protection against prompt injection. All services are local and fictional; do not expose the examples publicly.
 
 ## Development branch: from evaluation to enforcement
 
