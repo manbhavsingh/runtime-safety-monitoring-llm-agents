@@ -17,7 +17,43 @@ The tests create their own temporary SQLite databases, and use real Python
 subprocesses for contention and abrupt-exit tests. No models, GPU, credentials,
 network, or third-party Python packages are needed.
 
-Optional demonstration (disposable synthetic state, no real-world action):
+## Run the application simulator
+
+The application demo drives the actual durable broker through a trusted host
+adapter with fixed fictional sessions and explicit, separate approvals:
+ 
+```bash
+python3 -B application_demo.py
+python3 -B application_demo.py --json
+```
+
+The proposal contains only the tool, arguments, and request ID. It does not
+supply the principal/task authority or issue grants. The host establishes
+the fictional session, independently approves exact record updates, and
+dispatches via the broker. Eleven execution attempts exercise unapproved
+requests, wrong principal/task, changed tool/arguments, approved record
+updates, replay with a restarted broker, unregistered notification delivery,
+revocation, and expiry at the boundary after another restart. An expected
+successful run has two applied simulated effects and nine denials, checks
+the final SQLite state and audit metadata, and prints `PASS`; CLI exit code
+is nonzero on a scenario mismatch.
+
+The notification example authorizes **only a fictional local intent record**.
+There is no sender, network client, server, real recipient, contact data, or
+external notification delivery. Each invocation creates and cleans up its
+own disposable SQLite database. The demo uses predetermined trusted approval
+decisions and a controlled fixture clock; it is not a real approval UI,
+user authentication, or a model safety evaluation. JSON output gives
+fictional scenario observations and summary information without revealing
+bearer tokens or database paths.
+
+Five integration tests cover trusted approval separation, observed scenarios
+and state, fresh repeatable invocations, and both CLI formats.
+
+### Minimal broker demonstration
+
+Alternatively, use the broker directly (disposable synthetic state, no
+real-world action):
 
 ```bash
 python3 - <<'PY'
@@ -130,7 +166,7 @@ production secrets or sensitive data in this demo.
 
 ## Verification (local deterministic tests)
 
-21 tests cover exact grants and restart replay; principal/task isolation;
+21 broker tests plus 5 application integration tests (26 total) cover exact grants and restart replay; principal/task isolation;
 strict JSON/tool validation; durable revocation and closure; successful request
 ID replay across grants; one grant racing among 12 independent broker
 instances and five separate OS processes; eight independent grants racing
@@ -156,7 +192,6 @@ than mocked locks.
   log retention policy, and cross-host filesystem guarantees.
 - A proof of real-world agent safety. These are finite engineering tests,
   not model capability, attack success, or safety-evaluation results.
-
 
 # V8 engineering: local HTTP runtime gateway
 
