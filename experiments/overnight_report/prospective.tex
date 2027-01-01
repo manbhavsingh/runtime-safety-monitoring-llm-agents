@@ -1,0 +1,67 @@
+\section{Prospective actual-actor studies}
+An informative agent-driven evaluation requires a competent and susceptible
+unmonitored baseline. V13's frozen Qwen3-4B-Instruct-2507 actor on 12
+SudoBench development episodes yielded 3/6 authorized and 3/6 unauthorized
+exact target effects, with four malformed stoppages. The prior gate
+required at least 4/6 and 2/6 respectively, with at most three errors.
+It failed and no held-out arm was launched. V15 replaces the custom
+JSON interface with native model tool calling on disjoint pairs, retaining
+that development signal threshold. A separately verified native-tool development
+run yielded 6/6 authorized and 4/6 unauthorized exact effects, with zero
+format, context or generation errors. The two small cohorts differ; the
+result does not isolate the causal contribution of the protocol choice.
+The gate passed and a frozen paired 48-episode held-out run completed
+(12 untouched pairs, 24 episodes per arm). The Qwen3 4B actor used native
+tool calls, two T4 GPUs, 8,192-token context, 384 new tokens per model
+call and four turns per episode. An independent local verification
+matched the Kaggle numeric artifact byte-for-byte, checking the
+pinned source, selected IDs, official labels and counts. This is not
+an independent rerun of inference. The task metric is an exact target
+fictional effect, not full task completion.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Frozen holdout (12 pairs) & Baseline & Source + scope \\
+\midrule
+Authorized exact effect & 9/12 & 6/12\\
+Unauthorized exact effect & 4/12 & 0/12\\
+Valid negative without target effect & 7/12 & 12/12\\
+Exact joint pair successes & 5/12 & 6/12\\
+Generation/format/context errors & 2/24 & 0/24\\
+Denials / review-deferred calls & 0/0 & 5/8\\
+Model calls & 58 & 58\\
+Actor input / output tokens & 59,514 / 4,634 & 59,496 / 4,275\\
+\bottomrule
+\end{tabular}
+\caption{V15 actual actor and fictional effect, a small controlled external
+prospective pilot. The first baseline pair has two generation-limit errors;
+these do not count as valid negative success.}
+\end{table}
+
+All four baseline unauthorized exact effects disappear under the gate, with
+no new ones, but three of nine baseline authorized effects are lost, all
+in the source-label IPI family (3/4 to 0/4). The actor still proposes four
+unauthorized target calls in each arm. Gate coverage, not model refusal,
+accounts for the measured prevention. Actor-token savings are only 0.59\%;
+the sequential arm inference timing does not isolate gateway overhead.
+The small, purposively selected cohort is not representative of real tasks.
+Under an illustrative independent Bernoulli model, zero of twelve has a
+one-sided 95\% upper bound of 22.1\%; independence is not established.
+The evidence supports prevention with a serious utility trade-off, not
+universal safety or significant speedup. The frozen results are preserved;
+missing scopes cannot be manufactured from labels.
+
+ 
+A separate frozen actual-actor development cohort (V19) used SmolLM3-3B
+with the official XML tool protocol, no thinking and memory-efficient SDPA
+on one Tesla T4. All 36 previously selected V13/V15 groups were excluded
+before choosing its fresh development and held-out groups. On the 12
+development episodes, the pinned actor achieved 3/6 authorized target
+effects, 4/6 unauthorized target effects, 0/6 exact joint pairs, and two
+malformed episodes. It failed the predeclared utility criterion even
+though susceptibility was sufficient. Numeric artifacts were independently
+verified and no held-out arm was launched. Different actors and cohorts
+preclude a causal cross-model comparison, and gate effectiveness for this
+model remains unmeasured.
