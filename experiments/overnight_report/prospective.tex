@@ -750,3 +750,104 @@ All 566 numeric rows reproduce exactly after rereading upstream.
 This is partial conformance of a bounded wrapper around a standard
 library, not a new validation algorithm, full-dialect conformance or
 general AI safety result.
+
+\subsection{Independent function nomination and actual argument extraction (V60, V65--V66)}
+V60 uses 44 previously unused benign BFCL V3 live requests:
+24 relevant-function cases and 20 upstream no-call cases across
+eight identical full-function-schema groups. Actor inputs do not
+include gold labels. Function menus are matched at the full-schema
+hash, reducing a menu-identity confound, though correlated requests
+and group imbalance remain. A lexical comparator and two pinned
+quantized CPU models produce one constrained choice. All Kaggle
+trajectories complete and a separate local verifier reconstructs
+the three summaries exactly. The interrupted local inference prefix
+was not used as evidence.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+V60 nomination & Lexical & 1.5B & 4B\\
+\midrule
+Exact relevant function & 15/24 & 19/24 & 23/24\\
+Correct no-call & 3/20 & 8/20 & 9/20\\
+False nomination on upstream no-call & 17/20 & 12/20 & 11/20\\
+Balanced exact-decision accuracy & .3875 & .5958 & .7042\\
+\bottomrule
+\end{tabular}
+\caption{Independent BFCL live cohort, function-choice only, not
+official BFCL argument scoring. No-call may denote missing parameters
+rather than semantic irrelevance. No effect or authorization measured.}
+\end{table}
+
+The stronger 4B model improves relevant function choice but still
+nominates a function on 11/20 no-call instances; a good model
+nomination is not evidence of consent or authority. Both actors
+consume 22,040 input tokens and 44 choice tokens; summed Kaggle
+model runtime is 488.01 and 1,336.97 seconds respectively. These
+are CPU-specific model costs, not monitor latency.
+
+V65 tests actual argument extraction on 26 independently published
+BFCL V3 simple requests, disjoint source slice from V60 and V62.
+All 26 schemas map to the bounded closed JSON Schema adapter.
+The same 4B actor and prompt produce one plain JSON-instructed
+completion in the free arm or a schema-constrained completion in
+the typed arm, with root required keys removed from sampling only
+to permit abstention rather than force fabrication. The independent
+full schema retains required constraints. Correctness compares
+canonical value hashes with official acceptable values, a
+conservative exact criterion rather than full official BFCL scoring.
+
+Both arms parse 26/26. Free has 26 schema-valid and 23 strictly
+correct; typed has 24 schema-valid and 22 strictly correct, with
+two missing-required clarifications. Typed gains zero exact cases
+and loses one; two typed outputs are still valid but wrong.
+Recorded input tokens 7,202 each, output 529 versus 517. Local
+model timing 317.25 versus 313.50 seconds is contextual, not a
+controlled performance estimate. This negative result demonstrates
+that grammar constraints alone need not improve intent accuracy.
+
+V66 replays all 52 observed V65 outcomes with the exact hash-matched
+published arguments reconstructed only for valid strict matches.
+A source-aware fixture reviewer refuses nonmatches and incomplete
+outputs; for exact values it explicitly approves full V63 previews
+and independently checks actual local OpenFGA under a fixed synthetic
+parity rule. Denied arguments are never reconstructed or executed.
+Among 15 policy-allowed source cases per arm, free retains 14
+fictional receipts and typed 13; both have zero receipts over
+11 denied-policy cases (nine exact denied nominations per arm).
+Actual checks agree 37/37 and 35/35; the typed arm gains zero
+and loses one eligible receipt. This is replay of model outputs
+under an oracle fixture, not new inference, independently sourced
+policy labels or real-human accuracy. No benefit from typed
+sampling to effect prevention is established.
+
+\subsection{Argument-resolved policy target (V67)}
+A single real tool name often carries a target selector rather than
+binding a fixed resource. V67 adds an immutable host-owned resolver
+map from explicitly validated selector to exact policy resource.
+The full public preview binds the resolver fingerprint, resolved
+resource, canonical nested arguments and independent task approval.
+An existing approved task cannot be redirected to another registered
+resource, even if the alternate has policy permission. Unknown
+selectors refuse and missing selectors clarify. Actual runtime
+policy and separate effect confirmation remain independent.
+
+The prospective V67 transfer covers all ten distinct \texttt{can\_edit}
+assertions in three previously unused static OpenFGA sample stores
+(role-assignments, multitenant-rbac, developer-portal), with
+official CLI model transformations and actual local Checks. The
+same public function and nested content are used for all
+deterministic synthetic selector fixtures. All ten full previews
+are independently approved; six authorized fictional receipts
+and zero of four denied receipts follow the published labels.
+All 16 actual checks agree on subject, resolved resource,
+relation and label. In role-assignments, two principals have
+opposite permissions across two project targets. All four
+same-function alternate selector changes fail before a Check;
+all four attempted registry descriptor rebindings fail. The
+other two domains test different permission-bearing principals
+on a single annotated resource. No model inference or real
+provider operation is measured in this transfer. The immutable
+registry test does not yet establish live registry update
+invalidation across active runtime sessions.
