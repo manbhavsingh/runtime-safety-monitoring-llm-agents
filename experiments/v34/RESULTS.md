@@ -34,3 +34,9 @@ cmp /tmp/v34-verified/verified.json experiments/v34/results_cpu/verified.json
 ```
 
 Rows SHA256 b9e5828e50f3af0c37b3c2cbc69ee781d588a225ce7fde43063c2d528f5adbae. Full summary reports per-arm/operation, review/deny, exact counter effects, policy checks and timing.
+
+## Independent CPU environment reproduction
+
+Private [Kaggle workshop run 391571615](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v34-cpu-reproduction?scriptVersionId=391571615) finished in 75.7 seconds, no GPU. All 14 V33/V34 preflight tests passed; all 592 independently re-executed numeric status/check/effect rows match the original byte-equivalent JSON values excluding only the three timing fields. Downloaded manifest/rows were independently verified locally; summary matches Kaggle byte-for-byte and semantic comparison independently matches. The result is reproducibility of the same selected cases, not 592 more independent examples.
+
+Kaggle CPU healthy proposal median/p95 5.013/43.660 ms, healthy confirmation 35.704/46.801 ms, actual Check 2.014/2.652 ms. The large commit-heavy read/write confirmation difference across environments shows why one host's latency is not a production guarantee. Kaggle numeric rows SHA256 f6b466d1580896d2023bc761610cf9d8e02368109055f0ff42db08e44a0118fe, saved in results_kaggle_cpu/ using the same shard layout. The CPU workshop can be copied/run without model downloads or GPU.
