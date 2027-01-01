@@ -69,6 +69,11 @@ SUITES=[
     ("v65",("test_extract65",)),
     ("v66",("test_replay66",)),
     ("v67",("test_resolver",)),
+    ("v68",("test_registry_epoch",)),
+    ("v69",("test_transfer69",)),
+    ("v70",("test_feasibility70",)),
+    ("v71",("test_context",)),
+    ("v72",("test_transfer72",)),
 ]
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--stdlib-only",action="store_true")
