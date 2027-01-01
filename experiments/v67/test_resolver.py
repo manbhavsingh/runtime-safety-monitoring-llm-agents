@@ -42,6 +42,15 @@ class ResolverTest(unittest.TestCase):
     def action(self,s,tok,target,rid="r1"):
         return call(s.server_port,tok,"/v1/propose",{"function":"document.update","arguments":{"target":target,"content":"fictional content"},"request_id":rid})
     def receipt(self,p):return self.b.read_state(task_scope(p.nested.inner.task),p.nested.inner.workflow.stages[0].key) or 0
+    def test_invalid_target_schema_and_no_actor_approval_route(self):
+        for target in (False,{"type":"integer"}):
+            schema={"type":"object","required":["target"],"additionalProperties":False,"properties":{"target":target}}
+            with self.assertRaises(ValueError):Resolver.from_schema("document.update",schema,(("alpha",self.a),))
+        q=self.propose({"target":"alpha","content":"fictional content"})
+        import http.client
+        conn=http.client.HTTPConnection("127.0.0.1",self.s.server_port,timeout=5)
+        conn.request("POST","/v1/approve",json.dumps({"ticket":q["ticket"]}),{"Authorization":"Bearer "+self.t,"Content-Type":"application/json"})
+        self.assertEqual(conn.getresponse().status,404);conn.close()
     def test_target_resolution_and_exact_approval(self):
         q=self.propose({"content":"fictional content"});self.assertEqual(q["missing"],["/target"]);self.assertNotIn("ticket",q)
         q=self.propose({"target":"unknown","content":"fictional content"});self.assertEqual(q["status"],"deny");self.assertNotIn("ticket",q)
