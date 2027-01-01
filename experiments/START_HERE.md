@@ -4,7 +4,7 @@
 a claim that a classifier alone can determine all legitimate actions.
 
 The original December V3 preprint is preserved: [paper](../manuscript/main.pdf).
-Read the [overnight supplement](overnight_report/report.pdf) for the later,
+Read the [current five-page author-review draft](current_paper/current.pdf) or detailed [overnight supplement](overnight_report/report.pdf) for the later,
 different architecture and measured evidence.
 
 ## 1. Run the demonstration (CPU, no LLM)
@@ -28,7 +28,7 @@ policy-denied target, ordinary close or cancelled handoff. The two
 eligible scenarios are explicit handoff and lost-response recovery.
 Inspect [the recorded timeline](v79/demo_results.json).
 
-## 2. Understand the security boundary
+For a low-storage computer, use the [CPU Kaggle/Colab notebook](v81/runtime-safety-current-cpu-reproduction.ipynb). It was executed end-to-end on fresh local cloud CPU, reproducing all 325 V76 semantic records and the V79 timeline; not yet a saved Kaggle/Colab execution.\n\nThe [latest unified V84 demo](v84/RESULTS.md) combines signed provider observation and closed-actor handoff: `python -B experiments/v84/unify84.py --engine \"$V21_OPENFGA\" --output /tmp/unified-demo.json`; then rerun with `--verify`.\n\n## 2. Understand the security boundary
 
 ```text
 untrusted tool nomination (only a function; never authority)
@@ -69,7 +69,7 @@ providers without these preconditions.
 * [V77](v77/RESULTS.md): explicit asynchronous handoff, restart, cancellation,
   expiry and rollback. Additional consent has a cost.
 
-Use [the full index](OVERNIGHT_RESEARCH_INDEX.md) for every version,
+* [V80](v80/RESULTS.md): actual 4B with exact full policy/context wrongly predicts ALLOW on 5/6 denied cases; authoritative policy 12/12.\n* [V85](v85/RESULTS.md): unified signed source and handoff over 53 reused official policy keys, 212 schedules, 674 matching actual checks, stable/lost each 29/29 eligible and 0/24 denied.\n\nUse [the full index](OVERNIGHT_RESEARCH_INDEX.md) for every version,
 source pin and limitation.
 
 ## 4. What to learn before discussing this project
