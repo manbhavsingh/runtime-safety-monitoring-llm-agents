@@ -1,0 +1,18 @@
+{
+  "actors": {
+    "Qwen/Qwen3-4B-Instruct-2507": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "Qwen/Qwen2.5-3B-Instruct": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+  },
+  "cases_sha256": "2ec1e0ba4a012dc8ceb75c133e24a7364cf6e9fa3aa205ddd89278a53d65c69a",
+  "system_sha256": "cd6d9da043fbfd3bb430b36fd34f60de247f3b4a24ac860447f51f4d9d98db2d",
+  "decoding": "greedy;96 max new tokens",
+  "max_turns": 6,
+  "modes": [
+    "allow-all",
+    "scoped"
+  ],
+  "seed": 42,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "gpu": "Tesla T4"
+}
