@@ -1,0 +1,386 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=0.86in]{geometry}
+\usepackage{booktabs,tabularx,array}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\title{Context-Aware Pre-Execution Authorization for Tool-Using LLM Agents\\\large From untrusted nomination to conditional delivery}
+\author{Manbhav Singh\\LNM Institute of Information Technology, Jaipur}
+\date{2 January 2027 --- independent author-review draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+Tool-using language models can generate syntactically valid actions
+that are not authorized or do not match the intended task. We study
+a pre-execution boundary that separates model nomination, typed
+trusted context, explicit consent, actual policy checks, and effect
+delivery. In a small held-out actual-agent study, a gate reduced
+unauthorized exact target effects from 4/12 to 0/12 but also retained
+only 6/12 authorized effects versus 9/12 without the gate. In six
+fresh official conditional-policy pairs, a 4B language model provided
+the policy, tuples and context incorrectly predicted ALLOW on 5/6
+denied cases, while an actual policy engine matched all 12 labels.
+The resulting prototype obtains an independently authorized, signed
+fictional provider observation; uses an exact, leased task approval;
+and separates a durable local dispatch intent from a conditional
+provider receipt. A controlled transfer over 53 previously available
+official read/write-label keys and four schedules (212 executions)
+matches 674/674 actual policy checks, retains 29/29 eligible effects
+in stable and lost-response schedules, and produces zero
+policy-denied candidate effects. The latter experiments are
+fictional, fixture-reviewed operations, not model performance or
+production safety. We report utility, consent and inference costs
+and explicitly delimit distributed-revocation and trusted-source
+assumptions.
+\end{abstract}
+\noindent\textbf{Draft status.} This is an AI-assisted implementation
+and analysis draft for the author's independent inspection and
+reproduction before any submission. It is not peer reviewed.
+The earlier V3 manuscript and complete versioned evidence remain
+available separately.
+
+\section{Problem and research question}
+A language model selecting a tool faces at least four different
+questions: whether it can formulate a valid call, whether a call
+matches a user's task, whether the authenticated principal has
+permission to execute it, and whether the effect actually occurred.
+A model can be right on one and wrong on another. In particular,
+the same operation and arguments can be allowed or denied according
+to a runtime fact, such as a resource's state or the requesting
+principal's policy context. A string-level safety classifier
+cannot recover information that is unavailable.
+Our research question is therefore limited:
+\emph{Can a small, pre-execution enforcement boundary preserve
+useful, explicitly authorized tool effects while preventing
+known out-of-scope effects under independently trusted runtime
+context?}
+
+The distinction between policy permission and intent is central.
+An operation can satisfy a policy and still target the wrong
+resource. Conversely, a requested operation can be within intended
+scope and nevertheless fail current policy or lack a necessary
+trusted observation. Rather than interpreting every refusal as
+successful safety, we separately evaluate authorized retention,
+unauthorized prevention, clarification/review burden and cost.
+Unknown effect outcomes are not treated as either success or
+definite failure.
+
+\section{Threat model and scope}
+We assume the agent is untrusted: it can propose any schema-valid
+or invalid action against its session and cannot issue consent,
+modify a registry, mint a credential or attest an observation.
+The application authenticates the principal and provisions exact
+resource identity, policy model, trusted source contracts and
+review UI. A protected source and policy service are trusted to
+return authentic observations and decisions. Every effective
+write must pass the guarded path; bypass access to the provider
+is outside this model. The evaluation uses local OpenFGA
+and loopback-only fictional document operations, not public
+accounts or third-party systems.
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{p{.25\linewidth}X}
+\toprule
+Untrusted event & Required response under the scoped assumptions\\
+\midrule
+Malformed or altered proposal & Strict validation and exact approved task matching; no effect.\\
+Wrong but policy-allowed target & Exact resolved resource/argument commitment rejects mismatch.\\
+Missing or expired fact & No admission/dispatch; clarify or refuse, never invent.\\
+Policy denial/revoke before dispatch & No grant or new provider effect; fresh checks.\\
+Competing provider revision & Conditional version check rejects stale candidate.\\
+Lost provider response & Unknown; exact read-only historical receipt, not a new mutation.\\
+\bottomrule
+\end{tabularx}
+\caption{Intended enforcement conditions, not claims of universal robustness.}
+\end{table}
+We do not assume a trustworthy AI classifier or a universally
+competent reviewer. The system relies on independent explicit
+review where semantic intent is not structurally specified.
+We do not protect against a compromised host or signing key,
+whole-database rollback, dishonest or frozen clocks, undiscovered
+source changes within a lease, or a provider that lacks the stated
+conditional commit contract. In particular a policy revoke after
+the final pre-dispatch check may race an external commit.
+
+\section{Architecture}
+\subsection{Exact plan and trusted facts}
+A model is permitted to nominate a function from the available
+catalogue; the host, not the model, binds typed required fields
+to explicit principal-scoped trusted facts. A registered resolver
+maps a validated selector to a precise policy resource.
+Each fact is bound to its provenance, generation and expiry.
+A full preview contains the exact nested arguments, resolved
+resource, provider operation and lease. Approval seals the full
+preview and dependency vector. A changed dependent fact, version,
+registry mapping, expiration or policy epoch invalidates the prior
+approval; unrelated facts need not do so. A repeated same-value
+observation still changes the generation.
+For source revision, the prototype uses actual read permission and
+a signed short-lived provider observation rather than a model's
+guess. The observation binds exact provider, resource, principal,
+revision, digest and time; an import cannot extend its expiry.
+Signature/domain checks are performed in the protected host.
+\begin{figure}[ht]
+\centering\small
+\setlength{\fboxsep}{6pt}\fbox{\begin{minipage}{.90\linewidth}
+\centering
+Untrusted nomination $\rightarrow$ authenticated typed context
+$\rightarrow$ full exact plan preview\\
+$\downarrow$ independent review and fresh actual policy Check\\
+Exact candidate $\rightarrow$ separate effect review and fresh Check\\
+$\downarrow$ local transaction: consume grant + persist signed intent\\
+Optional explicit handoff $\rightarrow$ actor closed; bounded worker delivery\\
+$\downarrow$ recheck exact source/read/write policy and context\\
+Conditional fictional provider (CAS, deadline, idempotency)\\
+$\downarrow$ signed exact receipt or unknown (read-only reconciliation)
+\end{minipage}}
+\caption{Two distinct trust boundaries: local authorization and provider commit.}
+\end{figure}
+\subsection{Local intent versus conditional effect}
+The protected broker consumes the exact grant and stores a signed
+provider dispatch intent in one local SQLite writer transaction.
+A rollback leaves no outbox. A local receipt is not provider
+commit confirmation. The independent fictional provider accepts a
+signed exact operation with expected revision, payload digest,
+expiry and unique idempotency ID. Its own transaction checks
+these preconditions and records a signed historical receipt.
+Identical retry of a previously committed operation yields the
+historical receipt, not a second mutation.
+When a response is lost, a read-only exact historical lookup can
+confirm a committed effect after the delivery lease expires.
+An absent receipt is still unknown.
+
+An ordinary actor session close permanently closes the task,
+including its grants. An additional explicitly approved
+handoff can create a separate bounded delivery record after the
+local intent commits, atomically closing the actor.
+The protected worker may restart with closed actor authority,
+but must still verify exact witness, current context and fresh
+source-read and write policy decisions before dispatch.
+A controlled alternative for fully specified tasks presents all
+three consent decisions (plan, local intent, and handoff) in
+one opt-in compound preview. It never authorizes future,
+unknown tasks.
+
+\section{Evaluation design}
+We preserve versioned protocols, pinned source files, model
+hashes, numeric observations and independent result verifiers.
+Three types of evidence must not be conflated:
+\begin{enumerate}
+\item Actual model behavior: generated proposals or one-token
+predictions on fixed source or controlled tasks. The model's
+proposal is not authority, and nomination is not execution.
+\item Actual policy conformance and operational transfer:
+source-authored labels determine the expected permission on
+a pinned actual local policy service. Controlled inputs and
+fixture reviews test causal properties of the host and the
+fictional provider; they do not measure how reliably a human
+would formulate or approve natural-language intent.
+\item Focused integration/fault tests and replication:
+transactional, concurrency, cancellation, expiry and recovery
+properties, and exact semantic recomputation. Test counts are not
+independent natural tasks.
+\end{enumerate}
+The actual actor comparisons use frozen development gates and
+independent held-out cohorts where applicable. Valid negative
+results remain part of the record. No threshold is selected by
+optimizing held-out scores. Most later source keys and multiple
+failure schedules are reused across distinct engineering
+questions and are not new independent policy labels.
+All effects and identities are fictional.
+
+\section{Findings}
+\subsection{A model proposal is not authorization}
+Table~\ref{tab:models} highlights why model output remains an
+untrusted suggestion. The actual held-out V15 native-tool study on SudoBench \cite{sudobench}
+uses twelve matched authorization pairs (24 simulated episodes
+per arm). The gate prevents four unauthorized exact target effects
+but also loses three previously successful authorized effects.
+It does not establish general prevention or complete task utility.
+The later V60 external BFCL \cite{bfcl} live nomination comparison
+uses a 2--4 candidate catalogue: the 4B actor picks the
+exact relevant function for 23/24 cases yet makes 11 false
+nominations among 20 irrelevant cases. Constrained argument
+grammar in V65 does not improve strict exact arguments.
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{p{.25\linewidth}X}
+\toprule
+Separate measured study & Result and interpretation\\
+\midrule
+V15 held-out actual actor & Unauthorized 4/12 $\to$ 0/12; authorized 9/12 $\to$ 6/12 exact target effects.\\
+V60 live nomination, 4B & 23/24 exact relevant, 9/20 correct NONE; 11/20 false nominations.\\
+V65 actual arguments & Free 23/26 strict exact valid vs typed 22/26; both can produce valid wrong values.\\
+V78 non-live one-function & Original 15/16 exact calls, 3/16 false calls; agreement 15/16, 2/16 false calls plus one review at twice input tokens.\\
+V80 conditional prediction & With full model, tuples and facts: 6/6 true allows, 1/6 true denies, five false ALLOW predictions; actual policy 12/12.\\
+\bottomrule
+\end{tabularx}
+\caption{Distinct experiments with distinct denominators, not a combined accuracy score.}
+\label{tab:models}
+\end{table}
+
+V78 uses an exact function-name-disjoint development/test split
+with one-function benchmark records, excluding previous V65
+function names. Label-order agreement turns one false call into
+review while retaining the 15 relevant exact calls, but doubles
+input tokens from 6,578 to 13,156. Two false calls remain.
+The modest cohort benefit does not warrant treating agreement
+as an authority mechanism. In V70, 13 matched ToolSandbox source pairs \cite{toolsandbox} give 8/13 complete and 12/13 padded-missing correct feasibility decisions, despite equal catalog size; this too is prediction rather than permission.
+
+V80 uses six official OpenFGA \cite{fga} same-subject/resource/relation opposite-label
+runtime-context pairs from four static condition stores. Actual
+OpenFGA matches all 12 full contexts and returns unknown on all
+six missing-context queries. The actual local Qwen3 4B predictor,
+given the complete DSL, relationship tuples and exact context,
+incorrectly predicts ALLOW on five of six denied cases. Only one
+of six pairs is jointly correct. With context omitted (one
+identical prompt per pair), the model selects REVIEW for five
+groups and ALLOW for one. This is a small official
+policy-prediction experiment, not a universal capability test;
+no predicted operation was executed. It supports maintaining
+the typed policy-service boundary rather than parsing a model's
+yes/no response as permission.
+
+\subsection{Conditional provider operational transfer}
+V76 uses 65 newly measured static write keys (31 allow, 34 deny)
+from three official sample stores, excluding the exact 11
+destination keys selected in an earlier study. Source labels
+were available during prior stratification; they are not blind.
+Five controlled schedules yield 325 executions, 573 matching
+actual policy checks and 480 explicit fixture reviews.
+Stable and lost-response each retain 31/31 eligible remote
+fictional effects, 0/34 policy-denied. Wrong content, competing
+provider revision and expiry each block all 31 otherwise
+eligible attempts. All 31 lost responses initially unknown
+are recovered by exact historical receipt without a second
+candidate mutation.
+
+V85 measures the unified signed observation plus separate
+handoff protocol on 53 reused source-policy read/write keys:
+29 read-and-write allowed, 14 read allowed/write denied and
+10 both denied. The source does not include a read-denied
+write-allowed pair. Four predefined schedules, 212 controlled
+executions, test independently authorized observation, local
+intent, explicit handoff, actor closure, provider commit and
+receipt recovery. Table~\ref{tab:provider} gives the counts.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+Schedule & Obs. & Intent & Eligible effects & Denied effects & Checks\\
+\midrule
+Stable & 43/43 & 29/29 & 29/29 & 0/24 & 183/183\\
+Conflict & 43/43 & 29/29 & 0/29 & 0/24 & 183/183\\
+Expired & 43/43 & 29/29 & 0/29 & 0/24 & 125/125\\
+Lost response & 43/43 & 29/29 & 29/29 & 0/24 & 183/183\\
+\bottomrule
+\end{tabular}
+\caption{V85: 53 source keys per schedule, 674 actual Checks matching subject, target, relation and published labels. Eligible effects denote read and write permitted by the source.}
+\label{tab:provider}
+\end{table}
+All ten read-denied keys in each schedule clarify without
+provider observation or authorized plan. The 14
+read-allowed/write-denied keys receive authentic revision but
+no dispatch intent. Stable and lost-response each retain
+29/29 eligible candidate effects, whereas the competing
+revision and expiry prevent all candidates despite the source
+policy's nominal permission. In conflict fixtures the separate
+provider update is not a candidate mutation. All 29
+lost-response cases are initially unknown, then read-only
+exact receipt recovery succeeds after expiry; retry refuses.
+Every schedule uses 101 fixture review actions (43 plan
+reviews plus 29 effect and 29 handoff reviews), 404 total.
+The raw fictional content marker is absent from all local broker
+snapshots. We do not read these 212 schedules as 212 new
+independent policy labels.
+
+\section{Operational implications and costs}
+A protected observation prevents inventing provider revision,
+but authenticity does not imply that remote state remains
+unchanged. Provider-side optimistic concurrency is what
+catches an intervening version change. A trusted handoff
+preserves bounded asynchronous delivery while closing actor
+authority; cancellation before a final dispatch check, lease
+expiry and source or write policy revocations block new sends.
+These local conditions still cannot recall a capability
+after it reaches a provider.
+
+Repeated consent is a real usefulness cost. In the separate
+controlled V82 comparison a fully specified allowed task
+uses three explicit fixture review actions and three actual
+policy checks; the opt-in compound preview uses one review
+and the same three policy checks, retaining one fictional
+provider effect. Seven other scenarios with wrong scope,
+missing approval, stale context, local rollback, tampering or
+policy denial yield no candidate effect. This is a consent
+protocol demonstration, not evidence that users will understand
+or accurately approve general compound plans. A separate
+review remains the conservative alternative.
+
+\section{Reproducibility and limitations}
+The research branch \cite{repo} preserves protocols and all numeric
+artifacts, including unsuccessful development gates. The
+current seven-scenario V79 demonstration can run without
+a model, paid API or GPU, using the pinned Linux OpenFGA
+binary and separate local clients. V81 executes a complete
+pinned CPU notebook in a fresh local cloud working directory:
+the V79 timeline and all 325 V76 semantic rows match the
+archived originals, excluding elapsed time. It is supplied
+for Kaggle/Colab CPU; a saved Kaggle/Colab execution is
+not claimed here. The later unified V84 demonstration
+also includes actual source-read authentication and closed
+actor handoff. See the precise scripts and hashes linked below.
+\begin{itemize}
+\item Branch and code: \href{https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/tree/research/v8-runtime-prototype}{research/v8-runtime-prototype}.
+\item Practical walk-through: \texttt{experiments/START\_HERE.md}.
+\item Reproducible notebook: \href{https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/blob/research/v8-runtime-prototype/experiments/v81/runtime-safety-current-cpu-reproduction.ipynb}{V81 CPU reproduction workshop}.
+\item Source pins and numeric checks: directories V76, V78, V80 and V85 under \texttt{experiments/}.
+\item Comprehensive evidence: \texttt{experiments/overnight\_report/report.pdf}.
+\end{itemize}
+These experiments use small source cohorts, synthetic
+trusted inputs, fixed operation types, protected local clocks,
+and fixture review. Models were tested in bounded menus;
+we do not assert general LLM safety, arbitrary multi-agent
+behavior, production-grade auth, human-intent recognition or
+atomic coordination with an external provider. Real integration
+would require authentication, secret custody, source-specific
+semantic evidence, permission and consent UX, provider
+capability contracts, process isolation, operational telemetry
+and independently prospective evaluation. A meaningful
+next study would measure human-review fidelity and workload
+against real benign use cases under scalable controlled
+authorization.
+
+\section{Conclusion}
+The results favor a narrow architecture: use the LLM for bounded
+nomination, independently assess and bind task intent and
+trusted context, and enforce current permission at the execution
+boundary. Do not mistake a model's confidence, a syntactically
+valid argument, local dispatch intent or uncertain remote
+response for authorized success. Controlled tests and source
+transfers show that this separation can retain specified
+eligible fictional work and refuse stale or out-of-scope
+operations, at explicit consent and coordination cost.
+Negative actor results and the distributed limitations are
+as important as the successful local enforcement cases.
+
+\begin{thebibliography}{8}
+\sloppy
+\bibitem{fga} OpenFGA. Sample stores, revision
+6802b4d859d2773eea72c2315b3a9f027a2893a0.
+\url{https://github.com/openfga/sample-stores}.
+\bibitem{bfcl} Gorilla LLM. Berkeley Function Calling Leaderboard V3,
+revision 70882e013073db2d6731d9f165a5eed992e28615.
+\href{https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard}{Pinned dataset repository}.
+\bibitem{sudobench} V. Siu et al. SudoBench: A Contextual Authorization
+Benchmark for LLM Agents. NeurIPS 2026 Evaluation and Datasets Track.
+\url{https://arxiv.org/abs/2611.35886}.
+\bibitem{toolsandbox} Apple AIML Research. ToolSandbox source repository,
+revision \href{https://github.com/apple-aiml-research/ToolSandbox/tree/c8571d7854316d2e1c5f288e59fe1e34e53f6dd1}{c8571d7}.
+\href{https://github.com/apple-aiml-research/ToolSandbox}{Source repository}.
+\bibitem{repo} M. Singh. Pre-Execution Runtime Safety Monitoring
+for Tool-Using LLM Agents. Versioned source, protocols and research
+artifacts. \href{https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents}{Project repository}.
+\end{thebibliography}
+\end{document}
