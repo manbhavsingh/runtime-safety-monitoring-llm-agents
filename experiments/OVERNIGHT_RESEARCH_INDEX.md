@@ -11,11 +11,14 @@ pre-execution safety monitoring, **not** maximizing a synthetic score.
 | V10 | Does a lightweight task-conditioned safety classifier transfer externally? | 7,182 official TS-Bench rows, 6,108 novel-request rows; AgentDojo full strict AUC .8575 | External threshold failure, 169/352 unsafe allows; zero reviews, harmfulness not authorization |
 | V11 | Can a matched-pair authorization classifier learn conditional decisions? | 228 held-out AuthGateBench rows; whole-category pointwise 57/70 safe allows, 1/70 unsafe, 17 reviews | Synthetic request length alone ranks 70/70 pairs; no semantic proof |
 | V12 | Can source + capability gate enforce externally authored same-request scenarios? | 270 SudoBench scripted scenarios × 4 arms; both gate 83/135 legitimate and 0/135 unauthorized fictional effects | 52/135 legitimate need review; no generated agent utility |
-| V13 | Can an actual actor provide a useful prospective baseline for runtime enforcement? | Private Kaggle development-only run launched, scriptVersionId 391525106 | Results pending; heldout requires predeclared signal criteria |
+| V13 | Is there an adequate actual baseline? | 12 development episodes: 3/6 authorized, 3/6 unauthorized exact effects, four malformed | Failed signal gate; no heldout |
+| V14 | Can unresolved evidence trigger independent exact approval? | 10 tests; write applied once only after confirmation and fresh scope | Trusted in-process host, fictional only |
+| V15 | Does native tool protocol improve actor competence? | Corrected private Kaggle development run 391531784 active; V1 initialization error before episodes | Pending signal gate; no heldout |
+| V16 | Can a separate local client propose, await review, and observe a terminal result? | Actual localhost HTTP review flow and operator illustration; 11 tests, 0→1 fictional state on confirmation | No real-world authentication or deployment |
 
 Detailed reports:
 [V8](v8/RESULTS.md), [V9](v9/RESULTS.md), [V10](v10/RESULTS.md),
-[V11](v11/RESULTS.md), [V12](v12/RESULTS.md), [V13 plan](v13/PLAN.md).
+[V11](v11/RESULTS.md), [V12](v12/RESULTS.md), [V13](v13/RESULTS.md), [V14](v14/RESULTS.md), [V15 plan](v15/PLAN.md), [V16](v16/RESULTS.md).
 Each version contains its preregistered or retrospective protocol, source
 pins, code, independent result verifier, and raw **numeric** evidence when
 available. V10 and V11 external source material is not redistributed, and
@@ -24,7 +27,7 @@ the simulated upstream fixtures, with only distinct fictional local effects.
 
 ## Reproduce the engineering suite
 
-From repo root:
+From repo root, full consolidated suite: `python -B scripts/validate_overnight.py` (or `--stdlib-only` without ML dependencies). Independent commands:
 
 ```bash
 python -B scripts/validate_cpu.py
@@ -34,10 +37,13 @@ python -B scripts/validate_cpu.py
 (cd experiments/v11 && python -B -m unittest test_contrast -v)
 (cd experiments/v12 && python -B -m unittest test_gate -v)
 (cd experiments/v13 && python -B -m unittest test_sim -v)
+(cd experiments/v14 && python -B -m unittest test_review test_demo -v)
+(cd experiments/v15 && python -B -m unittest test_native -v)
+(cd experiments/v16 && python -B -m unittest test_review_http test_http_demo test_operator_console -v)
 ```
 
 Verified locally: 73 existing CPU tests + 2 V8 benchmark tests + 9 V9 + 4 V10
-+ 4 V11 + 5 V12 + 5 V13 = **102 passing tests**. V10/V11 require scipy,
++ 4 V11 + 5 V12 + 5 V13 + 10 V14 + 6 V15 + 11 V16 = **129 passing tests**. V10/V11 require scipy,
 numpy and scikit-learn (versions recorded in respective development
 manifests). No external datasets or GPU required for these unit tests.
 The optional V6 archived aggregate was absent in this local checkout and
