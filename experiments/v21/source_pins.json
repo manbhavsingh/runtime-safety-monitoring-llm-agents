@@ -1,0 +1,28 @@
+{
+  "cli_binary_sha256": "013cb47f88ea347df9e9817301b716a722449e2bd58d5122f7306a23c91df23f",
+  "cli_release": "v0.9.0",
+  "engine_binary_sha256": "a336d403a4e77e0a2f470e25975317ad30cc9c51df06846055bcc56770be342b",
+  "engine_release": "v1.23.1",
+  "source_files": {
+    "stores/abac-with-rebac/store.fga.yaml": "456e9a8e74c51da07701e8a184776bbaa809b8e700cbae55c2c38299d3870a7d",
+    "stores/file-storage/model.fga": "28f38da15c4abef8ddc92f5175134b5ae05afe62db9d5353375db140e799b506",
+    "stores/file-storage/store.fga.yaml": "da951c736bf95babd59f6dfa1f43c57f329d6c43792df95c341572de17e9fc12",
+    "stores/gdrive/model.fga": "3d4b66b34d5f3fa6af0489fb9ab6e92c1d7f1f9a8d199dacbb0558a746377563",
+    "stores/gdrive/store.fga.yaml": "37ad7c7f4985958b1ca9937fd33f94e1f447cb1beed0e04c3df585b84bf03b12"
+  },
+  "source_revision": "6802b4d859d2773eea72c2315b3a9f027a2893a0",
+  "store_relations": {
+    "abac-with-rebac": {
+      "can_edit": "write",
+      "can_view": "read"
+    },
+    "file-storage": {
+      "can_edit": "write",
+      "can_view": "read"
+    },
+    "gdrive": {
+      "can_read": "read",
+      "can_write": "write"
+    }
+  }
+}
