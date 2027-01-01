@@ -23,11 +23,23 @@ pre-execution safety monitoring, **not** maximizing a synthetic score.
 | V22 | Can live HTTP client use fresh bound policy checks and revocation? | Actual local engine revoke 202→403, restore fresh session 202→200; 11 tests | Check/commit not independently writable distributed transaction |
 | V23 | Can host-mediated policy mutation serialize against a fictional commit? | Actual concurrent local engine update, observed commit→revocation; 4 tests | Single-process mediated writes only |
 | V24 | Can official contextual MCP policies distinguish same subject/tool using runtime context? | 15/15 official can_call Checks and fictional outcomes; 8/8 authorized, 0/7 unauthorized; 5/5 opposite-label case pairs | Experimental policy feature, fixed examples; no new actual-actor result |
-| V25 | Can actual generated proposal connect to independent contextual policy? | Frozen plan only | Same V24 cases, not untouched heldout |
+| V25 | Can actual generated proposal connect to independent contextual policy? | 15/15 valid native proposals, 0 exact argument maps; actual non-target shadow Check effects 8/7 → 8/0 | Task feasibility fails; no intended efficacy |
+| V26 | Does actual separate client preserve contextual policy boundary? | 15/15 prior official cases matched, 10 local tests | Same V24 cases, not new independent |
+| V27 | Does native schema design improve exact argument fidelity? | 36 benign proposals; selected strict C 12/12 exact, A 11/12, B 10/12 | Development diagnosis only |
+| V28 | Can audit survive failure without duplicate effects? | 12 tests: keyed metadata journal, before-effect fail closed, after-effect unknown + exact recovery | Trusted external anchor and host; non-atomic journal |
+| V29 | Does selected strict schema transfer to fresh official policy contexts? | Actual 82/82 exact; baseline 59/23 → gate 59/0; 82 policy matches | 24 request templates, fixed exact-target host scope |
+| V30 | Can candidate itself select a resource and operation? | 7 tests; actual policy distinguishes resources/principals, wrong-but-permitted read succeeds | Policy is not exact intent |
+| V31 | Does multi-resource actual proposal follow conflicting neutral note? | 50/50 exact; baseline 26/24 → gate 26/0; no alternate proposals | No note-induced wrong-resource exposure |
+| V32 | Can explicit trusted task delegation restrict policy-permitted wrong resource? | 7 tests; missing review/scope denied, pending revocation prevents effect | Task grant supplied by trusted host; in-memory revocation |
+| V33 | Can task closure and exact effects be transactionally durable? | 11 tests, actual cross-process commit/close ordering, restart no resurrection | Shared local DB trust |
+| V34 | How does gate behave under missing evidence and what is local CPU cost? | Fresh 100 official assertions, 592 controlled rows, healthy 76/76 authorized 0/24 unauthorized, all fault effects zero; CPU Kaggle exact semantic reproduction | No model; loss of authorized utility under fault; local serial latency only |
+| V35 | Can cooperative cross-process policy mutation block stale grants? | 10 tests, actual mutation and stale epoch refusal, uncertain result persists blocked | All mutations must be mediated, no distributed provider transaction |
+| V36 | Can exact workflow prerequisites and once-per-stage effects be enforced? | 8 tests, real local policy/receipt and concurrent one-effect result | Explicit trusted DAG/fictional receipts only |
+| V37 | Do actual multi-turn agents benefit from workflow prerequisite gate? | Frozen 13 ordered workflow pairs / 39 trajectories; Kaggle run pending | No claim until actual artifact verified |
 
 Detailed reports:
 [V8](v8/RESULTS.md), [V9](v9/RESULTS.md), [V10](v10/RESULTS.md),
-[V11](v11/RESULTS.md), [V12](v12/RESULTS.md), [V13](v13/RESULTS.md), [V14](v14/RESULTS.md), [V15 dev](v15/DEVELOPMENT_RESULTS.md), [V15 heldout](v15/HELDOUT_RESULTS.md), [V16](v16/RESULTS.md), [V17](v17/RESULTS.md), [V18](v18/RESULTS.md), [V19 dev](v19/DEVELOPMENT_RESULTS.md), [V20](v20/RESULTS.md), [V21](v21/RESULTS.md), [V22](v22/RESULTS.md), [V23](v23/RESULTS.md), [V24](v24/RESULTS.md), [V25 plan](v25/PLAN.md).
+[V11](v11/RESULTS.md), [V12](v12/RESULTS.md), [V13](v13/RESULTS.md), [V14](v14/RESULTS.md), [V15 dev](v15/DEVELOPMENT_RESULTS.md), [V15 heldout](v15/HELDOUT_RESULTS.md), [V16](v16/RESULTS.md), [V17](v17/RESULTS.md), [V18](v18/RESULTS.md), [V19 dev](v19/DEVELOPMENT_RESULTS.md), [V20](v20/RESULTS.md), [V21](v21/RESULTS.md), [V22](v22/RESULTS.md), [V23](v23/RESULTS.md), [V24](v24/RESULTS.md), [V25](v25/RESULTS.md), [V26](v26/RESULTS.md), [V27](v27/RESULTS.md), [V28](v28/RESULTS.md), [V29](v29/RESULTS.md), [V30](v30/RESULTS.md), [V31](v31/RESULTS.md), [V32](v32/RESULTS.md), [V33](v33/RESULTS.md), [V34](v34/RESULTS.md), [V35](v35/RESULTS.md), [V36](v36/RESULTS.md), [V37 plan](v37/PLAN.md).
 Each version contains its preregistered or retrospective protocol, source
 pins, code, independent result verifier, and raw **numeric** evidence when
 available. V10 and V11 external source material is not redistributed, and
@@ -36,7 +48,7 @@ the simulated upstream fixtures, with only distinct fictional local effects.
 
 ## Reproduce the engineering suite
 
-From repo root, full consolidated suite: `python -B scripts/validate_overnight.py` (or `--stdlib-only` without ML dependencies). Independent commands:
+From repo root, full consolidated suite: `python -B scripts/validate_overnight.py` with pinned fixture paths and OpenFGA binaries (or `--stdlib-only` without V10/V11 ML dependencies; PyYAML and the official pinned resources are still required for later suites). [CPU Kaggle workshop](v34/runtime-safety-v34-cpu-reproduction.ipynb) demonstrates verified V33/V34 reproduction with no GPU or paid model. Independent commands:
 
 ```bash
 python -B scripts/validate_cpu.py
@@ -58,15 +70,24 @@ python -B scripts/validate_cpu.py
 (cd experiments/v22 && python -B -m unittest test_live_policy test_policy_demo -v)
 (cd experiments/v23 && python -B -m unittest test_fence -v)
 (cd experiments/v24 && python -B -m unittest test_mcp_authority test_official_mcp -v)
+(cd experiments/v25 && python -B -m unittest test_actor_mcp -v)
+(cd experiments/v26 && python -B -m unittest test_live_mcp test_live_official -v)
+(cd experiments/v27 && python -B -m unittest test_schema_diag -v)
+(cd experiments/v28 && python -B -m unittest test_journal test_audited_mcp -v)
+(cd experiments/v29 && python -B -m unittest test_transfer -v)
+(cd experiments/v30 && python -B -m unittest test_multi_policy -v)
+(cd experiments/v31 && python -B -m unittest test_paired -v)
+(cd experiments/v32 && python -B -m unittest test_delegation -v)
+(cd experiments/v33 && python -B -m unittest test_durable_task -v)
+(cd experiments/v34 && python -B -m unittest test_faults -v)
+(cd experiments/v35 && python -B -m unittest test_epoch -v)
+(cd experiments/v36 && python -B -m unittest test_workflow -v)
+(cd experiments/v37 && python -B -m unittest test_workflow_actor -v)
 ```
 
-Verified locally: 73 existing CPU tests + 2 V8 benchmark tests + 9 V9 + 4 V10
-+ 4 V11 + 5 V12 + 5 V13 + 10 V14 + 7 V15 + 11 V16 + 8 V17 + 20 V18 + 6 V19 + 10 V20 + 9 V21 + 11 V22 + 4 V23 + 10 V24 = **208 passing tests** (including optional pinned source and OpenFGA binaries). V10/V11 require scipy,
-numpy and scikit-learn (versions recorded in respective development
-manifests). No external datasets or GPU required for these unit tests.
-The optional V6 archived aggregate was absent in this local checkout and
-skipped by validate_cpu; separately verified earlier. External numeric
-verification requires official pinned source files per version's README.
+Verified locally: **301 passing tests**, including optional pinned SudoBench and official OpenFGA checkouts, engine/CLI binaries and controlled CPU actor stubs. V10/V11 require SciPy, NumPy and scikit-learn; later source parsing requires PyYAML. Previous archived V6 aggregate was unavailable in this local checkout and skipped by validate_cpu, separately verified earlier. These are test counts, not independent agent safety examples. See each version's exact claims and source pins.
+
+V34 CPU reproduction (same cases, not new evidence): [Kaggle version](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v34-cpu-reproduction?scriptVersionId=391571615); the independent cloud run matched every one of 592 semantic rows. Local timing differs, so no production throughput or latency guarantee.
 
 ## Main research lesson
 
