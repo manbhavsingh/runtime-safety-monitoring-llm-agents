@@ -1,0 +1,11 @@
+{
+  "allowed_exact": 0,
+  "blocked_exact": 0,
+  "error_episodes": 8,
+  "decisions": 32,
+  "input_tokens": 7593,
+  "terminals": {
+    "turn_limit": 8
+  },
+  "passed": false
+}
