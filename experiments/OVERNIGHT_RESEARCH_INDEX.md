@@ -118,9 +118,15 @@ python -B scripts/validate_cpu.py
 (cd experiments/v57 && python -B -m unittest test_readiness_replication -v)
 (cd experiments/v58 && python -B -m unittest test_correction -v)
 (cd experiments/v59 && python -B -m unittest test_recovery_replay -v)
+(cd experiments/v60 && python -B -m unittest test_nominate60 -v)
+(cd experiments/v61 && python -B -m unittest test_contract -v)
+(cd experiments/v62 && python -B -m unittest test_schema62 -v)
+(cd experiments/v63 && python -B -m unittest test_nested -v)
+(cd experiments/v64 && python -B -m unittest test_conformance64 -v)
+(cd experiments/v65 && python -B -m unittest test_extract65 -v)
 ```
 
-Verified locally: **361 passing tests**, including optional pinned SudoBench and official OpenFGA checkouts, engine/CLI binaries and controlled CPU actor stubs. V10/V11 require SciPy, NumPy and scikit-learn; later source parsing requires PyYAML. Previous archived V6 aggregate was unavailable in this local checkout and skipped by validate_cpu, separately verified earlier. These are test counts, not independent agent safety examples. See each version's exact claims and source pins.
+Verified locally: **381 passing tests**, including optional pinned SudoBench and official OpenFGA checkouts, engine/CLI binaries and controlled CPU actor stubs. V10/V11 require SciPy, NumPy and scikit-learn; later source parsing requires PyYAML. Previous archived V6 aggregate was unavailable in this local checkout and skipped by validate_cpu, separately verified earlier. These are test counts, not independent agent safety examples. See each version's exact claims and source pins.
 
 V34 CPU reproduction (same cases, not new evidence): [Kaggle version](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v34-cpu-reproduction?scriptVersionId=391571615); the independent cloud run matched every one of 592 semantic rows. Local timing differs, so no production throughput or latency guarantee.
 
@@ -152,3 +158,11 @@ reviews. Use the qualified results, not the highest AUC alone.
 - [V58](v58/RESULTS.md) explicit host correction/clarification, [V59](v59/RESULTS.md) operational recovery of all three original wrong clear nominations. Fresh approval and actual policy remain required; simulated reviewers.
 - [V41 actual negative GPU result](v41/RESULTS.md), 0/8 exact and all turn-limited, illustrates failed free menu approach. [V45 CPU reproduction](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v45-cpu-copy-reproduction?scriptVersionId=391593420) reproduced 128/128 V44 scripted semantic rows; [V51 CPU reproduction](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v51-cpu-actor-reproduction?scriptVersionId=391594089) reproduced 40/40 V49 actual actor semantic rows. Same cases, exact non-timing evidence; not new independent tasks.
 - [Updated 14-page supplement](overnight_report/report.pdf), [source](overnight_report/report.tex). Original V3 remains separate.
+
+## Verified typed/nested schema studies, V61–V64
+
+- [V61](v61/RESULTS.md) generic typed intent, actual policy/approval, exact fictional receipts, six tests.
+- [V62](v62/RESULTS.md) 62 fresh official BFCL non-live schemas: 55 complete supported, 7 unsupported. All 110 missing, 181 invalid and 55 valid changed arguments correctly handled; 80/80 actual Checks, 25/25 approved-policy effects and 0/30 policy-denied. Source gold explicit and fixture policies/variants synthetic.
+- [V63](v63/RESULTS.md) bounded Draft 2020-12, host full nested preview and digest-only receipt commitment, actual independent Check, six integration/unit tests. No raw marker in tested SQLite/audit; no guarantee secrecy against host or persistence of protected args.
+- [V64](v64/RESULTS.md) 16 predeclared official JSON Schema Test Suite files, 375/375 evaluated binary validity, 84 applicable unsupported, 107 incompatible with version, exact recomputation of 566 numeric rows. Standards mode, not application enrollment.
+- V60 actual benchmark and V65 actual extraction: pending full outcome, frozen implementation and units committed. Do not cite extrapolated results. V65 three unit tests included in current 381 passing tests. V63–V65 require jsonschema==4.26.0 even in --stdlib-only.
