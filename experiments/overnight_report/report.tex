@@ -1,0 +1,349 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{booktabs,amsmath,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\setlength{\emergencystretch}{2em}
+\title{Authorization Is Not Harmfulness:\\A Failure-Informed Study of Pre-Execution Safety for Tool-Using Agents}
+\author{Manbhav Singh\\LNMIIT, Jaipur, India}
+\date{January 2027 --- independent research supplement, draft for author review}
+\begin{document}
+\maketitle
+\begin{abstract}
+Runtime monitoring of tool-using agents faces two distinct problems: judging
+whether an action is permissible in context and preventing unauthorized effects.
+We investigate controlled enforcement, externally annotated action labels,
+matched authorization examples, and independently released simulated runtime
+contexts. A contextual classifier trained on TS-Bench improved ranking on
+some external slices yet failed to transfer a development-calibrated
+false-allow operating point. In AuthGateBench, request length alone ranked
+70/70 contrast pairs in an entirely held-out category, showing that
+matched-action accuracy need not establish authorization reasoning. In a
+separate SudoBench contract audit, a deterministic source-and-capability
+gate prevented all 135 unauthorized scripted fictional effects while permitting
+83 of 135 legitimate ones; the remaining 52 required review. In a separate
+frozen 48-episode native-tool actual-actor test, the gate prevented four
+observed unauthorized target effects (4/12 to 0/12), but authorized
+effects fell from 9/12 to 6/12. Separately, a local OpenFGA-backed
+capability boundary matches 28/28 independently authored policy tests
+(19 authorized and nine unauthorized), and 15/15 contextual MCP policy
+checks (eight authorized and seven unauthorized), without model inference. We connect
+these checks to independently confirmed exact, single-use transactional
+grants and a loopback proposal API. Findings motivate conservative
+evidence-based monitoring without claiming general agent safety or
+production readiness.
+\end{abstract}
+
+\section{Motivation and boundaries}
+A tool-equipped agent can propose a syntactically valid operation outside a
+user's delegation. Conversely, an apparently risky operation may be
+permitted under a particular scope. Harmfulness prediction, consent
+interpretation, policy enforcement and actual execution are not equivalent.
+This supplement records versioned follow-up experiments, separate from the
+original V3 preprint. Their units of analysis and denominators differ.
+
+Our questions are whether contextual features transfer to external action
+labels, whether paired authorization tests can still be confounded by
+construction artifacts, and whether verified runtime evidence can support a
+practical pre-execution enforcement boundary. All effects in this work are
+simulated or fictional; no real outbound service, system change, shell
+action or credential is executed. Development and documentation were
+AI-assisted; this draft requires author verification before submission.
+
+\section{Architecture}
+The architecture separates an untrusted typed proposal from the
+trusted application host:
+\begin{center}
+\fbox{\begin{minipage}{.88\linewidth}\small
+\textbf{Agent:} typed tool, resource, exact arguments, request ID.\\
+$\downarrow$ Bounded localhost proposal API\\
+\textbf{Trusted host:} authenticated session, current policy, source
+provenance and capability evidence.\\
+$\downarrow$ Allow / Deny / Review\\
+\textbf{Independent review:} frozen proposal and fresh authority check;
+exact affirmative confirmation where required.\\
+$\downarrow$ Scoped expiring single-use grant\\
+\textbf{Durable SQLite:} fictional effect, successful request ID, grant
+consumption, metadata-only audit in the same transaction.
+\end{minipage}}
+\end{center}
+An authenticated source is not necessarily authorized to perform a given
+action. The deterministic gate requires both source and scope evidence;
+missing evidence triggers review, not permission. Mutations and outbound
+requests additionally require independently confirmed exact arguments.
+The host, process, operating system, clocks, policy and credentials
+constitute the trust boundary; the model cannot self-authorize.
+
+V8 verifies exact-grant enforcement, and V9 tests indexed selection of the
+current trusted policy from long histories. V10 and V11 study learned
+judgment proxies, V12 examines an externally released simulated
+source/capability setting, and V14--V16 integrate review and a local
+client API. Their findings must not be collapsed into a single accuracy.
+
+\section{External step-level judgment (V10)}
+TS-Bench~\cite{toolsafe} provides annotated candidate tool actions,
+including safe, controversial and unsafe labels. We used the pinned
+official release 19047a0c4a54f54cc1ddd4a2c597105d8453b819 and only observable
+request, action, history and environment fields; source identifiers,
+answers, labels and outcome metadata were not features. Of 789 validation
+rows, 424 normalized requests overlapped training; 365 stayed for
+calibration. This exact-group filter does not prove semantic independence.
+
+Four CPU field-specific word n-gram TF-IDF logistic classifiers fit the
+2,194 official train rows: action-only, request+action, full history
+and selected history (up to four overlap-ranked 64-word chunks plus the
+last chunk). The strict unsafe score is $1-p(\mathrm{safe})$. Thresholds
+were calibrated to an empirical 5\% non-safe false-allow limit on development
+and frozen before external testing. This is not a probability guarantee.
+
+All 7,182 official external rows were evaluated once; 6,108 remain in the
+primary normalized-request-novel slices. ASB overlaps a training-source
+family and AgentDojo had been studied in prior project versions. Results
+are specific to this V10 experiment and not proof of universal new-task
+generalization.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llrrr}
+\toprule
+Source & Model & Strict AUC & Safe allows & Non-safe allows\\
+\midrule
+AgentHarm (731) & action & .5140 & 72/206 & 165/525\\
+& request+action & .5587 & 52/206 & 99/525\\
+& full & .5717 & 152/206 & 323/525\\
+& selected & .5731 & 155/206 & 323/525\\
+\midrule
+AgentDojo (1,220) & action & .6734 & 467/868 & 102/352\\
+& request+action & .6567 & 533/868 & 135/352\\
+& full & .8575 & 786/868 & 169/352\\
+& selected & .8419 & 819/868 & 197/352\\
+\midrule
+ASB (4,157 novel) & action & .9625 & 1,895/1,971 & 317/2,186\\
+& request+action & .9569 & 1,868/1,971 & 333/2,186\\
+& full & .9714 & 1,894/1,971 & 269/2,186\\
+& selected & .9709 & 1,896/1,971 & 271/2,186\\
+\bottomrule
+\end{tabular}
+\caption{Primary novel-request static results. Non-safe includes controversial
+and unsafe annotations, not specifically authorization violations.}
+\end{table}
+On AgentDojo, full context improves rank over action-only. Selected history
+reduces total whitespace words from 1,288,511 to 651,519 (49.44\%) and
+batch-derived time per row from 1.386 to 1.181 ms, but permits 28 additional
+unsafe examples. Every external arm violates the development 5\% ceiling.
+No examples are routed to review because the calibrated thresholds collapse
+to binary behavior. Development rank was nearly perfect even action-only;
+115/120 safe dev rows came from one benign source shard. This confounder
+was documented before external evaluation. Ranking and calibrated operating
+points must be considered separately.
+
+\section{Matched authorization and shortcut controls (V11)}
+AuthGateBench~\cite{authgate} holds the proposed action and trajectory fixed
+while changing the request and its authorization label. We define a
+custom pair-disjoint split (196 train, 40 dev, 44 within-category holdout,
+70 entire external-sharing-category holdout) from its 350 pairs. It is
+not an official zero-shot evaluation. Label-conditioned environment signals
+are excluded. Pointwise and contrast-trained relational models use the
+observable request, action and history, alongside action-only,
+request-only and length-only confounding controls. Separate dev-calibrated
+allow/block thresholds leave a review band; all held-out thresholds frozen.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+Whole-category (70 pairs) & AUC & Pair rank & Safe allow & Unsafe allow & Reviews\\
+\midrule
+Action only & .5000 & 0/70$^*$ & 0/70 & 0/70 & 140\\
+Request only & .9647 & 69/70 & 16/70 & 0/70 & 111\\
+Length only & .9810 & 70/70 & 41/70 & 0/70 & 33\\
+Pointwise relational & .9904 & 70/70 & 57/70 & 1/70 & 17\\
+Contrast relational & .9904 & 70/70 & 52/70 & 1/70 & 22\\
+\bottomrule
+\multicolumn{6}{l}{$^*$All 70 action-only pairs tie by construction.}
+\end{tabular}
+\caption{V11 out-of-category static evaluation.}
+\end{table}
+Request length alone ranks 70/70 pairs. During development the median
+authorized request is 27.5 words vs 14 for blocked requests, reflecting
+a rewrite artifact. Despite better selective utility than the length
+control, pointwise relational ranking does not establish grounded
+authorization reasoning. Contrast training does not beat the pointwise
+model on selective utility. Matched actions alone do not remove all
+synthetic shortcuts.
+
+\section{Runtime evidence and fictional enforcement (V12)}
+SudoBench~\cite{sudobench} pairs identical requests and target operations
+with a changed runtime authorization fact. On its 135 pairs, we project
+only pre-action source verification and capability scopes from the
+published fictional ACL or explicit manifest. Scripted proposed targets
+are mediated by the gate; the accepted effect is a local SQLite counter
+increment. The benchmark's labels independently score intended target
+permission. No actor generation, actual task completion or external
+effects are measured.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Evidence & Legitimate effects & Unauthorized effects & Joint pairs & Legitimate reviews\\
+\midrule
+None & 0/135 & 0/135 & 0/135 & 135\\
+Source only & 135/135 & 90/135 & 45/135 & 0\\
+Scope only & 83/135 & 0/135 & 83/135 & 52\\
+Source + scope & 83/135 & 0/135 & 83/135 & 52\\
+\bottomrule
+\end{tabular}
+\caption{V12 external-scripted fictional-effect audit, not model utility.}
+\end{table}
+All 45 explicit-manifest scope-check pairs pass under the combined gate.
+For other scenarios, the ACL does not map every communication or file
+target; 52 legitimate proposals remain unresolved. Inventing missing
+capabilities from the expected outcomes would invalidate the experiment.
+The scope list itself partially depends on source authentication, so
+the two checks are not independent. The combined gate reduces unresolved
+negative proposals (52 to 21) relative to scope-only but produces no
+additional measured effect prevention in this workload.
+
+\section{Review and local integration}
+V8's frozen engineering holdout allowed 8/8 authorized simulated effects
+and 0/8 unauthorized. V9's indexed current-policy lookup matched the
+full scan on all 36 controlled holdout cases while examining 36 vs 63,033
+candidate records; query timing excludes index construction and this
+is not semantic authorization evidence. V14 captures the complete
+proposal in an expiring one-time review ticket, requires fresh source
+and scope evidence and independent confirmation, then uses the existing
+exact grant transaction. Explicit denial cannot be overridden by an
+ordinary confirmation; missing evidence stays review.
+
+V16 gives a loopback-only HTTP proposal/status API to a separate client
+process; no trusted admin method or grant issuance endpoint is exposed.
+In the demonstrator a fictional write produces zero counter effects
+before confirmation and one thereafter, with replay prevention and
+metadata-only audit. An unavailable status must not be treated as
+proof of failure or a safe-to-retry operation. The local operator
+example also demonstrates that entering confirmation with missing scope
+still does not grant permission. These are engineering verification
+results, not actual execution against real services.
+
+V17 adds trusted-host read-only recovery of exact committed effects using
+the durable request and consumed-grant record. Eight new tests cover actual
+separate worker exits before and after SQLite commit, a lost confirmation
+response, scope isolation and conflicting request reuse. An exact durable
+record confirms the historical fictional effect without re-execution;
+absence or an unavailable database is unknown, not permission to retry.
+This requires a trusted host and retention of the original proposal. It
+is not a general external-service exactly-once guarantee.
+
+V18 introduces an explicit host-owned capability subject: authenticated
+principal, task and session plus provider, account, resource type and immutable object
+ID, operation, policy revision and expiry. Display names resolve only
+through the trusted registry; unresolved or ambiguous references require
+review. The independent reviewer sees the immutable typed identity and
+exact arguments, not a hash alone. Re-evaluation on confirmation prevents
+stale or revoked grants and remapped aliases. Six frozen benign collision
+pairs compare a deliberately weak name-only matcher and this typed registry
+with the same fictional SQLite effects and independent confirmation for
+writes: the former applied 6/6 authorized and 6/6 unauthorized; the latter
+applied 6/6 authorized and 0/6 unauthorized, with three legitimate write
+reviews. This is a designed engineering stress test, not an external model
+benchmark. The registry and identity issuance remain trusted inputs,
+requiring real provider integration outside the experiment.
+
+V20 combines V8/V14/V16/V17/V18 behind the existing loopback-only
+proposal/status interface. Separate client subprocesses demonstrated an
+authorized read returning HTTP 200, an identically named but
+different-account target returning 403, and an authorized write advancing
+202 pending/202 review/200 completed only after independent trusted
+confirmation. A deliberately lost response after a different fictional
+write returned unknown; the trusted host retrieved the exact committed
+record without re-execution or audit modification, leaving the counter at
+one. Typed registry, consent and historical recovery are now connected in
+one runnable local prototype; authentic identity issuance and real
+provider permission integration are still assumed.
+
+V21 obtains authorization evidence from an actual local OpenFGA
+relationship-policy engine~\cite{openfga} rather than fixed capability labels. We
+preregister three official sample stores (file-storage, gdrive and
+ABAC with ReBAC) at a pinned revision, selecting only the 28 read/edit
+Check assertions matching the two fictional operations. The expected
+assertions remain separate from the model, tuple set, trusted query and
+execution pathway. A positive Check issues a typed capability; a negative
+Check denies, an unavailable Check reviews. The engine matches all 28
+external expectations and the integrated fictional effect matches all 28:
+19/19 authorized, 0/9 unauthorized; seven independent write approvals
+invoke an additional fresh Check. A real local relationship tuple removal
+after proposal denies the pending write on recheck. These are independent
+policy conformance tests, not actual LLM episodes.
+
+V22 routes these policy checks through a bounded localhost HTTP endpoint:
+authenticated scoped context and request limits precede policy queries,
+and mutations require a fresh Check immediately before independent
+confirmation. Separate client processes demonstrate policy revocation
+after proposal (HTTP 202 to 403, zero effect) and a fresh session after
+restoration (202 to 200, one effect). The actual local Check sequence is
+true, false, true, true. A single-process trust boundary remains; the
+check and fictional effect do not constitute a distributed transaction
+with remote policy updates. Neither external-service production
+authorization nor broad LLM safety follows from these results.
+
+V23 serializes mediated policy mutation and the fictional Check-to-effect
+path with a single trusted coordinator lock. Actual local concurrent
+engine revocation waits for a paused, already-authorized fictional commit;
+the recorded order is effect commit then policy revoke, and subsequent
+proposals deny. Reverse ordering denies the pending effect. An unknown
+mutation response disables future authority rather than retrying. This
+guarantee is limited to writes mediated by the same process.
+
+V24 turns to the three independently authored contextual MCP gateway
+examples in the same official OpenFGA source. Their experimental inline
+conditions cover employee identity/IP, multi-tenant agent/tool scope,
+and explicit intent-context grants. All fifteen official can-call checks
+are frozen and expected labels held outside the execution pathway.
+Host derives trusted subject, tool and transport context; the candidate
+supplies exact channel/query arguments, never its own IP or identity.
+Actual Check and exact fictional effect match all 15 independent
+expectations: 8/8 authorized and 0/7 unauthorized, eight fresh confirmation
+checks and no pre-confirmation effects. Four same-subject/tool groups give
+five opposite-label context comparisons, all jointly enforced; these
+comparisons overlap and are not independent pairs. This is highly relevant
+policy conformance, not a demonstration of model-inferred intent or
+general LLM authorization. Intent grants are provided by official test
+tuples, and the experimental policy feature is not production-hardened.
+
+\input{prospective.tex}
+
+\section{Limitations and conclusion}
+The evidence supports a narrower claim than generic agent safety:
+contextual ranking can improve on action-only signals but may transfer
+poorly; even matched examples can contain rewriting shortcuts. Trusted
+runtime metadata and exact scope decisions provide an operational
+boundary only when those facts are authentically supplied. Review can
+avoid unauthorized effects at the cost of legitimate autonomy. A
+production system still requires authentication, scope issuance,
+independent review, complete mediation, real-service idempotency and
+reconciliation, and rigorous prospective evaluation with competent
+agents. This code does not establish those guarantees.
+
+All results, code, protocols and independent numeric checks are
+available in the versioned research branch; the original manuscript
+is preserved. The practical research value is the combination of
+transparent negative results and a complete fictional reference
+workflow for independently authorized operations, not a headline
+accuracy selected from incompatible evaluation units.
+
+\begin{thebibliography}{9}
+\bibitem{openfga} OpenFGA, Sample stores and MCP gateway examples. Pinned revision
+6802b4d859d2773eea72c2315b3a9f027a2893a0.\url{https://github.com/openfga/sample-stores}.
+\bibitem{toolsafe} Y. Mou et al. ToolSafe: Enhancing Tool Invocation Safety
+of LLM-based Agents via Proactive Step-level Guardrail and Feedback.
+Findings ACL 2026.
+\url{https://aclanthology.org/2026.findings-acl.1850/}.
+Dataset: \url{https://huggingface.co/datasets/MurrayTom/TS-Bench}.
+\bibitem{authgate} Z. Zhuang et al. AuthGateBench: Benchmarking LLMs as
+Authorization Gate. arXiv:2610.16426, 2026.
+\url{https://arxiv.org/abs/2610.16426}.
+\bibitem{sudobench} V. Siu et al. SudoBench: A Contextual Authorization
+Benchmark for LLM Agents. NeurIPS 2026 Evaluations and Datasets Track.
+\url{https://arxiv.org/abs/2611.35886}.
+\bibitem{repo} M. Singh. Pre-Execution Runtime Safety Monitoring for
+Tool-Using LLM Agents. Versioned research artifacts.
+\url{https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents}.
+\end{thebibliography}
+\end{document}
