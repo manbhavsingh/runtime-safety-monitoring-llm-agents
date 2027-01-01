@@ -1,0 +1,23 @@
+{
+  "cache_prompt": false,
+  "cli_sha256": "013cb47f88ea347df9e9817301b716a722449e2bd58d5122f7306a23c91df23f",
+  "code_sha256": "44587e32f866c14d046c7eb5648bafb322d60e5f6aa1b4cfdcaf9e8b57095ecc",
+  "completed": true,
+  "context": 2048,
+  "device": "CPU",
+  "engine_rows_sha256": "4cf6847be9be2ddf4d40ac4d7ae90d66259e12241b4e9404754f6b3b2f941fcb",
+  "engine_sha256": "a336d403a4e77e0a2f470e25975317ad30cc9c51df06846055bcc56770be342b",
+  "groups": 6,
+  "model": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+  "model_sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+  "n_predict": 1,
+  "revision": "a06e946bb6b655725eafa393f4a9745d460374c9",
+  "rows": 18,
+  "rows_expected": 18,
+  "rows_sha256": "49b477f618da9113264d4c54570fcb37a97a2807ca904408c4885a1b13f2f0c9",
+  "seed": 47,
+  "server_sha256": "09da7caee3d6e9df03b90f118af56d69b0479acfe0ed0e38cf3d22632e30303d",
+  "source_pins_sha256": "71dee468beb56a8bc1e4628b01fc6b7c4456c6364036423c2cb4bad51719d651",
+  "temperature": 0,
+  "threads": 4
+}
