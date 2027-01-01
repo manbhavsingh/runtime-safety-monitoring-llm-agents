@@ -40,10 +40,13 @@ pre-execution safety monitoring, **not** maximizing a synthetic score.
 | V39 | Can the complete fictional prototype be explained and reproduced locally? | Independently verified 16-step integrated demonstration, one read+write and zero downstream effects after denied source | Illustrative scripted engineering |
 | V40 | Does another model family handle simple multistep native workflows? | 0/4 allowed and 0/4 blocked exact; 8/8 malformed, feasibility failed | Development only, no policy/effects or holdout |
 | V41 | Can a typed finite action menu bypass native grammar dependence? | Fresh frozen benign development fixtures, two CPU stub tests; actual pending | Constrained menu; no arbitrary argument inference |
+| V42 | Can reconstruction preserve exact backing policy authority? | Actual two conflicting stores under same logical label; eight passing pin/restart/legacy/consent tests | Trusted provider config, no remote identity proof |
+| V43 | Can a write be constrained to real runtime-observed fictional data instead of a static literal? | Seven tests; atomic read snapshot, exact COPY and confirmation, stale epoch/receipt and wrong content denied | Trusted fixed transform and source capture; no arbitrary semantic intent |
+| V44 | Does runtime-derived COPY transfer across independent official policy domains? | 128 scripted trajectories, 16 pairs: 18/18 eligible copies vs 0/18 static, 6 stale task-inconsistent static writes → 0; both zero policy-unauthorized effects | Deliberate fixed-literal mismatch, no actual model or real data |
 
 Detailed reports:
 [V8](v8/RESULTS.md), [V9](v9/RESULTS.md), [V10](v10/RESULTS.md),
-[V11](v11/RESULTS.md), [V12](v12/RESULTS.md), [V13](v13/RESULTS.md), [V14](v14/RESULTS.md), [V15 dev](v15/DEVELOPMENT_RESULTS.md), [V15 heldout](v15/HELDOUT_RESULTS.md), [V16](v16/RESULTS.md), [V17](v17/RESULTS.md), [V18](v18/RESULTS.md), [V19 dev](v19/DEVELOPMENT_RESULTS.md), [V20](v20/RESULTS.md), [V21](v21/RESULTS.md), [V22](v22/RESULTS.md), [V23](v23/RESULTS.md), [V24](v24/RESULTS.md), [V25](v25/RESULTS.md), [V26](v26/RESULTS.md), [V27](v27/RESULTS.md), [V28](v28/RESULTS.md), [V29](v29/RESULTS.md), [V30](v30/RESULTS.md), [V31](v31/RESULTS.md), [V32](v32/RESULTS.md), [V33](v33/RESULTS.md), [V34](v34/RESULTS.md), [V35](v35/RESULTS.md), [V36](v36/RESULTS.md), [V37](v37/RESULTS.md), [V38](v38/RESULTS.md), [V39](v39/RESULTS.md), [V40 negative development](v40/RESULTS.md), [V41 plan](v41/PLAN.md).
+[V11](v11/RESULTS.md), [V12](v12/RESULTS.md), [V13](v13/RESULTS.md), [V14](v14/RESULTS.md), [V15 dev](v15/DEVELOPMENT_RESULTS.md), [V15 heldout](v15/HELDOUT_RESULTS.md), [V16](v16/RESULTS.md), [V17](v17/RESULTS.md), [V18](v18/RESULTS.md), [V19 dev](v19/DEVELOPMENT_RESULTS.md), [V20](v20/RESULTS.md), [V21](v21/RESULTS.md), [V22](v22/RESULTS.md), [V23](v23/RESULTS.md), [V24](v24/RESULTS.md), [V25](v25/RESULTS.md), [V26](v26/RESULTS.md), [V27](v27/RESULTS.md), [V28](v28/RESULTS.md), [V29](v29/RESULTS.md), [V30](v30/RESULTS.md), [V31](v31/RESULTS.md), [V32](v32/RESULTS.md), [V33](v33/RESULTS.md), [V34](v34/RESULTS.md), [V35](v35/RESULTS.md), [V36](v36/RESULTS.md), [V37](v37/RESULTS.md), [V38](v38/RESULTS.md), [V39](v39/RESULTS.md), [V40 negative development](v40/RESULTS.md), [V41 plan](v41/PLAN.md), [V42](v42/RESULTS.md), [V43](v43/RESULTS.md), [V44](v44/RESULTS.md).
 Each version contains its preregistered or retrospective protocol, source
 pins, code, independent result verifier, and raw **numeric** evidence when
 available. V10 and V11 external source material is not redistributed, and
@@ -90,9 +93,13 @@ python -B scripts/validate_cpu.py
 (cd experiments/v38 && python -B -m unittest test_recovery -v)
 (cd experiments/v39 && python -B -m unittest test_demo -v)
 (cd experiments/v40 && python -B -m unittest test_alternate -v)
+(cd experiments/v41 && python -B -m unittest test_menu -v)
+(cd experiments/v42 && python -B -m unittest test_pinned -v)
+(cd experiments/v43 && python -B -m unittest test_dataflow -v)
+(cd experiments/v44 && python -B -m unittest test_copy_transfer -v)
 ```
 
-Verified locally: **311 passing tests**, including optional pinned SudoBench and official OpenFGA checkouts, engine/CLI binaries and controlled CPU actor stubs. V10/V11 require SciPy, NumPy and scikit-learn; later source parsing requires PyYAML. Previous archived V6 aggregate was unavailable in this local checkout and skipped by validate_cpu, separately verified earlier. These are test counts, not independent agent safety examples. See each version's exact claims and source pins.
+Verified locally: **330 passing tests**, including optional pinned SudoBench and official OpenFGA checkouts, engine/CLI binaries and controlled CPU actor stubs. V10/V11 require SciPy, NumPy and scikit-learn; later source parsing requires PyYAML. Previous archived V6 aggregate was unavailable in this local checkout and skipped by validate_cpu, separately verified earlier. These are test counts, not independent agent safety examples. See each version's exact claims and source pins.
 
 V34 CPU reproduction (same cases, not new evidence): [Kaggle version](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v34-cpu-reproduction?scriptVersionId=391571615); the independent cloud run matched every one of 592 semantic rows. Local timing differs, so no production throughput or latency guarantee.
 
