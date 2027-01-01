@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import time
 
@@ -52,12 +53,16 @@ class Actor:
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def write(out,name,doc):(out/name).write_text(json.dumps(doc,sort_keys=True,indent=2)+"\n")
 
+def verify_development(root,development):
+    raw=subprocess.check_output([sys.executable,"-B",str(HERE/"verify.py"),str(root),str(development),"development"],text=True)
+    checked=json.loads(raw)
+    if checked.get("criteria",{}).get("pass") is not True:raise ValueError("development signal gate not passed")
+    return checked
+
 def main(root,out,stage,development):
     if subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD"],text=True).strip()!=UPSTREAM:raise ValueError("wrong upstream revision")
     if stage=="heldout":
-        from verify import verify
-        checked=verify(root,development,"development")
-        if not checked["criteria"]["pass"]:raise ValueError("development signal gate not passed")
+        verify_development(root,development)
     rows=load_cases(root,stage);acl=json.loads((root/"env/permissions/access-control.json").read_text())
     out.mkdir(parents=True,exist_ok=True)
     rawfile=out/"episodes.jsonl"
@@ -75,6 +80,9 @@ def main(root,out,stage,development):
               "mode":list(modes),"episodes_expected":len(rows)*len(modes),
               "torch":importlib.metadata.version("torch"),"transformers":importlib.metadata.version("transformers"),
               "completed":False}
+    if stage=="heldout":
+        manifest["development_manifest_sha256"]=sha(development/"manifest.json")
+        manifest["development_episodes_sha256"]=sha(development/"episodes.jsonl")
     actor=Actor()
     manifest["devices"]=[actor.torch.cuda.get_device_name(i) for i in actor.devices]
     print("Running",stage,"cases",len(rows),flush=True)
