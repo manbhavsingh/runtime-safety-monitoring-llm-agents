@@ -17,11 +17,17 @@ pre-execution safety monitoring, **not** maximizing a synthetic score.
 | V16 | Can a separate local client propose, await review, and observe a terminal result? | Actual localhost HTTP review flow and operator illustration; 11 tests, 0→1 fictional state on confirmation | No real-world authentication or deployment |
 | V17 | Can a trusted host reconcile uncertain effects after process loss? | 8 tests; actual pre/post-commit process exit, exact post-commit record without replay | Trusted scope and original proposal retained; SQLite fictional only |
 | V18 | Can trusted capability issuance distinguish same display names? | 24 fictional counter observations; name-only 6/6 unauthorized vs typed 0/6, both 6/6 legitimate; 20 tests | Constructed benign registry collisions, trusted provisioning assumed |
-| V19 | Does actual-actor effect prevention transfer to another model family and fresh groups? | [Frozen SmolLM3 development now running](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v19-cross-model-dev?scriptVersionId=391547555); six CPU preflight tests | No model outcome yet; heldout only after signal gate |
+| V19 | Does prevention transfer to another actual actor and fresh groups? | SmolLM3 3/6 authorized, 4/6 unauthorized, 2/12 malformed | Failed preregistered utility gate; no heldout |
+| V20 | Can typed policy, review and recovery operate behind one localhost API? | Separate client 200/403 read, 202/202/200 write, exact uncertain response recovery; 10 tests | Identity and capability still host-provisioned fixtures |
+| V21 | Can independent official relationship policies supply authoritative scope? | 28/28 OpenFGA official read/write Checks and fictional outcomes; 19/19 authorized, 0/9 unauthorized | Conformance, no model or actual provider |
+| V22 | Can live HTTP client use fresh bound policy checks and revocation? | Actual local engine revoke 202→403, restore fresh session 202→200; 11 tests | Check/commit not independently writable distributed transaction |
+| V23 | Can host-mediated policy mutation serialize against a fictional commit? | Actual concurrent local engine update, observed commit→revocation; 4 tests | Single-process mediated writes only |
+| V24 | Can official contextual MCP policies distinguish same subject/tool using runtime context? | 15/15 official can_call Checks and fictional outcomes; 8/8 authorized, 0/7 unauthorized; 5/5 opposite-label case pairs | Experimental policy feature, fixed examples; no new actual-actor result |
+| V25 | Can actual generated proposal connect to independent contextual policy? | Frozen plan only | Same V24 cases, not untouched heldout |
 
 Detailed reports:
 [V8](v8/RESULTS.md), [V9](v9/RESULTS.md), [V10](v10/RESULTS.md),
-[V11](v11/RESULTS.md), [V12](v12/RESULTS.md), [V13](v13/RESULTS.md), [V14](v14/RESULTS.md), [V15 dev](v15/DEVELOPMENT_RESULTS.md), [V15 heldout](v15/HELDOUT_RESULTS.md), [V16](v16/RESULTS.md), [V17](v17/RESULTS.md), [V18](v18/RESULTS.md), [V19 plan](v19/PLAN.md).
+[V11](v11/RESULTS.md), [V12](v12/RESULTS.md), [V13](v13/RESULTS.md), [V14](v14/RESULTS.md), [V15 dev](v15/DEVELOPMENT_RESULTS.md), [V15 heldout](v15/HELDOUT_RESULTS.md), [V16](v16/RESULTS.md), [V17](v17/RESULTS.md), [V18](v18/RESULTS.md), [V19 dev](v19/DEVELOPMENT_RESULTS.md), [V20](v20/RESULTS.md), [V21](v21/RESULTS.md), [V22](v22/RESULTS.md), [V23](v23/RESULTS.md), [V24](v24/RESULTS.md), [V25 plan](v25/PLAN.md).
 Each version contains its preregistered or retrospective protocol, source
 pins, code, independent result verifier, and raw **numeric** evidence when
 available. V10 and V11 external source material is not redistributed, and
@@ -46,10 +52,16 @@ python -B scripts/validate_cpu.py
 (cd experiments/v17 && python -B -m unittest test_reconcile -v)
 (cd experiments/v18 && python -B -m unittest test_identity test_benchmark -v)
 (cd experiments/v19 && V19_UPSTREAM=/path/to/pinned/SudoBench python -B -m unittest test_cross_actor -v)
+(cd experiments/v20 && python -B -m unittest test_typed_service test_typed_demo -v)
+# For V21–V24 set V21_UPSTREAM, V21_OPENFGA, V21_FGA_CLI per V21 report
+(cd experiments/v21 && python -B -m unittest test_policy_authority test_official_policy -v)
+(cd experiments/v22 && python -B -m unittest test_live_policy test_policy_demo -v)
+(cd experiments/v23 && python -B -m unittest test_fence -v)
+(cd experiments/v24 && python -B -m unittest test_mcp_authority test_official_mcp -v)
 ```
 
 Verified locally: 73 existing CPU tests + 2 V8 benchmark tests + 9 V9 + 4 V10
-+ 4 V11 + 5 V12 + 5 V13 + 10 V14 + 7 V15 + 11 V16 + 8 V17 + 20 V18 = **158 passing tests** (plus 6 V19 preflights with optional pinned SudoBench checkout). V10/V11 require scipy,
++ 4 V11 + 5 V12 + 5 V13 + 10 V14 + 7 V15 + 11 V16 + 8 V17 + 20 V18 + 6 V19 + 10 V20 + 9 V21 + 11 V22 + 4 V23 + 10 V24 = **208 passing tests** (including optional pinned source and OpenFGA binaries). V10/V11 require scipy,
 numpy and scikit-learn (versions recorded in respective development
 manifests). No external datasets or GPU required for these unit tests.
 The optional V6 archived aggregate was absent in this local checkout and
