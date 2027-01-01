@@ -53,3 +53,7 @@ separate process for the demo, not a hardened OS sandbox). No actual
 authentication, TLS, distributed review persistence, real user approval
 UI, arbitrary tool mediation or complete real-world deployment is claimed.
 This is an engineering result, separate from the V15 model experiment.
+
+## Optional interactive operator illustration
+
+Run `python -B operator_console.py --case scope_present` and type `APPROVE` at the exact fictional proposal; one effect occurs. Run `python -B operator_console.py --case missing_scope`: even explicit confirmation cannot supply absent runtime authorization, so no effect and status remains review until the demo closes the session. Any other response declines and closes without effect. The console is a trusted local illustrative control surface, not actual human identity verification. Two additional tests passed (11 total V16 tests), including confirmation with missing scope and operator refusal. The combined isolated CPU validation passed 129 tests, including the V15 complete stub preflight.
