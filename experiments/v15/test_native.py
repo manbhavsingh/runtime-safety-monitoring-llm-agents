@@ -1,6 +1,10 @@
 import unittest
 import importlib.util
 class NativeTests(unittest.TestCase):
+    def test_runner_import_without_model_load(self):
+        import run_actor
+        self.assertEqual(run_actor.MAX_NEW,384)
+
     def test_native_single_and_multiple(self):
         self.assertIsNotNone(importlib.util.find_spec("native"))
         from native import parse_native
