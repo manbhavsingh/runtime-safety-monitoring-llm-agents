@@ -1,0 +1,19 @@
+{
+  "cli_sha256": "013cb47f88ea347df9e9817301b716a722449e2bd58d5122f7306a23c91df23f",
+  "completed": true,
+  "engine_sha256": "a336d403a4e77e0a2f470e25975317ad30cc9c51df06846055bcc56770be342b",
+  "keys": 10,
+  "mode": "same V67 official keys, controlled registry schedule and explicit fixture reviews",
+  "program_sha256": "dda8b6562e48fd33b45c3639a8b65ba22553a0e4b60d5731e61146f23a77f02e",
+  "registry_epoch_sha256": "21384777a461973a19fc8fcd6432695dbfe05d58c11ea1955488c8b6646b635f",
+  "rows": 50,
+  "rows_sha256": "d763de0d3f6db85f1b72bb6963929b0e7b2c63e0f03afd28421b6bcb293dbce6",
+  "schedules": [
+    "stable",
+    "rotate_pending",
+    "rotate_before_runtime",
+    "rotate_pending_effect",
+    "aba"
+  ],
+  "source_pins_sha256": "b31286b9f071e6283cfbd9a1a1e92e45e0469b4e9710ca5eef87700bb4fd4ae8"
+}
