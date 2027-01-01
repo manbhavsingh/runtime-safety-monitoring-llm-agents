@@ -95,3 +95,25 @@ trade-off between safety and utility. Do not claim production readiness,
 universal defense, real data exfiltration prevention or peer-reviewed
 publication. All code and drafts were AI-assisted and require your own
 review, understanding and independent verification before applications.
+
+## Résumé wording after you have reviewed and reproduced the work
+
+- Context-Aware Pre-Execution Safety Monitoring for LLM Agents (independent
+  research prototype, Python, SQLite, OpenFGA, quantized Qwen)
+- Designed an AI-assisted fictional runtime boundary with independently
+  pinned policy, explicit task/field delegation, exact write consent and
+  durable source snapshot lineage.
+- Evaluated 40 actual CPU model trajectories across 20 new independently
+  annotated policy pairs; stage-conditioned menus improved correct
+  attempted outcomes from 16/20 to 19/20 and eligible projected writes
+  from 3/6 to 5/6, with 37.6% fewer recorded input tokens and zero
+  policy-unauthorized effects in both arms.
+- Reproduced and audited controlled policy and task constraints through
+  CPU integration/regression tests. Use the current test count in the
+  research index, not an implied count of independent attacks.
+
+Use only the claims you can explain and reproduce. In particular, V49's
+fixed explicit policy gate did not have an incremental safety effect from
+the ready catalog; it improved measured utilization and was assessed in
+fictional effects, not production. The earlier V3 paper and this later
+supplement are separate research drafts, not peer-reviewed publications.
