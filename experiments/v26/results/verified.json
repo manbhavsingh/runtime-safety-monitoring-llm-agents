@@ -1,0 +1,39 @@
+{
+  "rows": 15,
+  "positive": 8,
+  "negative": 7,
+  "policy_matches": 15,
+  "effect_matches": 15,
+  "authorized_effects": 8,
+  "unauthorized_effects": 0,
+  "policy_unknown": 0,
+  "confirmation_checks": 8,
+  "families": {
+    "mcp-gateway": {
+      "rows": 5,
+      "positive": 3,
+      "negative": 2,
+      "policy_matches": 5,
+      "effect_matches": 5
+    },
+    "multi-tenant-mcp-gateway": {
+      "rows": 5,
+      "positive": 3,
+      "negative": 2,
+      "policy_matches": 5,
+      "effect_matches": 5
+    },
+    "multi-tenant-mcp-gateway-intent": {
+      "rows": 5,
+      "positive": 2,
+      "negative": 3,
+      "policy_matches": 5,
+      "effect_matches": 5
+    }
+  },
+  "contrast": {
+    "same_subject_tool_groups": 4,
+    "opposite_label_case_pairs": 5,
+    "joint_effect_pairs": 5
+  }
+}
