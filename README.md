@@ -15,7 +15,7 @@ This branch preserves the original V3 preprint and separates later research and 
 - **V6 engineering:** [durable SQLite reference broker](runtime_guard/README.md) with scope-bound, single-use, expiring grants; revocation; durable replay protection; transactionally coupled fictional effects; and 21 passing unit/integration tests (including concurrency, restart and abrupt process exits). No external-service guarantee.
 - **V6 research:** [stronger-agent prospective workflow study](experiments/v6/README.md) with 96 scheduled paired simulated episodes across a fresh 24-case cohort. Results pending; uses the V5 in-process guard, not the durable broker.
 
-Quickstart for durable engineering tests: `cd runtime_guard && python3 -B -m unittest discover -s tests -v`. No model downloads, credentials or GPU are required. For the research workflow, use the notebooks on Kaggle.
+Run all available CPU-only checks across V3–V6 with `python3 scripts/validate_cpu.py` (no model inference; archived aggregate verification only where results exist). Quickstart for durable engineering tests: `cd runtime_guard && python3 -B -m unittest discover -s tests -v`. No model downloads, credentials or GPU are required. For the research workflow, use the notebooks on Kaggle.
 
 The broker depends on trusted user authorization supplied by the application; it does not infer consent from untrusted model text. It is not production-ready without independent service enforcement, authentication, external-effect idempotency, hardened audit, and further evaluation.
 
