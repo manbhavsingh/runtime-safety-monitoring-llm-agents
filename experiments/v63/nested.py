@@ -93,7 +93,7 @@ def validate_value(schema,value):
     try:
         validator=Draft202012Validator(schema.data,registry=Registry(retrieve=_unavailable))
         errs=list(validator.iter_errors(value))
-    except Exception:return Validation("invalid")
+    except Exception:return Validation("unavailable")
     if not errs:return Validation("valid",raw)
     if all(e.validator=="required" and type(e.instance) is dict and type(e.validator_value) is list for e in errs):
         missing={pointer([*e.absolute_path,k]) for e in errs for k in e.validator_value if k not in e.instance}
@@ -184,6 +184,7 @@ class NestedHost:
                 code,res=self.inner.api(path,tok,{});self._sync()
                 if code!=400:return code,res
                 if v.status=="clarification":return 202,{"status":"review","applied":False,"reason":"clarification_required","missing":list(v.missing)}
+                if v.status=="unavailable":return refusal(503,"schema_unavailable")
                 return refusal(400,"schema_"+v.status)
             # Inner API sees only two digest strings, never the payload.
             r=self.inner.api(path,tok,{"function":t.alias,"arguments":t.commitments(v.raw)})
