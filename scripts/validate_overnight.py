@@ -32,6 +32,8 @@ SUITES=[
     ("v26",("test_live_mcp","test_live_official")),
     ("v27",("test_schema_diag",)),
     ("v28",("test_journal","test_audited_mcp")),
+    ("v29",("test_transfer",)),
+    ("v30",("test_multi_policy",)),
 ]
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--stdlib-only",action="store_true")
