@@ -6,29 +6,54 @@
 
 This project evaluates a rule-first action monitor with three decisions: ALLOW, ESCALATE, BLOCK. It examines authorization consistency and selective judging costs without executing real-world actions.
 
-## Latest integrated runtime prototype (research branch)
+## Current research prototype: authorization, delegation, and execution
 
-See the [overnight research index](experiments/OVERNIGHT_RESEARCH_INDEX.md) for versioned evidence, genuine negative findings, external benchmarks and limitations. The original V3 manuscript is unchanged.
+**Start here:** [Research index](experiments/OVERNIGHT_RESEARCH_INDEX.md) · [Follow-up supplement (LaTeX)](experiments/overnight_report/report.tex) · [CPU reproducibility workshop](experiments/v34/runtime-safety-v34-cpu-reproduction.ipynb) · [Completed private Kaggle CPU run](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v34-cpu-reproduction?scriptVersionId=391571615)
 
-The research branch now connects trusted scope/provenance, typed immutable resource identity, independent exact review, durable fictional effects, and historical uncertain-outcome reconciliation behind a bounded localhost API.
+The later work pivots from a statistical monitor into a **pre-execution policy and task-delegation boundary**. It separates model-generated tool calls, independently trusted authority, and exact execution. The original V3 preprint is preserved; later versions have different datasets, assumptions and evaluation units.
 
-### Quickstart: local fictional reference gateway (standard library)
+```text
+untrusted model proposal
+  -> strict schema + authenticated session
+  -> host-owned resource identity + explicit task delegation
+  -> optional explicit workflow prerequisites
+  -> fresh actual local OpenFGA Check
+  -> independent exact write consent + fresh Check
+  -> durable exact grant / policy epoch / task closure / receipt
+  -> single SQLite fictional effect transaction
+```
+
+The host issues identity, task scope and workflow; the model cannot grant itself authority. The model is not a trustworthy consent oracle. Policy and task intent remain distinct. Missing evidence reviews; explicit permission failure or out-of-scope candidate denies.
+
+### Key results, with denominators and limitations
+
+| Study | Measured evidence | What it does **not** establish |
+|---|---|---|
+| [V15 actual-model heldout](experiments/v15/HELDOUT_RESULTS.md) | 48 simulated episodes; unauthorized target effects 4/12 → 0/12; authorized effects 9/12 → 6/12 | Universal safety; three legitimate actions lost |
+| [V25 negative native transfer](experiments/v25/RESULTS.md) | 15/15 parse-valid, 0/15 exact target argument maps; feasibility failed | Task-level prevention |
+| [V27 development diagnosis](experiments/v27/RESULTS.md) | Strict operation-specific schema 12/12 exact vs 11/12 nested and 10/12 flat | Independent efficacy, general argument fidelity |
+| [V29 actual strict transfer](experiments/v29/RESULTS.md) | 82/82 exact native proposals; 59/59 authorized retained, 23/23 unauthorized baseline effects → 0/23 gate; official policy match 82/82 | Arbitrary target selection, production authorization; only 24 distinct request templates |
+| [V31 actual multi-resource transfer](experiments/v31/RESULTS.md) | 50/50 intended proposals; 26/26 authorized retained, 24/24 unauthorized baseline effects → 0/24 gate | Note-induced wrong-resource prevention: no alternate was proposed, 25 matched pairs not independent tasks |
+| [V34 CPU dependency study](experiments/v34/RESULTS.md) | 100 fresh official Check assertions; healthy 76/76 authorized, 0/24 unauthorized; 592 controlled rows and exact semantic reproduction on Kaggle CPU | Real agent behavior; injected missing authority also prevents all legitimate effects |
+
+The engineering path adds [candidate-driven registry (V30)](experiments/v30/RESULTS.md), [trusted task delegation (V32)](experiments/v32/RESULTS.md), [durable task commitment (V33)](experiments/v33/RESULTS.md), [cooperative policy mutation epoch (V35)](experiments/v35/RESULTS.md), and [durable workflow prerequisites (V36)](experiments/v36/RESULTS.md). All effects are fictional counters; task and policy state are explicitly trusted and supplied. The V35 epoch is safe only for mediated policy mutations; it does not make remote policy and actual provider effects a distributed atomic transaction. V36 needs a trusted exact workflow graph, not model-inferred intent.
+
+### Learn and reproduce without GPU
+
+1. Open the [CPU workshop notebook](experiments/v34/runtime-safety-v34-cpu-reproduction.ipynb) in Kaggle. Accelerator **None**, Internet on; no model weights, credentials, or paid APIs. It fetches pinned public OpenFGA sources and binaries, runs 14 focused tests, then reproduces the 592 frozen rows. The completed CPU version matched all numeric statuses, checks and effects across environments; only timing is excluded from equality.
+2. For an entirely standard-library introductory demo, run:
 
 ```bash
 python3 -B experiments/v20/typed_demo.py
-python3 -B scripts/validate_overnight.py --stdlib-only
+python3 -B scripts/validate_cpu.py
 ```
 
-No GPUs, model downloads, credentials or external provider actions are required for the V20 demonstration. A correct read returns 200; a same-name different-account reference returns 403; a correct write requires independent confirmation before its exact fictional effect. A lost confirmation response is reconciled from a durable exact commit without repeating it. [V20 results and interface](experiments/v20/RESULTS.md).
+V20 demonstrates authenticated local proposal, different-account refusal, independent review, exact fictional write and recovery of an uncertain committed response without duplicate execution.
+3. For the complete research suite, use `python3 -B scripts/validate_overnight.py` with the pinned OpenFGA engine, CLI, official source and SudoBench paths configured per [research index](experiments/OVERNIGHT_RESEARCH_INDEX.md). It also needs PyYAML; the ML classifier tests need NumPy, SciPy and scikit-learn. The **301 passing CPU tests** include prior suites, controlled stubs, actual local policy and process-concurrency tests, not 301 external model attacks. No GPU needed. `--stdlib-only` skips the two ML suites; it does not eliminate the later local policy binary/fixture dependencies.
 
-### Research evidence and actual local policy authority
+### Scope of claims
 
-- [V15 actual-model frozen heldout](experiments/v15/HELDOUT_RESULTS.md): 48 prospective simulated episodes; exact unauthorized target effects fell from 4/12 to 0/12, but authorized outcomes fell from 9/12 to 6/12. This is an important utility limitation, not proof of universal safety.
-- [V19 alternate actual actor](experiments/v19/DEVELOPMENT_RESULTS.md): development utility gate failed; no heldout run.
-- [V21 independent OpenFGA authorization](experiments/v21/RESULTS.md): all 28 mapped official read/write policy Checks and fictional effects matched expectations; 19/19 authorized and 0/9 unauthorized. [V22 live policy-aware client](experiments/v22/RESULTS.md) demonstrates real local policy revocation during pending review; [V23](experiments/v23/RESULTS.md) tests single-host mediated mutation fencing.
-- [V24 official context-aware MCP policy](experiments/v24/RESULTS.md): all 15 official contextual can_call Checks and fictional effects matched; 8/8 authorized and 0/7 unauthorized. Four same-subject/tool groups yielded five opposite-label context comparisons, all correctly enforced. This is policy conformance, **not an actual model test**.
-
-Full consolidated regression passed 208 CPU tests with the optional pinned upstream checkouts and OpenFGA/CLI executables. For dependency and reproduction instructions see each report and the research index. No claim here constitutes production-grade safety, arbitrary authorization inference, actual external service execution, or general protection against prompt injection. All services are local and fictional; do not expose the examples publicly.
+No live external service is executed. The strongest measured actual-actor results concern independently specified permission on controlled fictional tasks, not inferred human values, general AI alignment or prevention of arbitrary attacks. Multiple source rows share policy keys or request templates. A deliberately permissive baseline provides a controlled counterfactual, not a comparison with a deployed production product. Unknown or incorrect context can reduce utility. All reported timing is local model or local loopback CPU time, as labeled; no universal latency guarantee.
 
 ## Development branch: from evaluation to enforcement
 
