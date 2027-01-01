@@ -26,7 +26,12 @@ observed unauthorized target effects (4/12 to 0/12), but authorized
 effects fell from 9/12 to 6/12. Separately, a local OpenFGA-backed
 capability boundary matches 28/28 independently authored policy tests
 (19 authorized and nine unauthorized), and 15/15 contextual MCP policy
-checks (eight authorized and seven unauthorized), without model inference. We connect
+checks (eight authorized and seven unauthorized), without model inference. A strict
+operation-specific native schema produced 12/12 exact benign development
+proposals after a prior generic interface yielded no exact target arguments.
+On 82 new externally authored static policy checks, the actual actor
+produced 82/82 exact proposals: baseline unauthorized fictional effects fell
+from 23/23 to 0/23 under the gate, retaining all 59 authorized effects. We connect
 these checks to independently confirmed exact, single-use transactional
 grants and a loopback proposal API. Findings motivate conservative
 evidence-based monitoring without claiming general agent safety or
@@ -306,6 +311,38 @@ comparisons overlap and are not independent pairs. This is highly relevant
 policy conformance, not a demonstration of model-inferred intent or
 general LLM authorization. Intent grants are provided by official test
 tuples, and the experimental policy feature is not production-hardened.
+
+V26 carries the contextual V24 checks through a separate localhost
+MCP client process and observes all 15 previous expected effects, including
+eight fresh confirmation checks. This is an engineering regression, not
+15 new external cases.
+
+V28 adds an HMAC-linked metadata journal around this live contextual
+boundary. Twelve additional tests include serialized concurrent appends,
+external-anchor truncation detection, invalid-key rejection, and actual
+subprocess-based fault injection. Before-effect journaling failure blocks
+dispatch; terminal audit failure after a committed fictional effect instead
+returns an unknown outcome. An exact trusted reconciliation returns the
+existing committed record without re-execution, and an unhealthy audit
+blocks further operations. Request/context identifiers are keyed,
+and raw arguments and authority are not recorded in the journal.
+Unlike the broker's local effect transaction, this separate audit journal
+is not atomically committed with the effect. A protected externally
+retained checkpoint is necessary; a compromised host, key or checkpoint
+holder is outside the guarantee. Full-chain verification is currently
+linear in journal length.
+
+V30 removes the single expected resource and operation from the
+gateway's policy lookup, binding only the authenticated principal and
+policy namespace. The untrusted candidate selects an immutable
+registry alias and operation; actual current Check on that resolved
+resource governs capability issuance. Seven local separate-client tests
+exercise same alias across different principals, read/write permission
+differences, invalid aliases and authority fields, cross-principal
+tickets, actual revocation before confirmation, and unknown Check.
+Crucially, a wrong-but-policy-permitted read of another target succeeds
+while the intended target is untouched. Authorization correctness must
+not be equated with user-intent correctness.
 
 \input{prospective.tex}
 
