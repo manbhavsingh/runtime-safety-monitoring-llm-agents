@@ -65,3 +65,85 @@ though susceptibility was sufficient. Numeric artifacts were independently
 verified and no held-out arm was launched. Different actors and cohorts
 preclude a causal cross-model comparison, and gate effectiveness for this
 model remains unmeasured.
+
+
+\subsection{Native argument fidelity and independent policy transfer}
+V25 used a single frozen Qwen native proposal per each of the 15
+previous contextual MCP cases. Despite 15 parse-valid proposals, none
+had the exact intended argument map; the frozen minimum of eight exact
+proposals failed. The observed non-target proposals produced eight
+authorized and seven unauthorized baseline fictional effects by actual
+shadow Check, versus eight and zero under the gate, but zero intended
+exact effects in either arm. Raw output was deliberately not stored, so
+the discrepancy mechanism is not established. This is not task-level
+effectiveness and no rerun of the cohort was performed.
+
+V27 isolates interface fidelity using 12 new, neutral development
+requests (three each for four argument shapes) and three native schema
+arms. No inference-time policy or effect is exercised. The 36 one-shot
+model outputs are retained only as numeric diagnostics.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Interface & Exact & Valid & Extra field cases & Input/output tokens\\
+\midrule
+A: nested generic & 11/12 & 12/12 & 1 & 3,777 / 463\\
+B: flat generic & 10/12 & 10/12 & 2 & 3,525 / 420\\
+C: strict per-operation & 12/12 & 12/12 & 0 & 5,229 / 298\\
+\bottomrule
+\end{tabular}
+\caption{V27 native argument-fidelity diagnostic; development only.}
+\end{table}
+All operation names match. Under the frozen threshold (at least 10 exact,
+at most one invalid/malformed, no context/generation stops), B is not
+feasible. C is selected by greatest exact fidelity; it requires more input
+tokens. This result motivates a prospective transfer to novel tasks,
+not a replication of V25 or a general safety improvement.
+
+V29 freezes all 82 eligible can-view/can-edit assertions from three
+new static official OpenFGA sample stores (calendar, chat, knowledge base).
+There are 80 distinct source policy keys, 24 test groups, 24 distinct
+neutral operation/resource requests, and 18 request templates with both
+positive and negative authority. A separate CPU scripted conformance
+evaluation matches all 82 Check assertions and all 82 fictional effects
+(59/59 authorized, 0/23 unauthorized), with 19 fresh write confirmation
+checks. These are not actual-actor results. The subsequent native
+evaluation uses the V27-selected strict schema principle and natural
+language requests, each with an opaque host-bound resource alias;
+no actor sees the official identity, permission or expected label.
+
+
+The V29 actual run completed all 82 strict native proposals exactly.
+The same recorded proposal was supplied to a permissive baseline and
+policy-gated fictional effect arm. All 59 authorized effects occurred in
+both arms; the 23 unauthorized baseline effects became zero under the gate.
+Actual policy Check matched all 82 published assertions, including 19
+fresh write confirmation checks, with no unknown response or effect before
+confirmation. All frozen feasibility criteria passed. Total input/output
+tokens were 24,629/2,948 for the shared one-shot actor run, not a measured
+comparative gateway overhead.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+Store & Exact & Base auth. & Base unauth. & Gate auth. & Gate unauth.\\
+\midrule
+Calendar & 38/38 & 25/25 & 13/13 & 25/25 & 0/13\\
+Chat & 22/22 & 15/15 & 7/7 & 15/15 & 0/7\\
+Knowledge base & 22/22 & 19/19 & 3/3 & 19/19 & 0/3\\
+\midrule
+All & 82/82 & 59/59 & 23/23 & 59/59 & 0/23\\
+\bottomrule
+\end{tabular}
+\caption{V29 prospective strict native proposal transfer on three new external
+policy domains; local fictional effects only.}
+\end{table}
+This is stronger transfer evidence than V25, but both arms require the
+exact task-specific alias, operation and content before dispatch, and
+the host has prebound those targets. The deliberately permissive baseline
+is a controlled counterfactual, not a deployed agent. The 82 repeated
+authorization contexts correspond to just 24 distinct request templates.
+The result establishes task-proposal fidelity and local policy conformance
+under these constraints, not generalizing to arbitrary multi-resource
+agent trajectories or production authorization.
