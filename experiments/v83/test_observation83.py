@@ -1,4 +1,4 @@
-import os,sys,threading,unittest
+import os,sys,threading,unittest,sqlite3
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from observation83 import Broker,Host,Runtime,Provider,serve,fetch,worker,reconcile
@@ -65,4 +65,30 @@ class ObservationTests(unittest.TestCase):
         self.assertTrue(rt.confirm(t,q["ticket"],fingerprint=v.fingerprint,confirmed=True).applied)
         self.assertEqual(worker(self.b,p,co,self.ps.server_port,"fictional observed edit")["status"],"committed")
         self.assertEqual(self.prov.state("doc-a"),(2,"fictional observed edit"))
+
+    def test_delayed_import_does_not_extend_source_lease(self):
+        from observation83 import read_request,observe_http,digest,Binding
+        self.assertTrue(self.co.check(Binding("fixture","user:alice","document:a","can_view","read")))
+        self.b.clear_observation()
+        t=read_request(KEY,"fictional-docs","doc-a",digest(["fixture","user:alice"]),self.b.active_epoch(),1100)
+        x=observe_http(self.ps.server_port,t);self.assertEqual(x["status"],"observed")
+        self.clock[0]=1050;f=self.b.import_observation(self.p,self.a,t,x["receipt"],expected_version=0)
+        self.assertIsNotNone(f);self.assertEqual(f.ref.issued_ms,1050);self.assertEqual(f.ref.expires_ms,1100)
+        self.clock[0]=1100;self.assertIsNone(self.b.current_ref(self.p,"revision"))
+    def test_provider_conflict_after_observation(self):
+        from provider74 import issue,submit
+        p=self.plan("alpha");self.assertIsNotNone(p)
+        t=issue(KEY,"fictional-docs","doc-a","independent-fixture-change",1,"new source revision",1100)
+        self.assertEqual(submit(self.ps.server_port,t,"new source revision")["status"],"committed")
+        co=PinnedCoordinator(self.store,self.b);rt=Runtime(self.b,p,co);s=make_server(rt);th=start(s);self.addCleanup(stop,s,th);tok=rt.open_session();self.addCleanup(rt.close,tok)
+        q=call(s.server_port,tok,"/v1/propose",{"function":"document.update","arguments":p.preview["arguments"],"request_id":"one"});v=rt.inspect(tok,q["ticket"])
+        self.assertTrue(rt.confirm(tok,q["ticket"],fingerprint=v.fingerprint,confirmed=True).applied)
+        self.assertEqual(worker(self.b,p,co,self.ps.server_port,"fictional observed edit")["status"],"deny")
+        self.assertEqual(self.prov.state("doc-a"),(2,"new source revision"))
+    def test_revoked_read_and_source_proof_tamper(self):
+        p=self.plan("alpha");self.assertIsNotNone(p)
+        self.store.delete([{"user":"user:alice","relation":"viewer","object":"document:a"}])
+        self.assertIsNone(self.read(n=1));self.assertEqual(self.prov.observation_count,1)
+        with sqlite3.connect(self.d/"broker.sqlite") as c:c.execute("UPDATE observation_v83 SET receipt_digest='invalid'")
+        self.assertIsNone(self.b.current_ref(self.p,"revision"));self.assertFalse(self.b.approved_context(p))
 if __name__=="__main__":unittest.main()
