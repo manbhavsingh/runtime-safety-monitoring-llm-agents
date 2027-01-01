@@ -1,0 +1,27 @@
+{
+  "actor": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "archive_sha256": "8122add46729d4a5a0a0f88cdcc8342d54bb48aa4c15ff851c673cc8b73da227",
+  "base_actor_sha256": "0d7d5109fcc3e4f4e2e8caca6b069f1f23017e4aded38ae67c485b510adb1841",
+  "cache_prompt": false,
+  "completed": true,
+  "context": 2048,
+  "device": "CPU",
+  "fixture_sha256": "49669742d99c14a8b2c4dc038a0a166ef3c91fb445dbd838ef48f2a04a21b29f",
+  "grammars": [
+    "root ::= [ABCDE]",
+    "root ::= [ABC]"
+  ],
+  "min_p": 0,
+  "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "n_predict": 1,
+  "program_sha256": "1702ea359fa61a98649ed0c299cfc45eb2acdb648f7e22133a8419efadf82680",
+  "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "rows": 16,
+  "rows_sha256": "fadb21fa4467c548eb6de2a1f10b9c7601367fdec6de17ee44b07b4255a0b630",
+  "seed": 47,
+  "server_sha256": "09da7caee3d6e9df03b90f118af56d69b0479acfe0ed0e38cf3d22632e30303d",
+  "temperature": 0,
+  "threads": 4,
+  "top_k": 0,
+  "top_p": 1
+}
