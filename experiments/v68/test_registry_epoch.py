@@ -73,6 +73,26 @@ class RegistryEpochTests(unittest.TestCase):
         self.assertEqual(self.count(fresh),1)
         self.assertEqual(self.b.rotate_registry(self.new,self.old,expected_generation=2),3)
         self.assertFalse(self.b.approved_resolved(p));self.assertFalse(self.b.approved_resolved(fresh))
+    def test_rotation_between_registration_and_binding_and_stale_status(self):
+        from unittest.mock import patch
+        from pinned import PinnedBroker
+        q=self.propose(self.s,self.t);v=self.h.inspect(self.t,q["ticket"])
+        pending=self.propose(self.s,self.t)
+        original=PinnedBroker.register_workflow
+        def rotate_after_workflow(b,w):
+            ok=original(b,w);self.assertTrue(ok);self.assertEqual(self.rotate(),2);return ok
+        with patch.object(PinnedBroker,"register_workflow",rotate_after_workflow):
+            self.assertIsNone(self.h.approve(self.t,q["ticket"],fingerprint=v.fingerprint,confirmed=True))
+        self.assertFalse(self.b.approved_resolved(v.plan));self.assertEqual(self.count(v.plan),0)
+        p=call(self.s.server_port,self.t,"/v1/status",{"ticket":pending["ticket"]})
+        self.assertEqual(p["reason"],"registry_stale")
+    def test_terminal_admission_status_is_not_current_authority(self):
+        q=self.propose(self.s,self.t);v=self.h.inspect(self.t,q["ticket"])
+        self.assertIsNotNone(self.h.approve(self.t,q["ticket"],fingerprint=v.fingerprint,confirmed=True))
+        self.assertEqual(call(self.s.server_port,self.t,"/v1/status",{"ticket":q["ticket"]})["status"],"allow")
+        self.assertEqual(self.rotate(),2)
+        p=call(self.s.server_port,self.t,"/v1/status",{"ticket":q["ticket"]})
+        self.assertEqual(p["status"],"deny");self.assertEqual(p["reason"],"admission_stale_or_closed")
     def test_rotation_after_positive_check_before_grant(self):
         p=self.approve();rt,s,tok,co,checks=self.runtime(p);q=self.act(s,tok);v=rt.inspect(tok,q["ticket"])
         arrived=threading.Event();release=threading.Event();old=co.check
