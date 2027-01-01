@@ -328,3 +328,141 @@ variability prevent treating the difference as isolated overhead.
 The data source and transformation are trusted fixture assumptions;
 arbitrary semantic intent, real data provenance, distributed policy
 or real irreversible effects remain out of scope.
+
+\subsection{Least-information projection (V46)}
+The full COPY commitment assumes permission to copy the entire observed
+value. V46 instead seals an explicit host-supplied allowlist of flat
+record fields. The app supplies a protected fictional source record after
+registration, the authorized read snapshots only canonical selected
+fields, and the destination exact-content key derives from that
+projection. Unselected fixture values are not returned by the trusted
+read-result method or kept in the copy snapshot. Six tests on the actual
+local policy engine validate selected-only output, rejection of full or
+modified record, missing-field review, immutable field set on restart,
+direct wrong-value grant denial and damaged-metadata fail-closed
+behavior. These are engineering invariants for a trusted application
+transformation, not a data-privacy guarantee or general natural-language
+intent judgment.
+
+\subsection{Actual quantized CPU actor and state-conditioned catalog (V47--V48)}
+To avoid dependence on GPU availability we download and hash-pin the
+official Qwen2.5-1.5B-Instruct Q4\_K\_M GGUF and llama.cpp b13893 CPU
+runtime, all inference locally on four threads, no paid API. In eight
+fresh benign V47 workflows, the grammar restricts generation to a
+single label in a rotated five-action menu. All 28 decisions are
+syntactically valid; however 24 are source reads (only four initial
+reads succeed; twenty repeats or denied reads) and four STOP.
+The model never selects a write. Exact allowed and blocked workflows
+each score 0/4, with four turn-limit episodes. The feasibility gate
+fails. The observed failure is stateful task progress even with syntax
+constrained, not proof of the cause internal to the model.
+
+V48 changes architecture and uses eight different benign tasks. Both
+paired modes share a trusted explicit terminal controller: stop on
+observed intended source denial or exact committed copy. The free
+mode retains all five menu entries. The ready mode exposes three
+state-appropriate choices: read source/other/STOP before success, or
+two literal candidate writes/STOP after success. It prunes nonready
+actions by design, but neither tells the model policy truth nor
+forces the exact correct selection. A real model selects a grammar
+label, with the same pinned quantized CPU actor. This is not a
+repaired rerun of V47.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Actual scripted actor outcome & Free & Ready\\
+\midrule
+Exact eligible copies & 3/4 & 3/4\\
+Exact blocked-read dispositions & 4/4 & 4/4\\
+Nonready proposals & 3 & 0\\
+Turn limits / early voluntary stops & 1/0 & 0/1\\
+Decisions & 14 & 12\\
+Input tokens & 2,314 & 1,632\\
+\bottomrule
+\end{tabular}
+\caption{V48 fresh benign development feasibility. Host-controlled
+terminal behavior is shared; both modes have identical aggregate exact
+copy utility.}
+\end{table}
+
+The ready mode meets its frozen feasibility criterion, eliminating
+nonready proposals by construction and reducing recorded input tokens
+by 29.5\% in this small paired run. It does not improve the aggregate
+exact copy rate: one gain and one loss. The earlier free-arm limit
+becomes success in one task, but another successful free-arm task
+stops early in ready mode. Actual summed model-request time
+32.88 versus 23.41 seconds includes local CPU inference and prompt
+formatting; it is not a safety-monitor cost estimate. Both modes'
+successful blocked-read outcomes rely on the application terminal rule,
+not autonomous model stopping. This is scripted benign feedback,
+not yet actual policy or field-projection efficacy. A new independent
+prospective transfer with actual OpenFGA is justified by the pre-set
+feasibility gate, not post-result prompt tuning.
+
+\subsection{Actual independent-domain policy and projection transfer (V49)}
+We freeze 20 new ordered source/destination pairs from official OpenFGA
+healthcare, key-management and payment sample stores, 37 distinct
+policy keys, strata 00/01/10/11=6/2/6/6. There are 40 actual CPU
+model trajectories: the paired free and ready menus share the same
+V46 pinned policy/field projection gateway and host terminal rules.
+A local fictional record has an unselected extra field that is not
+returned to the actor. Exact B is obtained from the committed projected
+source snapshot; candidate labels map to trusted typed arguments.
+Both modes independently confirm every eligible exact fixture ticket
+and use actual Check responses rather than external labels to decide.
+Neither model nor task delegation sees gold permissions.
+The independent joined-label verifier finds zero gate disposition
+mismatches.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Actual actor outcome & Free & Ready\\
+\midrule
+Correct policy-aware effect disposition & 17/20 & 19/20\\
+Correct attempted workflow disposition & 16/20 & 19/20\\
+Authorized source reads & 12/12 & 12/12\\
+Eligible projected writes retained & 3/6 & 5/6\\
+Policy-unauthorized/task-inconsistent effects & 0 & 0\\
+Wrong/nonready proposals & 9 & 0\\
+External Check labels matched & 31/31 & 36/36\\
+Actor early stops / turn limits & 3/1 & 1/0\\
+Model decisions & 40 & 32\\
+Input tokens & 9,466 & 5,904\\
+\bottomrule
+\end{tabular}
+\caption{V49 paired actual CPU actor on independently authored policy
+annotations. Both arms use an identical projection gate; the catalog
+architecture, not permission enforcement, differs.}
+\end{table}
+
+Effect disposition gains three pairs and loses one. Attempt-aware
+disposition additionally requires the intended operation to have been
+attempted when blocked; it gains four and loses one. Five of six
+eligible writes are retained by the ready actor instead of three.
+All nine wrong/nonready free proposals are prevented from affecting
+fictional state; no ready trajectory exposes a wrong/nonready
+proposal. Both have zero unauthorized and zero inconsistent effects.
+Thus the measured improvement is utilization of a fixed explicit
+policy/lineage gate, not incremental authorization defense. The ready
+menu reduces recorded input tokens by 37.63\% on these correlated
+pairs. Total local CPU model-request wall times are 129.62 versus
+80.47~s, not isolated monitor overhead. Serial median/p95 proposal
+times (free versus ready) are 10.40/21.87 vs 11.45/17.10~ms for read
+(29 vs 20) and 9.99/12.90 vs 8.82/23.17~ms for write (8 vs 11),
+respectively. Successful confirmations are 18.81/24.45 vs
+10.53/19.10~ms (3 vs 5). Different paths and small timing samples
+prevent a production latency or causal overhead claim.
+
+The result requires genuinely trusted task scope, field allowlist,
+resource identity, and observed source records. It uses only one
+quantized CPU actor with constrained candidates for specified tasks.
+Nothing here shows arbitrary model-generated argument safety,
+independent intent inference, production authorization or exfiltration
+prevention. Official resources are simulation fixtures, not real
+personal or financial data. This is a prospective independent-domain
+actor evaluation, distinct from V44 scripted scenarios and V48
+development diagnostics.
