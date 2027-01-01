@@ -33,6 +33,10 @@ class CancellationTests(unittest.TestCase):
         self.clock[0]=1200;self.check_cancelled(t,lookup(self.s.server_port,t))
         self.check_cancelled(t,self.cancel(t));self.assertEqual(self.p.state("doc-a"),(1,"initial"))
         self.assertEqual(lookup(self.s.server_port,self.ticket("absent"))["status"],"unknown")
+    def test_cancellation_is_safe_despite_clock_rollback(self):
+        t=self.ticket();self.clock[0]=999
+        self.check_cancelled(t,self.cancel(t));self.clock[0]=1001
+        self.check_cancelled(t,submit(self.s.server_port,t,"candidate"));self.assertEqual(self.p.state("doc-a"),(1,"initial"))
     def test_bad_signature_and_conflict(self):
         t=self.ticket();wrong=dict(request_cancel(KEY,t),ticket_digest="0"*64)
         self.assertNotEqual(cancel_http(self.s.server_port,t,wrong)["status"],"cancelled")
