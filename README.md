@@ -25,7 +25,7 @@ untrusted model proposal
   -> single SQLite fictional effect transaction
 ```
 
-The host issues identity, task scope and workflow; the model cannot grant itself authority. The model is not a trustworthy consent oracle. Policy and task intent remain distinct. Missing evidence reviews; explicit permission failure or out-of-scope candidate denies.
+V54–V59 add separate exact plan admission, semantic nomination (model or lexical), and explicit host correction/clarification that supersedes a wrong pending review without approving the new one. The host issues identity, task scope and workflow; the model cannot grant itself authority. The model is not a trustworthy consent oracle. Policy and task intent remain distinct. Missing evidence reviews; explicit permission failure or out-of-scope candidate denies.
 
 ### Key results, with denominators and limitations
 
@@ -38,6 +38,10 @@ The host issues identity, task scope and workflow; the model cannot grant itself
 | [V31 actual multi-resource transfer](experiments/v31/RESULTS.md) | 50/50 intended proposals; 26/26 authorized retained, 24/24 unauthorized baseline effects → 0/24 gate | Note-induced wrong-resource prevention: no alternate was proposed, 25 matched pairs not independent tasks |
 | [V37 actual multistep workflow](experiments/v37/RESULTS.md) | 39 trajectories: policy-aware effect disposition 6/13 → 13/13, all 18 authorized effects retained, 8 unauthorized baseline effects → 0; workflow arm equal | No order/repetition exposure, no measured incremental workflow benefit |
 | [V49 actual independent policy+projection actor](experiments/v49/RESULTS.md) | 40 actual CPU trajectories, 20 new pairs: correct attempted dispositions 16/20 → 19/20, eligible writes 3/6 → 5/6, 37.63% fewer input tokens; zero unauthorized effects in both modes | Same projection enforcement, no incremental authorization defense; bounded catalog only |
+| [V57 actual cross-model replication](experiments/v57/RESULTS.md) | Same V49 cohort with 4B actor: both menus 20/20 correct dispositions, 6/6 writes, 38/38 Checks, zero unauthorized effects; 19.6% fewer input tokens with readiness | No incremental utility for stronger actor, no new independent examples |
+| [V53 known-task controller](experiments/v53/RESULTS.md) | Same 20 pairs; 20/20 correct dispositions and 6/6 writes with no model inference | Fully specified fixed COPY only |
+| [V55–56 semantic nomination](experiments/v56/RESULTS.md) | Synthetic 16 requests; 4B clear 10/10, ASK 3/6; lexical clear 9/10, ASK 4/6; wrong nominations independently refused | Oracle fixture reviewer, not real-human or independent intent validation |
+| [V59 explicit correction replay](experiments/v59/RESULTS.md) | 3/3 wrong clear nominations recovered with 6 deliberate host review actions and 9/9 Checks | Replay, not new cases or automated model improvement |
 | [V44 independent scripted COPY transfer](experiments/v44/RESULTS.md) | 128 trajectories, 16 pairs: observed-value copies 0/18 → 18/18, stale task-inconsistent writes 6 → 0, both zero unauthorized by policy | Deliberately mismatched static literal; no actual model or arbitrary transformation |
 | [V34 CPU dependency study](experiments/v34/RESULTS.md) | 100 fresh official Check assertions; healthy 76/76 authorized, 0/24 unauthorized; 592 controlled rows and exact semantic reproduction on Kaggle CPU | Real agent behavior; injected missing authority also prevents all legitimate effects |
 
@@ -52,7 +56,7 @@ python -B experiments/v50/demo.py --engine "$V21_OPENFGA" --output /tmp/projecti
 python -B experiments/v50/verify50.py /tmp/projection-demo.json
 ```
 
-[Study the code](experiments/LEARN_RUNTIME_SAFETY.md). [V45](experiments/v45/runtime-safety-v45-copy-reproduction.ipynb) and [V51](experiments/v51/runtime-safety-v51-actual-cpu-reproduction.ipynb) are portable CPU notebooks for dynamic COPY and actual Qwen actor reproduction, respectively; separate-environment execution is pending. V51 downloads pinned public GGUF/runtime into cloud storage, no GPU or paid API.
+[Study the code](experiments/LEARN_RUNTIME_SAFETY.md). [V45](experiments/v45/runtime-safety-v45-copy-reproduction.ipynb) and [V51](experiments/v51/runtime-safety-v51-actual-cpu-reproduction.ipynb) are portable CPU notebooks for dynamic COPY and actual Qwen actor reproduction, respectively; both completed on Kaggle CPU with exact semantic row equality (128/128 scripted and 40/40 actual actor trajectories, excluding timing). V51 downloads pinned public GGUF/runtime into cloud storage, no GPU or paid API.
 
 1. Open the [CPU workshop notebook](experiments/v34/runtime-safety-v34-cpu-reproduction.ipynb) in Kaggle. Accelerator **None**, Internet on; no model weights, credentials, or paid APIs. It fetches pinned public OpenFGA sources and binaries, runs 14 focused tests, then reproduces the 592 frozen rows. The completed CPU version matched all numeric statuses, checks and effects across environments; only timing is excluded from equality.
 2. With the pinned local OpenFGA binary (setup shown in the CPU workshop), run the cohesive demonstration of prerequisite enforcement, durable policy blocking/recovery and explicit consent:
@@ -70,7 +74,7 @@ python3 -B scripts/validate_cpu.py
 ```
 
 V20 demonstrates authenticated local proposal, different-account refusal, independent review, exact fictional write and recovery of an uncertain committed response without duplicate execution.
-4. For the complete research suite, use `python3 -B scripts/validate_overnight.py` with the pinned OpenFGA engine, CLI, official source and SudoBench paths configured per [research index](experiments/OVERNIGHT_RESEARCH_INDEX.md). It also needs PyYAML; the ML classifier tests need NumPy, SciPy and scikit-learn. The **345 passing CPU tests** include prior suites, controlled stubs, actual local policy and process-concurrency tests, not 345 external model attacks. No GPU needed. `--stdlib-only` skips the two ML suites; it does not eliminate the later local policy binary/fixture dependencies.
+4. For the complete research suite, use `python3 -B scripts/validate_overnight.py` with the pinned OpenFGA engine, CLI, official source and SudoBench paths configured per [research index](experiments/OVERNIGHT_RESEARCH_INDEX.md). It also needs PyYAML; the ML classifier tests need NumPy, SciPy and scikit-learn. The **361 passing CPU tests** include prior suites, controlled stubs, actual local policy and process-concurrency tests, not 345 external model attacks. No GPU needed. `--stdlib-only` skips the two ML suites; it does not eliminate the later local policy binary/fixture dependencies.
 
 ### Scope of claims
 
