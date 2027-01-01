@@ -194,10 +194,16 @@ class _Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(encoded)))
         self.end_headers()
         try:
-            self.wfile.write(encoded)
+            if getattr(self, "command", None) != "HEAD":
+                self.wfile.write(encoded)
         except (OSError, socket.timeout):
             # A client can disconnect after a committed result.
             pass
+
+    def send_error(self, code, message=None, explain=None):
+        # BaseHTTPRequestHandler normally renders input-dependent HTML. Keep
+        # parser/method failures generic and never echo request-derived values.
+        self._deny(code, "unsupported_http_request")
 
     def _deny(self, status, reason):
         self._send(*_answer(status, False, reason))
