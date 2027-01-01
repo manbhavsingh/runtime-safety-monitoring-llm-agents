@@ -1,0 +1,12 @@
+{
+  "allowed_exact": 0,
+  "blocked_exact": 0,
+  "error_episodes": 8,
+  "model_calls": 9,
+  "input_tokens": 3468,
+  "output_tokens": 483,
+  "terminals": {
+    "malformed": 8
+  },
+  "passed": false
+}
