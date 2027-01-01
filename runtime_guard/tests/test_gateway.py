@@ -2,6 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 import http.client
 import json
+import socket
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
@@ -129,6 +130,88 @@ class GatewayTests(unittest.TestCase):
         encoded=json.dumps(self.broker.audit_events())
         for marker in (grant,another,self.a,"fictional-a","task-1","req-2"):
             self.assertNotIn(marker,encoded)
+
+    def test_closed_scope_cannot_reopen(self):
+        scope=Scope("fictional-a","task-1")
+        self.assertTrue(self.gateway.close_session(self.a))
+        with self.assertRaisesRegex(ValueError,"inactive task"):
+            self.gateway.open_session(scope)
+
+    def test_expired_session_reprovision_does_not_revive_token(self):
+        self.gateway.session_ttl_seconds=1
+        old=self.gateway.open_session(Scope("fictional-d","task-1"))
+        grant=self.approve(old,ttl=300)
+        self.clock.advance_seconds(1)
+        self.assertEqual(self.call(old,grant)[0],401)
+        replacement=self.gateway.open_session(Scope("fictional-d","task-1"))
+        self.assertNotEqual(old,replacement)
+        self.assertEqual(self.call(old,grant)[0],401)
+        self.assertEqual(self.call(replacement,grant)[0],200)
+        self.assertEqual(self.broker.read_state(Scope("fictional-d","task-1"),"counter"),1)
+
+    def test_session_restart_requires_trusted_reprovision(self):
+        from gateway import Gateway
+        scope=Scope("fictional-a","task-1")
+        grant=self.approve()
+        restarted=Gateway(DurableBroker(self.broker.database,clock_ns=self.clock),
+                          monotonic=lambda:self.clock.now/1e9)
+        self.server.gateway=restarted
+        self.assertEqual(self.call(self.a,grant)[0],401)
+        replacement=restarted.open_session(scope)
+        self.assertEqual(self.call(replacement,grant)[0],200)
+        self.assertEqual(self.call(replacement,grant)[0],403)
+        self.assertEqual(self.broker.read_state(scope,"counter"),1)
+
+    def test_duplicate_http_headers_rejected_before_effect(self):
+        grant=self.approve()
+        raw=json.dumps({"grant":grant,"tool":"counter.add","arguments":self.args,"request_id":"req-1"}).encode()
+        for header,value,expected in (("Authorization","Bearer "+self.a,401),
+                                      ("Content-Length",str(len(raw)),400),
+                                      ("Content-Type","application/json",415)):
+            conn=http.client.HTTPConnection("127.0.0.1",self.server.server_port,timeout=5)
+            try:
+                conn.putrequest("POST","/v1/execute")
+                conn.putheader("Authorization","Bearer "+self.a)
+                conn.putheader("Content-Type","application/json")
+                conn.putheader("Content-Length",str(len(raw)))
+                conn.putheader(header,value)
+                conn.endheaders(raw)
+                resp=conn.getresponse()
+                self.assertEqual(resp.status,expected)
+                self.assertFalse(json.loads(resp.read())["applied"])
+            finally:
+                conn.close()
+        self.assertEqual(self.call(self.a,grant)[0],200)
+
+    def test_broker_failure_after_commit_reports_unknown_not_denied(self):
+        # Inject only a fictional connection failure after the real transaction;
+        # the underlying SQLite action is evaluated normally.
+        original=self.broker.execute
+        def fail_after_commit(*args,**kwargs):
+            result=original(*args,**kwargs)
+            self.assertTrue(result.applied)
+            raise OSError("fictional response loss")
+        grant=self.approve()
+        self.broker.execute=fail_after_commit
+        self.assertEqual(self.call(self.a,grant),(503,{"applied":None,"reason":"outcome_unknown"}))
+        self.broker.execute=original
+        self.assertEqual(self.call(self.a,grant)[0],403)
+        self.assertEqual(self.broker.read_state(Scope("fictional-a","task-1"),"counter"),1)
+
+    def test_head_response_has_no_body(self):
+        with socket.create_connection(("127.0.0.1",self.server.server_port),timeout=5) as connection:
+            connection.sendall(b"HEAD /v1/execute HTTP/1.0\r\n\r\n")
+            stream=connection.makefile("rb")
+            raw=stream.read()
+            stream.close()
+        headers,body=raw.split(b"\r\n\r\n",1)
+        self.assertIn(b"405",headers.splitlines()[0])
+        self.assertEqual(body,b"")
+
+    def test_unsupported_method_has_generic_json_response(self):
+        # Unknown method must not echo the supplied method or expose HTML.
+        self.assertEqual(self.call(self.a,method="FICTIONAL"),
+                         (501,{"applied":False,"reason":"unsupported_http_request"}))
 
 if __name__=="__main__":
     unittest.main()
