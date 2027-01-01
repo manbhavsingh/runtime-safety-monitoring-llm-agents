@@ -21,7 +21,7 @@ class Resolver:
         if type(self.alias) is not str or not _ALIAS.fullmatch(self.alias) or type(self.schema) is not SafeSchema or not self.schema.closed or type(self.targets) is not tuple or not 1<=len(self.targets)<=128:
             raise ValueError("trusted registry")
         s=self.schema.data
-        if "target" not in s["required"] or s["properties"]["target"].get("type")!="string":raise ValueError("explicit target selector")
+        if "target" not in s["required"] or type(s["properties"].get("target")) is not dict or s["properties"]["target"].get("type")!="string":raise ValueError("explicit target selector")
         if any(type(x) is not tuple or len(x)!=2 or type(x[0]) is not str or not _SELECTOR.fullmatch(x[0]) or type(x[1]) is not Resource for x in self.targets):
             raise ValueError("trusted resource mapping")
         if len({x[0] for x in self.targets})!=len(self.targets) or len({x[1].namespace for x in self.targets})!=1:raise ValueError("registry collision")
