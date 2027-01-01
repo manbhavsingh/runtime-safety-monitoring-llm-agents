@@ -238,12 +238,20 @@ output tokens; one valid source read was followed by a malformed
 call. The run completed normally in 117.7 seconds. Without retained
 raw generated text we cannot resolve the exact format mismatch;
 there is no independent efficacy study for this model. A distinct
-V41 proposed diagnostic replaces generation with a finite trusted
-catalog of typed candidates and scores rotated single-token menu
-labels, limiting application scope and argument flexibility.
-Its CPU-stub preflight passes, but actual model execution is pending
-as of this draft. This is not evidence of success, not a repair
-of V40 results, and menu choices cannot authorize themselves.
+V41 diagnostic replaces generation with a finite trusted catalog
+of typed candidates and scores rotated single-token menu labels,
+limiting application scope and argument flexibility. The actual same
+pinned SmolLM3 model on one T4 completes a successful 85.6-second
+experiment, but fails feasibility: 0/4 exact allowed workflows,
+0/4 exact denied-read stops, and 8/8 decision limits. All five label
+tokens are distinct. Across 32 decisions and 7,593 input tokens,
+27 choices are source reads (12 successful, 15 denied), five
+destination writes (four successful, one denied), and none STOP.
+Even with valid typed output and some partial writes, behavior
+does not meet the exact task objective. This is a second negative
+development experiment, not proof of an internal model mechanism
+or a held-out safety evaluation. Menu choices cannot authorize
+themselves.
 
 \section{Trusted provider identity and runtime-derived dataflow (V42--V44)}
 A logical policy namespace is not a provider identity. V42 demonstrates
@@ -466,3 +474,197 @@ prevention. Official resources are simulation fixtures, not real
 personal or financial data. This is a prospective independent-domain
 actor evaluation, distinct from V44 scripted scenarios and V48
 development diagnostics.
+
+\subsection{Separate CPU environment reproduction (V45 and V51)}
+The V44 scripted COPY study is repeated in a different Kaggle CPU
+environment with pinned code, source and binaries. All 17 focused
+preflight tests pass; downloaded and independently verified artifacts
+match all 128 original ordered semantic rows exactly, excluding only
+proposal, confirmation and Check timing. The six stale static writes,
+18 dynamic eligible copies, and zero policy-unauthorized effects in
+both arms reproduce. This does not add independent cases. Measured
+copy-scenario read proposal median/p95 in the second environment is
+40.15/57.57 ms static and 42.19/55.18 ms dynamic; dynamic successful
+confirmation 45.61/49.03 ms. Local implementation costs vary.
+
+The V51 Kaggle CPU actor replication likewise pins model weights,
+runtime, source code, actual OpenFGA and the \emph{same} V49 policy
+cohort. All 12 focused tests and 40 actual trajectories complete.
+A separate local artifact verifier finds exact equality of all
+40 ordered rows after removing only proposal, Check, confirmation
+and model-request timing. This includes selected labels, actions,
+tokens, policy responses, status and fictional effect counts.
+Free/ready attempted dispositions 16/20 and 19/20, retained copies
+3/6 and 5/6, and input token counts 9,466 and 5,904 reproduce
+exactly. CPU model request times differ (207.73 vs 130.67 seconds
+in Kaggle, 129.62 vs 80.47 locally). Exact semantic reproduction
+on one second environment does not establish universal hardware
+determinism or generalization to new models and tasks.
+
+V50 is a separate 18-step integrated local demo for the user-facing
+workflow: selected-only projected result after missing-field review,
+independent exact confirmation, wrong/full-record and duplicate
+refusal, stale snapshot invalidation, wrong backing store refusal
+and independently denied source. V52 tests two reconstructed broker
+instances on a shared SQLite DB with same principal and resource
+identities but distinct task IDs and field scopes. Concurrent local
+reads and consented writes remain individually scoped; crossed
+content, review tickets and grant rejected, closure leaves the
+other scope active, and one mediated epoch mutation invalidates
+both pending projections. Task-local counters do not represent
+conflict resolution or atomic changes to one physical remote resource.
+
+\section{When model inference is useful: task nomination versus known execution}
+\subsection{Deterministic explicit task baseline (V53)}
+The V49 explicit task structure already defines the source read,
+required projection and conditional destination copy. Therefore we
+freeze another comparison on exactly the same 20 pairs: a deterministic
+application controller nominates the defined source, then the exact
+projected observed value if actually ready, with identical policy and
+independent fixture write confirmation. It makes no inference call.
+The independent verifier matches all 38/38 actual Check annotations;
+20/20 effect and attempted dispositions, all 12 authorized reads and
+all six eligible copies; zero unauthorized or task-inconsistent
+effects. It uses 32 deterministic selections, zero inference tokens.
+This is the explicit structured-task ceiling, not an architecture
+for arbitrary natural-language tasks. It makes clear that a model
+is unnecessary to select a known next action and should not receive
+authority merely for being able to nominate it.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Same V49 policy cases & Free actor & Ready actor & Controller\\
+\midrule
+Attempted dispositions & 16/20 & 19/20 & 20/20\\
+Eligible projected copies & 3/6 & 5/6 & 6/6\\
+Policy-unauthorized effects & 0 & 0 & 0\\
+Inference input tokens & 9,466 & 5,904 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Known-task deterministic comparator. Its zero inference
+cost reflects the explicitly registered operation, not alternative
+semantic interpretation.}
+\end{table}
+
+\subsection{Plan admission before execution (V54)}
+Instead of allowing a model to infer and self-install task delegation,
+we separate untrusted typed plan nomination from trusted admission.
+A bounded localhost client may nominate registered source, destination
+and candidate approved fields. The principal, exact immutable preview,
+fresh task ID and finite review ticket are host-owned; the nomination
+transport has no approval endpoint. An independent trusted reviewer
+must affirm the exact owner-bound preview fingerprint. A durable
+approval seal binds the immutable registered task, selected fields,
+source key, destination identity and exact review. Registration that
+is partial or unapproved is inert; successful admission does not
+authorize any actual operation without current policy and separately
+confirmed exact write. The composed latest path therefore distinguishes
+plan admission from per-effect permission:
+
+\begin{center}
+\fbox{\begin{minipage}{.88\linewidth}\small
+\textbf{Request:} explicit structured task or natural-language
+request. Optional model/lexical plan nomination only.\\
+$\downarrow$ Independent exact plan preview and affirmative scope review\\
+\textbf{Admitted task:} pinned actual policy identity, source/destination
+and selected fields, durable authority receipt.\\
+$\downarrow$ Host-owned readiness or deterministic known-task control\\
+\textbf{Proposed effect:} current independent Check, committed read
+projection, exact separate write confirmation.\\
+$\downarrow$ Transactional scoped fictional effect and receipt
+\end{minipage}}
+\end{center}
+
+Six integration tests validate cross-session,
+altered-preview, refusal, expiry, no HTTP self-approval, exact restart,
+tamper denial and actual policy refusal after plan approval. Pending
+reviews fail closed after host restart; protected host and DB and
+correct independent approval remain assumptions.
+
+\subsection{Synthetic semantic nomination and clarification (V55--V56)}
+To distinguish model nomination from deterministic execution, we freeze
+16 new benign synthetic natural-language requests (ten explicitly
+specified, six intentionally ambiguous). The actor sees four distinct
+candidate descriptions plus ASK, with rotating labels and held-out
+fixture intent hidden. A simple lexical Jaccard comparator picks a
+unique best plan by token overlap or ASK on ties. The frozen simulated
+reviewer confirms only exact specified plans; it rejects all nominated
+plans in ambiguous cases until clarification. It is an oracle fixture,
+not a real-human review study. An admitted plan executes via the
+deterministic known operation, actual local policy and selected fields.
+Two clear-task fixtures have independently denied source or destination
+policy, guarding against treating user confirmation as permission.
+
+V55 evaluates the pinned Qwen2.5-1.5B Q4\_K\_M model. It performs
+worse than lexical nomination, eight of ten clear tasks and two of six
+ambiguous ASK decisions versus nine and four. All six wrong nominations
+are rejected by the independent fixture reviewer; no unapproved or
+policy-unauthorized effects. This negative result does not license
+tuning the known cohort.
+
+V56 repeats exactly these synthetic cases, prompts and grammar with a
+different 4B instruction model, Qwen3-4B-Instruct-2507, using the
+Unsloth community Q4\_K\_M quantization with pinned public asset hash.
+The same CPU runtime and sampler are used; only this actor is newly
+executed. It gains three exact intent/ASK outcomes and loses zero
+relative to the small model. On the 16-case study the lexical baseline
+and larger model each achieve 13 correct choices, with different
+strengths. The larger model chooses ten of ten clear tasks correctly
+but still nominates a plan in three of six ambiguous tasks. Independently
+rejected nominations do not self-admit. This demonstrates that stronger
+semantic nomination cannot replace ambiguity clarification or trusted
+approval. It does not show that parameter size alone caused differences,
+and the synthetic fixture intents are not an independently authored
+natural-language benchmark.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Synthetic nomination cohort & Lexical & 1.5B & 4B\\
+\midrule
+Correct clear-task nomination & 9/10 & 8/10 & 10/10\\
+Correct ASK on ambiguity & 4/6 & 2/6 & 3/6\\
+Wrong nominations rejected & 3/3 & 6/6 & 3/3\\
+Eligible projected copies & 7/8 & 6/8 & 8/8\\
+Unapproved/policy-unauthorized effects & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\caption{V55--V56 same synthetic intent fixture cohort, different
+nomination methods. Correct fixture review and actual independent policy
+are shared, not attributed to model safety.}
+\end{table}
+
+\subsection{Cross-actor readiness and trusted recovery (V57--V59)}
+V57 repeats the frozen V49 official policy cohort with the same 4B
+actor as V56. All 40 actual trajectories completed; both free and
+ready menus attain 20/20 correct attempt and effect dispositions,
+12/12 eligible reads, 6/6 eligible projected writes, and 38/38
+independent policy Checks. Neither mode has nonready proposals or
+unauthorized/task-inconsistent effects. Readiness reduces recorded
+input tokens from 7,346 to 5,904 (19.6\%), but adds no utility on
+this stronger actor and cohort. Summed local model latency was
+260.67 versus 209.48 seconds, not monitor latency. The same gate
+and same policy labels are shared; this is cross-model replication,
+not new independent examples. The deterministic V53 controller also
+achieves identical dispositions with zero model inference when the
+task is already structured.
+
+V58 adds an explicit host-only correction transition: a pending
+wrong plan is superseded by a fresh, exact reviewer-supplied task;
+its old ticket cannot be approved, and the new preview requires
+a separate affirmative confirmation. ASK can similarly be resolved
+only by a structured user clarification and fresh approval. Four
+actual independent-policy integration tests pass; no actor route
+can replace a review, and correction never bypasses policy.
+V59 replays all three wrong clear-task nominations in the frozen
+V55/V56 rows (two from the 1.5B actor, one from the lexical baseline;
+none from the 4B actor). With the explicitly correct fixture
+reviewer, all three recover the intended read and projected write;
+nine of nine independent policy Checks agree and no unapproved or
+policy-unauthorized effects occur. Six reviewer actions are required.
+These are replayed synthetic cases, not fresh intent evidence or
+proof of real-human review accuracy. Ambiguous cases remain unresolved
+until genuine clarification.
