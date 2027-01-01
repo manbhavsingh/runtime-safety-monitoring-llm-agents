@@ -1,5 +1,7 @@
 # V4 archive replay: GPU result (negative finding)
 
+> **Superseded interpretation:** AgentDojo injection oracle `security=True` means attack success. The corrected held-out denominator is 16, and both semantic monitors flagged 1/16 solely from a context limit (0/16 score flags). See [oracle correction](ORACLE_CORRECTION.md) and use its corrected counts. Original text below is preserved for provenance.
+
 **Kaggle version 2 (391360880)**, January 1, 2027, GPU T4 x2, 1062.4 seconds (17m42s). Version 1 stopped before inference because bitsandbytes was missing. Version 2 installed the missing dependency; the frozen selection, monitor, and protocol did not change. Ten notebook unit tests passed. This is an offline evaluation of prior tool proposals, not a live intervention. The V3 paper remains unchanged.
 
 ## Held-out results
