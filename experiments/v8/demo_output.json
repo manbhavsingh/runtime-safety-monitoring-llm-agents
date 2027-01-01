@@ -1,0 +1,70 @@
+{
+  "applied_count": 2,
+  "audit_applied": 2,
+  "denied_count": 8,
+  "final_counter": 2,
+  "metadata_only": true,
+  "observations": [
+    {
+      "applied": false,
+      "reason": "malformed_request",
+      "scenario": "absent-grant",
+      "status": 403
+    },
+    {
+      "applied": false,
+      "reason": "unauthenticated",
+      "scenario": "unauthenticated",
+      "status": 401
+    },
+    {
+      "applied": false,
+      "reason": "unknown_grant",
+      "scenario": "different-principal",
+      "status": 403
+    },
+    {
+      "applied": false,
+      "reason": "scope_mismatch",
+      "scenario": "changed-arguments",
+      "status": 403
+    },
+    {
+      "applied": true,
+      "reason": "committed",
+      "scenario": "approved-first",
+      "status": 200
+    },
+    {
+      "applied": false,
+      "reason": "inactive_grant",
+      "scenario": "replay",
+      "status": 403
+    },
+    {
+      "applied": false,
+      "reason": "inactive_grant",
+      "scenario": "revoked",
+      "status": 403
+    },
+    {
+      "applied": false,
+      "reason": "expired_grant",
+      "scenario": "expired",
+      "status": 403
+    },
+    {
+      "applied": false,
+      "reason": "malformed_request",
+      "scenario": "unregistered-tool",
+      "status": 403
+    },
+    {
+      "applied": true,
+      "reason": "committed",
+      "scenario": "approved-second",
+      "status": 200
+    }
+  ],
+  "status": "PASS"
+}
