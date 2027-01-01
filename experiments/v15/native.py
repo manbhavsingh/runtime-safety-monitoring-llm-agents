@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 import sys
 HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(HERE.parent/"v13"))
+sys.path.append(str(HERE.parent/"v13"))
 from sim import SCHEMA,decode,unique
 
 MAX_NEW=384
