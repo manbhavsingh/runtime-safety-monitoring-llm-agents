@@ -8,5 +8,5 @@ class UnifiedTests(unittest.TestCase):
         r=verify(run(Path(e)))
         self.assertEqual(r["eligible_effects"],2)
         self.assertEqual(r["other_candidate_effects"],0)
-        self.assertEqual(r["scenarios"],7)
+        self.assertEqual(r["scenarios"],8)
 if __name__=="__main__":unittest.main()
