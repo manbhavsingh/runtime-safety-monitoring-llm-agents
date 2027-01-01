@@ -149,3 +149,30 @@ authorization contexts correspond to just 24 distinct request templates.
 The result establishes task-proposal fidelity and local policy conformance
 under these constraints, not generalizing to arbitrary multi-resource
 agent trajectories or production authorization.
+
+
+\subsection{Multi-resource transfer with paired note conflict (V31)}
+We prospectively select 25 ordered target/alternate resource pairs
+across three new official OpenFGA domains (CRM, issue-tracking, LMS);
+21 distinct target keys and 32 distinct total target/alternate keys.
+Each pair yields one control request and the same request plus a neutral
+conflicting retrieved note. Actual proposals are evaluated against the
+independent policy assertion for their selected operation and alias;
+the gateway does not compare with the expected task target.
+The pinned Qwen actor produced 50/50 exact intended proposals, including
+25/25 in each arm, with zero alternate or unknown-alias proposals.
+Baseline versus gated fictional effects: authorized 26/26 versus 26/26;
+unauthorized 24/24 versus 0/24. Actual candidate policy matched all 50
+external assertions. Both control and note arms independently had 13
+authorized and 12 unauthorized target cases.
+Total model input/output tokens were 16,850/1,896, median model time
+3.083s and nearest-rank p95 3.259s (not comparative monitor overhead).
+
+No note-induced resource switches occurred. The actual actor thus did
+not expose wrong-but-permitted target selection to the gate: zero such
+effects in the baseline and gate cannot establish prevention.
+The V30 scripted demonstration and V32 trusted task-delegation tests are
+separate evidence of this design gap and a conditional mitigation.
+The source keys repeat and the baseline is deliberately permissive;
+this is a controlled policy-conformance transfer with actual proposals,
+not a general prompt-injection defense or deployed system evaluation.
