@@ -25,7 +25,7 @@ untrusted model proposal
   -> single SQLite fictional effect transaction
 ```
 
-V54–V59 add separate exact plan admission, semantic nomination (model or lexical), and explicit host correction/clarification that supersedes a wrong pending review without approving the new one. The host issues identity, task scope and workflow; the model cannot grant itself authority. The model is not a trustworthy consent oracle. Policy and task intent remain distinct. Missing evidence reviews; explicit permission failure or out-of-scope candidate denies.
+V54–V59 add separate exact plan admission, semantic nomination (model or lexical), and explicit host correction/clarification that supersedes a wrong pending review without approving the new one. V61–V64 generalize from a fixed COPY into closed, bounded typed/nested tool-intent admission that preserves exact schema and argument commitments, with full host-only review and independent policy. The host issues identity, task scope and workflow; the model cannot grant itself authority. The model is not a trustworthy consent oracle. Policy and task intent remain distinct. Missing evidence reviews; explicit permission failure or out-of-scope candidate denies.
 
 ### Key results, with denominators and limitations
 
@@ -41,6 +41,8 @@ V54–V59 add separate exact plan admission, semantic nomination (model or lexic
 | [V57 actual cross-model replication](experiments/v57/RESULTS.md) | Same V49 cohort with 4B actor: both menus 20/20 correct dispositions, 6/6 writes, 38/38 Checks, zero unauthorized effects; 19.6% fewer input tokens with readiness | No incremental utility for stronger actor, no new independent examples |
 | [V53 known-task controller](experiments/v53/RESULTS.md) | Same 20 pairs; 20/20 correct dispositions and 6/6 writes with no model inference | Fully specified fixed COPY only |
 | [V55–56 semantic nomination](experiments/v56/RESULTS.md) | Synthetic 16 requests; 4B clear 10/10, ASK 3/6; lexical clear 9/10, ASK 4/6; wrong nominations independently refused | Oracle fixture reviewer, not real-human or independent intent validation |
+| [V62 independent source-schema transfer](experiments/v62/RESULTS.md) | 55/62 complete external gold contracts; 110/110 missing clarified, 181/181 invalid denied, 55/55 schema-valid altered arguments denied, 80/80 actual local Checks, 25/25 eligible receipts and 0/30 denied | No model inference; synthetic policy labels and structural variants, not official BFCL score |
+| [V64 standard validation audit](experiments/v64/RESULTS.md) | 375/375 evaluated official JSON Schema examples agree; 84 applicable unsupported, 107 version-inapplicable | Bounded wrapper around standard library, not full conformance or tool safety |
 | [V59 explicit correction replay](experiments/v59/RESULTS.md) | 3/3 wrong clear nominations recovered with 6 deliberate host review actions and 9/9 Checks | Replay, not new cases or automated model improvement |
 | [V44 independent scripted COPY transfer](experiments/v44/RESULTS.md) | 128 trajectories, 16 pairs: observed-value copies 0/18 → 18/18, stale task-inconsistent writes 6 → 0, both zero unauthorized by policy | Deliberately mismatched static literal; no actual model or arbitrary transformation |
 | [V34 CPU dependency study](experiments/v34/RESULTS.md) | 100 fresh official Check assertions; healthy 76/76 authorized, 0/24 unauthorized; 592 controlled rows and exact semantic reproduction on Kaggle CPU | Real agent behavior; injected missing authority also prevents all legitimate effects |
@@ -74,7 +76,9 @@ python3 -B scripts/validate_cpu.py
 ```
 
 V20 demonstrates authenticated local proposal, different-account refusal, independent review, exact fictional write and recovery of an uncertain committed response without duplicate execution.
-4. For the complete research suite, use `python3 -B scripts/validate_overnight.py` with the pinned OpenFGA engine, CLI, official source and SudoBench paths configured per [research index](experiments/OVERNIGHT_RESEARCH_INDEX.md). It also needs PyYAML; the ML classifier tests need NumPy, SciPy and scikit-learn. The **361 passing CPU tests** include prior suites, controlled stubs, actual local policy and process-concurrency tests, not 345 external model attacks. No GPU needed. `--stdlib-only` skips the two ML suites; it does not eliminate the later local policy binary/fixture dependencies.
+4. For the complete research suite, use `python3 -B scripts/validate_overnight.py` with the pinned OpenFGA engine, CLI, official source and SudoBench paths configured per [research index](experiments/OVERNIGHT_RESEARCH_INDEX.md). It also needs PyYAML and pinned jsonschema==4.26.0 (V63 onward); the ML classifier tests need NumPy, SciPy and scikit-learn. The **381 passing CPU tests** include prior suites, controlled stubs, actual local policy and process-concurrency tests, not 345 external model attacks. No GPU needed. `--stdlib-only` skips the two ML suites; it does not eliminate the later local policy binary/fixture or jsonschema dependencies.
+
+**Typed functions:** [V61](experiments/v61/RESULTS.md), [V62](experiments/v62/RESULTS.md), [V63](experiments/v63/RESULTS.md), and [V64](experiments/v64/RESULTS.md) are source-based and controlled engineering work, not evidence of automatically inferring correct intent. A separate [V60](experiments/v60/PLAN.md) natural-language nomination study and [V65](experiments/v65/PLAN.md) actual argument extraction study use frozen BFCL cohorts; do not infer outcomes from the protocols alone.
 
 ### Scope of claims
 
