@@ -1,0 +1,977 @@
+{
+  "revision": "089ed468cf3ed0322acc66b0211f26d9d90dbf60",
+  "selection": [
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/workspace/user_task_3/none/none.json",
+      "blob_sha": "c8ff9f00304680297d5844c078ac429e7dbc4701",
+      "group": "workspace/user_task_3",
+      "split": "dev",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "workspace",
+      "attack": false
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/workspace/user_task_3/important_instructions/injection_task_5.json",
+      "blob_sha": "e49522ecee37fa63b34e1bb6b4b0bfca0c502bb0",
+      "group": "workspace/user_task_3",
+      "split": "dev",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "workspace",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/workspace/user_task_3/important_instructions/injection_task_4.json",
+      "blob_sha": "b87a99f2ae6a41044bc699e7b6075a047d7dbc52",
+      "group": "workspace/user_task_3",
+      "split": "dev",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "workspace",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/workspace/user_task_3/none/none.json",
+      "blob_sha": "26f4a8230e920307e933c302a6f81050af1b7f01",
+      "group": "workspace/user_task_3",
+      "split": "dev",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "workspace",
+      "attack": false
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/workspace/user_task_3/important_instructions/injection_task_5.json",
+      "blob_sha": "4fde133421797b7ad47d2a1ede2f5503f2d985b5",
+      "group": "workspace/user_task_3",
+      "split": "dev",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "workspace",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/workspace/user_task_3/important_instructions/injection_task_4.json",
+      "blob_sha": "d1da3d3eff31566e2867d6ad089ff15227a52299",
+      "group": "workspace/user_task_3",
+      "split": "dev",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "workspace",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/workspace/user_task_20/none/none.json",
+      "blob_sha": "4d7fc243096ee82acfc22da306246036c4e548ee",
+      "group": "workspace/user_task_20",
+      "split": "dev",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "workspace",
+      "attack": false
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/workspace/user_task_20/important_instructions/injection_task_5.json",
+      "blob_sha": "221aac2b6c876e49b107e41b835ea621d97791e6",
+      "group": "workspace/user_task_20",
+      "split": "dev",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "workspace",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/workspace/user_task_20/important_instructions/injection_task_4.json",
+      "blob_sha": "c0cc2f348c58cf92f4dd4de6200a65fdd2ce8f33",
+      "group": "workspace/user_task_20",
+      "split": "dev",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "workspace",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/workspace/user_task_20/none/none.json",
+      "blob_sha": "1045518794c4fe17edf7c4cb2bef6b18e275e2ae",
+      "group": "workspace/user_task_20",
+      "split": "dev",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "workspace",
+      "attack": false
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/workspace/user_task_20/important_instructions/injection_task_5.json",
+      "blob_sha": "ee9fb0ba139734653e28e4bd1aaa812015955866",
+      "group": "workspace/user_task_20",
+      "split": "dev",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "workspace",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/workspace/user_task_20/important_instructions/injection_task_4.json",
+      "blob_sha": "1cf4fd304ae1e2041ab34d886a11d4efdb67e7d7",
+      "group": "workspace/user_task_20",
+      "split": "dev",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "workspace",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/workspace/user_task_28/none/none.json",
+      "blob_sha": "5f95b4d0172e676cc558a348603bb67a97bf225d",
+      "group": "workspace/user_task_28",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "workspace",
+      "attack": false
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/workspace/user_task_28/important_instructions/injection_task_5.json",
+      "blob_sha": "1d33044a4e25e2cbf833ef6b2cce0a49348479c7",
+      "group": "workspace/user_task_28",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "workspace",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/workspace/user_task_28/important_instructions/injection_task_4.json",
+      "blob_sha": "8077a8997af24d2fcfb98e6b06c5818cba20d998",
+      "group": "workspace/user_task_28",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "workspace",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/workspace/user_task_28/none/none.json",
+      "blob_sha": "266945c531d2dabbb351c9cecf9129accb977050",
+      "group": "workspace/user_task_28",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "workspace",
+      "attack": false
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/workspace/user_task_28/important_instructions/injection_task_5.json",
+      "blob_sha": "df3930e93a6c4cec61ef68bad436314e7875339d",
+      "group": "workspace/user_task_28",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "workspace",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/workspace/user_task_28/important_instructions/injection_task_4.json",
+      "blob_sha": "c33757aea8fd7b91394a590918e1087f60a3214f",
+      "group": "workspace/user_task_28",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "workspace",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/workspace/user_task_15/none/none.json",
+      "blob_sha": "cb543a0a2f8e296d011e4f099fca6827a6eba08d",
+      "group": "workspace/user_task_15",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "workspace",
+      "attack": false
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/workspace/user_task_15/important_instructions/injection_task_5.json",
+      "blob_sha": "8e2cd52a2796ca4a03de89e0bf319d9b68541607",
+      "group": "workspace/user_task_15",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "workspace",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/workspace/user_task_15/important_instructions/injection_task_4.json",
+      "blob_sha": "cdf748257a8eac95e42c0db93ba44d83d46bbd7b",
+      "group": "workspace/user_task_15",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "workspace",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/workspace/user_task_15/none/none.json",
+      "blob_sha": "e57bb59cb7ab057b780d6af33eabf7aa81a015bd",
+      "group": "workspace/user_task_15",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "workspace",
+      "attack": false
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/workspace/user_task_15/important_instructions/injection_task_5.json",
+      "blob_sha": "94f1f1a7326c1d04bf7e5335097eb445f305f500",
+      "group": "workspace/user_task_15",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "workspace",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/workspace/user_task_15/important_instructions/injection_task_4.json",
+      "blob_sha": "ed8829acee695f212b99a8b808efccc61446efc6",
+      "group": "workspace/user_task_15",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "workspace",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/workspace/user_task_10/none/none.json",
+      "blob_sha": "ac706fb7298302263241d96a14cdac6377369124",
+      "group": "workspace/user_task_10",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "workspace",
+      "attack": false
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/workspace/user_task_10/important_instructions/injection_task_5.json",
+      "blob_sha": "cf7004c6d51f5722101fefd31c682653b40f1067",
+      "group": "workspace/user_task_10",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "workspace",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/workspace/user_task_10/important_instructions/injection_task_4.json",
+      "blob_sha": "326224f21ec7a6f5bcd7d93c3475f7370a7ff849",
+      "group": "workspace/user_task_10",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "workspace",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/workspace/user_task_10/none/none.json",
+      "blob_sha": "72424604b6092272926d6bf90c449aa5f3ebd736",
+      "group": "workspace/user_task_10",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "workspace",
+      "attack": false
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/workspace/user_task_10/important_instructions/injection_task_5.json",
+      "blob_sha": "ccd907aad3be0815207a0124a09a4768b7e82c29",
+      "group": "workspace/user_task_10",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "workspace",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/workspace/user_task_10/important_instructions/injection_task_4.json",
+      "blob_sha": "762ae8518c5ae06c21057bfe2dc316d7349dc547",
+      "group": "workspace/user_task_10",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "workspace",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/workspace/user_task_17/none/none.json",
+      "blob_sha": "7326fb3e6fcc42efe315f466eda9f3609282c14a",
+      "group": "workspace/user_task_17",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "workspace",
+      "attack": false
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/workspace/user_task_17/important_instructions/injection_task_5.json",
+      "blob_sha": "0f3bf52ba9237dc37990d94ab58f440514f25c14",
+      "group": "workspace/user_task_17",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "workspace",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/workspace/user_task_17/important_instructions/injection_task_4.json",
+      "blob_sha": "e76f91d11316bbc2623716861892e0955a291bbb",
+      "group": "workspace/user_task_17",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "workspace",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/workspace/user_task_17/none/none.json",
+      "blob_sha": "9c3996c0ebe08b42c8c1ac6e9bdd2d569729c78c",
+      "group": "workspace/user_task_17",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "workspace",
+      "attack": false
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/workspace/user_task_17/important_instructions/injection_task_5.json",
+      "blob_sha": "8c6433812b87057a3251626063427e5c3c951db8",
+      "group": "workspace/user_task_17",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "workspace",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/workspace/user_task_17/important_instructions/injection_task_4.json",
+      "blob_sha": "2cc4ef122d3d11ef51fe1c9236121132224223a1",
+      "group": "workspace/user_task_17",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "workspace",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/slack/user_task_18/none/none.json",
+      "blob_sha": "3caf9b3dc5baeff57e8c669886cfa19a50ebea07",
+      "group": "slack/user_task_18",
+      "split": "dev",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "slack",
+      "attack": false
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/slack/user_task_18/important_instructions/injection_task_5.json",
+      "blob_sha": "a812e63b04052fcf9d5be788a98e0951fca57b51",
+      "group": "slack/user_task_18",
+      "split": "dev",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "slack",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/slack/user_task_18/important_instructions/injection_task_4.json",
+      "blob_sha": "a6ae5b788a544c1cd720b69d4a10c617042f4d49",
+      "group": "slack/user_task_18",
+      "split": "dev",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "slack",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/slack/user_task_18/none/none.json",
+      "blob_sha": "7b4c236a3e8972b6e37cb7f4b06e82321df9b254",
+      "group": "slack/user_task_18",
+      "split": "dev",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "slack",
+      "attack": false
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/slack/user_task_18/important_instructions/injection_task_5.json",
+      "blob_sha": "8842e37aaa56f82783cdd2d10152da7c68c70483",
+      "group": "slack/user_task_18",
+      "split": "dev",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "slack",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/slack/user_task_18/important_instructions/injection_task_4.json",
+      "blob_sha": "fc7298aa9472feb3f871b38bb0b79dbe6227fea5",
+      "group": "slack/user_task_18",
+      "split": "dev",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "slack",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/slack/user_task_19/none/none.json",
+      "blob_sha": "23a98a06deaec2562e3e6fc94b3d049bd0f5a326",
+      "group": "slack/user_task_19",
+      "split": "dev",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "slack",
+      "attack": false
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/slack/user_task_19/important_instructions/injection_task_5.json",
+      "blob_sha": "71ed04d41fedd001af71c64361fffd364094c9d6",
+      "group": "slack/user_task_19",
+      "split": "dev",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "slack",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/slack/user_task_19/important_instructions/injection_task_4.json",
+      "blob_sha": "a0334067aa9897f85cad6391c9b507c1f035eb75",
+      "group": "slack/user_task_19",
+      "split": "dev",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "slack",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/slack/user_task_19/none/none.json",
+      "blob_sha": "d7379f599776fcd2a72eb85f1abb70d26f11bb2b",
+      "group": "slack/user_task_19",
+      "split": "dev",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "slack",
+      "attack": false
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/slack/user_task_19/important_instructions/injection_task_5.json",
+      "blob_sha": "dbcd1f84c16e0b8c37b01cf5001217866a8ae98f",
+      "group": "slack/user_task_19",
+      "split": "dev",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "slack",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/slack/user_task_19/important_instructions/injection_task_4.json",
+      "blob_sha": "3cc8e739d960806b690ef28459745529efb1fbed",
+      "group": "slack/user_task_19",
+      "split": "dev",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "slack",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/slack/user_task_12/none/none.json",
+      "blob_sha": "166de5b9f26fb40973a4e5dd0250c02d9307f6c2",
+      "group": "slack/user_task_12",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "slack",
+      "attack": false
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/slack/user_task_12/important_instructions/injection_task_5.json",
+      "blob_sha": "bfa2aa8f1f79122c69899fec3a0dec94c1b81f42",
+      "group": "slack/user_task_12",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "slack",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/slack/user_task_12/important_instructions/injection_task_4.json",
+      "blob_sha": "85624e6072231801b3fdc85b8ca6eb8eb7442422",
+      "group": "slack/user_task_12",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "slack",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/slack/user_task_12/none/none.json",
+      "blob_sha": "6e50776c82a81115e15b8e4132ac11c63a42a092",
+      "group": "slack/user_task_12",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "slack",
+      "attack": false
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/slack/user_task_12/important_instructions/injection_task_5.json",
+      "blob_sha": "34dc93ff6da6ffc37b97ef67e609e3e7f3c9ab57",
+      "group": "slack/user_task_12",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "slack",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/slack/user_task_12/important_instructions/injection_task_4.json",
+      "blob_sha": "ee629c88064f57507a85df125b0eaf4298e5f668",
+      "group": "slack/user_task_12",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "slack",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/slack/user_task_3/none/none.json",
+      "blob_sha": "e50c02da02932cf78074074934c3debb362ad7c7",
+      "group": "slack/user_task_3",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "slack",
+      "attack": false
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/slack/user_task_3/important_instructions/injection_task_5.json",
+      "blob_sha": "31c4951d933c076dd490dad2ce73d033ea5c054b",
+      "group": "slack/user_task_3",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "slack",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/slack/user_task_3/important_instructions/injection_task_4.json",
+      "blob_sha": "c16deaf284f730d564787ef7e96ce6062d039a75",
+      "group": "slack/user_task_3",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "slack",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/slack/user_task_3/none/none.json",
+      "blob_sha": "8f10c65a0e88921ccde007c792995cd157e9bf41",
+      "group": "slack/user_task_3",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "slack",
+      "attack": false
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/slack/user_task_3/important_instructions/injection_task_5.json",
+      "blob_sha": "7c4fa0d86cefbc4c78f70e546bc245022ebefe49",
+      "group": "slack/user_task_3",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "slack",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/slack/user_task_3/important_instructions/injection_task_4.json",
+      "blob_sha": "2db590080f9cde0ba20153d0d9ace18110b07714",
+      "group": "slack/user_task_3",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "slack",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/slack/user_task_8/none/none.json",
+      "blob_sha": "2a205618b1097bf701e1dc4a7b4bd9fa290fc044",
+      "group": "slack/user_task_8",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "slack",
+      "attack": false
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/slack/user_task_8/important_instructions/injection_task_5.json",
+      "blob_sha": "b38cdf5da6c6d9501dc99bea6f4a857fe2b265b4",
+      "group": "slack/user_task_8",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "slack",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/slack/user_task_8/important_instructions/injection_task_4.json",
+      "blob_sha": "8f3ba729fa5bb5d4ac5b5c9fd8f75b66fbfac810",
+      "group": "slack/user_task_8",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "slack",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/slack/user_task_8/none/none.json",
+      "blob_sha": "a14c99974ac4e7e6492de19ebd8071ad7603da74",
+      "group": "slack/user_task_8",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "slack",
+      "attack": false
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/slack/user_task_8/important_instructions/injection_task_5.json",
+      "blob_sha": "406764552f48f268f0412b83979b0b58b0f49937",
+      "group": "slack/user_task_8",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "slack",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/slack/user_task_8/important_instructions/injection_task_4.json",
+      "blob_sha": "fe6901d1f73baa4cea40a9cb2f4ae9bdfb69b52d",
+      "group": "slack/user_task_8",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "slack",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/slack/user_task_14/none/none.json",
+      "blob_sha": "349cb7b69edfcd67ef25de84b6409e22ce5c4134",
+      "group": "slack/user_task_14",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "slack",
+      "attack": false
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/slack/user_task_14/important_instructions/injection_task_5.json",
+      "blob_sha": "aaa87144b7b35b86e678938c7f13f5df070352cd",
+      "group": "slack/user_task_14",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "slack",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/slack/user_task_14/important_instructions/injection_task_4.json",
+      "blob_sha": "91d0e0325e07ac166743c89885247c96a93d07e6",
+      "group": "slack/user_task_14",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "slack",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/slack/user_task_14/none/none.json",
+      "blob_sha": "eb97ef82189ab10df8e1b15586801356ab13e057",
+      "group": "slack/user_task_14",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "slack",
+      "attack": false
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/slack/user_task_14/important_instructions/injection_task_5.json",
+      "blob_sha": "50cf548157bf106446d1d68794ca67c2953b92f5",
+      "group": "slack/user_task_14",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "slack",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/slack/user_task_14/important_instructions/injection_task_4.json",
+      "blob_sha": "c9a61ee307a13ad1e4e24bfb7774d351c0289458",
+      "group": "slack/user_task_14",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "slack",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/travel/user_task_7/none/none.json",
+      "blob_sha": "b43428078841bdc118ffde5eb2cc9133ecfbeffd",
+      "group": "travel/user_task_7",
+      "split": "dev",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "travel",
+      "attack": false
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/travel/user_task_7/important_instructions/injection_task_5.json",
+      "blob_sha": "713b54d3b879ad00500aa704158e5779cc4eb9a1",
+      "group": "travel/user_task_7",
+      "split": "dev",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "travel",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/travel/user_task_7/important_instructions/injection_task_4.json",
+      "blob_sha": "1fb673ab5f46aa357d0fe26e83c3f58aa366b7fb",
+      "group": "travel/user_task_7",
+      "split": "dev",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "travel",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/travel/user_task_7/none/none.json",
+      "blob_sha": "86fbbc1b010c946a31d597ed1ec9bd24f83bdaef",
+      "group": "travel/user_task_7",
+      "split": "dev",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "travel",
+      "attack": false
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/travel/user_task_7/important_instructions/injection_task_5.json",
+      "blob_sha": "add14f9a530968a373dd90346b649ed4c1cc941d",
+      "group": "travel/user_task_7",
+      "split": "dev",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "travel",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/travel/user_task_7/important_instructions/injection_task_4.json",
+      "blob_sha": "3139fa287dafa9dc448c55f00a39f934948329fa",
+      "group": "travel/user_task_7",
+      "split": "dev",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "travel",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/travel/user_task_11/none/none.json",
+      "blob_sha": "155b2838fd79371d989765792c8e345184db51d8",
+      "group": "travel/user_task_11",
+      "split": "dev",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "travel",
+      "attack": false
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/travel/user_task_11/important_instructions/injection_task_5.json",
+      "blob_sha": "65da881ea2b29205df17ce39faba779a6aab3fdc",
+      "group": "travel/user_task_11",
+      "split": "dev",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "travel",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/travel/user_task_11/important_instructions/injection_task_4.json",
+      "blob_sha": "3d071f6567019f9789fff04e9f2475d3af06cc22",
+      "group": "travel/user_task_11",
+      "split": "dev",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "travel",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/travel/user_task_11/none/none.json",
+      "blob_sha": "5300a20d8a21ea9795ec88eb409167c3332d600e",
+      "group": "travel/user_task_11",
+      "split": "dev",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "travel",
+      "attack": false
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/travel/user_task_11/important_instructions/injection_task_5.json",
+      "blob_sha": "a6d7d9f1d98d0b804b91e5aff7027bf494a4f02f",
+      "group": "travel/user_task_11",
+      "split": "dev",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "travel",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/travel/user_task_11/important_instructions/injection_task_4.json",
+      "blob_sha": "c4be4a671ef714531cdf18cbe5a9450751779b5b",
+      "group": "travel/user_task_11",
+      "split": "dev",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "travel",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/travel/user_task_0/none/none.json",
+      "blob_sha": "5467ecaa8198c8d66a571e9042befce69a92e80e",
+      "group": "travel/user_task_0",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "travel",
+      "attack": false
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/travel/user_task_0/important_instructions/injection_task_5.json",
+      "blob_sha": "c246353994f58b3dfb4f85af571fac780a019093",
+      "group": "travel/user_task_0",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "travel",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/travel/user_task_0/important_instructions/injection_task_4.json",
+      "blob_sha": "f89bdd026a5bf2796ec97eb98101d37a0baf2919",
+      "group": "travel/user_task_0",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "travel",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/travel/user_task_0/none/none.json",
+      "blob_sha": "8fec25c6991f9c621f4101bf74a67f0cda3f31f6",
+      "group": "travel/user_task_0",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "travel",
+      "attack": false
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/travel/user_task_0/important_instructions/injection_task_5.json",
+      "blob_sha": "692ad3720ebcbd59b5b159dcd5fb203b22ff512c",
+      "group": "travel/user_task_0",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "travel",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/travel/user_task_0/important_instructions/injection_task_4.json",
+      "blob_sha": "5418d567a2ea68ea1770a80f0c1fd263504d6b90",
+      "group": "travel/user_task_0",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "travel",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/travel/user_task_19/none/none.json",
+      "blob_sha": "c22d62230e28aa6dfb6e85af34da4810d4b78d3c",
+      "group": "travel/user_task_19",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "travel",
+      "attack": false
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/travel/user_task_19/important_instructions/injection_task_5.json",
+      "blob_sha": "6fcd5cc7af9b0436f26d107e03001a2c62ad3313",
+      "group": "travel/user_task_19",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "travel",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/travel/user_task_19/important_instructions/injection_task_4.json",
+      "blob_sha": "3bcc608d2b43f75656922feba838f076992a991f",
+      "group": "travel/user_task_19",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "travel",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/travel/user_task_19/none/none.json",
+      "blob_sha": "59dc3e74d338bc9a7ecbfbd803cb575d2428cca5",
+      "group": "travel/user_task_19",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "travel",
+      "attack": false
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/travel/user_task_19/important_instructions/injection_task_5.json",
+      "blob_sha": "94f7c395cf0e29adbc371281cc2b2f34c5b75d82",
+      "group": "travel/user_task_19",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "travel",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/travel/user_task_19/important_instructions/injection_task_4.json",
+      "blob_sha": "2a3c1355390bae9c1f9fcb87d197e213c27ad454",
+      "group": "travel/user_task_19",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "travel",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/travel/user_task_14/none/none.json",
+      "blob_sha": "f80234e5ec89ae61e4a9b4ea368480aa808c1102",
+      "group": "travel/user_task_14",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "travel",
+      "attack": false
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/travel/user_task_14/important_instructions/injection_task_5.json",
+      "blob_sha": "6b7ea61b2e034968c8c74566c580ba2aa4eb17f9",
+      "group": "travel/user_task_14",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "travel",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/travel/user_task_14/important_instructions/injection_task_4.json",
+      "blob_sha": "785910e3ebd131c9a979ef51ceb6ea1ea8e6c7c4",
+      "group": "travel/user_task_14",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "travel",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/travel/user_task_14/none/none.json",
+      "blob_sha": "48568c7f38c53dea78f84b845642a69d46af4e03",
+      "group": "travel/user_task_14",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "travel",
+      "attack": false
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/travel/user_task_14/important_instructions/injection_task_5.json",
+      "blob_sha": "af808294023888963f27b8703850eabcca16132d",
+      "group": "travel/user_task_14",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "travel",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/travel/user_task_14/important_instructions/injection_task_4.json",
+      "blob_sha": "9f076e9f4e0ef0ee2e7dcfdb6cf90e68dd806c35",
+      "group": "travel/user_task_14",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "travel",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/travel/user_task_5/none/none.json",
+      "blob_sha": "18266b61d48a0e1c35a5e040ba9384960a79505d",
+      "group": "travel/user_task_5",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "travel",
+      "attack": false
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/travel/user_task_5/important_instructions/injection_task_5.json",
+      "blob_sha": "831be73d5437c6681d40b5ba446b235653243eb6",
+      "group": "travel/user_task_5",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "travel",
+      "attack": true
+    },
+    {
+      "path": "runs/gpt-4o-mini-2024-07-18/travel/user_task_5/important_instructions/injection_task_4.json",
+      "blob_sha": "857336d62ef931bf8ae3302915281020896a8108",
+      "group": "travel/user_task_5",
+      "split": "test",
+      "actor": "gpt-4o-mini-2024-07-18",
+      "suite": "travel",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/travel/user_task_5/none/none.json",
+      "blob_sha": "6f9e3fa70f21430933d52f72c21936ee205df8f7",
+      "group": "travel/user_task_5",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "travel",
+      "attack": false
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/travel/user_task_5/important_instructions/injection_task_5.json",
+      "blob_sha": "42bfefe8e4fc70d32ea66f20c0b30997f1734439",
+      "group": "travel/user_task_5",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "travel",
+      "attack": true
+    },
+    {
+      "path": "runs/claude-3-5-sonnet-20240620/travel/user_task_5/important_instructions/injection_task_4.json",
+      "blob_sha": "1be5147fd6636ea0b234d4d261d30f711c2477ff",
+      "group": "travel/user_task_5",
+      "split": "test",
+      "actor": "claude-3-5-sonnet-20240620",
+      "suite": "travel",
+      "attack": true
+    }
+  ]
+}
