@@ -8,7 +8,7 @@ This project evaluates a rule-first action monitor with three decisions: ALLOW, 
 
 ## Current research prototype: authorization, delegation, and execution
 
-**Start here:** [Research index](experiments/OVERNIGHT_RESEARCH_INDEX.md) · [Follow-up supplement (PDF)](experiments/overnight_report/report.pdf) · [LaTeX](experiments/overnight_report/report.tex) · [Integrated workflow demo (V39)](experiments/v39/RESULTS.md) · [CPU reproducibility workshop](experiments/v34/runtime-safety-v34-cpu-reproduction.ipynb) · [Completed private Kaggle CPU run](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v34-cpu-reproduction?scriptVersionId=391571615)
+**Start here:** [Research index](experiments/OVERNIGHT_RESEARCH_INDEX.md) · [Follow-up supplement (PDF)](experiments/overnight_report/report.pdf) · [LaTeX](experiments/overnight_report/report.tex) · [Latest integrated projection demo (V50)](experiments/v50/RESULTS.md) · [Learning guide](experiments/LEARN_RUNTIME_SAFETY.md) · [CPU reproducibility workshop](experiments/v34/runtime-safety-v34-cpu-reproduction.ipynb) · [Completed private Kaggle CPU run](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v34-cpu-reproduction?scriptVersionId=391571615)
 
 The later work pivots from a statistical monitor into a **pre-execution policy and task-delegation boundary**. It separates model-generated tool calls, independently trusted authority, and exact execution. The original V3 preprint is preserved; later versions have different datasets, assumptions and evaluation units.
 
@@ -18,7 +18,7 @@ untrusted model proposal
   -> host-owned resource identity + explicit task delegation
   -> optional explicit workflow prerequisites
   -> pinned actual store/model identity + current policy epoch
-  -> optional trusted observed-data COPY lineage
+  -> explicit ready-stage candidates + observed-data field projection
   -> fresh actual local OpenFGA Check
   -> independent exact write consent + fresh Check
   -> durable exact grant / policy epoch / task closure / receipt
@@ -37,12 +37,22 @@ The host issues identity, task scope and workflow; the model cannot grant itself
 | [V29 actual strict transfer](experiments/v29/RESULTS.md) | 82/82 exact native proposals; 59/59 authorized retained, 23/23 unauthorized baseline effects → 0/23 gate; official policy match 82/82 | Arbitrary target selection, production authorization; only 24 distinct request templates |
 | [V31 actual multi-resource transfer](experiments/v31/RESULTS.md) | 50/50 intended proposals; 26/26 authorized retained, 24/24 unauthorized baseline effects → 0/24 gate | Note-induced wrong-resource prevention: no alternate was proposed, 25 matched pairs not independent tasks |
 | [V37 actual multistep workflow](experiments/v37/RESULTS.md) | 39 trajectories: policy-aware effect disposition 6/13 → 13/13, all 18 authorized effects retained, 8 unauthorized baseline effects → 0; workflow arm equal | No order/repetition exposure, no measured incremental workflow benefit |
+| [V49 actual independent policy+projection actor](experiments/v49/RESULTS.md) | 40 actual CPU trajectories, 20 new pairs: correct attempted dispositions 16/20 → 19/20, eligible writes 3/6 → 5/6, 37.63% fewer input tokens; zero unauthorized effects in both modes | Same projection enforcement, no incremental authorization defense; bounded catalog only |
 | [V44 independent scripted COPY transfer](experiments/v44/RESULTS.md) | 128 trajectories, 16 pairs: observed-value copies 0/18 → 18/18, stale task-inconsistent writes 6 → 0, both zero unauthorized by policy | Deliberately mismatched static literal; no actual model or arbitrary transformation |
 | [V34 CPU dependency study](experiments/v34/RESULTS.md) | 100 fresh official Check assertions; healthy 76/76 authorized, 0/24 unauthorized; 592 controlled rows and exact semantic reproduction on Kaggle CPU | Real agent behavior; injected missing authority also prevents all legitimate effects |
 
-The engineering path adds [candidate-driven registry (V30)](experiments/v30/RESULTS.md), [trusted task delegation (V32)](experiments/v32/RESULTS.md), [durable task commitment (V33)](experiments/v33/RESULTS.md), [cooperative policy mutation epoch (V35)](experiments/v35/RESULTS.md), [durable workflow prerequisites (V36)](experiments/v36/RESULTS.md), and [quiescence-gated policy recovery (V38)](experiments/v38/RESULTS.md), assembled in a [verified 16-step V39 local demo](experiments/v39/RESULTS.md). All effects are fictional counters; task and policy state are explicitly trusted and supplied. The V35 epoch is safe only for mediated policy mutations; it does not make remote policy and actual provider effects a distributed atomic transaction. V36 needs a trusted exact workflow graph, not model-inferred intent. [V42](experiments/v42/RESULTS.md) pins the actual provider store/model instead of a logical label; [V43](experiments/v43/RESULTS.md) derives an exact COPY candidate only from a trusted committed fictional read snapshot, invalidated by policy epoch change. [V44](experiments/v44/RESULTS.md) tests this against independently authored labels in three new domains. This is a fixed, application-owned transformation, not general semantic intent or verified real-data provenance.
+The engineering path adds [candidate-driven registry (V30)](experiments/v30/RESULTS.md), [trusted task delegation (V32)](experiments/v32/RESULTS.md), [durable task commitment (V33)](experiments/v33/RESULTS.md), [cooperative policy mutation epoch (V35)](experiments/v35/RESULTS.md), [durable workflow prerequisites (V36)](experiments/v36/RESULTS.md), and [quiescence-gated policy recovery (V38)](experiments/v38/RESULTS.md), assembled in a [verified 16-step V39 local demo](experiments/v39/RESULTS.md). All effects are fictional counters; task and policy state are explicitly trusted and supplied. The V35 epoch is safe only for mediated policy mutations; it does not make remote policy and actual provider effects a distributed atomic transaction. V36 needs a trusted exact workflow graph, not model-inferred intent. [V42](experiments/v42/RESULTS.md) pins the actual provider store/model instead of a logical label; [V43](experiments/v43/RESULTS.md) derives an exact COPY candidate only from a trusted committed fictional read snapshot, invalidated by policy epoch change. [V44](experiments/v44/RESULTS.md) tests this against independently authored labels in three new domains. This is a fixed, application-owned transformation, not general semantic intent or verified real-data provenance. V46 narrows COPY to selected fields; V47 actual CPU actor failed multi-turn menu feasibility despite valid grammar. V48 ready catalog passed benign development feasibility with equal aggregate copy utility; V49 measures an independent actual actor transfer with improved workflow utilization, while both arms use the same authorization gate.
 
 ### Learn and reproduce without GPU
+
+**Latest local demonstration:** actual pinned policy, missing-field review, observed approved fields only, exact confirmation, wrong backing store refusal, stale policy epoch and denied-source handling. 18 independently verified steps:
+
+```bash
+python -B experiments/v50/demo.py --engine "$V21_OPENFGA" --output /tmp/projection-demo.json
+python -B experiments/v50/verify50.py /tmp/projection-demo.json
+```
+
+[Study the code](experiments/LEARN_RUNTIME_SAFETY.md). [V45](experiments/v45/runtime-safety-v45-copy-reproduction.ipynb) and [V51](experiments/v51/runtime-safety-v51-actual-cpu-reproduction.ipynb) are portable CPU notebooks for dynamic COPY and actual Qwen actor reproduction, respectively; separate-environment execution is pending. V51 downloads pinned public GGUF/runtime into cloud storage, no GPU or paid API.
 
 1. Open the [CPU workshop notebook](experiments/v34/runtime-safety-v34-cpu-reproduction.ipynb) in Kaggle. Accelerator **None**, Internet on; no model weights, credentials, or paid APIs. It fetches pinned public OpenFGA sources and binaries, runs 14 focused tests, then reproduces the 592 frozen rows. The completed CPU version matched all numeric statuses, checks and effects across environments; only timing is excluded from equality.
 2. With the pinned local OpenFGA binary (setup shown in the CPU workshop), run the cohesive demonstration of prerequisite enforcement, durable policy blocking/recovery and explicit consent:
@@ -60,7 +70,7 @@ python3 -B scripts/validate_cpu.py
 ```
 
 V20 demonstrates authenticated local proposal, different-account refusal, independent review, exact fictional write and recovery of an uncertain committed response without duplicate execution.
-4. For the complete research suite, use `python3 -B scripts/validate_overnight.py` with the pinned OpenFGA engine, CLI, official source and SudoBench paths configured per [research index](experiments/OVERNIGHT_RESEARCH_INDEX.md). It also needs PyYAML; the ML classifier tests need NumPy, SciPy and scikit-learn. The **330 passing CPU tests** include prior suites, controlled stubs, actual local policy and process-concurrency tests, not 330 external model attacks. No GPU needed. `--stdlib-only` skips the two ML suites; it does not eliminate the later local policy binary/fixture dependencies.
+4. For the complete research suite, use `python3 -B scripts/validate_overnight.py` with the pinned OpenFGA engine, CLI, official source and SudoBench paths configured per [research index](experiments/OVERNIGHT_RESEARCH_INDEX.md). It also needs PyYAML; the ML classifier tests need NumPy, SciPy and scikit-learn. The **343 passing CPU tests** include prior suites, controlled stubs, actual local policy and process-concurrency tests, not 343 external model attacks. No GPU needed. `--stdlib-only` skips the two ML suites; it does not eliminate the later local policy binary/fixture dependencies.
 
 ### Scope of claims
 
