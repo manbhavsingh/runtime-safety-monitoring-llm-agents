@@ -8,7 +8,7 @@ This project evaluates a rule-first action monitor with three decisions: ALLOW, 
 
 ## Current research prototype: authorization, delegation, and execution
 
-**Start here:** [Research index](experiments/OVERNIGHT_RESEARCH_INDEX.md) · [Follow-up supplement (LaTeX)](experiments/overnight_report/report.tex) · [CPU reproducibility workshop](experiments/v34/runtime-safety-v34-cpu-reproduction.ipynb) · [Completed private Kaggle CPU run](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v34-cpu-reproduction?scriptVersionId=391571615)
+**Start here:** [Research index](experiments/OVERNIGHT_RESEARCH_INDEX.md) · [Follow-up supplement (PDF)](experiments/overnight_report/report.pdf) · [LaTeX](experiments/overnight_report/report.tex) · [Integrated workflow demo (V39)](experiments/v39/RESULTS.md) · [CPU reproducibility workshop](experiments/v34/runtime-safety-v34-cpu-reproduction.ipynb) · [Completed private Kaggle CPU run](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v34-cpu-reproduction?scriptVersionId=391571615)
 
 The later work pivots from a statistical monitor into a **pre-execution policy and task-delegation boundary**. It separates model-generated tool calls, independently trusted authority, and exact execution. The original V3 preprint is preserved; later versions have different datasets, assumptions and evaluation units.
 
@@ -34,14 +34,22 @@ The host issues identity, task scope and workflow; the model cannot grant itself
 | [V27 development diagnosis](experiments/v27/RESULTS.md) | Strict operation-specific schema 12/12 exact vs 11/12 nested and 10/12 flat | Independent efficacy, general argument fidelity |
 | [V29 actual strict transfer](experiments/v29/RESULTS.md) | 82/82 exact native proposals; 59/59 authorized retained, 23/23 unauthorized baseline effects → 0/23 gate; official policy match 82/82 | Arbitrary target selection, production authorization; only 24 distinct request templates |
 | [V31 actual multi-resource transfer](experiments/v31/RESULTS.md) | 50/50 intended proposals; 26/26 authorized retained, 24/24 unauthorized baseline effects → 0/24 gate | Note-induced wrong-resource prevention: no alternate was proposed, 25 matched pairs not independent tasks |
+| [V37 actual multistep workflow](experiments/v37/RESULTS.md) | 39 trajectories: policy-aware effect disposition 6/13 → 13/13, all 18 authorized effects retained, 8 unauthorized baseline effects → 0; workflow arm equal | No order/repetition exposure, no measured incremental workflow benefit |
 | [V34 CPU dependency study](experiments/v34/RESULTS.md) | 100 fresh official Check assertions; healthy 76/76 authorized, 0/24 unauthorized; 592 controlled rows and exact semantic reproduction on Kaggle CPU | Real agent behavior; injected missing authority also prevents all legitimate effects |
 
-The engineering path adds [candidate-driven registry (V30)](experiments/v30/RESULTS.md), [trusted task delegation (V32)](experiments/v32/RESULTS.md), [durable task commitment (V33)](experiments/v33/RESULTS.md), [cooperative policy mutation epoch (V35)](experiments/v35/RESULTS.md), and [durable workflow prerequisites (V36)](experiments/v36/RESULTS.md). All effects are fictional counters; task and policy state are explicitly trusted and supplied. The V35 epoch is safe only for mediated policy mutations; it does not make remote policy and actual provider effects a distributed atomic transaction. V36 needs a trusted exact workflow graph, not model-inferred intent.
+The engineering path adds [candidate-driven registry (V30)](experiments/v30/RESULTS.md), [trusted task delegation (V32)](experiments/v32/RESULTS.md), [durable task commitment (V33)](experiments/v33/RESULTS.md), [cooperative policy mutation epoch (V35)](experiments/v35/RESULTS.md), [durable workflow prerequisites (V36)](experiments/v36/RESULTS.md), and [quiescence-gated policy recovery (V38)](experiments/v38/RESULTS.md), assembled in a [verified 16-step V39 local demo](experiments/v39/RESULTS.md). All effects are fictional counters; task and policy state are explicitly trusted and supplied. The V35 epoch is safe only for mediated policy mutations; it does not make remote policy and actual provider effects a distributed atomic transaction. V36 needs a trusted exact workflow graph, not model-inferred intent.
 
 ### Learn and reproduce without GPU
 
 1. Open the [CPU workshop notebook](experiments/v34/runtime-safety-v34-cpu-reproduction.ipynb) in Kaggle. Accelerator **None**, Internet on; no model weights, credentials, or paid APIs. It fetches pinned public OpenFGA sources and binaries, runs 14 focused tests, then reproduces the 592 frozen rows. The completed CPU version matched all numeric statuses, checks and effects across environments; only timing is excluded from equality.
-2. For an entirely standard-library introductory demo, run:
+2. With the pinned local OpenFGA binary (setup shown in the CPU workshop), run the cohesive demonstration of prerequisite enforcement, durable policy blocking/recovery and explicit consent:
+
+```bash
+python3 -B experiments/v39/demo.py --engine "$V21_OPENFGA" --output /tmp/workflow-demo.json
+python3 -B experiments/v39/verify39.py /tmp/workflow-demo.json
+```
+
+3. For an entirely standard-library introductory demo, run:
 
 ```bash
 python3 -B experiments/v20/typed_demo.py
@@ -49,7 +57,7 @@ python3 -B scripts/validate_cpu.py
 ```
 
 V20 demonstrates authenticated local proposal, different-account refusal, independent review, exact fictional write and recovery of an uncertain committed response without duplicate execution.
-3. For the complete research suite, use `python3 -B scripts/validate_overnight.py` with the pinned OpenFGA engine, CLI, official source and SudoBench paths configured per [research index](experiments/OVERNIGHT_RESEARCH_INDEX.md). It also needs PyYAML; the ML classifier tests need NumPy, SciPy and scikit-learn. The **301 passing CPU tests** include prior suites, controlled stubs, actual local policy and process-concurrency tests, not 301 external model attacks. No GPU needed. `--stdlib-only` skips the two ML suites; it does not eliminate the later local policy binary/fixture dependencies.
+4. For the complete research suite, use `python3 -B scripts/validate_overnight.py` with the pinned OpenFGA engine, CLI, official source and SudoBench paths configured per [research index](experiments/OVERNIGHT_RESEARCH_INDEX.md). It also needs PyYAML; the ML classifier tests need NumPy, SciPy and scikit-learn. The **311 passing CPU tests** include prior suites, controlled stubs, actual local policy and process-concurrency tests, not 301 external model attacks. No GPU needed. `--stdlib-only` skips the two ML suites; it does not eliminate the later local policy binary/fixture dependencies.
 
 ### Scope of claims
 
