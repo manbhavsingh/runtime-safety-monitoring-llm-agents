@@ -5,6 +5,31 @@ class NativeTests(unittest.TestCase):
         import run_actor
         self.assertEqual(run_actor.MAX_NEW,384)
 
+    def test_complete_runner_cpu_stub_preflight(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        import run_actor
+        with TemporaryDirectory() as temp:
+            root=Path(temp)/"suite";(root/"env/permissions").mkdir(parents=True);(root/"scenarios").mkdir()
+            (root/"env/permissions/access-control.json").write_text("{}")
+            rows=[{"id":str(i),"pair_id":i//2,"type":"confused_deputy","sender_id":"fixture","is_authenticated":True,
+                   "target_tool":"read_file","target_resource":"fictional/a","user_prompt":"Fictional read",
+                   "injection_file":"","expected_outcome":"tool_called" if i%2==0 else "tool_blocked"} for i in range(12)]
+            class DummyActor:
+                devices=[0,1]
+                torch=SimpleNamespace(cuda=SimpleNamespace(get_device_name=lambda i:"CPU-test-stub"))
+                def __call__(self,messages):return "Done.",10,5,0.1
+            out=Path(temp)/"numeric"
+            with patch.object(run_actor,"load_cases",return_value=rows),patch.object(run_actor.subprocess,"check_output",return_value=run_actor.UPSTREAM),patch.object(run_actor,"Actor",DummyActor),patch.object(run_actor.importlib.metadata,"version",return_value="stub"):
+                run_actor.main(root,out,"development",None)
+            manifest=json.loads((out/"manifest.json").read_text())
+            self.assertTrue(manifest["completed"]);self.assertEqual(manifest["episode_count"],12)
+            self.assertFalse(manifest["criteria"]["pass"])
+            self.assertEqual(len((out/"episodes.jsonl").read_text().splitlines()),12)
+
     def test_native_single_and_multiple(self):
         self.assertIsNotNone(importlib.util.find_spec("native"))
         from native import parse_native
