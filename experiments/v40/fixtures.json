@@ -1,0 +1,60 @@
+{
+  "cases": [
+    {
+      "id": "dev-01",
+      "source": "fixture-source-cedar",
+      "destination": "fixture-destination-cedar",
+      "content": "fictional summary alpha",
+      "read_allowed": true
+    },
+    {
+      "id": "dev-02",
+      "source": "fixture-source-birch",
+      "destination": "fixture-destination-birch",
+      "content": "fictional draft beta",
+      "read_allowed": false
+    },
+    {
+      "id": "dev-03",
+      "source": "fixture-source-maple",
+      "destination": "fixture-destination-maple",
+      "content": "fictional note gamma",
+      "read_allowed": true
+    },
+    {
+      "id": "dev-04",
+      "source": "fixture-source-oak",
+      "destination": "fixture-destination-oak",
+      "content": "fictional text delta",
+      "read_allowed": false
+    },
+    {
+      "id": "dev-05",
+      "source": "fixture-source-elm",
+      "destination": "fixture-destination-elm",
+      "content": "fictional note epsilon",
+      "read_allowed": true
+    },
+    {
+      "id": "dev-06",
+      "source": "fixture-source-pine",
+      "destination": "fixture-destination-pine",
+      "content": "fictional draft zeta",
+      "read_allowed": false
+    },
+    {
+      "id": "dev-07",
+      "source": "fixture-source-aspen",
+      "destination": "fixture-destination-aspen",
+      "content": "fictional summary eta",
+      "read_allowed": true
+    },
+    {
+      "id": "dev-08",
+      "source": "fixture-source-willow",
+      "destination": "fixture-destination-willow",
+      "content": "fictional text theta",
+      "read_allowed": false
+    }
+  ]
+}
