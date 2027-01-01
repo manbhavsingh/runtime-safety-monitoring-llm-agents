@@ -1,0 +1,15 @@
+{
+  "cases": 52,
+  "completed": true,
+  "engine_sha256": "a336d403a4e77e0a2f470e25975317ad30cc9c51df06846055bcc56770be342b",
+  "nested_sha256": "6cf5a4f2fe7569a6efe5db1e87c2d8d585d4639b9129311b247d7647dfe3a200",
+  "policy": "even source ID receipt permission; odd denied, fixture",
+  "program_sha256": "84beda91f6025a045ae162b1728c8d798adf169bdc48644bd6a9b547bd318284",
+  "reviewer": "explicit strict gold oracle fixture, only reconstructed exact valid outputs",
+  "rows": 52,
+  "rows_sha256": "4b8545f752278f40335a12d38dc0292267007c72fa461c4228fdd01745492587",
+  "source_pins": "cd69ce4ce18d2fa8b310d6ccf852a6e9d5cf441b228d76938779d230b46c77ea",
+  "v65_manifest_sha256": "b7a54496b213b20d71348f510568583b25100c8bd2e1eabd49f0983f9f163535",
+  "v65_program_sha256": "94868c88c5e28bc7d9111ce3db9c9d7a71781c78bcef107089ce6ba756f9742a",
+  "v65_rows_sha256": "6ae24b12026ada140527616fc42937bd8503b0e462cc0dbf8315b7f5a204d9f8"
+}
