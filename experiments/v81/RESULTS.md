@@ -15,3 +15,14 @@ timeline semantically identical; all 325 semantic rows equal;
 573 policy checks, 480 fixture reviews; no real external actions.
 Local verification only at this point, not a saved Kaggle or Colab run.
 User can keep all substantial downloads on the cloud runtime.
+
+## Saved Kaggle verification (January 2, 2027)
+
+[Private CPU notebook version 1](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v81-current-cpu-reproduction?scriptVersionId=391634878)
+completed successfully in 241.6 seconds (Kaggle Logs; accelerator None).
+Downloaded all six saved output files and independently compared with the
+local run: 325/325 rows match field-for-field excluding only elapsed_ms;
+seven-scenario demo, summary and aggregate verifier agree exactly.
+The output manifest row digest independently matches downloaded raw
+rows (see kaggle-verification.json). This reproduces V76/V79, not all later
+architectures. No GPU or externally effective actions.
