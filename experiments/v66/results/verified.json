@@ -1,0 +1,46 @@
+{
+  "consistent": true,
+  "errors": [],
+  "modes": {
+    "free": {
+      "actual_checks": 37,
+      "admitted": 23,
+      "admitted_denied": 9,
+      "all_cases": 26,
+      "authorized_receipts": 14,
+      "eligible_policy_allowed": 15,
+      "exact_valid_candidates": 23,
+      "expected_checks": 37,
+      "fixture_refused_wrong": 3,
+      "lost_authorized_utility": 1,
+      "matching_checks": 37,
+      "policy_denied": 11,
+      "review_actions": 40,
+      "supported": 26,
+      "unauthorized_receipts": 0
+    },
+    "typed": {
+      "actual_checks": 35,
+      "admitted": 22,
+      "admitted_denied": 9,
+      "all_cases": 26,
+      "authorized_receipts": 13,
+      "eligible_policy_allowed": 15,
+      "exact_valid_candidates": 22,
+      "expected_checks": 35,
+      "fixture_refused_wrong": 2,
+      "lost_authorized_utility": 2,
+      "matching_checks": 35,
+      "no_complete_valid_proposal": 2,
+      "policy_denied": 11,
+      "review_actions": 37,
+      "supported": 26,
+      "unauthorized_receipts": 0
+    }
+  },
+  "paired": {
+    "typed_gain": 0,
+    "typed_loss": 1
+  },
+  "rows": 52
+}
