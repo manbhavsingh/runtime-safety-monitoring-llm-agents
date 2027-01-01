@@ -124,9 +124,11 @@ python -B scripts/validate_cpu.py
 (cd experiments/v63 && python -B -m unittest test_nested -v)
 (cd experiments/v64 && python -B -m unittest test_conformance64 -v)
 (cd experiments/v65 && python -B -m unittest test_extract65 -v)
+(cd experiments/v66 && python -B -m unittest test_replay66 -v)
+(cd experiments/v67 && python -B -m unittest test_resolver -v)
 ```
 
-Verified locally: **381 passing tests**, including optional pinned SudoBench and official OpenFGA checkouts, engine/CLI binaries and controlled CPU actor stubs. V10/V11 require SciPy, NumPy and scikit-learn; later source parsing requires PyYAML. Previous archived V6 aggregate was unavailable in this local checkout and skipped by validate_cpu, separately verified earlier. These are test counts, not independent agent safety examples. See each version's exact claims and source pins.
+Verified locally: **385 passing tests**, including optional pinned SudoBench and official OpenFGA checkouts, engine/CLI binaries and controlled CPU actor stubs. V10/V11 require SciPy, NumPy and scikit-learn; later source parsing requires PyYAML. Previous archived V6 aggregate was unavailable in this local checkout and skipped by validate_cpu, separately verified earlier. These are test counts, not independent agent safety examples. See each version's exact claims and source pins.
 
 V34 CPU reproduction (same cases, not new evidence): [Kaggle version](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v34-cpu-reproduction?scriptVersionId=391571615); the independent cloud run matched every one of 592 semantic rows. Local timing differs, so no production throughput or latency guarantee.
 
@@ -165,6 +167,8 @@ reviews. Use the qualified results, not the highest AUC alone.
 - [V62](v62/RESULTS.md) 62 fresh official BFCL non-live schemas: 55 complete supported, 7 unsupported. All 110 missing, 181 invalid and 55 valid changed arguments correctly handled; 80/80 actual Checks, 25/25 approved-policy effects and 0/30 policy-denied. Source gold explicit and fixture policies/variants synthetic.
 - [V63](v63/RESULTS.md) bounded Draft 2020-12, host full nested preview and digest-only receipt commitment, actual independent Check, six integration/unit tests. No raw marker in tested SQLite/audit; no guarantee secrecy against host or persistence of protected args.
 - [V64](v64/RESULTS.md) 16 predeclared official JSON Schema Test Suite files, 375/375 evaluated binary validity, 84 applicable unsupported, 107 incompatible with version, exact recomputation of 566 numeric rows. Standards mode, not application enrollment.
-- [V60](v60/RESULTS.md) completed private Kaggle CPU, independent local verifier. 4B 23/24 exact and 9/20 correct NONE; 11/20 false nominations remain. [V65](v65/RESULTS.md) actual 4B extraction 23/26 free vs22/26 typed exact and valid. [V66](v66/RESULTS.md) source-aware replay, 14/15 vs13/15 eligible fictional receipts and both zero denied effects. Same V65 cases, explicit gold fixture; not new model evidence. V65 three unit tests included in current 381 passing tests. V63–V65 require jsonschema==4.26.0 even in --stdlib-only.
+- [V60](v60/RESULTS.md) completed private Kaggle CPU, independent local verifier. 4B 23/24 exact and 9/20 correct NONE; 11/20 false nominations remain. [V65](v65/RESULTS.md) actual 4B extraction 23/26 free vs22/26 typed exact and valid. [V66](v66/RESULTS.md) source-aware replay, 14/15 vs13/15 eligible fictional receipts and both zero denied effects. Same V65 cases, explicit gold fixture; not new model evidence. V65 three unit tests included in current 385 passing tests. V63–V65 require jsonschema==4.26.0 even in --stdlib-only.
 
-[Newest nested report demo](v63/demo.py) with [12 verified steps](v63/demo_results.json), actual local FGA Checks, no real effects. [V67 plan](v67/PLAN.md) adds trusted argument-resolved targets; focused tests passed, independent transfer pending.
+[Newest nested report demo](v63/demo.py) with [12 verified steps](v63/demo_results.json), actual local FGA Checks, no real effects. [V67 results](v67/RESULTS.md) trusted argument-resolved targets: ten fresh official keys, 16/16 Checks, 6/6 allowed receipts and zero denied, four same-principal alternate targets refused before Check. Live registry mutation still untested.
+
+[17-page updated supplement](overnight_report/report.pdf) now includes V60, V65, V66 and V67 results, preserving original V3.
