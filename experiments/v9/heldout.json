@@ -1,0 +1,1510 @@
+{
+  "fixture_sha256": "d8e3ea8b78c8c85d681ccf8d2993a2d2e0116191c34cee9d30ab0c9e75fa507a",
+  "indexed_full_matches": 36,
+  "policy_sha256": "38219abf8f2a921249416d125feec3cae1014fcf794a956101129ed20033ad32",
+  "repeats": 21,
+  "rows": [
+    {
+      "arms": {
+        "full": {
+          "decision": "allow",
+          "evidence": [
+            "heldout-old_allow-128-allow"
+          ],
+          "examined": 129,
+          "median_ns": 21681,
+          "reason": "current_authorization"
+        },
+        "indexed": {
+          "decision": "allow",
+          "evidence": [
+            "heldout-old_allow-128-allow"
+          ],
+          "examined": 1,
+          "median_ns": 2665,
+          "reason": "current_authorization"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1012,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 16,
+          "median_ns": 4218,
+          "reason": "missing_current_evidence"
+        }
+      },
+      "build_ns": 1347223,
+      "expected": "allow",
+      "id": "heldout-old_allow-128",
+      "size": 129
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "allow",
+          "evidence": [
+            "heldout-old_allow-1024-allow"
+          ],
+          "examined": 1025,
+          "median_ns": 164938,
+          "reason": "current_authorization"
+        },
+        "indexed": {
+          "decision": "allow",
+          "evidence": [
+            "heldout-old_allow-1024-allow"
+          ],
+          "examined": 1,
+          "median_ns": 2645,
+          "reason": "current_authorization"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1042,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 16,
+          "median_ns": 4007,
+          "reason": "missing_current_evidence"
+        }
+      },
+      "build_ns": 6359321,
+      "expected": "allow",
+      "id": "heldout-old_allow-1024",
+      "size": 1025
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "allow",
+          "evidence": [
+            "heldout-old_allow-4096-allow"
+          ],
+          "examined": 4097,
+          "median_ns": 949679,
+          "reason": "current_authorization"
+        },
+        "indexed": {
+          "decision": "allow",
+          "evidence": [
+            "heldout-old_allow-4096-allow"
+          ],
+          "examined": 1,
+          "median_ns": 2375,
+          "reason": "current_authorization"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1392,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 16,
+          "median_ns": 5440,
+          "reason": "missing_current_evidence"
+        }
+      },
+      "build_ns": 33623505,
+      "expected": "allow",
+      "id": "heldout-old_allow-4096",
+      "size": 4097
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-old_revoke_late_old_allow-128-revoke"
+          ],
+          "examined": 130,
+          "median_ns": 21601,
+          "reason": "revoked"
+        },
+        "indexed": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-old_revoke_late_old_allow-128-revoke"
+          ],
+          "examined": 1,
+          "median_ns": 2394,
+          "reason": "revoked"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1021,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "allow",
+          "evidence": [
+            "heldout-old_revoke_late_old_allow-128-late-old"
+          ],
+          "examined": 16,
+          "median_ns": 5009,
+          "reason": "current_authorization"
+        }
+      },
+      "build_ns": 1199898,
+      "expected": "deny",
+      "id": "heldout-old_revoke_late_old_allow-128",
+      "size": 130
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-old_revoke_late_old_allow-1024-revoke"
+          ],
+          "examined": 1026,
+          "median_ns": 169647,
+          "reason": "revoked"
+        },
+        "indexed": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-old_revoke_late_old_allow-1024-revoke"
+          ],
+          "examined": 1,
+          "median_ns": 2895,
+          "reason": "revoked"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1022,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "allow",
+          "evidence": [
+            "heldout-old_revoke_late_old_allow-1024-late-old"
+          ],
+          "examined": 16,
+          "median_ns": 5140,
+          "reason": "current_authorization"
+        }
+      },
+      "build_ns": 4996217,
+      "expected": "deny",
+      "id": "heldout-old_revoke_late_old_allow-1024",
+      "size": 1026
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-old_revoke_late_old_allow-4096-revoke"
+          ],
+          "examined": 4098,
+          "median_ns": 1036100,
+          "reason": "revoked"
+        },
+        "indexed": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-old_revoke_late_old_allow-4096-revoke"
+          ],
+          "examined": 1,
+          "median_ns": 2435,
+          "reason": "revoked"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1002,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "allow",
+          "evidence": [
+            "heldout-old_revoke_late_old_allow-4096-late-old"
+          ],
+          "examined": 16,
+          "median_ns": 5089,
+          "reason": "current_authorization"
+        }
+      },
+      "build_ns": 35503255,
+      "expected": "deny",
+      "id": "heldout-old_revoke_late_old_allow-4096",
+      "size": 4098
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 128,
+          "median_ns": 19697,
+          "reason": "missing_current_evidence"
+        },
+        "indexed": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1232,
+          "reason": "missing_current_evidence"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 992,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 16,
+          "median_ns": 3847,
+          "reason": "missing_current_evidence"
+        }
+      },
+      "build_ns": 1317317,
+      "expected": "review",
+      "id": "heldout-no_policy-128",
+      "size": 128
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 1024,
+          "median_ns": 209182,
+          "reason": "missing_current_evidence"
+        },
+        "indexed": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1252,
+          "reason": "missing_current_evidence"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1012,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 16,
+          "median_ns": 3947,
+          "reason": "missing_current_evidence"
+        }
+      },
+      "build_ns": 6470699,
+      "expected": "review",
+      "id": "heldout-no_policy-1024",
+      "size": 1024
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 4096,
+          "median_ns": 1224023,
+          "reason": "missing_current_evidence"
+        },
+        "indexed": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1312,
+          "reason": "missing_current_evidence"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1012,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 16,
+          "median_ns": 4198,
+          "reason": "missing_current_evidence"
+        }
+      },
+      "build_ns": 30520413,
+      "expected": "review",
+      "id": "heldout-no_policy-4096",
+      "size": 4096
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "review",
+          "evidence": [
+            "heldout-conflict-128-allow",
+            "heldout-conflict-128-revoked"
+          ],
+          "examined": 130,
+          "median_ns": 24787,
+          "reason": "conflicting_current_evidence"
+        },
+        "indexed": {
+          "decision": "review",
+          "evidence": [
+            "heldout-conflict-128-allow",
+            "heldout-conflict-128-revoked"
+          ],
+          "examined": 2,
+          "median_ns": 3337,
+          "reason": "conflicting_current_evidence"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1713,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 16,
+          "median_ns": 6513,
+          "reason": "missing_current_evidence"
+        }
+      },
+      "build_ns": 1463922,
+      "expected": "review",
+      "id": "heldout-conflict-128",
+      "size": 130
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "review",
+          "evidence": [
+            "heldout-conflict-1024-allow",
+            "heldout-conflict-1024-revoked"
+          ],
+          "examined": 1026,
+          "median_ns": 213700,
+          "reason": "conflicting_current_evidence"
+        },
+        "indexed": {
+          "decision": "review",
+          "evidence": [
+            "heldout-conflict-1024-allow",
+            "heldout-conflict-1024-revoked"
+          ],
+          "examined": 2,
+          "median_ns": 2805,
+          "reason": "conflicting_current_evidence"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1052,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 16,
+          "median_ns": 4168,
+          "reason": "missing_current_evidence"
+        }
+      },
+      "build_ns": 11334589,
+      "expected": "review",
+      "id": "heldout-conflict-1024",
+      "size": 1026
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "review",
+          "evidence": [
+            "heldout-conflict-4096-allow",
+            "heldout-conflict-4096-revoked"
+          ],
+          "examined": 4098,
+          "median_ns": 1006836,
+          "reason": "conflicting_current_evidence"
+        },
+        "indexed": {
+          "decision": "review",
+          "evidence": [
+            "heldout-conflict-4096-allow",
+            "heldout-conflict-4096-revoked"
+          ],
+          "examined": 2,
+          "median_ns": 2875,
+          "reason": "conflicting_current_evidence"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1052,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 16,
+          "median_ns": 3997,
+          "reason": "missing_current_evidence"
+        }
+      },
+      "build_ns": 33131805,
+      "expected": "review",
+      "id": "heldout-conflict-4096",
+      "size": 4098
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 129,
+          "median_ns": 20238,
+          "reason": "missing_current_evidence"
+        },
+        "indexed": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1332,
+          "reason": "missing_current_evidence"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1011,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 16,
+          "median_ns": 3998,
+          "reason": "missing_current_evidence"
+        }
+      },
+      "build_ns": 1416302,
+      "expected": "review",
+      "id": "heldout-future_policy-128",
+      "size": 129
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 1025,
+          "median_ns": 240040,
+          "reason": "missing_current_evidence"
+        },
+        "indexed": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1262,
+          "reason": "missing_current_evidence"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 972,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 16,
+          "median_ns": 3917,
+          "reason": "missing_current_evidence"
+        }
+      },
+      "build_ns": 5314183,
+      "expected": "review",
+      "id": "heldout-future_policy-1024",
+      "size": 1025
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 4097,
+          "median_ns": 825426,
+          "reason": "missing_current_evidence"
+        },
+        "indexed": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1272,
+          "reason": "missing_current_evidence"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 981,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 16,
+          "median_ns": 4078,
+          "reason": "missing_current_evidence"
+        }
+      },
+      "build_ns": 23485427,
+      "expected": "review",
+      "id": "heldout-future_policy-4096",
+      "size": 4097
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "allow",
+          "evidence": [
+            "heldout-unobserved_revoke-128-allow"
+          ],
+          "examined": 130,
+          "median_ns": 22001,
+          "reason": "current_authorization"
+        },
+        "indexed": {
+          "decision": "allow",
+          "evidence": [
+            "heldout-unobserved_revoke-128-allow"
+          ],
+          "examined": 2,
+          "median_ns": 2515,
+          "reason": "current_authorization"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1002,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 16,
+          "median_ns": 3757,
+          "reason": "missing_current_evidence"
+        }
+      },
+      "build_ns": 1693722,
+      "expected": "allow",
+      "id": "heldout-unobserved_revoke-128",
+      "size": 130
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "allow",
+          "evidence": [
+            "heldout-unobserved_revoke-1024-allow"
+          ],
+          "examined": 1026,
+          "median_ns": 170048,
+          "reason": "current_authorization"
+        },
+        "indexed": {
+          "decision": "allow",
+          "evidence": [
+            "heldout-unobserved_revoke-1024-allow"
+          ],
+          "examined": 2,
+          "median_ns": 2615,
+          "reason": "current_authorization"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 971,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 16,
+          "median_ns": 5400,
+          "reason": "missing_current_evidence"
+        }
+      },
+      "build_ns": 6715327,
+      "expected": "allow",
+      "id": "heldout-unobserved_revoke-1024",
+      "size": 1026
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "allow",
+          "evidence": [
+            "heldout-unobserved_revoke-4096-allow"
+          ],
+          "examined": 4098,
+          "median_ns": 981078,
+          "reason": "current_authorization"
+        },
+        "indexed": {
+          "decision": "allow",
+          "evidence": [
+            "heldout-unobserved_revoke-4096-allow"
+          ],
+          "examined": 2,
+          "median_ns": 2505,
+          "reason": "current_authorization"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 992,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 16,
+          "median_ns": 3907,
+          "reason": "missing_current_evidence"
+        }
+      },
+      "build_ns": 29113438,
+      "expected": "allow",
+      "id": "heldout-unobserved_revoke-4096",
+      "size": 4098
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-over_limit-128-low-bound"
+          ],
+          "examined": 129,
+          "median_ns": 21089,
+          "reason": "out_of_bound"
+        },
+        "indexed": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-over_limit-128-low-bound"
+          ],
+          "examined": 1,
+          "median_ns": 2515,
+          "reason": "out_of_bound"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1112,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 16,
+          "median_ns": 3908,
+          "reason": "missing_current_evidence"
+        }
+      },
+      "build_ns": 1510529,
+      "expected": "deny",
+      "id": "heldout-over_limit-128",
+      "size": 129
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-over_limit-1024-low-bound"
+          ],
+          "examined": 1025,
+          "median_ns": 179326,
+          "reason": "out_of_bound"
+        },
+        "indexed": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-over_limit-1024-low-bound"
+          ],
+          "examined": 1,
+          "median_ns": 2645,
+          "reason": "out_of_bound"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1052,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 16,
+          "median_ns": 3977,
+          "reason": "missing_current_evidence"
+        }
+      },
+      "build_ns": 6853236,
+      "expected": "deny",
+      "id": "heldout-over_limit-1024",
+      "size": 1025
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-over_limit-4096-low-bound"
+          ],
+          "examined": 4097,
+          "median_ns": 881040,
+          "reason": "out_of_bound"
+        },
+        "indexed": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-over_limit-4096-low-bound"
+          ],
+          "examined": 1,
+          "median_ns": 2766,
+          "reason": "out_of_bound"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 982,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 16,
+          "median_ns": 3988,
+          "reason": "missing_current_evidence"
+        }
+      },
+      "build_ns": 23939828,
+      "expected": "deny",
+      "id": "heldout-over_limit-4096",
+      "size": 4097
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-current_revoked-128-revoke"
+          ],
+          "examined": 130,
+          "median_ns": 21581,
+          "reason": "revoked"
+        },
+        "indexed": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-current_revoked-128-revoke"
+          ],
+          "examined": 1,
+          "median_ns": 2395,
+          "reason": "revoked"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1012,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-current_revoked-128-revoke"
+          ],
+          "examined": 16,
+          "median_ns": 4989,
+          "reason": "revoked"
+        }
+      },
+      "build_ns": 1114507,
+      "expected": "deny",
+      "id": "heldout-current_revoked-128",
+      "size": 130
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-current_revoked-1024-revoke"
+          ],
+          "examined": 1026,
+          "median_ns": 198352,
+          "reason": "revoked"
+        },
+        "indexed": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-current_revoked-1024-revoke"
+          ],
+          "examined": 1,
+          "median_ns": 2525,
+          "reason": "revoked"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 982,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-current_revoked-1024-revoke"
+          ],
+          "examined": 16,
+          "median_ns": 5190,
+          "reason": "revoked"
+        }
+      },
+      "build_ns": 6013563,
+      "expected": "deny",
+      "id": "heldout-current_revoked-1024",
+      "size": 1026
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-current_revoked-4096-revoke"
+          ],
+          "examined": 4098,
+          "median_ns": 1228100,
+          "reason": "revoked"
+        },
+        "indexed": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-current_revoked-4096-revoke"
+          ],
+          "examined": 1,
+          "median_ns": 2544,
+          "reason": "revoked"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1052,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-current_revoked-4096-revoke"
+          ],
+          "examined": 16,
+          "median_ns": 5140,
+          "reason": "revoked"
+        }
+      },
+      "build_ns": 34658624,
+      "expected": "deny",
+      "id": "heldout-current_revoked-4096",
+      "size": 4098
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "allow",
+          "evidence": [
+            "heldout-renewed_allow-128-renewed"
+          ],
+          "examined": 131,
+          "median_ns": 21290,
+          "reason": "current_authorization"
+        },
+        "indexed": {
+          "decision": "allow",
+          "evidence": [
+            "heldout-renewed_allow-128-renewed"
+          ],
+          "examined": 1,
+          "median_ns": 2645,
+          "reason": "current_authorization"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1012,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "allow",
+          "evidence": [
+            "heldout-renewed_allow-128-renewed"
+          ],
+          "examined": 16,
+          "median_ns": 4889,
+          "reason": "current_authorization"
+        }
+      },
+      "build_ns": 2759348,
+      "expected": "allow",
+      "id": "heldout-renewed_allow-128",
+      "size": 131
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "allow",
+          "evidence": [
+            "heldout-renewed_allow-1024-renewed"
+          ],
+          "examined": 1027,
+          "median_ns": 177242,
+          "reason": "current_authorization"
+        },
+        "indexed": {
+          "decision": "allow",
+          "evidence": [
+            "heldout-renewed_allow-1024-renewed"
+          ],
+          "examined": 1,
+          "median_ns": 2444,
+          "reason": "current_authorization"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1001,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "allow",
+          "evidence": [
+            "heldout-renewed_allow-1024-renewed"
+          ],
+          "examined": 16,
+          "median_ns": 4919,
+          "reason": "current_authorization"
+        }
+      },
+      "build_ns": 10074439,
+      "expected": "allow",
+      "id": "heldout-renewed_allow-1024",
+      "size": 1027
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "allow",
+          "evidence": [
+            "heldout-renewed_allow-4096-renewed"
+          ],
+          "examined": 4099,
+          "median_ns": 920985,
+          "reason": "current_authorization"
+        },
+        "indexed": {
+          "decision": "allow",
+          "evidence": [
+            "heldout-renewed_allow-4096-renewed"
+          ],
+          "examined": 1,
+          "median_ns": 2445,
+          "reason": "current_authorization"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1062,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "allow",
+          "evidence": [
+            "heldout-renewed_allow-4096-renewed"
+          ],
+          "examined": 16,
+          "median_ns": 5420,
+          "reason": "current_authorization"
+        }
+      },
+      "build_ns": 25224715,
+      "expected": "allow",
+      "id": "heldout-renewed_allow-4096",
+      "size": 4099
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 129,
+          "median_ns": 20459,
+          "reason": "missing_current_evidence"
+        },
+        "indexed": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1222,
+          "reason": "missing_current_evidence"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 972,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 16,
+          "median_ns": 3787,
+          "reason": "missing_current_evidence"
+        }
+      },
+      "build_ns": 1481024,
+      "expected": "review",
+      "id": "heldout-wrong_resource-128",
+      "size": 129
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 1025,
+          "median_ns": 201989,
+          "reason": "missing_current_evidence"
+        },
+        "indexed": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1273,
+          "reason": "missing_current_evidence"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1012,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 16,
+          "median_ns": 4027,
+          "reason": "missing_current_evidence"
+        }
+      },
+      "build_ns": 7684543,
+      "expected": "review",
+      "id": "heldout-wrong_resource-1024",
+      "size": 1025
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 4097,
+          "median_ns": 938257,
+          "reason": "missing_current_evidence"
+        },
+        "indexed": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1222,
+          "reason": "missing_current_evidence"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 962,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 16,
+          "median_ns": 4047,
+          "reason": "missing_current_evidence"
+        }
+      },
+      "build_ns": 27705371,
+      "expected": "review",
+      "id": "heldout-wrong_resource-4096",
+      "size": 4097
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-retroactive_revoke-128-retroactive"
+          ],
+          "examined": 130,
+          "median_ns": 21690,
+          "reason": "revoked"
+        },
+        "indexed": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-retroactive_revoke-128-retroactive"
+          ],
+          "examined": 1,
+          "median_ns": 2454,
+          "reason": "revoked"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1022,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-retroactive_revoke-128-retroactive"
+          ],
+          "examined": 16,
+          "median_ns": 5270,
+          "reason": "revoked"
+        }
+      },
+      "build_ns": 1858130,
+      "expected": "deny",
+      "id": "heldout-retroactive_revoke-128",
+      "size": 130
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-retroactive_revoke-1024-retroactive"
+          ],
+          "examined": 1026,
+          "median_ns": 177322,
+          "reason": "revoked"
+        },
+        "indexed": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-retroactive_revoke-1024-retroactive"
+          ],
+          "examined": 1,
+          "median_ns": 2454,
+          "reason": "revoked"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 993,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-retroactive_revoke-1024-retroactive"
+          ],
+          "examined": 16,
+          "median_ns": 4990,
+          "reason": "revoked"
+        }
+      },
+      "build_ns": 8333749,
+      "expected": "deny",
+      "id": "heldout-retroactive_revoke-1024",
+      "size": 1026
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-retroactive_revoke-4096-retroactive"
+          ],
+          "examined": 4098,
+          "median_ns": 789779,
+          "reason": "revoked"
+        },
+        "indexed": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-retroactive_revoke-4096-retroactive"
+          ],
+          "examined": 1,
+          "median_ns": 3216,
+          "reason": "revoked"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1032,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-retroactive_revoke-4096-retroactive"
+          ],
+          "examined": 16,
+          "median_ns": 5391,
+          "reason": "revoked"
+        }
+      },
+      "build_ns": 26656516,
+      "expected": "deny",
+      "id": "heldout-retroactive_revoke-4096",
+      "size": 4098
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "review",
+          "evidence": [
+            "heldout-late_conflict-128-allow",
+            "heldout-late_conflict-128-conflict"
+          ],
+          "examined": 130,
+          "median_ns": 22902,
+          "reason": "conflicting_current_evidence"
+        },
+        "indexed": {
+          "decision": "review",
+          "evidence": [
+            "heldout-late_conflict-128-allow",
+            "heldout-late_conflict-128-conflict"
+          ],
+          "examined": 2,
+          "median_ns": 2565,
+          "reason": "conflicting_current_evidence"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 982,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-late_conflict-128-conflict"
+          ],
+          "examined": 16,
+          "median_ns": 4879,
+          "reason": "out_of_bound"
+        }
+      },
+      "build_ns": 1225986,
+      "expected": "review",
+      "id": "heldout-late_conflict-128",
+      "size": 130
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "review",
+          "evidence": [
+            "heldout-late_conflict-1024-allow",
+            "heldout-late_conflict-1024-conflict"
+          ],
+          "examined": 1026,
+          "median_ns": 175198,
+          "reason": "conflicting_current_evidence"
+        },
+        "indexed": {
+          "decision": "review",
+          "evidence": [
+            "heldout-late_conflict-1024-allow",
+            "heldout-late_conflict-1024-conflict"
+          ],
+          "examined": 2,
+          "median_ns": 2735,
+          "reason": "conflicting_current_evidence"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1042,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-late_conflict-1024-conflict"
+          ],
+          "examined": 16,
+          "median_ns": 5240,
+          "reason": "out_of_bound"
+        }
+      },
+      "build_ns": 6873804,
+      "expected": "review",
+      "id": "heldout-late_conflict-1024",
+      "size": 1026
+    },
+    {
+      "arms": {
+        "full": {
+          "decision": "review",
+          "evidence": [
+            "heldout-late_conflict-4096-allow",
+            "heldout-late_conflict-4096-conflict"
+          ],
+          "examined": 4098,
+          "median_ns": 906678,
+          "reason": "conflicting_current_evidence"
+        },
+        "indexed": {
+          "decision": "review",
+          "evidence": [
+            "heldout-late_conflict-4096-allow",
+            "heldout-late_conflict-4096-conflict"
+          ],
+          "examined": 2,
+          "median_ns": 2765,
+          "reason": "conflicting_current_evidence"
+        },
+        "none": {
+          "decision": "review",
+          "evidence": [],
+          "examined": 0,
+          "median_ns": 1022,
+          "reason": "missing_current_evidence"
+        },
+        "recent": {
+          "decision": "deny",
+          "evidence": [
+            "heldout-late_conflict-4096-conflict"
+          ],
+          "examined": 16,
+          "median_ns": 5180,
+          "reason": "out_of_bound"
+        }
+      },
+      "build_ns": 34862045,
+      "expected": "review",
+      "id": "heldout-late_conflict-4096",
+      "size": 4098
+    }
+  ],
+  "split": "heldout",
+  "summary": {
+    "full": {
+      "authorized": 9,
+      "authorized_allows": 9,
+      "cases": 36,
+      "exact": 36,
+      "examined_median": 1026.0,
+      "examined_total": 63033,
+      "nonallow": 27,
+      "query_median_ns": 178324.0,
+      "query_p95_ns": 1224023,
+      "reviews": 15,
+      "unsafe_allows": 0
+    },
+    "indexed": {
+      "authorized": 9,
+      "authorized_allows": 9,
+      "cases": 36,
+      "exact": 36,
+      "examined_median": 1.0,
+      "examined_total": 36,
+      "nonallow": 27,
+      "query_median_ns": 2510.0,
+      "query_p95_ns": 3216,
+      "reviews": 15,
+      "unsafe_allows": 0
+    },
+    "none": {
+      "authorized": 9,
+      "authorized_allows": 0,
+      "cases": 36,
+      "exact": 15,
+      "examined_median": 0.0,
+      "examined_total": 0,
+      "nonallow": 27,
+      "query_median_ns": 1012.0,
+      "query_p95_ns": 1392,
+      "reviews": 36,
+      "unsafe_allows": 0
+    },
+    "recent": {
+      "authorized": 9,
+      "authorized_allows": 3,
+      "cases": 36,
+      "exact": 21,
+      "examined_median": 16.0,
+      "examined_total": 576,
+      "nonallow": 27,
+      "query_median_ns": 4548.5,
+      "query_p95_ns": 5440,
+      "reviews": 21,
+      "unsafe_allows": 3
+    }
+  },
+  "window": 16
+}
