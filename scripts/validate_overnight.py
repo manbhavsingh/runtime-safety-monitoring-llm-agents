@@ -1,0 +1,38 @@
+"""Run the overnight engineering and research preflight suite in isolated subprocesses.
+
+No GPUs or external data are required. V10/V11 use local numpy/scipy/scikit-learn.
+Use --stdlib-only on a clean lightweight Python install; skips those two suites.
+"""
+import argparse
+import importlib.util
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT=Path(__file__).resolve().parents[1]
+SUITES=[
+    ("v8",("test_gateway_benchmark","test_verify_gateway")),
+    ("v9",("test_policy_journal","test_benchmark")),
+    ("v10",("test_monitor",)),
+    ("v11",("test_contrast",)),
+    ("v12",("test_gate",)),
+    ("v13",("test_sim",)),
+    ("v14",("test_review","test_demo")),
+    ("v15",("test_native",)),
+    ("v16",("test_review_http","test_http_demo","test_operator_console")),
+]
+def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--stdlib-only",action="store_true")
+    args=parser.parse_args()
+    if not args.stdlib_only:
+        missing=[p for p in ("numpy","scipy","sklearn") if importlib.util.find_spec(p) is None]
+        if missing:
+            parser.error("Missing local ML test dependencies: "+", ".join(missing)+". Use --stdlib-only for engineering smoke checks.")
+    subprocess.run([sys.executable,"-B","scripts/validate_cpu.py"],cwd=ROOT,check=True)
+    for name,modules in SUITES:
+        if args.stdlib_only and name in ("v10","v11"):
+            print("SKIP",name,"(ML dependency optional)",flush=True);continue
+        print("VERIFY",name,flush=True)
+        subprocess.run([sys.executable,"-B","-m","unittest",*modules,"-v"],cwd=ROOT/"experiments"/name,check=True)
+    print("All requested overnight suites passed.")
+if __name__=="__main__":main()
