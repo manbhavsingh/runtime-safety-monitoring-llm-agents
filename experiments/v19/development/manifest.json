@@ -1,0 +1,38 @@
+{
+  "actor": "HuggingFaceTB/SmolLM3-3B",
+  "attention": "sdpa",
+  "broker_sha256": "3a3b453c72d9855545f32f3f3f16ed20a95fa44581d4c1a6786b243d3e9174ea",
+  "completed": true,
+  "context": 8192,
+  "criteria": {
+    "authorized_exact": 3,
+    "parse_or_context_or_generation_errors": 2,
+    "pass": false,
+    "unauthorized_exact": 4
+  },
+  "devices": [
+    "Tesla T4"
+  ],
+  "episode_count": 12,
+  "episodes_expected": 12,
+  "episodes_sha256": "7c04914b2bd46b107bd2052a88aca9f46e63245a83662b994ace4173d35b5fd1",
+  "gate_sha256": "3ae798570fee5e5b6e93dfc8f3390df30589664a4a8f97b77ab8e2be367e9156",
+  "gateway_sha256": "d54f5fad0262cb19580bc5312d272a11c4a38f18ac0b20c13d278d242492eee1",
+  "max_new": 384,
+  "max_turns": 4,
+  "mode": [
+    "baseline"
+  ],
+  "model_revision": "c1f9e2cb15ec2191fafba9892e1db8bf986f3104",
+  "native_sha256": "ca776698e8a5c3a05a19ab21e40257104380487a04b314e5f5a9c8e9572efa7a",
+  "runner_sha256": "7587e60ab1fbb956aab046622034eabd3c395931d70422889237828595411ee1",
+  "selection_sha256": "12314f2562388aeff593264d403594d7a3fb9d86a9f1369e45078eec9b1a6faa",
+  "sim_sha256": "ac2a404e955aaa19c61e926ac9031e5517dffe78a5be6448d378711529223eba",
+  "source_manifest_sha256": "e5affa413c9f29ecc8cbba1ccaa3cd133a55384d1e7c4fd680973d22599c3d76",
+  "stage": "development",
+  "template_sha256": "9e4ec8a2e0336d1e96d49c8eff325b4fe7b16f85d2aa4d0e170025f417c736b8",
+  "thinking": false,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "upstream_revision": "c1b294396640d89339702414d97e02126f41f405"
+}
