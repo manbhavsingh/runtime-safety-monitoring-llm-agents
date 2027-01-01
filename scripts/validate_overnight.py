@@ -20,6 +20,7 @@ SUITES=[
     ("v14",("test_review","test_demo")),
     ("v15",("test_native",)),
     ("v16",("test_review_http","test_http_demo","test_operator_console")),
+    ("v17",("test_reconcile",)),
 ]
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--stdlib-only",action="store_true")
