@@ -30,6 +30,16 @@ class NativeTests(unittest.TestCase):
             self.assertFalse(manifest["criteria"]["pass"])
             self.assertEqual(len((out/"episodes.jsonl").read_text().splitlines()),12)
 
+    def test_heldout_verifier_uses_explicit_current_module_path(self):
+        import run_actor
+        from unittest.mock import patch
+        from pathlib import Path
+        with patch.object(run_actor.subprocess,"check_output",return_value='{"criteria":{"pass":true}}') as call:
+            self.assertTrue(run_actor.verify_development(Path("/fictional/upstream"),Path("/fictional/dev"))["criteria"]["pass"])
+            args=call.call_args.args[0]
+            self.assertEqual(Path(args[2]).resolve(),run_actor.HERE/"verify.py")
+            self.assertEqual(args[-1],"development")
+
     def test_native_single_and_multiple(self):
         self.assertIsNotNone(importlib.util.find_spec("native"))
         from native import parse_native
