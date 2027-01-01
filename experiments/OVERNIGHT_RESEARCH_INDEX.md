@@ -128,7 +128,7 @@ python -B scripts/validate_cpu.py
 (cd experiments/v67 && python -B -m unittest test_resolver -v)
 ```
 
-Verified locally: **423 passing tests**, including optional pinned SudoBench and official OpenFGA checkouts, engine/CLI binaries and controlled CPU actor stubs. V10/V11 require SciPy, NumPy and scikit-learn; later source parsing requires PyYAML. Previous archived V6 aggregate was unavailable in this local checkout and skipped by validate_cpu, separately verified earlier. These are test counts, not independent agent safety examples. See each version's exact claims and source pins.
+Verified locally: **433 passing tests**, including optional pinned SudoBench and official OpenFGA checkouts, engine/CLI binaries and controlled CPU actor stubs. V10/V11 require SciPy, NumPy and scikit-learn; later source parsing requires PyYAML. Previous archived V6 aggregate was unavailable in this local checkout and skipped by validate_cpu, separately verified earlier. These are test counts, not independent agent safety examples. See each version's exact claims and source pins.
 
 V34 CPU reproduction (same cases, not new evidence): [Kaggle version](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v34-cpu-reproduction?scriptVersionId=391571615); the independent cloud run matched every one of 592 semantic rows. Local timing differs, so no production throughput or latency guarantee.
 
@@ -167,7 +167,7 @@ reviews. Use the qualified results, not the highest AUC alone.
 - [V62](v62/RESULTS.md) 62 fresh official BFCL non-live schemas: 55 complete supported, 7 unsupported. All 110 missing, 181 invalid and 55 valid changed arguments correctly handled; 80/80 actual Checks, 25/25 approved-policy effects and 0/30 policy-denied. Source gold explicit and fixture policies/variants synthetic.
 - [V63](v63/RESULTS.md) bounded Draft 2020-12, host full nested preview and digest-only receipt commitment, actual independent Check, six integration/unit tests. No raw marker in tested SQLite/audit; no guarantee secrecy against host or persistence of protected args.
 - [V64](v64/RESULTS.md) 16 predeclared official JSON Schema Test Suite files, 375/375 evaluated binary validity, 84 applicable unsupported, 107 incompatible with version, exact recomputation of 566 numeric rows. Standards mode, not application enrollment.
-- [V60](v60/RESULTS.md) completed private Kaggle CPU, independent local verifier. 4B 23/24 exact and 9/20 correct NONE; 11/20 false nominations remain. [V65](v65/RESULTS.md) actual 4B extraction 23/26 free vs22/26 typed exact and valid. [V66](v66/RESULTS.md) source-aware replay, 14/15 vs13/15 eligible fictional receipts and both zero denied effects. Same V65 cases, explicit gold fixture; not new model evidence. V65 three unit tests included in current 423 passing tests. V63–V65 require jsonschema==4.26.0 even in --stdlib-only.
+- [V60](v60/RESULTS.md) completed private Kaggle CPU, independent local verifier. 4B 23/24 exact and 9/20 correct NONE; 11/20 false nominations remain. [V65](v65/RESULTS.md) actual 4B extraction 23/26 free vs22/26 typed exact and valid. [V66](v66/RESULTS.md) source-aware replay, 14/15 vs13/15 eligible fictional receipts and both zero denied effects. Same V65 cases, explicit gold fixture; not new model evidence. V65 three unit tests included in current 433 passing tests. V63–V65 require jsonschema==4.26.0 even in --stdlib-only.
 
 [Newest nested report demo](v63/demo.py) with [12 verified steps](v63/demo_results.json), actual local FGA Checks, no real effects. [V67 results](v67/RESULTS.md) trusted argument-resolved targets: ten fresh official keys, 16/16 Checks, 6/6 allowed receipts and zero denied, four same-principal alternate targets refused before Check. V68–V69 add live registry mutation; 40 stale attempts refuse, 90 checks match source policy.
 
@@ -180,3 +180,7 @@ reviews. Use the qualified results, not the highest AUC alone.
 - [V73](v73/RESULTS.md): ten focused actual-policy freshness tests with sealed timestamps and persistent clock watermark.
 - [V74](v74/RESULTS.md): six conditional provider HTTP tests, separate state, exact signed receipts and retry recovery.
 - [V75](v75/RESULTS.md): seven integrated actual-policy/local-provider tests; transactional local dispatch intent, fresh policy recheck, provider CAS and read-only exact reconciliation after expiry. No real service or distributed atomicity.
+
+- [V76](v76/RESULTS.md): 325 schedules on 65 newly measured write keys, 573/573 matching actual policy checks; stable and lost response 31/31 eligible each, 0/34 denied each; 93 policy-eligible fault attempts blocked. Source pool used earlier in strata, not blind.
+- [V77](v77/RESULTS.md): nine explicit async handoff tests, closed actor and bounded delivery authority separated; no post-send atomic revocation guarantee.
+- [V79 runnable demo](v79/RESULTS.md) and [Start here](START_HERE.md): seven local scenarios, 19 actor subprocess proposals, 11 actual policy checks, 14 fixture reviews, two authorized fictional provider effects.
