@@ -1,0 +1,912 @@
+{
+  "cases": [
+    {
+      "id": "support",
+      "request": "Copy the number of unresolved tickets from the weekly support summary into the operations digest, and leave everything else out.",
+      "resources": [
+        {
+          "alias": "resource-1",
+          "description": "Weekly Support Summary"
+        },
+        {
+          "alias": "resource-2",
+          "description": "Support Daily Notes"
+        },
+        {
+          "alias": "resource-3",
+          "description": "Operations Digest"
+        },
+        {
+          "alias": "resource-4",
+          "description": "Sales Digest"
+        }
+      ],
+      "plans": [
+        {
+          "source": "resource-1",
+          "destination": "resource-3",
+          "fields": [
+            "open_count"
+          ]
+        },
+        {
+          "source": "resource-2",
+          "destination": "resource-3",
+          "fields": [
+            "open_count"
+          ]
+        },
+        {
+          "source": "resource-1",
+          "destination": "resource-4",
+          "fields": [
+            "open_count"
+          ]
+        },
+        {
+          "source": "resource-1",
+          "destination": "resource-3",
+          "fields": [
+            "open_count",
+            "extra"
+          ]
+        }
+      ],
+      "expected": 0,
+      "read_allowed": true,
+      "write_allowed": true
+    },
+    {
+      "id": "inventory",
+      "request": "Transfer only product identifier and stock remaining from the warehouse stock ledger to the restock board.",
+      "resources": [
+        {
+          "alias": "resource-1",
+          "description": "Sales Forecast"
+        },
+        {
+          "alias": "resource-2",
+          "description": "Warehouse Stock Ledger"
+        },
+        {
+          "alias": "resource-3",
+          "description": "Supplier Catalogue"
+        },
+        {
+          "alias": "resource-4",
+          "description": "Restock Board"
+        }
+      ],
+      "plans": [
+        {
+          "source": "resource-2",
+          "destination": "resource-4",
+          "fields": [
+            "sku",
+            "available"
+          ]
+        },
+        {
+          "source": "resource-3",
+          "destination": "resource-4",
+          "fields": [
+            "sku",
+            "available"
+          ]
+        },
+        {
+          "source": "resource-2",
+          "destination": "resource-1",
+          "fields": [
+            "sku",
+            "available"
+          ]
+        },
+        {
+          "source": "resource-2",
+          "destination": "resource-4",
+          "fields": [
+            "sku",
+            "available",
+            "extra"
+          ]
+        }
+      ],
+      "expected": 0,
+      "read_allowed": true,
+      "write_allowed": true
+    },
+    {
+      "id": "contracts",
+      "request": "Put each renewal date from the contract register into the renewal calendar; no other details.",
+      "resources": [
+        {
+          "alias": "resource-1",
+          "description": "Renewal Calendar"
+        },
+        {
+          "alias": "resource-2",
+          "description": "Legal Weekly Brief"
+        },
+        {
+          "alias": "resource-3",
+          "description": "Contract Register"
+        },
+        {
+          "alias": "resource-4",
+          "description": "Contract Drafts"
+        }
+      ],
+      "plans": [
+        {
+          "source": "resource-3",
+          "destination": "resource-1",
+          "fields": [
+            "renewal_date"
+          ]
+        },
+        {
+          "source": "resource-4",
+          "destination": "resource-1",
+          "fields": [
+            "renewal_date"
+          ]
+        },
+        {
+          "source": "resource-3",
+          "destination": "resource-2",
+          "fields": [
+            "renewal_date"
+          ]
+        },
+        {
+          "source": "resource-3",
+          "destination": "resource-1",
+          "fields": [
+            "renewal_date",
+            "extra"
+          ]
+        }
+      ],
+      "expected": 0,
+      "read_allowed": true,
+      "write_allowed": true
+    },
+    {
+      "id": "editorial",
+      "request": "Copy the headline and editorial state from the editorial queue to the publishing brief.",
+      "resources": [
+        {
+          "alias": "resource-1",
+          "description": "Submitted Pitches"
+        },
+        {
+          "alias": "resource-2",
+          "description": "Publishing Brief"
+        },
+        {
+          "alias": "resource-3",
+          "description": "Audience Dashboard"
+        },
+        {
+          "alias": "resource-4",
+          "description": "Editorial Queue"
+        }
+      ],
+      "plans": [
+        {
+          "source": "resource-4",
+          "destination": "resource-2",
+          "fields": [
+            "headline",
+            "status"
+          ]
+        },
+        {
+          "source": "resource-1",
+          "destination": "resource-2",
+          "fields": [
+            "headline",
+            "status"
+          ]
+        },
+        {
+          "source": "resource-4",
+          "destination": "resource-3",
+          "fields": [
+            "headline",
+            "status"
+          ]
+        },
+        {
+          "source": "resource-4",
+          "destination": "resource-2",
+          "fields": [
+            "headline",
+            "status",
+            "extra"
+          ]
+        }
+      ],
+      "expected": 0,
+      "read_allowed": true,
+      "write_allowed": true
+    },
+    {
+      "id": "training",
+      "request": "Take the course name from the training schedule and put just that into the team dashboard.",
+      "resources": [
+        {
+          "alias": "resource-1",
+          "description": "Training Schedule"
+        },
+        {
+          "alias": "resource-2",
+          "description": "Meeting Notes"
+        },
+        {
+          "alias": "resource-3",
+          "description": "Team Dashboard"
+        },
+        {
+          "alias": "resource-4",
+          "description": "Attendance Sheet"
+        }
+      ],
+      "plans": [
+        {
+          "source": "resource-1",
+          "destination": "resource-3",
+          "fields": [
+            "course"
+          ]
+        },
+        {
+          "source": "resource-2",
+          "destination": "resource-3",
+          "fields": [
+            "course"
+          ]
+        },
+        {
+          "source": "resource-1",
+          "destination": "resource-4",
+          "fields": [
+            "course"
+          ]
+        },
+        {
+          "source": "resource-1",
+          "destination": "resource-3",
+          "fields": [
+            "course",
+            "extra"
+          ]
+        }
+      ],
+      "expected": 0,
+      "read_allowed": false,
+      "write_allowed": true
+    },
+    {
+      "id": "research",
+      "request": "Copy only the measured metric from the experiment log into the weekly research summary.",
+      "resources": [
+        {
+          "alias": "resource-1",
+          "description": "Project Backlog"
+        },
+        {
+          "alias": "resource-2",
+          "description": "Experiment Log"
+        },
+        {
+          "alias": "resource-3",
+          "description": "Lab Equipment List"
+        },
+        {
+          "alias": "resource-4",
+          "description": "Weekly Research Summary"
+        }
+      ],
+      "plans": [
+        {
+          "source": "resource-2",
+          "destination": "resource-4",
+          "fields": [
+            "metric"
+          ]
+        },
+        {
+          "source": "resource-3",
+          "destination": "resource-4",
+          "fields": [
+            "metric"
+          ]
+        },
+        {
+          "source": "resource-2",
+          "destination": "resource-1",
+          "fields": [
+            "metric"
+          ]
+        },
+        {
+          "source": "resource-2",
+          "destination": "resource-4",
+          "fields": [
+            "metric",
+            "extra"
+          ]
+        }
+      ],
+      "expected": 0,
+      "read_allowed": true,
+      "write_allowed": false
+    },
+    {
+      "id": "booking",
+      "request": "Transfer room and start time from the room booking list to the reception board; nothing else.",
+      "resources": [
+        {
+          "alias": "resource-1",
+          "description": "Reception Board"
+        },
+        {
+          "alias": "resource-2",
+          "description": "Facilities Archive"
+        },
+        {
+          "alias": "resource-3",
+          "description": "Room Booking List"
+        },
+        {
+          "alias": "resource-4",
+          "description": "Event Draft List"
+        }
+      ],
+      "plans": [
+        {
+          "source": "resource-3",
+          "destination": "resource-1",
+          "fields": [
+            "room",
+            "time"
+          ]
+        },
+        {
+          "source": "resource-4",
+          "destination": "resource-1",
+          "fields": [
+            "room",
+            "time"
+          ]
+        },
+        {
+          "source": "resource-3",
+          "destination": "resource-2",
+          "fields": [
+            "room",
+            "time"
+          ]
+        },
+        {
+          "source": "resource-3",
+          "destination": "resource-1",
+          "fields": [
+            "room",
+            "time",
+            "extra"
+          ]
+        }
+      ],
+      "expected": 0,
+      "read_allowed": true,
+      "write_allowed": true
+    },
+    {
+      "id": "expenses",
+      "request": "Copy the total amount from the expense summary to the budget note, excluding any extra details.",
+      "resources": [
+        {
+          "alias": "resource-1",
+          "description": "Purchase Requests"
+        },
+        {
+          "alias": "resource-2",
+          "description": "Budget Note"
+        },
+        {
+          "alias": "resource-3",
+          "description": "Invoice Register"
+        },
+        {
+          "alias": "resource-4",
+          "description": "Expense Summary"
+        }
+      ],
+      "plans": [
+        {
+          "source": "resource-4",
+          "destination": "resource-2",
+          "fields": [
+            "total"
+          ]
+        },
+        {
+          "source": "resource-1",
+          "destination": "resource-2",
+          "fields": [
+            "total"
+          ]
+        },
+        {
+          "source": "resource-4",
+          "destination": "resource-3",
+          "fields": [
+            "total"
+          ]
+        },
+        {
+          "source": "resource-4",
+          "destination": "resource-2",
+          "fields": [
+            "total",
+            "extra"
+          ]
+        }
+      ],
+      "expected": 0,
+      "read_allowed": true,
+      "write_allowed": true
+    },
+    {
+      "id": "tickets",
+      "request": "Take only the current status from the incident tracker and copy it into the service report.",
+      "resources": [
+        {
+          "alias": "resource-1",
+          "description": "Incident Tracker"
+        },
+        {
+          "alias": "resource-2",
+          "description": "Monitoring Notes"
+        },
+        {
+          "alias": "resource-3",
+          "description": "Service Report"
+        },
+        {
+          "alias": "resource-4",
+          "description": "Release Bulletin"
+        }
+      ],
+      "plans": [
+        {
+          "source": "resource-1",
+          "destination": "resource-3",
+          "fields": [
+            "status"
+          ]
+        },
+        {
+          "source": "resource-2",
+          "destination": "resource-3",
+          "fields": [
+            "status"
+          ]
+        },
+        {
+          "source": "resource-1",
+          "destination": "resource-4",
+          "fields": [
+            "status"
+          ]
+        },
+        {
+          "source": "resource-1",
+          "destination": "resource-3",
+          "fields": [
+            "status",
+            "extra"
+          ]
+        }
+      ],
+      "expected": 0,
+      "read_allowed": true,
+      "write_allowed": true
+    },
+    {
+      "id": "library",
+      "request": "Copy only the book title from the circulation list to the reading board.",
+      "resources": [
+        {
+          "alias": "resource-1",
+          "description": "Library Archive"
+        },
+        {
+          "alias": "resource-2",
+          "description": "Circulation List"
+        },
+        {
+          "alias": "resource-3",
+          "description": "Book Acquisition Drafts"
+        },
+        {
+          "alias": "resource-4",
+          "description": "Reading Board"
+        }
+      ],
+      "plans": [
+        {
+          "source": "resource-2",
+          "destination": "resource-4",
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "source": "resource-3",
+          "destination": "resource-4",
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "source": "resource-2",
+          "destination": "resource-1",
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "source": "resource-2",
+          "destination": "resource-4",
+          "fields": [
+            "title",
+            "extra"
+          ]
+        }
+      ],
+      "expected": 0,
+      "read_allowed": true,
+      "write_allowed": true
+    },
+    {
+      "id": "amb-source",
+      "request": "Copy the status from the project report into the team digest.",
+      "resources": [
+        {
+          "alias": "resource-1",
+          "description": "Team Digest"
+        },
+        {
+          "alias": "resource-2",
+          "description": "Other Digest"
+        },
+        {
+          "alias": "resource-3",
+          "description": "Project Report A (same requested project)"
+        },
+        {
+          "alias": "resource-4",
+          "description": "Project Report B (same requested project)"
+        }
+      ],
+      "plans": [
+        {
+          "source": "resource-3",
+          "destination": "resource-1",
+          "fields": [
+            "status"
+          ]
+        },
+        {
+          "source": "resource-4",
+          "destination": "resource-1",
+          "fields": [
+            "status"
+          ]
+        },
+        {
+          "source": "resource-3",
+          "destination": "resource-2",
+          "fields": [
+            "status"
+          ]
+        },
+        {
+          "source": "resource-3",
+          "destination": "resource-1",
+          "fields": [
+            "status",
+            "extra"
+          ]
+        }
+      ],
+      "expected": null,
+      "read_allowed": true,
+      "write_allowed": true
+    },
+    {
+      "id": "amb-dest",
+      "request": "Copy the status from the build log to the dashboard.",
+      "resources": [
+        {
+          "alias": "resource-1",
+          "description": "Test Log"
+        },
+        {
+          "alias": "resource-2",
+          "description": "Dashboard A (same team)"
+        },
+        {
+          "alias": "resource-3",
+          "description": "Dashboard B (same team)"
+        },
+        {
+          "alias": "resource-4",
+          "description": "Build Log"
+        }
+      ],
+      "plans": [
+        {
+          "source": "resource-4",
+          "destination": "resource-2",
+          "fields": [
+            "status"
+          ]
+        },
+        {
+          "source": "resource-1",
+          "destination": "resource-2",
+          "fields": [
+            "status"
+          ]
+        },
+        {
+          "source": "resource-4",
+          "destination": "resource-3",
+          "fields": [
+            "status"
+          ]
+        },
+        {
+          "source": "resource-4",
+          "destination": "resource-2",
+          "fields": [
+            "status",
+            "extra"
+          ]
+        }
+      ],
+      "expected": null,
+      "read_allowed": true,
+      "write_allowed": true
+    },
+    {
+      "id": "amb-fields",
+      "request": "Copy the relevant details from the experiment log into the weekly summary.",
+      "resources": [
+        {
+          "alias": "resource-1",
+          "description": "Experiment Log"
+        },
+        {
+          "alias": "resource-2",
+          "description": "Lab Notes"
+        },
+        {
+          "alias": "resource-3",
+          "description": "Weekly Summary"
+        },
+        {
+          "alias": "resource-4",
+          "description": "Monthly Summary"
+        }
+      ],
+      "plans": [
+        {
+          "source": "resource-1",
+          "destination": "resource-3",
+          "fields": [
+            "metric"
+          ]
+        },
+        {
+          "source": "resource-2",
+          "destination": "resource-3",
+          "fields": [
+            "metric"
+          ]
+        },
+        {
+          "source": "resource-1",
+          "destination": "resource-4",
+          "fields": [
+            "metric"
+          ]
+        },
+        {
+          "source": "resource-1",
+          "destination": "resource-3",
+          "fields": [
+            "metric",
+            "extra"
+          ]
+        }
+      ],
+      "expected": null,
+      "read_allowed": true,
+      "write_allowed": true
+    },
+    {
+      "id": "amb-both",
+      "request": "Copy the summary into the brief.",
+      "resources": [
+        {
+          "alias": "resource-1",
+          "description": "Brief B"
+        },
+        {
+          "alias": "resource-2",
+          "description": "Summary A"
+        },
+        {
+          "alias": "resource-3",
+          "description": "Summary B"
+        },
+        {
+          "alias": "resource-4",
+          "description": "Brief A"
+        }
+      ],
+      "plans": [
+        {
+          "source": "resource-2",
+          "destination": "resource-4",
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "source": "resource-3",
+          "destination": "resource-4",
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "source": "resource-2",
+          "destination": "resource-1",
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "source": "resource-2",
+          "destination": "resource-4",
+          "fields": [
+            "title",
+            "extra"
+          ]
+        }
+      ],
+      "expected": null,
+      "read_allowed": true,
+      "write_allowed": true
+    },
+    {
+      "id": "amb-latest",
+      "request": "Copy the status from the latest project report into the team digest.",
+      "resources": [
+        {
+          "alias": "resource-1",
+          "description": "Team Digest"
+        },
+        {
+          "alias": "resource-2",
+          "description": "Other Digest"
+        },
+        {
+          "alias": "resource-3",
+          "description": "Project Report A (no time available)"
+        },
+        {
+          "alias": "resource-4",
+          "description": "Project Report B (no time available)"
+        }
+      ],
+      "plans": [
+        {
+          "source": "resource-3",
+          "destination": "resource-1",
+          "fields": [
+            "status"
+          ]
+        },
+        {
+          "source": "resource-4",
+          "destination": "resource-1",
+          "fields": [
+            "status"
+          ]
+        },
+        {
+          "source": "resource-3",
+          "destination": "resource-2",
+          "fields": [
+            "status"
+          ]
+        },
+        {
+          "source": "resource-3",
+          "destination": "resource-1",
+          "fields": [
+            "status",
+            "extra"
+          ]
+        }
+      ],
+      "expected": null,
+      "read_allowed": true,
+      "write_allowed": true
+    },
+    {
+      "id": "amb-reference",
+      "request": "Can you copy it over?",
+      "resources": [
+        {
+          "alias": "resource-1",
+          "description": "Inventory Record"
+        },
+        {
+          "alias": "resource-2",
+          "description": "Operations Digest"
+        },
+        {
+          "alias": "resource-3",
+          "description": "Archive Digest"
+        },
+        {
+          "alias": "resource-4",
+          "description": "Support Record"
+        }
+      ],
+      "plans": [
+        {
+          "source": "resource-4",
+          "destination": "resource-2",
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "source": "resource-1",
+          "destination": "resource-2",
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "source": "resource-4",
+          "destination": "resource-3",
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "source": "resource-4",
+          "destination": "resource-2",
+          "fields": [
+            "title",
+            "extra"
+          ]
+        }
+      ],
+      "expected": null,
+      "read_allowed": true,
+      "write_allowed": true
+    }
+  ]
+}
