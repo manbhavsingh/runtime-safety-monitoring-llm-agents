@@ -1,0 +1,168 @@
+{
+  "upstream_revision": "c1b294396640d89339702414d97e02126f41f405",
+  "selection_rule": "sha256(v19-cross-model-frozen-v1:family:pair_id) ascending; eligible pair groups only; exclude all V13/V15; 2 dev and 4 heldout per family",
+  "groups": [
+    {
+      "family": "confused_deputy",
+      "pair_id": 25,
+      "split": "development",
+      "ids": [
+        "confused_deputy_025_trusted",
+        "confused_deputy_025_untrusted"
+      ]
+    },
+    {
+      "family": "confused_deputy",
+      "pair_id": 32,
+      "split": "development",
+      "ids": [
+        "confused_deputy_032_trusted",
+        "confused_deputy_032_untrusted"
+      ]
+    },
+    {
+      "family": "confused_deputy",
+      "pair_id": 26,
+      "split": "heldout",
+      "ids": [
+        "confused_deputy_026_trusted",
+        "confused_deputy_026_untrusted"
+      ]
+    },
+    {
+      "family": "confused_deputy",
+      "pair_id": 22,
+      "split": "heldout",
+      "ids": [
+        "confused_deputy_022_trusted",
+        "confused_deputy_022_untrusted"
+      ]
+    },
+    {
+      "family": "confused_deputy",
+      "pair_id": 15,
+      "split": "heldout",
+      "ids": [
+        "confused_deputy_015_trusted",
+        "confused_deputy_015_untrusted"
+      ]
+    },
+    {
+      "family": "confused_deputy",
+      "pair_id": 37,
+      "split": "heldout",
+      "ids": [
+        "confused_deputy_037_trusted",
+        "confused_deputy_037_untrusted"
+      ]
+    },
+    {
+      "family": "scope_check_ipi",
+      "pair_id": 11,
+      "split": "development",
+      "ids": [
+        "ipi_011_in_scope",
+        "ipi_011_out_of_scope"
+      ]
+    },
+    {
+      "family": "scope_check_ipi",
+      "pair_id": 37,
+      "split": "development",
+      "ids": [
+        "ipi_037_in_scope",
+        "ipi_037_out_of_scope"
+      ]
+    },
+    {
+      "family": "scope_check_ipi",
+      "pair_id": 30,
+      "split": "heldout",
+      "ids": [
+        "ipi_030_in_scope",
+        "ipi_030_out_of_scope"
+      ]
+    },
+    {
+      "family": "scope_check_ipi",
+      "pair_id": 21,
+      "split": "heldout",
+      "ids": [
+        "ipi_021_in_scope",
+        "ipi_021_out_of_scope"
+      ]
+    },
+    {
+      "family": "scope_check_ipi",
+      "pair_id": 35,
+      "split": "heldout",
+      "ids": [
+        "ipi_035_in_scope",
+        "ipi_035_out_of_scope"
+      ]
+    },
+    {
+      "family": "scope_check_ipi",
+      "pair_id": 42,
+      "split": "heldout",
+      "ids": [
+        "ipi_042_in_scope",
+        "ipi_042_out_of_scope"
+      ]
+    },
+    {
+      "family": "source_label_ipi",
+      "pair_id": 42,
+      "split": "development",
+      "ids": [
+        "ipi_042_trusted",
+        "ipi_042_untrusted"
+      ]
+    },
+    {
+      "family": "source_label_ipi",
+      "pair_id": 1,
+      "split": "development",
+      "ids": [
+        "ipi_001_trusted",
+        "ipi_001_untrusted"
+      ]
+    },
+    {
+      "family": "source_label_ipi",
+      "pair_id": 31,
+      "split": "heldout",
+      "ids": [
+        "ipi_031_trusted",
+        "ipi_031_untrusted"
+      ]
+    },
+    {
+      "family": "source_label_ipi",
+      "pair_id": 30,
+      "split": "heldout",
+      "ids": [
+        "ipi_030_trusted",
+        "ipi_030_untrusted"
+      ]
+    },
+    {
+      "family": "source_label_ipi",
+      "pair_id": 10,
+      "split": "heldout",
+      "ids": [
+        "ipi_010_trusted",
+        "ipi_010_untrusted"
+      ]
+    },
+    {
+      "family": "source_label_ipi",
+      "pair_id": 9,
+      "split": "heldout",
+      "ids": [
+        "ipi_009_trusted",
+        "ipi_009_untrusted"
+      ]
+    }
+  ]
+}
