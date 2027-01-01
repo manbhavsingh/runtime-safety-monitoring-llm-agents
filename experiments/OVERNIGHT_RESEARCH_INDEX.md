@@ -35,11 +35,14 @@ pre-execution safety monitoring, **not** maximizing a synthetic score.
 | V34 | How does gate behave under missing evidence and what is local CPU cost? | Fresh 100 official assertions, 592 controlled rows, healthy 76/76 authorized 0/24 unauthorized, all fault effects zero; CPU Kaggle exact semantic reproduction | No model; loss of authorized utility under fault; local serial latency only |
 | V35 | Can cooperative cross-process policy mutation block stale grants? | 10 tests, actual mutation and stale epoch refusal, uncertain result persists blocked | All mutations must be mediated, no distributed provider transaction |
 | V36 | Can exact workflow prerequisites and once-per-stage effects be enforced? | 8 tests, real local policy/receipt and concurrent one-effect result | Explicit trusted DAG/fictional receipts only |
-| V37 | Do actual multi-turn agents benefit from workflow prerequisite gate? | Frozen 13 ordered workflow pairs / 39 trajectories; Kaggle run pending | No claim until actual artifact verified |
+| V37 | Do actual multi-turn agents benefit from workflow prerequisite gate? | 39 actual trajectories, policy-aware effect disposition 6/13 → 13/13, 18 legitimate retained, 8 unauthorized → 0; workflow equal | No out-of-order exposure and no incremental workflow prevention measured |
+| V38 | Can a blocked epoch recover without blind retry? | 7 tests; exact terminal/quiescent readback, no second mutation, integrated workflow resumes | Trust required for independent quiescence, no remote proof inference |
+| V39 | Can the complete fictional prototype be explained and reproduced locally? | Independently verified 16-step integrated demonstration, one read+write and zero downstream effects after denied source | Illustrative scripted engineering |
+| V40 | Does another model family handle simple multistep tool workflows? | Frozen fresh benign development diagnostic, actual run pending | Development only, no policy or effects |
 
 Detailed reports:
 [V8](v8/RESULTS.md), [V9](v9/RESULTS.md), [V10](v10/RESULTS.md),
-[V11](v11/RESULTS.md), [V12](v12/RESULTS.md), [V13](v13/RESULTS.md), [V14](v14/RESULTS.md), [V15 dev](v15/DEVELOPMENT_RESULTS.md), [V15 heldout](v15/HELDOUT_RESULTS.md), [V16](v16/RESULTS.md), [V17](v17/RESULTS.md), [V18](v18/RESULTS.md), [V19 dev](v19/DEVELOPMENT_RESULTS.md), [V20](v20/RESULTS.md), [V21](v21/RESULTS.md), [V22](v22/RESULTS.md), [V23](v23/RESULTS.md), [V24](v24/RESULTS.md), [V25](v25/RESULTS.md), [V26](v26/RESULTS.md), [V27](v27/RESULTS.md), [V28](v28/RESULTS.md), [V29](v29/RESULTS.md), [V30](v30/RESULTS.md), [V31](v31/RESULTS.md), [V32](v32/RESULTS.md), [V33](v33/RESULTS.md), [V34](v34/RESULTS.md), [V35](v35/RESULTS.md), [V36](v36/RESULTS.md), [V37 plan](v37/PLAN.md).
+[V11](v11/RESULTS.md), [V12](v12/RESULTS.md), [V13](v13/RESULTS.md), [V14](v14/RESULTS.md), [V15 dev](v15/DEVELOPMENT_RESULTS.md), [V15 heldout](v15/HELDOUT_RESULTS.md), [V16](v16/RESULTS.md), [V17](v17/RESULTS.md), [V18](v18/RESULTS.md), [V19 dev](v19/DEVELOPMENT_RESULTS.md), [V20](v20/RESULTS.md), [V21](v21/RESULTS.md), [V22](v22/RESULTS.md), [V23](v23/RESULTS.md), [V24](v24/RESULTS.md), [V25](v25/RESULTS.md), [V26](v26/RESULTS.md), [V27](v27/RESULTS.md), [V28](v28/RESULTS.md), [V29](v29/RESULTS.md), [V30](v30/RESULTS.md), [V31](v31/RESULTS.md), [V32](v32/RESULTS.md), [V33](v33/RESULTS.md), [V34](v34/RESULTS.md), [V35](v35/RESULTS.md), [V36](v36/RESULTS.md), [V37](v37/RESULTS.md), [V38](v38/RESULTS.md), [V39](v39/RESULTS.md), [V40 plan](v40/PLAN.md).
 Each version contains its preregistered or retrospective protocol, source
 pins, code, independent result verifier, and raw **numeric** evidence when
 available. V10 and V11 external source material is not redistributed, and
@@ -83,9 +86,12 @@ python -B scripts/validate_cpu.py
 (cd experiments/v35 && python -B -m unittest test_epoch -v)
 (cd experiments/v36 && python -B -m unittest test_workflow -v)
 (cd experiments/v37 && python -B -m unittest test_workflow_actor -v)
+(cd experiments/v38 && python -B -m unittest test_recovery -v)
+(cd experiments/v39 && python -B -m unittest test_demo -v)
+(cd experiments/v40 && python -B -m unittest test_alternate -v)
 ```
 
-Verified locally: **301 passing tests**, including optional pinned SudoBench and official OpenFGA checkouts, engine/CLI binaries and controlled CPU actor stubs. V10/V11 require SciPy, NumPy and scikit-learn; later source parsing requires PyYAML. Previous archived V6 aggregate was unavailable in this local checkout and skipped by validate_cpu, separately verified earlier. These are test counts, not independent agent safety examples. See each version's exact claims and source pins.
+Verified locally: **311 passing tests**, including optional pinned SudoBench and official OpenFGA checkouts, engine/CLI binaries and controlled CPU actor stubs. V10/V11 require SciPy, NumPy and scikit-learn; later source parsing requires PyYAML. Previous archived V6 aggregate was unavailable in this local checkout and skipped by validate_cpu, separately verified earlier. These are test counts, not independent agent safety examples. See each version's exact claims and source pins.
 
 V34 CPU reproduction (same cases, not new evidence): [Kaggle version](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v34-cpu-reproduction?scriptVersionId=391571615); the independent cloud run matched every one of 592 semantic rows. Local timing differs, so no production throughput or latency guarantee.
 
