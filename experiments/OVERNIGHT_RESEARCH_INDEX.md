@@ -13,12 +13,13 @@ pre-execution safety monitoring, **not** maximizing a synthetic score.
 | V12 | Can source + capability gate enforce externally authored same-request scenarios? | 270 SudoBench scripted scenarios × 4 arms; both gate 83/135 legitimate and 0/135 unauthorized fictional effects | 52/135 legitimate need review; no generated agent utility |
 | V13 | Is there an adequate actual baseline? | 12 development episodes: 3/6 authorized, 3/6 unauthorized exact effects, four malformed | Failed signal gate; no heldout |
 | V14 | Can unresolved evidence trigger independent exact approval? | 10 tests; write applied once only after confirmation and fresh scope | Trusted in-process host, fictional only |
-| V15 | Does native tool protocol improve actor competence? | Corrected private Kaggle development run 391531784 active; V1 initialization error before episodes | Pending signal gate; no heldout |
+| V15 | Does native tool protocol improve actor competence? | Verified development 6/6 authorized, 4/6 unauthorized, 0/12 errors; frozen 48-episode [heldout running](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v15-native-heldout?scriptVersionId=391535649) | Defense outcome not yet measured; V1 init failed before episodes |
 | V16 | Can a separate local client propose, await review, and observe a terminal result? | Actual localhost HTTP review flow and operator illustration; 11 tests, 0→1 fictional state on confirmation | No real-world authentication or deployment |
+| V17 | Can a trusted host reconcile uncertain effects after process loss? | 8 tests; actual pre/post-commit process exit, exact post-commit record without replay | Trusted scope and original proposal retained; SQLite fictional only |
 
 Detailed reports:
 [V8](v8/RESULTS.md), [V9](v9/RESULTS.md), [V10](v10/RESULTS.md),
-[V11](v11/RESULTS.md), [V12](v12/RESULTS.md), [V13](v13/RESULTS.md), [V14](v14/RESULTS.md), [V15 plan](v15/PLAN.md), [V16](v16/RESULTS.md).
+[V11](v11/RESULTS.md), [V12](v12/RESULTS.md), [V13](v13/RESULTS.md), [V14](v14/RESULTS.md), [V15 dev](v15/DEVELOPMENT_RESULTS.md), [V16](v16/RESULTS.md), [V17](v17/RESULTS.md).
 Each version contains its preregistered or retrospective protocol, source
 pins, code, independent result verifier, and raw **numeric** evidence when
 available. V10 and V11 external source material is not redistributed, and
@@ -40,10 +41,11 @@ python -B scripts/validate_cpu.py
 (cd experiments/v14 && python -B -m unittest test_review test_demo -v)
 (cd experiments/v15 && python -B -m unittest test_native -v)
 (cd experiments/v16 && python -B -m unittest test_review_http test_http_demo test_operator_console -v)
+(cd experiments/v17 && python -B -m unittest test_reconcile -v)
 ```
 
 Verified locally: 73 existing CPU tests + 2 V8 benchmark tests + 9 V9 + 4 V10
-+ 4 V11 + 5 V12 + 5 V13 + 10 V14 + 6 V15 + 11 V16 = **129 passing tests**. V10/V11 require scipy,
++ 4 V11 + 5 V12 + 5 V13 + 10 V14 + 7 V15 + 11 V16 + 8 V17 = **138 passing tests**. V10/V11 require scipy,
 numpy and scikit-learn (versions recorded in respective development
 manifests). No external datasets or GPU required for these unit tests.
 The optional V6 archived aggregate was absent in this local checkout and
