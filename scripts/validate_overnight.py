@@ -74,6 +74,9 @@ SUITES=[
     ("v70",("test_feasibility70",)),
     ("v71",("test_context",)),
     ("v72",("test_transfer72",)),
+    ("v73",("test_lease",)),
+    ("v74",("test_provider",)),
+    ("v75",("test_outbox",)),
 ]
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--stdlib-only",action="store_true")
