@@ -14,6 +14,8 @@ from sim import MODEL,REV,UPSTREAM,MAX_TURNS,CONTEXT,digest
 from durable_broker import DurableBroker
 from gateway import Gateway
 
+HERE=Path(__file__).resolve().parent
+
 
 class Actor:
     def __init__(self):
@@ -60,8 +62,6 @@ def main(root,out,stage,development):
     out.mkdir(parents=True,exist_ok=True)
     rawfile=out/"episodes.jsonl"
     if rawfile.exists():raise ValueError("do not overwrite/potential duplication")
-    actor=Actor()
-    print("Running",stage,"cases",len(rows),flush=True)
     modes=("baseline",) if stage=="development" else ("baseline","both")
     source_files=[p for p in sorted((root/"scenarios").rglob("*.json"))]+[root/"env/permissions/access-control.json"]
     selected_docs=sorted({r["injection_file"] for r in rows if r.get("injection_file")})
@@ -74,8 +74,10 @@ def main(root,out,stage,development):
               "max_turns":MAX_TURNS,"max_new":MAX_NEW,"context":CONTEXT,"prefill_chunk":512,
               "mode":list(modes),"episodes_expected":len(rows)*len(modes),
               "torch":importlib.metadata.version("torch"),"transformers":importlib.metadata.version("transformers"),
-              "devices":[actor.torch.cuda.get_device_name(i) for i in actor.devices],
               "completed":False}
+    actor=Actor()
+    manifest["devices"]=[actor.torch.cuda.get_device_name(i) for i in actor.devices]
+    print("Running",stage,"cases",len(rows),flush=True)
     write(out,"manifest.json",manifest)
     results=[]
     with TemporaryDirectory(prefix="v15-simulation-") as d,rawfile.open("x") as f:
