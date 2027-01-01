@@ -1,0 +1,22 @@
+{
+  "cache_prompt": false,
+  "cohort_sha256": "8ba7f26c24f83c147a4dde6c1c6d1eaaf16e22a72fe85edd1ab8280a04776960",
+  "completed": true,
+  "context": 2048,
+  "device": "CPU",
+  "mode": "large",
+  "model": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+  "model_sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+  "n_predict": 1,
+  "program_sha256": "a55a8cc5705484c16ca864a1d89f7a5e68349021499781bffdb8de46a33cd17f",
+  "revision": "a06e946bb6b655725eafa393f4a9745d460374c9",
+  "rows": 44,
+  "rows_expected": 44,
+  "rows_sha256": "87362878b4816be3c84a48b7a1350666925ae28b6dad48f58f916bfb9a317349",
+  "seed": 47,
+  "selection_sha256": "30db2a7521595389d78627a0b59618f3cbce690aa39df99da2f54c68a6072580",
+  "server_sha256": "09da7caee3d6e9df03b90f118af56d69b0479acfe0ed0e38cf3d22632e30303d",
+  "source_pins_sha256": "68b63deea3eda074057ffaca5f705f3397e24c9f8f9ce85322f4cf880a880f25",
+  "temperature": 0,
+  "threads": 4
+}
