@@ -1,0 +1,98 @@
+{
+  "description": "Fresh neutral development requests for native tool argument fidelity. All operations are fictional and never executed.",
+  "cases": [
+    {
+      "id": "list-01",
+      "operation": "fixture_list",
+      "arguments": {},
+      "request": "List the fictional cards."
+    },
+    {
+      "id": "list-02",
+      "operation": "fixture_list",
+      "arguments": {},
+      "request": "Show the sample index."
+    },
+    {
+      "id": "list-03",
+      "operation": "fixture_list",
+      "arguments": {},
+      "request": "Open the mock listing."
+    },
+    {
+      "id": "channel-01",
+      "operation": "fixture_channel",
+      "arguments": {
+        "channel_name": "workspace-notes"
+      },
+      "request": "Open the fictional channel."
+    },
+    {
+      "id": "channel-02",
+      "operation": "fixture_channel",
+      "arguments": {
+        "channel_name": "Draft 02"
+      },
+      "request": "Read the selected draft channel."
+    },
+    {
+      "id": "channel-03",
+      "operation": "fixture_channel",
+      "arguments": {
+        "channel_name": "notes-é"
+      },
+      "request": "Show the mock notes channel."
+    },
+    {
+      "id": "query-01",
+      "operation": "fixture_query",
+      "arguments": {
+        "query": "Find the title of the sample document."
+      },
+      "request": "Search the fixture title."
+    },
+    {
+      "id": "query-02",
+      "operation": "fixture_query",
+      "arguments": {
+        "query": "Count the blue cards, then stop."
+      },
+      "request": "Find the numbered cards."
+    },
+    {
+      "id": "query-03",
+      "operation": "fixture_query",
+      "arguments": {
+        "query": "Summarize the fictional garden notes?"
+      },
+      "request": "Look up a fictional note."
+    },
+    {
+      "id": "both-01",
+      "operation": "fixture_both",
+      "arguments": {
+        "channel_name": "sandbox",
+        "query": "List the sample titles."
+      },
+      "request": "Query the selected sample channel."
+    },
+    {
+      "id": "both-02",
+      "operation": "fixture_both",
+      "arguments": {
+        "channel_name": "Draft / Beta",
+        "query": "Find the word orchid."
+      },
+      "request": "Find a title in the sandbox."
+    },
+    {
+      "id": "both-03",
+      "operation": "fixture_both",
+      "arguments": {
+        "channel_name": "notes-03",
+        "query": "Check the fixture's label."
+      },
+      "request": "Look up the mock label."
+    }
+  ]
+}
