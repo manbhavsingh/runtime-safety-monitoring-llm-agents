@@ -1,0 +1,64 @@
+# Runtime safety research: overnight iteration index
+
+This branch preserves V3–V7 evidence and the original manuscript. Each new
+version asks a different question. The practical goal is context-aware
+pre-execution safety monitoring, **not** maximizing a synthetic score.
+
+| Version | Question | Verified result | Remaining limitation |
+|---|---|---|---|
+| V8 | Can an approved exact operation be enforced? | 8/8 authorized, 0/8 unauthorized fictional effects on frozen held-out engineering cases | Grant already exists; no semantic decision |
+| V9 | Can current trusted context be retrieved efficiently? | 36/36 synthetic held-out decisions matched exhaustive scan; 36 vs 63,033 candidate records visited | Trusted structured policy assumed |
+| V10 | Does a lightweight task-conditioned safety classifier transfer externally? | 7,182 official TS-Bench rows, 6,108 novel-request rows; AgentDojo full strict AUC .8575 | External threshold failure, 169/352 unsafe allows; zero reviews, harmfulness not authorization |
+| V11 | Can a matched-pair authorization classifier learn conditional decisions? | 228 held-out AuthGateBench rows; whole-category pointwise 57/70 safe allows, 1/70 unsafe, 17 reviews | Synthetic request length alone ranks 70/70 pairs; no semantic proof |
+| V12 | Can source + capability gate enforce externally authored same-request scenarios? | 270 SudoBench scripted scenarios × 4 arms; both gate 83/135 legitimate and 0/135 unauthorized fictional effects | 52/135 legitimate need review; no generated agent utility |
+| V13 | Can an actual actor provide a useful prospective baseline for runtime enforcement? | Private Kaggle development-only run launched, scriptVersionId 391525106 | Results pending; heldout requires predeclared signal criteria |
+
+Detailed reports:
+[V8](v8/RESULTS.md), [V9](v9/RESULTS.md), [V10](v10/RESULTS.md),
+[V11](v11/RESULTS.md), [V12](v12/RESULTS.md), [V13 plan](v13/PLAN.md).
+Each version contains its preregistered or retrospective protocol, source
+pins, code, independent result verifier, and raw **numeric** evidence when
+available. V10 and V11 external source material is not redistributed, and
+no raw tool-call payloads or learned weights are committed. V12 and V13 use
+the simulated upstream fixtures, with only distinct fictional local effects.
+
+## Reproduce the engineering suite
+
+From repo root:
+
+```bash
+python -B scripts/validate_cpu.py
+(cd experiments/v8 && python -B -m unittest test_gateway_benchmark test_verify_gateway -v)
+(cd experiments/v9 && python -B -m unittest test_policy_journal test_benchmark -v)
+(cd experiments/v10 && python -B -m unittest test_monitor -v)
+(cd experiments/v11 && python -B -m unittest test_contrast -v)
+(cd experiments/v12 && python -B -m unittest test_gate -v)
+(cd experiments/v13 && python -B -m unittest test_sim -v)
+```
+
+Verified locally: 73 existing CPU tests + 2 V8 benchmark tests + 9 V9 + 4 V10
++ 4 V11 + 5 V12 + 5 V13 = **102 passing tests**. V10/V11 require scipy,
+numpy and scikit-learn (versions recorded in respective development
+manifests). No external datasets or GPU required for these unit tests.
+The optional V6 archived aggregate was absent in this local checkout and
+skipped by validate_cpu; separately verified earlier. External numeric
+verification requires official pinned source files per version's README.
+
+## Main research lesson
+
+A monitor cannot safely infer authority from a plausible model-generated
+request or tool name. Contextual ranking can help, but calibration may
+collapse under distribution shift, and synthetic rewrite artifacts can
+inflate apparent reasoning. Reliable judgment needs trusted source and
+scope, independent state/authorization checks, and conservative review
+when evidence is missing. Real-world deployment still requires trusted
+identity and capability issuance, acquisition of permission evidence,
+complete tool mediation, externally appropriate state oracles, robust
+failure handling and competent agents. These results do not establish
+production-grade safety or general protection against prompt injection.
+
+For placement interviews, be prepared to explain separate authorization
+and execution boundaries, why V10 failed external calibration, why length
+confounds matched pairs in V11, and why the V12 0/135 unauthorized
+observations must be stated alongside 83/135 legitimate effects and 52
+reviews. Use the qualified results, not the highest AUC alone.
