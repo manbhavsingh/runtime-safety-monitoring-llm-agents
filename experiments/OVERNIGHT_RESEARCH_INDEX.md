@@ -111,9 +111,16 @@ python -B scripts/validate_cpu.py
 (cd experiments/v49 && python -B -m unittest test_projection_actor -v)
 (cd experiments/v50 && python -B -m unittest test_demo50 -v)
 (cd experiments/v52 && python -B -m unittest test_multi_projection -v)
+(cd experiments/v53 && python -B -m unittest test_controller -v)
+(cd experiments/v54 && python -B -m unittest test_admission -v)
+(cd experiments/v55 && python -B -m unittest test_nomination -v)
+(cd experiments/v56 && python -B -m unittest test_replication -v)
+(cd experiments/v57 && python -B -m unittest test_readiness_replication -v)
+(cd experiments/v58 && python -B -m unittest test_correction -v)
+(cd experiments/v59 && python -B -m unittest test_recovery_replay -v)
 ```
 
-Verified locally: **345 passing tests**, including optional pinned SudoBench and official OpenFGA checkouts, engine/CLI binaries and controlled CPU actor stubs. V10/V11 require SciPy, NumPy and scikit-learn; later source parsing requires PyYAML. Previous archived V6 aggregate was unavailable in this local checkout and skipped by validate_cpu, separately verified earlier. These are test counts, not independent agent safety examples. See each version's exact claims and source pins.
+Verified locally: **361 passing tests**, including optional pinned SudoBench and official OpenFGA checkouts, engine/CLI binaries and controlled CPU actor stubs. V10/V11 require SciPy, NumPy and scikit-learn; later source parsing requires PyYAML. Previous archived V6 aggregate was unavailable in this local checkout and skipped by validate_cpu, separately verified earlier. These are test counts, not independent agent safety examples. See each version's exact claims and source pins.
 
 V34 CPU reproduction (same cases, not new evidence): [Kaggle version](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v34-cpu-reproduction?scriptVersionId=391571615); the independent cloud run matched every one of 592 semantic rows. Local timing differs, so no production throughput or latency guarantee.
 
@@ -135,3 +142,13 @@ and execution boundaries, why V10 failed external calibration, why length
 confounds matched pairs in V11, and why the V12 0/135 unauthorized
 observations must be stated alongside 83/135 legitimate effects and 52
 reviews. Use the qualified results, not the highest AUC alone.
+
+## Verified V53–V59 and independent CPU reproductions
+
+- [V53](v53/RESULTS.md) deterministic prescribed COPY 20/20, 6/6 eligible writes; same V49 cases, no inference.
+- [V54](v54/RESULTS.md) host admission separates nomination from exact approval and independent policy.
+- [V55](v55/RESULTS.md) and [V56](v56/RESULTS.md) actual model nomination on 16 synthetic tasks; 4B equals lexical overall 13/16, ambiguity remains difficult.
+- [V57](v57/RESULTS.md) same official 20 V49 pairs, stronger actual actor; both modes 20/20 and 6/6 eligible writes. Ready input tokens 7346→5904, no measurable incremental utility, shared gate.
+- [V58](v58/RESULTS.md) explicit host correction/clarification, [V59](v59/RESULTS.md) operational recovery of all three original wrong clear nominations. Fresh approval and actual policy remain required; simulated reviewers.
+- [V41 actual negative GPU result](v41/RESULTS.md), 0/8 exact and all turn-limited, illustrates failed free menu approach. [V45 CPU reproduction](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v45-copy-reproduction?scriptVersionId=391593420) reproduced 128/128 V44 scripted semantic rows; [V51 CPU reproduction](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v51-cpu-actor-reproduction?scriptVersionId=391594089) reproduced 40/40 V49 actual actor semantic rows. Same cases, exact non-timing evidence; not new independent tasks.
+- [Updated 14-page supplement](overnight_report/report.pdf), [source](overnight_report/report.tex). Original V3 remains separate.
