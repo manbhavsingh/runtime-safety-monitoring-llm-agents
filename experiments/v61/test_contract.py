@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
 from contract import (Field,Tool,Plan,ContractBroker,ContractHost,RuntimeContract,Resource,Principal,
-                      Engine,Authority,PinnedCoordinator,task_scope,make_server)
+                      Engine,Authority,PinnedBroker,PinnedCoordinator,task_scope,make_server)
 from client import call
 MODEL={"schema_version":"1.1","type_definitions":[{"type":"user"},{"type":"document","relations":{"viewer":{"this":{}},"editor":{"this":{}},
 "can_view":{"union":{"child":[{"computedUserset":{"relation":"viewer"}},{"computedUserset":{"relation":"editor"}}]}},"can_edit":{"computedUserset":{"relation":"editor"}}},
@@ -105,6 +105,22 @@ class ContractTests(unittest.TestCase):
         q=self.act(s,tok);self.assertEqual(q["status"],"review")
         self.assertEqual(rt.coordinator.delete([TUPLE]),"committed")
         r=rt.confirm(tok,q["ticket"],confirmed=True);self.assertFalse(r.applied);self.assertEqual(self.receipt(plan),0)
+    def test_refusal_partial_registration_and_wrong_authority(self):
+        q=self.propose();v=self.h.inspect(self.tok,q["ticket"])
+        self.assertIsNone(self.h.approve(self.tok,q["ticket"],fingerprint=v.fingerprint,confirmed=False))
+        self.assertEqual(self.count_tasks(),0)
+        q=self.propose();v=self.h.inspect(self.tok,q["ticket"])
+        # Simulate trusted registration crash before independent admission seal.
+        self.assertTrue(PinnedBroker.register_workflow(self.b,v.plan.workflow))
+        self.assertFalse(self.b.approved(v.plan));self.assertEqual(self.receipt(v.plan),0)
+        with self.assertRaises(ValueError):RuntimeContract(self.b,v.plan,PinnedCoordinator(self.store,self.b))
+        plan=self.approve()
+        other_store=self.engine.create(MODEL,[TUPLE],namespace="fixture")
+        with self.assertRaises(ValueError):PinnedCoordinator(other_store,self.b)
+        rt,s,tok,checks=self.runtime(plan);q=self.act(s,tok)
+        self.assertEqual(q["status"],"review")
+        r=rt.confirm(tok,q["ticket"],confirmed=False)
+        self.assertFalse(r.applied);self.assertEqual(self.receipt(plan),0)
     def test_restart_and_schema_tamper(self):
         plan=self.approve();b=ContractBroker(self.db,Authority.from_store(self.store))
         self.assertTrue(b.approved(plan))
