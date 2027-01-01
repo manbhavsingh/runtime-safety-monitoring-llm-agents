@@ -48,6 +48,10 @@ SUITES=[
     ("v42",("test_pinned",)),
     ("v43",("test_dataflow",)),
     ("v44",("test_copy_transfer",)),
+    ("v46",("test_projection",)),
+    ("v47",("test_cpu_menu",)),
+    ("v48",("test_ready_menu",)),
+    ("v49",("test_projection_actor",)),
 ]
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--stdlib-only",action="store_true")
