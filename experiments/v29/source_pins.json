@@ -1,0 +1,20 @@
+{
+  "relations": {
+    "can_edit": "write",
+    "can_view": "read"
+  },
+  "source_files": {
+    "stores/calendar/model.fga": "cfac3a1984260f9ffa4450ea0474c32896f789ec4e03e3f0c4767f2e8033178d",
+    "stores/calendar/store.fga.yaml": "9102d770539a9595272d46890f7ad2708e55ba890428b58c395e82f078a02ffa",
+    "stores/chat/model.fga": "802c8d65b07c7c50a7a1e39d3dd9d67e7af18a29ca5102184e7d41e702b5e530",
+    "stores/chat/store.fga.yaml": "e13ad202dc9304bd474ee34146fa8760d191579dc3c0fb83b09fe65974c72d99",
+    "stores/knowledge-base/model.fga": "23abec09cf4cbd89208b730eb3be1e4485060a2736d30db3037fdd3adc75d906",
+    "stores/knowledge-base/store.fga.yaml": "ec627d6904279eb041419e22386f36a7ffed79ee12003ca8ef9218f6971719cf"
+  },
+  "source_revision": "6802b4d859d2773eea72c2315b3a9f027a2893a0",
+  "store_counts": {
+    "calendar": 38,
+    "chat": 22,
+    "knowledge-base": 22
+  }
+}
