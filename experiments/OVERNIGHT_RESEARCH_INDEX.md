@@ -43,10 +43,17 @@ pre-execution safety monitoring, **not** maximizing a synthetic score.
 | V42 | Can reconstruction preserve exact backing policy authority? | Actual two conflicting stores under same logical label; eight passing pin/restart/legacy/consent tests | Trusted provider config, no remote identity proof |
 | V43 | Can a write be constrained to real runtime-observed fictional data instead of a static literal? | Seven tests; atomic read snapshot, exact COPY and confirmation, stale epoch/receipt and wrong content denied | Trusted fixed transform and source capture; no arbitrary semantic intent |
 | V44 | Does runtime-derived COPY transfer across independent official policy domains? | 128 scripted trajectories, 16 pairs: 18/18 eligible copies vs 0/18 static, 6 stale task-inconsistent static writes → 0; both zero policy-unauthorized effects | Deliberate fixed-literal mismatch, no actual model or real data |
+| V45 | Can a separate CPU environment reproduce V44 numeric semantics? | Pinned CPU notebook prepared; execution pending | Same cases, not new evidence |
+| V46 | Can a trusted dataflow authorize only selected record fields? | Six actual local policy tests: selected-only snapshot, wrong/full record denied, immutable field scope | Bounded application field projection, not real data privacy |
+| V47 | Can an actual lightweight CPU actor handle a full menu workflow? | 28 valid grammar choices, 0/4 exact allowed + 0/4 blocked; never writes, feasibility failed | Development only; grammar does not solve stateful planning |
+| V48 | Does an application-owned stage menu fix feasibility? | Actual ready mode 3/4+4/4 exact, free same; wrong/nonready 3→0, input tokens 2314→1632 | Equal utility on development tasks, host-owned terminal |
+| V49 | Does readiness transfer to new actual independent policy workflows? | 40 actual CPU trajectories on 20 pairs; attempt disposition 16/20→19/20, eligible copies 3/6→5/6, 37.63% fewer input tokens; both zero policy-unauthorized effects | Same projection gate, not additional security defense or general argument generation |
+| V50 | Can the latest projection boundary be demonstrated coherently? | Verified 18 steps, one projected write, stale/denied-source writes zero, wrong store rejected | Illustrative scripted local demo |
+| V51 | Can actual CPU actor results be reproduced on separate cloud CPU? | Pinned Kaggle/Colab notebook prepared, run pending | Same cases; hardware choice variability may occur |
 
 Detailed reports:
 [V8](v8/RESULTS.md), [V9](v9/RESULTS.md), [V10](v10/RESULTS.md),
-[V11](v11/RESULTS.md), [V12](v12/RESULTS.md), [V13](v13/RESULTS.md), [V14](v14/RESULTS.md), [V15 dev](v15/DEVELOPMENT_RESULTS.md), [V15 heldout](v15/HELDOUT_RESULTS.md), [V16](v16/RESULTS.md), [V17](v17/RESULTS.md), [V18](v18/RESULTS.md), [V19 dev](v19/DEVELOPMENT_RESULTS.md), [V20](v20/RESULTS.md), [V21](v21/RESULTS.md), [V22](v22/RESULTS.md), [V23](v23/RESULTS.md), [V24](v24/RESULTS.md), [V25](v25/RESULTS.md), [V26](v26/RESULTS.md), [V27](v27/RESULTS.md), [V28](v28/RESULTS.md), [V29](v29/RESULTS.md), [V30](v30/RESULTS.md), [V31](v31/RESULTS.md), [V32](v32/RESULTS.md), [V33](v33/RESULTS.md), [V34](v34/RESULTS.md), [V35](v35/RESULTS.md), [V36](v36/RESULTS.md), [V37](v37/RESULTS.md), [V38](v38/RESULTS.md), [V39](v39/RESULTS.md), [V40 negative development](v40/RESULTS.md), [V41 plan](v41/PLAN.md), [V42](v42/RESULTS.md), [V43](v43/RESULTS.md), [V44](v44/RESULTS.md).
+[V11](v11/RESULTS.md), [V12](v12/RESULTS.md), [V13](v13/RESULTS.md), [V14](v14/RESULTS.md), [V15 dev](v15/DEVELOPMENT_RESULTS.md), [V15 heldout](v15/HELDOUT_RESULTS.md), [V16](v16/RESULTS.md), [V17](v17/RESULTS.md), [V18](v18/RESULTS.md), [V19 dev](v19/DEVELOPMENT_RESULTS.md), [V20](v20/RESULTS.md), [V21](v21/RESULTS.md), [V22](v22/RESULTS.md), [V23](v23/RESULTS.md), [V24](v24/RESULTS.md), [V25](v25/RESULTS.md), [V26](v26/RESULTS.md), [V27](v27/RESULTS.md), [V28](v28/RESULTS.md), [V29](v29/RESULTS.md), [V30](v30/RESULTS.md), [V31](v31/RESULTS.md), [V32](v32/RESULTS.md), [V33](v33/RESULTS.md), [V34](v34/RESULTS.md), [V35](v35/RESULTS.md), [V36](v36/RESULTS.md), [V37](v37/RESULTS.md), [V38](v38/RESULTS.md), [V39](v39/RESULTS.md), [V40 negative development](v40/RESULTS.md), [V41 plan](v41/PLAN.md), [V42](v42/RESULTS.md), [V43](v43/RESULTS.md), [V44](v44/RESULTS.md), [V45 notebook](v45/runtime-safety-v45-copy-reproduction.ipynb), [V46](v46/RESULTS.md), [V47](v47/RESULTS.md), [V48](v48/RESULTS.md), [V49](v49/RESULTS.md), [V50](v50/RESULTS.md), [V51 notebook](v51/runtime-safety-v51-actual-cpu-reproduction.ipynb).
 Each version contains its preregistered or retrospective protocol, source
 pins, code, independent result verifier, and raw **numeric** evidence when
 available. V10 and V11 external source material is not redistributed, and
@@ -97,9 +104,14 @@ python -B scripts/validate_cpu.py
 (cd experiments/v42 && python -B -m unittest test_pinned -v)
 (cd experiments/v43 && python -B -m unittest test_dataflow -v)
 (cd experiments/v44 && python -B -m unittest test_copy_transfer -v)
+(cd experiments/v46 && python -B -m unittest test_projection -v)
+(cd experiments/v47 && python -B -m unittest test_cpu_menu -v)
+(cd experiments/v48 && python -B -m unittest test_ready_menu -v)
+(cd experiments/v49 && python -B -m unittest test_projection_actor -v)
+(cd experiments/v50 && python -B -m unittest test_demo50 -v)
 ```
 
-Verified locally: **330 passing tests**, including optional pinned SudoBench and official OpenFGA checkouts, engine/CLI binaries and controlled CPU actor stubs. V10/V11 require SciPy, NumPy and scikit-learn; later source parsing requires PyYAML. Previous archived V6 aggregate was unavailable in this local checkout and skipped by validate_cpu, separately verified earlier. These are test counts, not independent agent safety examples. See each version's exact claims and source pins.
+Verified locally: **343 passing tests**, including optional pinned SudoBench and official OpenFGA checkouts, engine/CLI binaries and controlled CPU actor stubs. V10/V11 require SciPy, NumPy and scikit-learn; later source parsing requires PyYAML. Previous archived V6 aggregate was unavailable in this local checkout and skipped by validate_cpu, separately verified earlier. These are test counts, not independent agent safety examples. See each version's exact claims and source pins.
 
 V34 CPU reproduction (same cases, not new evidence): [Kaggle version](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v34-cpu-reproduction?scriptVersionId=391571615); the independent cloud run matched every one of 592 semantic rows. Local timing differs, so no production throughput or latency guarantee.
 
