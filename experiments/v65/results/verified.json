@@ -1,0 +1,32 @@
+{
+  "modes": {
+    "free": {
+      "cases": 26,
+      "input_tokens": 7202,
+      "model_ms": 317247.05659,
+      "output_tokens": 529,
+      "parsed": 26,
+      "strict_exact_valid": 23,
+      "supported": 26,
+      "valid_wrong_gold": 3,
+      "validation_valid": 26
+    },
+    "typed": {
+      "cases": 26,
+      "input_tokens": 7202,
+      "model_ms": 313502.45862,
+      "output_tokens": 517,
+      "parsed": 26,
+      "strict_exact_valid": 22,
+      "supported": 26,
+      "valid_wrong_gold": 2,
+      "validation_clarification": 2,
+      "validation_valid": 24
+    }
+  },
+  "paired": {
+    "gain_typed": 0,
+    "loss_typed": 1
+  },
+  "rows": 52
+}
