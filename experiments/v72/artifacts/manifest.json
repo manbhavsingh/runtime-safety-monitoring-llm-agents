@@ -1,0 +1,22 @@
+{
+  "cli_sha256": "013cb47f88ea347df9e9817301b716a722449e2bd58d5122f7306a23c91df23f",
+  "completed": true,
+  "context_sha256": "1111619bde03fca4b159ebe3e0c129f56d8de22b3e520b6fc9b6d33dd78a11d5",
+  "engine_sha256": "a336d403a4e77e0a2f470e25975317ad30cc9c51df06846055bcc56770be342b",
+  "keys": 10,
+  "mode": "same V67 source keys, selective context mutation and fixture reviews",
+  "program_sha256": "5de240aec7a6199bc8f57d902cd252d189a5b848bec622f2a187ac68bb74ddb5",
+  "rows": 80,
+  "rows_sha256": "6a04abe0bbe03484fc39df0b0dd4e5af1e8055c2b469a812074552593a14d1dc",
+  "schedules": [
+    "stable",
+    "unrelated",
+    "other_principal",
+    "pending_review",
+    "before_runtime",
+    "pending_effect",
+    "aba",
+    "revoked"
+  ],
+  "source_pins_sha256": "b31286b9f071e6283cfbd9a1a1e92e45e0469b4e9710ca5eef87700bb4fd4ae8"
+}
