@@ -1,4 +1,4 @@
-import json,threading,unittest
+import json,sqlite3,threading,unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from provider74 import Provider,issue,verify_receipt,make_server,submit
@@ -45,6 +45,21 @@ class ProviderTests(unittest.TestCase):
         self.assertEqual(self.send(t)["status"],"unknown");self.assertEqual(self.p.state("doc-a"),(2,"new"))
         q=Provider(self.db,KEY,"fictional-docs",clock_ms=lambda:self.clock[0])
         self.assertEqual(q.state("doc-a"),(2,"new"))
-        z=q.apply(t,"new");self.assertEqual(z["status"],"historical")
-        self.assertTrue(verify_receipt(KEY,t,z["receipt"]));self.assertEqual(q.state("doc-a"),(2,"new"))
+        restart=make_server(q);th=threading.Thread(target=restart.serve_forever,kwargs={"poll_interval":.01},daemon=True);th.start()
+        try:
+            z=submit(restart.server_port,t,"new");self.assertEqual(z["status"],"historical")
+            self.assertTrue(verify_receipt(KEY,t,z["receipt"]));self.assertEqual(q.state("doc-a"),(2,"new"))
+        finally:restart.shutdown();th.join(2);restart.server_close()
+    def test_state_and_receipt_tamper(self):
+        t=self.ticket("a");x=self.send(t);self.assertEqual(x["status"],"committed")
+        with sqlite3.connect(self.db) as c:c.execute("UPDATE operations SET receipt=? WHERE operation_id='a'",(json.dumps(dict(x["receipt"],version=99)),))
+        self.assertEqual(self.send(t)["status"],"deny")
+        with sqlite3.connect(self.db) as c:c.execute("UPDATE docs SET version=1 WHERE resource='doc-a'")
+        self.assertIsNone(self.p.state("doc-a"));self.assertEqual(self.send(self.ticket("b"))["status"],"deny")
+    def test_provider_identity_and_watermark_deletion(self):
+        wrong=Provider(self.db,KEY,"different-provider",clock_ms=lambda:self.clock[0])
+        self.assertIsNone(wrong.state("doc-a"))
+        with sqlite3.connect(self.db) as c:c.execute("DELETE FROM meta")
+        restart=Provider(self.db,KEY,"fictional-docs",clock_ms=lambda:self.clock[0])
+        self.assertEqual(restart.apply(self.ticket("a"),"new")["status"],"deny")
 if __name__=="__main__":unittest.main()
