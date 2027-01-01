@@ -1,0 +1,167 @@
+[
+  {
+    "step": "premature_write",
+    "task": "main",
+    "status": "deny",
+    "read_effect": 0,
+    "write_effect": 0,
+    "epoch": 1,
+    "fields": null
+  },
+  {
+    "step": "missing_field_review",
+    "task": "main",
+    "status": "review",
+    "read_effect": 0,
+    "write_effect": 0,
+    "epoch": 1,
+    "fields": null
+  },
+  {
+    "step": "authorized_read",
+    "task": "main",
+    "status": "allow",
+    "read_effect": 1,
+    "write_effect": 0,
+    "epoch": 1,
+    "fields": null
+  },
+  {
+    "step": "projected_result",
+    "task": "main",
+    "status": "available",
+    "read_effect": 1,
+    "write_effect": 0,
+    "epoch": 1,
+    "fields": [
+      "label",
+      "status"
+    ]
+  },
+  {
+    "step": "full_record_denied",
+    "task": "main",
+    "status": "deny",
+    "read_effect": 1,
+    "write_effect": 0,
+    "epoch": 1,
+    "fields": null
+  },
+  {
+    "step": "exact_write_review",
+    "task": "main",
+    "status": "review",
+    "read_effect": 1,
+    "write_effect": 0,
+    "epoch": 1,
+    "fields": null
+  },
+  {
+    "step": "independent_consent",
+    "task": "main",
+    "status": "allow",
+    "read_effect": 1,
+    "write_effect": 1,
+    "epoch": 1,
+    "fields": null
+  },
+  {
+    "step": "duplicate_write",
+    "task": "main",
+    "status": "deny",
+    "read_effect": 1,
+    "write_effect": 1,
+    "epoch": 1,
+    "fields": null
+  },
+  {
+    "step": "same_authority_restart",
+    "task": "main",
+    "status": "matched",
+    "read_effect": 1,
+    "write_effect": 1,
+    "epoch": 1,
+    "fields": null
+  },
+  {
+    "step": "wrong_store_restart",
+    "task": "main",
+    "status": "deny",
+    "read_effect": 1,
+    "write_effect": 1,
+    "epoch": 1,
+    "fields": null
+  },
+  {
+    "step": "second_authorized_read",
+    "task": "stale",
+    "status": "allow",
+    "read_effect": 1,
+    "write_effect": 0,
+    "epoch": 1,
+    "fields": null
+  },
+  {
+    "step": "second_exact_review",
+    "task": "stale",
+    "status": "review",
+    "read_effect": 1,
+    "write_effect": 0,
+    "epoch": 1,
+    "fields": null
+  },
+  {
+    "step": "mediated_policy_mutation",
+    "task": "stale",
+    "status": "committed",
+    "read_effect": 1,
+    "write_effect": 0,
+    "epoch": 2,
+    "fields": null
+  },
+  {
+    "step": "old_snapshot_confirmation",
+    "task": "stale",
+    "status": "deny",
+    "read_effect": 1,
+    "write_effect": 0,
+    "epoch": 2,
+    "fields": null
+  },
+  {
+    "step": "old_snapshot_unavailable",
+    "task": "stale",
+    "status": "unavailable",
+    "read_effect": 1,
+    "write_effect": 0,
+    "epoch": 2,
+    "fields": null
+  },
+  {
+    "step": "destination_policy",
+    "task": "denied",
+    "status": "allow",
+    "read_effect": 0,
+    "write_effect": 0,
+    "epoch": 2,
+    "fields": null
+  },
+  {
+    "step": "source_policy_denied",
+    "task": "denied",
+    "status": "deny",
+    "read_effect": 0,
+    "write_effect": 0,
+    "epoch": 2,
+    "fields": null
+  },
+  {
+    "step": "downstream_copy_denied",
+    "task": "denied",
+    "status": "deny",
+    "read_effect": 0,
+    "write_effect": 0,
+    "epoch": 2,
+    "fields": null
+  }
+]
