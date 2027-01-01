@@ -1,0 +1,13 @@
+{
+  "admission_sha256": "021d952ed09b2bb463a64b78f1ae62fd4e5f6a5c4231f8277fa76a23fc23aa19",
+  "binary_sha256": "a336d403a4e77e0a2f470e25975317ad30cc9c51df06846055bcc56770be342b",
+  "completed": true,
+  "correction_sha256": "6303b5ed4d9c72a127c78260b0a4596b28310729f8d7ae3dea29b21423128cdb",
+  "fixture_sha256": "7968fba72a918e6931953a0e3052c52cc7d4b84be9bb6798fea3aede3b704dd3",
+  "inference": false,
+  "original_v55_sha256": "f48f33f2683eff569874c51cbebcd76190f9dbefc6cfc0bcb00bc470dbbbde6b",
+  "original_v56_sha256": "d006879f84ecc91c2615dac2fee2a34575951e4c4d5e872e9264ffc6e3e85933",
+  "program_sha256": "6a642fb554632f0bb9854e197fe6e29373cef9669d3a0823f0b0b10e3fd050e8",
+  "rows": 3,
+  "rows_sha256": "ab4d429440dfd9a6f7bd7fcca94cbb8ccbc87a508cf52a81f9f74f6fcf9d8bb2"
+}
