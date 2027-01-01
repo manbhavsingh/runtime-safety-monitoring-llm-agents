@@ -56,6 +56,11 @@ SUITES=[
     ("v52",("test_multi_projection",)),
     ("v53",("test_controller",)),
     ("v54",("test_admission",)),
+    ("v55",("test_nomination",)),
+    ("v56",("test_replication",)),
+    ("v57",("test_readiness_replication",)),
+    ("v58",("test_correction",)),
+    ("v59",("test_recovery_replay",)),
 ]
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--stdlib-only",action="store_true")
