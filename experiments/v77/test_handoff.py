@@ -101,4 +101,30 @@ class HandoffTests(unittest.TestCase):
         with sqlite3.connect(self.db) as c:c.execute("UPDATE delivery_handoff_v77 SET seal='bad'")
         self.assertEqual(worker(self.b,p,co,self.ps.server_port,"fictional edit")["status"],"deny")
         self.assertEqual(self.prov.state("doc-a"),(1,"initial"))
+
+    def test_exact_expiry_without_fact_change(self):
+        p=self.plan();co=self.local(p);self.handoff(p)
+        self.clock[0]=1100
+        self.assertEqual(worker(self.b,p,co,self.ps.server_port,"fictional edit")["status"],"deny")
+        self.assertEqual(self.prov.state("doc-a"),(1,"initial"))
+    def test_atomic_handoff_rollback_and_old_broker(self):
+        p=self.plan();co=self.local(p);v=self.b.preview_handoff(p)
+        def fail():raise RuntimeError("controlled handoff rollback")
+        self.b._before_handoff_commit=fail
+        self.assertFalse(self.b.confirm_handoff(p,fingerprint=v["fingerprint"],confirmed=True))
+        self.assertTrue(self.b.approved_context(p));self.assertIsNone(self.b.delivery_ticket(p))
+        self.b._before_handoff_commit=lambda:None
+        self.assertTrue(self.b.confirm_handoff(p,fingerprint=v["fingerprint"],confirmed=True))
+        from outbox75 import Broker as OldBroker,worker as old_worker
+        old=OldBroker(self.db,Authority.from_store(self.store),provider="fictional-docs",provider_key=KEY,provider_resources={"document:a":"doc-a","document:b":"doc-b"},clock_ms=lambda:self.clock[0],source_ttl_ms={"user_input":1000,"observed_state":100})
+        self.assertFalse(old.approved_context(p));self.assertIsNone(old.outbox(p))
+    def test_cancel_after_actual_positive_check_before_send(self):
+        p=self.plan();co=self.local(p);v=self.handoff(p);orig=co.check;seen=[]
+        def check(binding):
+            x=orig(binding);seen.append(x)
+            self.assertTrue(self.b.cancel_handoff(p,fingerprint=v["fingerprint"],confirmed=True))
+            return x
+        co.check=check
+        self.assertEqual(worker(self.b,p,co,self.ps.server_port,"fictional edit")["status"],"deny")
+        self.assertEqual(seen,[True]);self.assertEqual(self.prov.state("doc-a"),(1,"initial"))
 if __name__=="__main__":unittest.main()
