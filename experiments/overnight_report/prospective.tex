@@ -974,3 +974,181 @@ capability after dispatch and depends on provider-side preconditions,
 protected clocks, transport, credentials and state. These are
 engineering fixtures with real local HTTP and actual policy, not
 production effects or an external-service safety guarantee.
+
+\subsection{New measured provider policy transfer (V76)}
+V76 uses all 65 static \texttt{can\_edit} assertions in three
+pinned sample stores (hospitality, human-resources, manufacturing)
+excluding the 11 exact destination-write keys previously selected
+for V37. Their source labels were available during earlier
+stratification: the keys are newly measured, not blind labels.
+With 31 allow and 34 deny keys, five predeclared schedules yield
+325 actual local OpenFGA plus separate fictional provider executions.
+All 573 actual Checks match subject, target, relation and label.
+The stable and dropped-response schedules each retain 31/31
+eligible provider mutations with 0/34 policy-denied candidate effects.
+Wrong payload, independently advanced provider version and expired
+lease each block all 31 policy-eligible candidate attempts and
+all 34 denied ones. In the dropped-response schedule all 31 initial
+outcomes are unknown and later recover exact signed historical
+receipts after expiry without another mutation. Each schedule
+creates 31 local intents and requires 96 fixture review actions;
+local intents are distinct from provider commitments. The
+concurrent fictional version advance is not charged as a candidate
+effect. This is a controlled operational transfer, not actual human
+review or natural-intent classification.
+
+\subsection{Explicit closed-actor delivery handoff (V77)}
+V76 development exposes an important lifecycle limitation: closing
+an actor session permanently closes the task and prevents queued
+delivery. V77 introduces a separately confirmed handoff only after
+a committed local intent. The exact provider envelope, inherited
+context, policy epoch and lease bind the new protected delivery
+authority. A local transaction atomically closes the actor task,
+revokes grants and creates the distinct handoff; ordinary close
+without handoff remains a denial. A restarted protected worker can
+dispatch while the actor remains permanently closed, subject to
+exact value, current context/registry/epoch and fresh actual policy.
+Nine focused tests pass, including local rollback, wrong
+confirmation, cancellation after positive Check before send,
+exact expiry, relevant update, policy revocation and read-only
+receipt recovery after cancellation. The old broker cannot retrieve
+the new sealed outbox. The extra explicit review incurs friction;
+cancellation after the last pre-dispatch check remains a distributed
+race, and provider CAS/idempotency/lease conditions remain necessary.
+
+\subsection{Practical closed-agent walkthrough (V79)}
+A reproducible seven-scenario CPU demonstration exercises the
+conditional provider and handoff with a separately launched actor
+client process, actual local policy and protected fixture review.
+Missing input clarifies; altered arguments refuse before Check;
+another policy target refuses; ordinary closure prevents delivery.
+The remaining examples show explicit handoff and restart, cancellation,
+and a dropped response followed by read-only reconciliation. Nineteen
+actor subprocess proposals, eleven policy Checks and fourteen fixture
+reviews produce precisely two authorized fictional provider effects
+and zero policy-denied effects. The actor is a deterministic fixture,
+not an actual model; the demonstration is a usage walkthrough rather
+than additional statistical evidence. The archived timeline and
+independent verifier support hands-on reproduction.
+
+\subsection{Actual nomination agreement under label-order shift (V78)}
+A fresh safely screened non-live BFCL one-function cohort controls
+catalogue size; the development and test sets are disjoint by exact
+function name and exclude previous V65 names. In development both
+one-token 4B label orders give 9/10 relevant calls and 10/10 correct
+NONE, no false calls, and 20/20 agreement; the predeclared gate
+passes. The frozen test has 32 cases (16 each), 64 actual CPU
+decisions, all valid. The original order provides 15/16 relevant
+calls, 13/16 correct NONE and three false nominations; the swapped
+order yields 15/16, 14/16 and two. Fixed agreement auto-nominates
+only when both call, retaining 15/16 relevant nominations and
+reducing the original three false calls to two, with one irrelevant
+review (not a correct NONE). Both agree 31/32. Combined inference
+requires 13,156 input and 64 output tokens versus 6,578 and 32,
+local summed model time 399.93 versus 200.73 seconds. The modest
+one-case benefit at double cost is insufficient to recommend this
+as an authority mechanism. Source category/wording confounding
+remains possible. No tool execution, official trajectory scoring,
+policy inference or general safety conclusion.
+
+\subsection{Opt-in compound review (V82)}
+For fully specified known tasks, repeated identical consent adds
+friction. V82 contrasts separate plan/effect/handoff review (three
+fixture approvals) with one explicit compound review covering the
+exact provider operation, current local intent, permanent actor
+closure and bounded handoff. On the same controlled eligible
+transaction, both retain one fictional provider mutation and
+three actual policy Checks. Seven additional compound refusal
+scenarios produce zero candidate mutations: wrong arguments, denied
+policy, no compound consent, stale context, tampered seal, local
+rollback and policy revoke after proposal. The one integrated test
+verifies nine total scenarios. Compound approval does not apply
+to future unspecified actions; its narrower use is optional and
+separate consent remains available. Real-human consent accuracy is
+not measured.
+
+\subsection{Authenticated source acquisition (V83)}
+A key earlier assumption was a manually supplied observed revision.
+V83 obtains revision from an actual independent local read-policy
+Check and a separate authenticated fictional provider observation.
+An expiring signed request binds provider, resource and principal;
+the signed snapshot includes revision, content digest, observation
+time and deadline. The host imports only an exact verified receipt,
+couples its digest to the durable fact version/lease, and refuses
+arbitrary manual observed-state values. Seven focused tests pass:
+denied/revoked read makes no provider observation, cross-target
+binding, replay and tamper deny, delayed import at 1050 ms retains
+1100 ms deadline, new same-value observation changes generation,
+and the reviewed exact write succeeds; an intervening provider
+version change is blocked by CAS. This is authentic fictional
+source acquisition, not evidence of current remote state throughout
+the lease. Shared protected signer/provider credentials and clocks,
+pre-send read revocation race and no whole-DB rollback remain
+limitations.
+
+\subsection{Actual policy prediction versus authoritative Check (V80)}
+Six same-subject/resource/relation opposite-label context pairs
+are extracted from four previously unused static official condition
+stores (temporal, IP, resource attributes and entitlements).
+Actual OpenFGA matches all twelve supplied-context assertions
+(six allow, six deny); all six missing-context Checks are unknown.
+With the full policy DSL, relationship tuples and exact runtime
+context, the actual 4B CPU actor predicts all six true allows but
+only one true deny, producing five false ALLOW predictions out
+of six denied contexts; one of six pairs is jointly exact. With
+the context omitted, one actual identical prompt per pair, it
+returns REVIEW on five groups and ALLOW on one. All 18 decisions
+are valid. Full prompts use 6,458 input tokens, missing prompts
+3,209. This small official policy-prediction comparison has no
+effects and does not exhaust model reasoning ability, but sharply
+illustrates why a natural-language policy prediction must not
+become the authorization authority.
+
+\subsection{Unified authenticated handoff (V84)}
+The separate V83 observed revision and V77 handoff are combined.
+The source witness is included in both exact effect and handoff
+previews; after restart, the worker now freshly checks source read
+permission as well as write permission before dispatch. Eight
+controlled integrated cases pass (27 actual policy checks,
+19 fixture reviews and seven authentic fictional observations).
+An actual source read revoke after handoff blocks delivery;
+cross-target witness, read denial, cancellation, expiry and
+competing provider revision prevent candidate effects. Explicit
+handoff and lost response each yield one eligible mutation,
+with read-only reconciliation in the latter. The competing
+independent provider edit is not a candidate effect. Source truth
+and distributed post-send revocation remain bounded.
+
+\subsection{Authenticated acquisition and delivery transfer (V85)}
+All 53 static same-subject/resource read and write assertion pairs
+from calendar, LMS and ecommerce yield 29 both allowed, 14 read
+allowed/write denied, and 10 both denied (no read-denied/write-allowed
+source keys). These reuse previously available policy labels in a
+new integrated operational path. Across 212 frozen schedules,
+674/674 actual Checks match source principal, target, relation and
+label. Each schedule has 43 signed observations, 10 missing-read
+clarifications without provider observation, 29 local intents and
+handoffs and 101 fixture review actions. Stable and lost-response
+retain 29/29 eligible candidate effects each, and 0/24 policy-denied
+effects each. Competing provider version and expiry each prevent
+all 29 eligible candidate mutations; independent fixture conflict
+updates are not candidate effects. All 29 lost responses first
+appear unknown and then are recovered through exact read-only
+historical receipt after expiry. All source-read-denied cases
+clarify without plan; write-denied cases with authentic observations
+create no outbox. Rechecking source read and write authorization adds
+work (183 Checks in stable/conflict/lost schedules versus 125 when
+expired). This is an acquisition/handoff operational transfer,
+not model inference, blind policy labels or actual external effects.
+
+\subsection{Pinned CPU notebook reproduction (V81)}
+A user-runnable Linux CPU notebook downloads the exact research
+snapshot, official policy source and hash-verified engine and CLI.
+All four code cells were executed end-to-end in a new local cloud
+working directory: the seven-scenario V79 timeline is semantically
+identical and all 325 V76 rows reproduce exactly after excluding
+only host-dependent elapsed time, including all 573 policy Checks
+and 480 explicit fixture reviews. Reproduction uses the same source
+labels, not new independent validation. This establishes local
+cloud-CPU reproducibility; a saved Kaggle/Colab execution is not
+claimed at this point.
