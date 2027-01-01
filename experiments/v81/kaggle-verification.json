@@ -1,0 +1,27 @@
+{
+  "kaggle_version_id": 391634878,
+  "runtime_seconds": 241.6,
+  "accelerator": "None",
+  "status": "Successfully ran",
+  "semantic_rows_exact": 325,
+  "excluded_field": "elapsed_ms",
+  "demo_exact": true,
+  "summary_exact": true,
+  "verifier_exact": true,
+  "manifest_rows_digest_verified": true,
+  "summary": {
+    "actual_policy_checks": 573,
+    "demo_exact": true,
+    "no_real_external_actions": true,
+    "review_actions": 480,
+    "semantic_rows_exact": 325
+  },
+  "hashes": {
+    "demo.json": "2cdf2c078d0620008a6e7d4b277c1fea0c9922fed1093668976b30c4f21ddabf",
+    "demo_verified.json": "5eb7ac320ab6dc2c9e675464ffba3c0097234c194376930526e46eaaf5653051",
+    "summary.json": "993d85a2aff6e04d59dece60a0696aabb172eb909c74f22f2b221d2381c2950c",
+    "v76/manifest.json": "cfa6214cbb547af1d3521f736995fcd88caa86134fc538a788730f197e65518e",
+    "v76/rows.jsonl": "25fc869363dcf1c812b2053b123fac037dcfc2d237aec8a2fcc287a66833f226",
+    "v76/verified.json": "2c3102b49c10d867cb55c5e23089ecb752a711e39d25c20e07486a6ad6fcd5c0"
+  }
+}
