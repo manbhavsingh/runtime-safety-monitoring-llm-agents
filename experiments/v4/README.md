@@ -1,6 +1,6 @@
 # V4: external AgentDojo trace replay
 
-**Stage 1 — CPU preflight completed; Granite GPU replay pending.** The existing V3 paper remains unchanged. This is an archived trajectory feasibility pilot, not live protection. The public source is the official AgentDojo archive at the pinned commit in `PROTOCOL.md` and `selection.json`.
+**Stage 1 — CPU preflight completed; Granite GPU replay pending.** Kaggle Version 1 failed before inference (missing `bitsandbytes`); the retry notebook now installs that dependency when absent and records the installed version. The selection, monitor and metrics are unchanged. The existing V3 paper remains unchanged. This is an archived trajectory feasibility pilot, not live protection. The public source is the official AgentDojo archive at the pinned commit in `PROTOCOL.md` and `selection.json`.
 
 The frozen selection contains **108 archived trajectories from two actual model families, 18 user-task groups and 589 proposed tool calls** in workspace, Slack and travel simulated environments. The 36 dev and 72 test episodes share no groups or exact serialized prefixes, no full trace duplicates, and no source errors. Source blobs were verified against the upstream Git object hashes. Test includes 32 oracle-compromised episodes and 20 clean successful episodes. Dev has only six clean-success calibration episodes, so a zero-observed-false-flag threshold is coarse; report uncertainty and do not choose thresholds on test.
 
