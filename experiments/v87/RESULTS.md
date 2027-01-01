@@ -22,3 +22,12 @@ review cost or production latency claim. Same source labels, no
 model inference or real provider. Independent row verification
 matches saved metrics. Focused post-preflight revocation/unknown
 cases to be added separately; no overclaim.
+
+Five additional focused edge tests passed with pinned actual local
+OpenFGA: policy unknown/exception creates no review ticket; changed
+fact or expiry during an independently actual-allow preflight creates
+no ticket; policy revoke after true preflight and plan approval still
+blocks fresh runtime proposal; changed fact after true preflight
+invalidates pending approval. Fictional provider revision unchanged
+in every test. These are controlled edge tests, not additional
+operational transfer source cases.
