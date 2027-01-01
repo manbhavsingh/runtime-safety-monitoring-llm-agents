@@ -931,3 +931,46 @@ effects without re-review. These 80 executions are new schedules on
 reused policy labels, synthetic fact acquisition and fixture review;
 they are not new natural-intent cases, actual reviewers, model
 inference or remote effects.
+
+\subsection{Time-bounded trusted facts (V73)}
+Even a previously trusted observation can age without an observed
+mutation. V73 adds protected per-source freshness durations,
+sealed issuance and expiry times, and a durable high-water clock.
+Exact plan and effect previews include expiry, and the final local
+transaction rechecks it. Ten focused tests with actual policy and
+a deterministic clock pass, including exact-deadline refusal,
+same-value refresh requiring fresh review, unrelated expiry
+preserving a valid task, pending-effect timeout, persistent rollback
+refusal across restart, and a positive Check followed by expiry
+before grant/effect. Source truth during the lease, clock honesty,
+protected state and whole-DB rollback remain assumptions.
+
+\subsection{Conditional provider with dispatch intent (V74--V75)}
+A local authorized receipt cannot by itself establish a remote
+effect. V74 implements a distinct fictional loopback document
+provider and provider-owned SQLite state. A signed exact envelope
+binds provider, resource, operation, expected version, value digest,
+idempotency ID and expiration. Six focused tests pass: concurrent
+same-version writers yield exactly one commit, invalid or expired
+envelopes deny, and an identical retry retrieves the historical
+receipt after a dropped HTTP response without another mutation.
+The provider requires both the expected state and unexpired
+capability in its own transaction.
+
+V75 integrates trusted leased plan admission with actual local
+OpenFGA and a separate fictional provider. An unsigned provider
+commitment is separately bound to the full approved preview;
+only the final local intent transaction signs and persists the exact
+outbox entry. It consumes the grant atomically, and rollback leaves no
+outbox. Local approval is explicitly an intent, not remote success.
+A protected worker rechecks exact content, current leased context and
+actual policy before dispatch. Seven focused tests pass, including
+policy denial and revocation before dispatch, wrong content, stale
+context, provider version mismatch, local rollback and tampered
+outbox. A lost response after commit can be reconciled with a
+read-only exact signed receipt lookup even after expiry; missing
+history remains unknown. The protocol cannot atomically recall a
+capability after dispatch and depends on provider-side preconditions,
+protected clocks, transport, credentials and state. These are
+engineering fixtures with real local HTTP and actual policy, not
+production effects or an external-service safety guarantee.
