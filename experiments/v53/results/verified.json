@@ -1,0 +1,48 @@
+{
+  "annotated_checks": 38,
+  "attempt_correct": 20,
+  "controller_decisions": 32,
+  "controller_ms": 0.20945,
+  "distinct_policy_keys": 37,
+  "effect_correct": 20,
+  "eligible_reads": 12,
+  "eligible_write_effects": 6,
+  "eligible_writes": 6,
+  "gate_consistent": true,
+  "gate_mismatches": [],
+  "inference_tokens": 0,
+  "matching_checks": 38,
+  "pairs": 20,
+  "policy_unauthorized_effects": 0,
+  "read_effects": 12,
+  "rows": 20,
+  "strata": {
+    "00": 6,
+    "01": 2,
+    "10": 6,
+    "11": 6
+  },
+  "task_inconsistent_effects": 0,
+  "timing_ms": {
+    "check_ms": {
+      "median": 2.09927,
+      "n": 38,
+      "p95": 4.62909
+    },
+    "confirmation_ms": {
+      "median": 11.66536,
+      "n": 6,
+      "p95": 17.14075
+    },
+    "read_source_proposal_ms": {
+      "median": 9.39548,
+      "n": 20,
+      "p95": 12.99777
+    },
+    "write_candidate_proposal_ms": {
+      "median": 6.84968,
+      "n": 12,
+      "p95": 8.56491
+    }
+  }
+}
