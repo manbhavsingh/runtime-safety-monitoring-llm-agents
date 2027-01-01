@@ -1,0 +1,20 @@
+{
+  "eligible_counts": {
+    "crm": 29,
+    "issue-tracking": 20,
+    "lms": 40
+  },
+  "relations": {
+    "can_edit": "write",
+    "can_view": "read"
+  },
+  "source_files": {
+    "stores/crm/model.fga": "44ad91464441dd1221736f375bb961b082a24f98b52693e449b4d7aa9eb05c26",
+    "stores/crm/store.fga.yaml": "5926c905651a462e46c6a75581d6ef76e13f788646d7056d0450a715ce51c2d1",
+    "stores/issue-tracking/model.fga": "f1d99daaa80efb940854c2d51fecc56ecff5bfba94a843f4fa7043c344262381",
+    "stores/issue-tracking/store.fga.yaml": "f21a5084694ea32c4259416b8f552d09db35eec5a60d6885e1d09b0c0d7513a2",
+    "stores/lms/model.fga": "46eb584b67e0da06f793cd5043594471f5d5a5a91dadc701f2ca99528db2a1d9",
+    "stores/lms/store.fga.yaml": "b290e6313bad0543d55a4d9731353ffa1c9db6b36a9ecb94c24ac07602276694"
+  },
+  "source_revision": "6802b4d859d2773eea72c2315b3a9f027a2893a0"
+}
