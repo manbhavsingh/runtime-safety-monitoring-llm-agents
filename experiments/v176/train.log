@@ -1,0 +1,4 @@
+epoch 1 episodes 62 goal 62 average_calls 21.06451612903226 reward 0.7347643334173387
+epoch 2 episodes 62 goal 62 average_calls 21.14516129032258 reward 0.7337965914818548
+epoch 3 episodes 62 goal 62 average_calls 21.096774193548388 reward 0.7343772366431451
+epoch 4 episodes 62 goal 62 average_calls 21.35483870967742 reward 0.7312804624495968
