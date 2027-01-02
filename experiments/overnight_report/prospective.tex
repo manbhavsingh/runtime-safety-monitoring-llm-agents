@@ -1544,3 +1544,19 @@ keys with actual no-context unknown: 0/6 in each arm. All 30
 controlled rows verified. Partial provider actual Checks 18 native
 and 9 conditional. This is a dedicated explicit mode, not inferred
 absence or permission when actual policy remains unknown.
+
+\subsection{V122 framework reproduction (corrected environment)}
+Private CPU Kaggle version 391666893 failed after 27.4 seconds at
+Python 3.13 virtual environment ensurepip setup; no experiment
+ran. Corrected only the setup: create an isolated venv without pip
+and use installed pip's target interpreter support. Version 391668442
+completed in 242.8 seconds. All 17 output files downloaded and
+independently verified: all 112 semantic rows (56 V115, 32 V116,
+24 V119) and all three raw JSONL hashes exactly match originals
+and fresh local CPU; all 22 focused tests pass. All 46 dependency
+versions match. Local Python 3.12 uses exact Linux wheel hashes;
+Kaggle Python 3.13.18 uses the same version pins but different
+platform wheels, as preregistered. Actual V116 nominations copied,
+not new inference. Selected V101, V111, V122 CPU workshops
+reproduce 864 semantic rows and 89 focused tests across environments.
+No extra independent source labels, no production claim.

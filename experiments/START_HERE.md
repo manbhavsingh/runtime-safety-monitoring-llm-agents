@@ -10,7 +10,7 @@ production authorization system.
 
 ## 1. Run on cloud CPU; no GPU or API key
 
-For the latest conditional/durable prototype on a low-storage computer, use [V111 CPU workshop](v111/runtime-safety-conditional-cpu-reproduction.ipynb), independently reproduced on private Kaggle and local cloud with all 102 semantic records and 29 focused tests matching. For the simpler introduction, use [V81 CPU workshop](v81/runtime-safety-current-cpu-reproduction.ipynb).
+For the actual framework and mapped-route prototype on a low-storage computer, use [V122 CPU workshop](v122/runtime-safety-framework-cpu-reproduction.ipynb), independently reproduced on local CPU and [private Kaggle](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v122-framework-cpu-reproduction?scriptVersionId=391668442) with all 112 rows and 22 tests. For the conditional/durable prototype use [V111 CPU workshop](v111/runtime-safety-conditional-cpu-reproduction.ipynb), independently reproduced on private Kaggle and local cloud with all 102 semantic records and 29 focused tests matching. For the simpler introduction, use [V81 CPU workshop](v81/runtime-safety-current-cpu-reproduction.ipynb).
 Its [private saved Kaggle run](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v81-current-cpu-reproduction?scriptVersionId=391634878)
 ran successfully and reproduced the seven-scenario timeline and all 325
 semantic transfer rows (excluding elapsed time).

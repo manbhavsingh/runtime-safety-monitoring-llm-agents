@@ -58,7 +58,7 @@ The provider-local epoch closes the authorized delivery window when a trusted mu
 | Can explicitly absent runtime fields be distinguished from missing evidence? | [V123](v123/RESULTS.md): 9/9 official no-context positive effects with signed absence declaration; 0/9 without publication and 0/6 unknown in either arm. | Dedicated preconfigured no-runtime mode, not inferred absence or general policy interpretation. |
 | Does an independently configured policy scope actually map to the native identity? | [V119](v119/RESULTS.md): controlled multi-principal expansion exposes six mismatches in earlier scope-only fixture; exact mapping reduces them to zero with correct Alice/Bob utility preserved. | Trusted configuration, not proof of correct provisioning in a live organization. |
 | What is measured operational cost? | [V117](v117/RESULTS.md): local positive conditional path median 249.454 ms including separate worker; negative conditional stop 9.753 ms. | Different work completed; no real network, human-review latency or production-overhead estimate. |
-| Can somebody reproduce the numeric evidence without a GPU? | [V101](v101/RESULTS.md) + [V111](v111/RESULTS.md): 752 repeated semantic records, 67 focused tests matched across private Kaggle CPU and fresh local runs. | Reproduction does not create additional independent observations. |
+| Can somebody reproduce the numeric evidence without a GPU? | [V101](v101/RESULTS.md) + [V111](v111/RESULTS.md) + [V122](v122/RESULTS.md): 864 repeated semantic records, 89 focused tests matched across private Kaggle CPU and fresh local runs. | Reproduction does not create additional independent observations. |
 
 Each result has a frozen protocol, exact source metadata, raw numeric rows, verification output and honest limitations. Do not combine schedule rows into an independent sample size, invent a single overall score, or treat a fixture's explicit approval as measured human consent.
 
@@ -74,6 +74,8 @@ python -B experiments/v106/demo106.py --engine "$V21_OPENFGA" --case p01:allowed
 ```
 
 Confirm the displayed exact preview fingerprint only for the intended fictional effect. Decline/EOF, an ambiguous or wrong target, and denied policy should not yield a provider mutation. A local intent or tool-call success message is not enough; check authenticated historical receipt and the provider version.
+
+**Framework workshop:** [V122 CPU notebook](v122/runtime-safety-framework-cpu-reproduction.ipynb) reproduces 112 framework and mapping rows without model weights. [Private successful Kaggle run](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v122-framework-cpu-reproduction?scriptVersionId=391668442).
 
 **Framework adapter:** [V115](v115/RESULTS.md) demonstrates an actual LangGraph ToolNode whose graph only carries a candidate message and sanitized local outcome. Trusted scope and actual authority remain outside graph state. No paid model call, real external tool or tracing is required. The inputs replay archived actual model choices, not new LangGraph model inference.
 

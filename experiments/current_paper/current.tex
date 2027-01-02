@@ -695,6 +695,20 @@ preconfigured, not discovered from the agent's claim.
 The result does not establish real-world context semantics
 or authorize an operation when the actual predicate is unknown.
 
+\subsection{Framework reproduction across Python runtimes}
+V122 repeats 112 semantic records of V115/V116/V119 in a fresh
+local CPU environment and private Kaggle CPU after a Python
+3.13 virtual-environment bootstrap failure was corrected.
+The exact 46 package versions match; local Python 3.12 additionally
+enforces the platform wheel hashes, while Kaggle Python 3.13 uses
+the same versions with platform-specific wheels. All 22 focused
+tests pass, all three raw JSONL file hashes match the originals
+and local run. Actual model nominations are archived inputs, not
+new inference. Across the three selected V101, V111 and V122
+workshops, 864 semantic records and 89 focused tests reproduce
+across environments. These repeat overlapping controlled fixtures;
+they are not additional independent data.
+
 \section{Operational implications and costs}
 In V87, a preflight write Check before exposing a plan review
 prevents unnecessary reviews on already read-authorized, write-denied

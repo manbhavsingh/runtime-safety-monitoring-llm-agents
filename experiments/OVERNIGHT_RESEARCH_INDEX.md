@@ -226,3 +226,5 @@ reviews. Use the qualified results, not the highest AUC alone.
 - [V118](v118/RESULTS.md): 5 explicit mapping tests. [V119](v119/RESULTS.md): 24 controlled schedules, 6/6 legacy mismatch effects → 0/6 mapped mismatch, 6/6 matching native Alice and Bob each. [V120](v120/RESULTS.md): 5 separately mapped routes tests; [V121](v121/RESULTS.md): 5 actual LangGraph routed composition tests, recorded V116 choices.
 
 - [V123](v123/RESULTS.md): explicit signed absence mode, 5 focused tests; 30 controlled rows on nine official no-context positive assertions and six no-context unknown keys; 9/9 explicit known positive effects, 0/9 unpublished, 0/6 source unknown in either arm.
+
+- [V122](v122/RESULTS.md): corrected Python 3.13 venv setup after failed version 1; V2 successful private Kaggle 391668442, 112 exact semantic rows, all 22 focused tests, 46 package versions pinned; 17 downloaded and independently verified files.
