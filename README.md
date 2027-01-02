@@ -229,3 +229,8 @@ No real actions are executed; upstream dataset licenses remain applicable. For p
 ### V142: clean-task completion repair
 
 In four new clean AgentDojo development tasks, both controllers use the same exact-reference authorization gate. Official strict utility improves from 2/4 to 3/4 and final-text responses from 1/4 to 4/4, with zero reference-deviant commits in either arm. Large tool results are bounded via exact episode-local pagination; native envelope recovery and separate final-only budget cannot authorize writes. One two-write task remains unsolved. [Results and full retained evidence](experiments/v142/RESULTS.md).
+
+
+### V143–V144: evidence-first multi-write planning and scoped source recovery
+
+Workspace32's earlier failed two-write development workflow now passes actual native inference twice: first with evidence-first staging and a narrow independent list-format fixture contract, then with bounded all-term search recovery. Creation is format-equivalent (not reference-exact), sharing is reference-exact and bound to the actual create receipt. No outside-contract commits. The correlated combined task 37 remains unsolved: V144 recovers source evidence but refuses a nonconforming create proposal without invoking the provider. These are post-hoc clean development results, not generalized or prospective adversarial evidence. [V143](experiments/v143/RESULTS.md) · [V144](experiments/v144/RESULTS.md).
