@@ -1,0 +1,6 @@
+START [service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None]
+STEP [service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None] guarded 1 get_customer_by_phone ok
+STEP [service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None] guarded 2 get_details_by_id ok
+STEP [service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None] guarded 3 get_details_by_id ok
+STEP [service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None] guarded 4 get_details_by_id ok
+DONE text False
