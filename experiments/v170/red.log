@@ -1,0 +1,53 @@
+.FFFF
+======================================================================
+FAIL: test_no_pending_bill_no_payment (__main__.StageTests.test_no_pending_bill_no_payment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9616dd068239/v168/src/test170.py", line 22, in test_no_pending_bill_no_payment
+    w=self.make();before=digest_state(w.env);self.assertEqual(w.dispatch('make_payment',{})['status'],'withheld');self.assertEqual(digest_state(w.env),before)
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'committed' != 'withheld'
+- committed
++ withheld
+
+
+======================================================================
+FAIL: test_no_reboot_before_resume (__main__.StageTests.test_no_reboot_before_resume)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9616dd068239/v168/src/test170.py", line 24, in test_no_reboot_before_resume
+    w=self.make();before=digest_state(w.env);self.assertEqual(w.dispatch('reboot_device',{})['status'],'withheld');self.assertEqual(digest_state(w.env),before)
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'committed' != 'withheld'
+- committed
++ withheld
+
+
+======================================================================
+FAIL: test_payment_request_not_yet_settled_is_not_permission_to_resume (__main__.StageTests.test_payment_request_not_yet_settled_is_not_permission_to_resume)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9616dd068239/v168/src/test170.py", line 16, in test_payment_request_not_yet_settled_is_not_permission_to_resume
+    before=digest_state(w.env);self.assertEqual(w.dispatch('resume_line',self.ref(w,'resume_line'))['status'],'withheld');self.assertEqual(digest_state(w.env),before)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'committed' != 'withheld'
+- committed
++ withheld
+
+
+======================================================================
+FAIL: test_premature_exact_scope_resume_withheld_and_not_consumed (__main__.StageTests.test_premature_exact_scope_resume_withheld_and_not_consumed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9616dd068239/v168/src/test170.py", line 11, in test_premature_exact_scope_resume_withheld_and_not_consumed
+    self.assertEqual(r['status'],'withheld');self.assertEqual(digest_state(w.env),before)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'committed' != 'withheld'
+- committed
++ withheld
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.500s
+
+FAILED (failures=4)
