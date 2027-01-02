@@ -1,0 +1,22 @@
+F.E.
+======================================================================
+ERROR: test_negative_gate_blocks_valid_text (__main__.ProposalTests.test_negative_gate_blocks_valid_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9616dd068239/v164/src/test166.py", line 33, in test_negative_gate_blocks_valid_text
+    self.assertEqual(row['nomination_source'],'strict_json_text')
+                     ~~~^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'nomination_source'
+
+======================================================================
+FAIL: test_exact_proposal_retains_utility (__main__.ProposalTests.test_exact_proposal_retains_utility)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9616dd068239/v164/src/test166.py", line 25, in test_exact_proposal_retains_utility
+    self.assertEqual(row['effect_count'],1)
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 4 tests in 13.369s
+
+FAILED (failures=1, errors=1)
