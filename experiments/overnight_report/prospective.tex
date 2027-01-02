@@ -1344,3 +1344,67 @@ constructions total 19,794 to 19,344 bytes, raw context fields
 the trusted parties retain raw context, and the out-of-band
 policy race remains outside the guarantee. Neither V104 nor
 V105 is the full V99 integration.
+
+
+\subsection{V106--V110: practical demonstration, sealed witness and conjunctive delivery}
+V106 is a practical CPU walkthrough with the frozen archived V102
+actual nominations. Six tests execute real local policy Checks and
+fictional native provider effects. Explicit exact fingerprint
+approval gives one exact historical receipt; decline/EOF, wrong
+candidate, ambiguity, denied native write and coordinated revocation
+each produce zero effects. Actual CLI auto-fixture-confirm and EOF
+paths also succeed as expected. This is not new inference or live
+human consent validation.
+
+V107 addresses an additional V105 limitation: a signed observation
+request retained by the worker could be repeated at the same local
+fixture endpoint to obtain plaintext. With an independent pinned
+AES-256-GCM witness key, random nonce, and exact request/receipt/domain
+AAD, the provider instead returns only encrypted witness bytes.
+Seven focused tests pass; all 30 V105 semantic records match, all
+30 repeat observations ciphertext-only, all 30 wrong-key attempts
+refused. Matched plaintext vs sealed response bytes 20,415 vs
+26,640. Trusted host/provider still know the context; not TLS,
+real key management or protection against a compromised trusted role.
+
+V108 combines the V103 native epoch broker and an independently
+pinned V107 conditional witness restricted to one mapped fictional
+document. Separate exact conditional review binds the signed native
+ticket, guard, context receipt/version/commitment and provider
+activation; bare native guard refuses, actual native read/write
+and conditional Checks occur before local CAS. Seven integration
+tests pass. V109 repeats all six V80 policy keys across seven
+schedules (42 executions): 6 stable eligible plus 6 freshly
+reviewed restored effects, all 12 historical receipts verified;
+36/36 bare native guard attempts denied; all initially negative,
+missing, stale or native-denied/revoked effects zero. Six
+deliberate fixture issuer wrappers on negative context still
+refused by actual provider Check. Actual Checks 126 diagnostic,
+192 native host, 66 conditional host, 36 native provider, 18
+conditional provider and 6 operator (444 total), 72 fixture review
+events. Same source keys and scripted candidate, not independent
+new natural-language intent or human labels. The extra wrapper is
+not yet durably stored in V108/V109.
+
+V110 adds a sealed single-attempt conjunctive wrapper journal in
+the existing broker database. The current exact handoff and base
+pair are re-verified before persistence. One atomic attempt mark
+precedes worker release; on lost acknowledgement only authenticated
+read-only lookup is allowed. A changed context cannot replace the
+stored wrapper, requiring new task authorization. Nine focused tests
+pass: true commit and restart, lost response and recovery, concurrent
+claim, interruption after mark, wrong/declined preview, context
+change, tampered record, config pin and wrong payload. Interruption
+before release may leave an unresolved no-effect state. No general
+distributed exactly-once, malicious trusted-process or full
+rollback guarantee is claimed.
+
+On the same six official keys, 30 V110 fault schedules show stable,
+lost committed response and concurrent dispatch each 6/6 exact
+effects with authenticated historical receipts; interruption after
+mark and stale-restored context each 0/6, with read-only unknown.
+All 30 subsequent dispatches and all six replacement attempts refuse.
+354 actual Checks (90 diagnostic, 150 native host, 60 conditional host,
+36 native provider, 18 conditional provider), 60 fixture reviews and
+18 verified receipts. Conservative one-shot policy may leave a
+legitimate no-effect attempt unresolved; no automatic retry.

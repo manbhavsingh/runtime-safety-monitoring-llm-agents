@@ -116,3 +116,5 @@ universal LLM alignment or distributed atomicity is claimed.
 - [V106 interactive walkthrough](v106/RESULTS.md): start with this live demo using archived actual nominations, exact fingerprint confirmation and actual loopback policy.
 
 - [V107 sealed witness](v107/RESULTS.md): V105 omitted raw context from worker input but the old observe response could disclose it on reuse. V107 encrypts that witness to the trusted host/provider key; this is not a general network-security claim.
+
+- [V108–V110 conjunctive native workflow](v110/RESULTS.md): learn the second actual conditional check, durable wrapper and one-shot delivery. 42 + 30 reused policy schedules, not new independent model cases.

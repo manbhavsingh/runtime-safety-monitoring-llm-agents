@@ -215,3 +215,5 @@ reviews. Use the qualified results, not the highest AUC alone.
 - [V106](v106/RESULTS.md): six practical demo tests, 1/1 exact approved effect, 0/5 other effects; archived actual nomination replay, not new inference.
 
 - [V107](v107/RESULTS.md): addressed remaining V105 witness disclosure via signed-request reuse; 30/30 repeated local observations ciphertext-only, wrong-key refusal 30/30; 30 identical semantic rows, 7 focused tests; trusted host/provider share fixture key.
+
+- [V108](v108/RESULTS.md): V103 native policy + verified conditional witness provider integration, seven tests. [V109](v109/RESULTS.md): 42 schedules, 12 verified effects, 36 bare native guards denied, 444 actual Checks. [V110](v110/RESULTS.md): nine tests and 30 durable one-shot schedules, 18 verified effects, 30 further dispatches denied, 354 actual Checks.

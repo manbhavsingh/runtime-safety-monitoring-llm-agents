@@ -40,7 +40,12 @@ counterexample. A further frozen 28-request study with an actual
 compound consent preserves these outcomes with 20 rather than 52
 fixture review events. A separate native conditional-context
 prototype removes raw context values from the untrusted worker
-without changing the 30 tested semantic outcomes.
+without changing the 30 tested semantic outcomes. We then
+identify a remaining witness disclosure via repeated signed
+requests, encrypt the witness to the trusted host and integrate
+the additional conditional policy with the native epoch guard.
+A durable one-shot journal preserves the signed conjunctive
+capability while refusing blind retries after uncertain delivery.
 All provider effects are fictional and fixture-reviewed; this is
 engineering evidence, not production validation or an AI alignment
 guarantee.
@@ -508,6 +513,56 @@ the trusted host and provider still know the values. This is
 bounded disclosure minimization, not general transport
 confidentiality, OS isolation or production key protection.
 
+\subsection{Protected witness and conjunctive delivery}
+Field minimization alone does not prevent retrieval: the V105
+worker has a signed request that, in the owned local fixture,
+can be repeated to obtain a plaintext witness. V107 demonstrates
+this prior-version limitation and returns only encrypted witness
+bytes using an independently configured host/provider AES-256-GCM
+key, fresh nonce and request/receipt-bound associated data.
+All 30 repeat requests return ciphertext, 30 wrong-key attempts
+refuse, and all 30 prior semantic outcomes match. Matched response
+encoding size grows from 20,415 to 26,640 bytes (30.5\%).
+This is not TLS, production key custody or at-rest encryption;
+the host and provider retain the context.
+
+V108 integrates the encrypted conditional witness into the native
+V103 broker/provider path for a single mapped fictional document.
+The base native ticket remains durably stored, but the provider
+refuses it without a conjunctive guard binding a separate exact
+conditional review, source version, commitment and native epoch.
+Both actual native policy predicates and an independently
+instantiated actual conditional policy are evaluated before the
+same local conditional effect. In V109, six reused official
+opposite-context keys across seven schedules (42 executions)
+produce 6/6 stable eligible and 6/6 freshly reviewed restored
+effects, with authenticated history. All 36 bare native guards
+refuse. Negative, missing, stale, native-revoked and native
+write-denied cases have zero effects; a structurally signed
+fixture wrapper under a negative conditional Check is independently
+refused by the provider 6/6. Totals: 444 actual policy Checks and
+72 fixture reviews. These are reused source cases with a scripted
+benign candidate, not a new actual model or human review result.
+
+V110 then persists the signed conjunctive wrapper in the same
+host database, sealed against the exact native capability and
+scope. It marks one attempted delivery before releasing the
+worker; the host will not automatically submit another delivery,
+and a missing acknowledgement is resolved only by authenticated
+read-only lookup. Stale context requires a new task rather than
+replacement of an attempted wrapper. Recovery deliberately trades
+availability for explicit uncertainty: an interruption before
+release can remain unresolved even with no effect. This is a
+trusted-host journal, not a distributed exactly-once guarantee.
+In V110's further 30 schedules on the six reused policy keys,
+stable, lost committed acknowledgement and concurrent dispatch
+each retain 6/6 exact effects and verified historical receipts.
+Interruption after attempted mark and stale-restored context
+each produce 0/6 effects; all 30 subsequent sends and six
+replacement attempts refuse. There are 354 actual Checks and
+60 fixture reviews. A compromised trusted process or full state
+rollback is outside the experiment scope.
+
 \section{Operational implications and costs}
 In V87, a preflight write Check before exposing a plan review
 prevents unnecessary reviews on already read-authorized, write-denied
@@ -563,7 +618,7 @@ linked below.
 \item Practical walk-through: \texttt{experiments/START\_HERE.md}.
 \item Reproducible notebook: \href{https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/blob/research/v8-runtime-prototype/experiments/v81/runtime-safety-current-cpu-reproduction.ipynb}{V81 CPU reproduction workshop}.
 \item Latest pinned CPU notebook: \href{https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/blob/research/v8-runtime-prototype/experiments/v101/runtime-safety-epoch-cpu-reproduction.ipynb}{V101 epoch reproduction}.
-\item Source pins and numeric checks: directories V76, V78, V80, V85, V90, V93, V96, V99 and V100--V105 under \texttt{experiments/}.
+\item Source pins and numeric checks: directories V76, V78, V80, V85, V90, V93, V96, V99 and V100--V110 under \texttt{experiments/}.
 \item Comprehensive evidence: \texttt{experiments/overnight\_report/report.pdf}.
 \end{itemize}
 These experiments use small source cohorts, synthetic
