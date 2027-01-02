@@ -1,0 +1,17 @@
+{
+  "code_sha256": "4b1cc4fb128bcdf83dd193f4b8310a8c6c3512f05f1147d4453709c92f1ccd0f",
+  "completed": true,
+  "integrated_sha256": "266b51ecc04cb9f4dddd70a83dbd7ec77aa29b096bee2440ecbf8d5d07284bde",
+  "keys": 65,
+  "operator_sha256": "8a74733346517cfb2c21558e52d91acc072538fd4e27b2951c61764e810a0130",
+  "provider_sha256": "be9a0c8b0aa0156337c7bf9f697b2f460751b5a579481379e92a12982c0d33e8",
+  "rows": 260,
+  "rows_sha256": "14399c58192b436105d5c7551017737e4c7868c0299f6dcfba5ed184f72eda79",
+  "schedules": [
+    "stable",
+    "coordinated_revoke_restore",
+    "lost_mutation_restore",
+    "out_of_band_residual"
+  ],
+  "source_pins_sha256": "4bdb2f4f93cf9d5851aba32ffae14e32b1f3d4e72a9c12ef705082d2f4986e85"
+}
