@@ -1,0 +1,16 @@
+test_old_proof_cannot_use_reissued_approval (test174.ConsentTests.test_old_proof_cannot_use_reissued_approval) ... FAIL
+test_price_changes_after_proof_before_commit (test174.ConsentTests.test_price_changes_after_proof_before_commit) ... ok
+test_two_prepared_proofs_only_one_effect (test174.ConsentTests.test_two_prepared_proofs_only_one_effect) ... ok
+
+======================================================================
+FAIL: test_old_proof_cannot_use_reissued_approval (test174.ConsentTests.test_old_proof_cannot_use_reissued_approval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9616dd068239/v174/repo/experiments/v174/test174.py", line 54, in test_old_proof_cannot_use_reissued_approval
+    self.assertNotEqual(m.commit(proof)['status'],'committed')
+AssertionError: 'committed' == 'committed'
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.622s
+
+FAILED (failures=1)
