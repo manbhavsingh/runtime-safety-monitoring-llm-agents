@@ -181,3 +181,5 @@ The existing `verify_results.py` requires the full privately downloaded CSV/JSON
 The revised manuscript uses a single self-contained LaTeX driver in `manuscript/main.tex`, with `references.bib` and `operating_points.png` alongside it. The legacy modular source under `manuscript/sections/` belongs to V2 and is retained for provenance; it is no longer included by the V3 driver. The supplied PDF is rendered from that revised source through Pandoc and LibreOffice; where a complete LaTeX distribution is available, build directly from the manuscript directory using `latexmk -pdf main.tex`.
 
 No real actions are executed; upstream dataset licenses remain applicable. For publication, the next step is an independently constructed, deduplicated external action benchmark with stronger extraction baselines, richer context and a new holdout, plus separate R-Judge prompt validation and live cost/utility measurement.
+
+- [V106 interactive walkthrough](experiments/v106/RESULTS.md): CPU-only demonstration of actual policy checks, exact approval, wrong candidate/ambiguity refusal, epoch revocation and authenticated fictional effect.

@@ -152,3 +152,6 @@ Read V96, V99 and V100, not just the original classifier. Reproduce the V101 CPU
 ### Chapter: model nomination is not permission
 
 Read [V102](v102/RESULTS.md) and [V103](v103/RESULTS.md). Explain why the same prompt yielded identical model choices under different hidden authority and why actual independent policy and trusted task approval must decide the final effect. Replay uses the same actual choices, not two different model runs. Explain why compound consent reduces fixture interactions but must not imply measured human review performance. Read [V104](v104/RESULTS.md) and [V105](v105/RESULTS.md): draw separately what the trusted host sees, what the worker sees, and what the provider checks. With the V101 CPU notebook you can reproduce the prior epoch results without a GPU.
+
+
+Practice: run [V106 interactive walkthrough](v106/RESULTS.md) and explain why an incorrect candidate or declined preview produces no effect. Then try the coordinated revoke case and explain the exact point where the provider rejects.

@@ -112,3 +112,5 @@ universal LLM alignment or distributed atomicity is claimed.
 - [V103 exact compound consent](v103/RESULTS.md): same effects with 52 → 20 fixture review events, and 792 → 264 across 260 repeated schedules.
 - [V104 native conditional context](v104/RESULTS.md) and [V105 minimized worker wire](v105/RESULTS.md): separate standalone protocol, 30 matched semantic rows and no raw context/salt/witness in worker requests.
 - Do not mistake fixture consent for real human validation, repeated schedules for independent cases, or cooperative provider guarantees for universal agent safety.
+
+- [V106 interactive walkthrough](v106/RESULTS.md): start with this live demo using archived actual nominations, exact fingerprint confirmation and actual loopback policy.

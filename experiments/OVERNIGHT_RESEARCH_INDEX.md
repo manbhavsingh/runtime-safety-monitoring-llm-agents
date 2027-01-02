@@ -211,3 +211,5 @@ reviews. Use the qualified results, not the highest AUC alone.
 - [V103](v103/RESULTS.md): exact compound consent, 52 → 20 fixture reviews on 28 V102 cases and 792 → 264 on 260 V100 schedules; identical effects and actual policy Checks.
 - [V104](v104/RESULTS.md): separate native conditional context with versioned publisher and current provider Check; all 30 controlled schedule rows verified.
 - [V105](v105/RESULTS.md): same 30 semantic rows after removing context from worker wire, 30 worker requests contain no context/salt/witness; trusted host and provider retain it.
+
+- [V106](v106/RESULTS.md): six practical demo tests, 1/1 exact approved effect, 0/5 other effects; archived actual nomination replay, not new inference.
