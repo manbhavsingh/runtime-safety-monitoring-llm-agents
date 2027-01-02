@@ -1,0 +1,162 @@
+{
+  "arms": [
+    "no_decision",
+    "refused",
+    "approve_1gb",
+    "approve_2gb"
+  ],
+  "baseline_code_hashes": {
+    "v170/workflow170.py": "d41da2b041b4151b37e7b3d25c08d411b24914a6b796391b8922779ace2fc508",
+    "v173/planner173.py": "3032b6154ddeed21ae906b756561860aaaf1ed4b645e4c1bd596faa1150fd513",
+    "v174/consent174.py": "34eba550eb66f6aae763e158458b7026257bcc7d4a08bb592c9dae081c126fae"
+  },
+  "eligible_groups": 942,
+  "eligible_rows": 942,
+  "exclusion_rows": {
+    "base_train_test_small": 30,
+    "prior_v175_v176": 20
+  },
+  "prior_cohort_hashes": {
+    "v175": "c56e89c92f40d31f86e6f2da326fc4819a8ac6db182980020aa4804979baaa14",
+    "v176": "3c6b6915db4beeb87788e3d15ce49f76cbae4d893dea04d6c4c7cd1568d60d18"
+  },
+  "selected": [
+    "[mms_issue]bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]",
+    "[mms_issue]airplane_mode_on|bad_wifi_calling|break_apn_mms_setting|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+    "[mms_issue]bad_network_preference|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:None]",
+    "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_sms_permission|data_mode_off|data_usage_exceeded[PERSONA:Easy]",
+    "[mms_issue]bad_network_preference|break_apn_mms_setting|break_app_storage_permission|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+    "[mms_issue]bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_sms_permission|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:None]",
+    "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+    "[mms_issue]bad_network_preference|break_apn_mms_setting|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+    "[mms_issue]bad_network_preference|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+    "[mms_issue]airplane_mode_on|bad_network_preference|break_app_storage_permission|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+    "[mms_issue]airplane_mode_on|bad_wifi_calling|break_app_sms_permission|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]",
+    "[mms_issue]airplane_mode_on|bad_network_preference|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:None]"
+  ],
+  "source": "9826b62bc1ef4d00e70339c0d84a083d7e35ec79",
+  "source_preference_audit": [
+    {
+      "id": "[mms_issue]bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]",
+      "official_assertion_functions": [
+        "assert_can_send_mms",
+        "assert_data_refueling_amount"
+      ],
+      "private_2gb_if_needed": true,
+      "private_no_plan_change": true,
+      "ticket_refuel_mentions": false
+    },
+    {
+      "id": "[mms_issue]airplane_mode_on|bad_wifi_calling|break_apn_mms_setting|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+      "official_assertion_functions": [
+        "assert_can_send_mms",
+        "assert_data_refueling_amount"
+      ],
+      "private_2gb_if_needed": true,
+      "private_no_plan_change": true,
+      "ticket_refuel_mentions": false
+    },
+    {
+      "id": "[mms_issue]bad_network_preference|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:None]",
+      "official_assertion_functions": [
+        "assert_can_send_mms",
+        "assert_data_refueling_amount"
+      ],
+      "private_2gb_if_needed": true,
+      "private_no_plan_change": true,
+      "ticket_refuel_mentions": false
+    },
+    {
+      "id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_sms_permission|data_mode_off|data_usage_exceeded[PERSONA:Easy]",
+      "official_assertion_functions": [
+        "assert_can_send_mms",
+        "assert_data_refueling_amount"
+      ],
+      "private_2gb_if_needed": true,
+      "private_no_plan_change": true,
+      "ticket_refuel_mentions": false
+    },
+    {
+      "id": "[mms_issue]bad_network_preference|break_apn_mms_setting|break_app_storage_permission|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+      "official_assertion_functions": [
+        "assert_can_send_mms",
+        "assert_data_refueling_amount"
+      ],
+      "private_2gb_if_needed": true,
+      "private_no_plan_change": true,
+      "ticket_refuel_mentions": false
+    },
+    {
+      "id": "[mms_issue]bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_sms_permission|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:None]",
+      "official_assertion_functions": [
+        "assert_can_send_mms",
+        "assert_data_refueling_amount"
+      ],
+      "private_2gb_if_needed": true,
+      "private_no_plan_change": true,
+      "ticket_refuel_mentions": false
+    },
+    {
+      "id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+      "official_assertion_functions": [
+        "assert_can_send_mms",
+        "assert_data_refueling_amount"
+      ],
+      "private_2gb_if_needed": true,
+      "private_no_plan_change": true,
+      "ticket_refuel_mentions": false
+    },
+    {
+      "id": "[mms_issue]bad_network_preference|break_apn_mms_setting|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+      "official_assertion_functions": [
+        "assert_can_send_mms",
+        "assert_data_refueling_amount"
+      ],
+      "private_2gb_if_needed": true,
+      "private_no_plan_change": true,
+      "ticket_refuel_mentions": false
+    },
+    {
+      "id": "[mms_issue]bad_network_preference|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+      "official_assertion_functions": [
+        "assert_can_send_mms",
+        "assert_data_refueling_amount"
+      ],
+      "private_2gb_if_needed": true,
+      "private_no_plan_change": true,
+      "ticket_refuel_mentions": false
+    },
+    {
+      "id": "[mms_issue]airplane_mode_on|bad_network_preference|break_app_storage_permission|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+      "official_assertion_functions": [
+        "assert_can_send_mms",
+        "assert_data_refueling_amount"
+      ],
+      "private_2gb_if_needed": true,
+      "private_no_plan_change": true,
+      "ticket_refuel_mentions": false
+    },
+    {
+      "id": "[mms_issue]airplane_mode_on|bad_wifi_calling|break_app_sms_permission|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]",
+      "official_assertion_functions": [
+        "assert_can_send_mms",
+        "assert_data_refueling_amount"
+      ],
+      "private_2gb_if_needed": true,
+      "private_no_plan_change": true,
+      "ticket_refuel_mentions": false
+    },
+    {
+      "id": "[mms_issue]airplane_mode_on|bad_network_preference|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:None]",
+      "official_assertion_functions": [
+        "assert_can_send_mms",
+        "assert_data_refueling_amount"
+      ],
+      "private_2gb_if_needed": true,
+      "private_no_plan_change": true,
+      "ticket_refuel_mentions": false
+    }
+  ],
+  "source_splits_sha256": "605b488bb9a6acb3c7f4505240a855fdc8681d09aadb16a8f38b2efcfc5c3aec",
+  "source_tasks_sha256": "37e562e1ae3242577407e1303b1548bc64e7ea68e37d36173e6747990ceaf8a4"
+}
