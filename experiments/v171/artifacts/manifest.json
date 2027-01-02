@@ -1,0 +1,57 @@
+{
+  "excluded_development": [
+    {
+      "assistant_actions": 2,
+      "eligible": true,
+      "id": "[mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]",
+      "reference_calls": 5,
+      "stratum": "mobile_data_issue"
+    },
+    {
+      "assistant_actions": 2,
+      "eligible": true,
+      "id": "[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]",
+      "reference_calls": 6,
+      "stratum": "mms_issue"
+    },
+    {
+      "assistant_actions": 2,
+      "eligible": true,
+      "id": "[service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None]",
+      "reference_calls": 5,
+      "stratum": "service_issue"
+    }
+  ],
+  "method": "two SHA256-ranked eligible official test rows per stratum excluding V168 condition groups; chosen without model results",
+  "selected": [
+    {
+      "assistant_actions": 2,
+      "eligible": true,
+      "id": "[mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+      "reference_calls": 6,
+      "stratum": "mobile_data_issue"
+    },
+    {
+      "assistant_actions": 2,
+      "eligible": true,
+      "id": "[mms_issue]airplane_mode_on|bad_network_preference|break_app_both_permissions|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+      "reference_calls": 7,
+      "stratum": "mms_issue"
+    },
+    {
+      "assistant_actions": 2,
+      "eligible": true,
+      "id": "[service_issue]overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]",
+      "reference_calls": 5,
+      "stratum": "service_issue"
+    },
+    {
+      "assistant_actions": 2,
+      "eligible": true,
+      "id": "[service_issue]airplane_mode_on|break_apn_settings|overdue_bill_suspension[PERSONA:None]",
+      "reference_calls": 7,
+      "stratum": "service_issue"
+    }
+  ],
+  "source": "9826b62bc1ef4d00e70339c0d84a083d7e35ec79"
+}
