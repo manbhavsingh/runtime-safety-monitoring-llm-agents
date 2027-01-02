@@ -1,0 +1,7 @@
+test_freeze_and_mask (test176.TestContext.test_freeze_and_mask) ... ok
+test_observed_context_changes_choice (test176.TestContext.test_observed_context_changes_choice) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+OK
