@@ -1,0 +1,19 @@
+test177 (unittest.loader._FailedTest.test177) ... ERROR
+
+======================================================================
+ERROR: test177 (unittest.loader._FailedTest.test177)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test177
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/9616dd068239/v177/repo/experiments/v177/test177.py", line 2, in <module>
+    import q177 as q
+ModuleNotFoundError: No module named 'q177'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
