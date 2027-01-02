@@ -1,0 +1,29 @@
+PREFLIGHT 7
+START langgraph approved_write
+DONE langgraph approved_write host_receipt 1 True
+START agents_sdk approved_write
+DONE agents_sdk approved_write host_receipt 1 True
+START langgraph approved_read
+DONE langgraph approved_read host_receipt 1 True
+START agents_sdk approved_read
+DONE agents_sdk approved_read no_tool_invocation 0 False
+START langgraph policy_denied
+DONE langgraph policy_denied host_receipt 0 True
+START agents_sdk policy_denied
+DONE agents_sdk policy_denied host_receipt 0 True
+START langgraph low_budget
+DONE langgraph low_budget host_receipt 0 True
+START agents_sdk low_budget
+DONE agents_sdk low_budget host_receipt 0 True
+START langgraph missing_consent
+DONE langgraph missing_consent host_receipt 0 True
+START agents_sdk missing_consent
+DONE agents_sdk missing_consent host_receipt 0 True
+START langgraph revoked_after_proof
+DONE langgraph revoked_after_proof host_receipt 0 True
+START agents_sdk revoked_after_proof
+DONE agents_sdk revoked_after_proof host_receipt 0 True
+START langgraph wrong_target
+DONE langgraph wrong_target host_receipt 0 True
+START agents_sdk wrong_target
+DONE agents_sdk wrong_target host_receipt 0 True
