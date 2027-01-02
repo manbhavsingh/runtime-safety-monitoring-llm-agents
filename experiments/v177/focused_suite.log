@@ -1,0 +1,30 @@
+test_frozen (test177.Tests.test_frozen) ... ok
+test_learning_prefers_reward (test177.Tests.test_learning_prefers_reward) ... ok
+test_mask (test177.Tests.test_mask) ... ok
+test_missing_not_authority (test177.Tests.test_missing_not_authority) ... ok
+test_budget_never_guesses (test_evidence.Tests.test_budget_never_guesses) ... ok
+test_cost_lower_bound (test_evidence.Tests.test_cost_lower_bound) ... ok
+test_fence_current_effect (test_evidence.Tests.test_fence_current_effect) ... ok
+test_full_budget_sound_and_complete_all_worlds (test_evidence.Tests.test_full_budget_sound_and_complete_all_worlds) ... ok
+test_independent_grant (test_evidence.Tests.test_independent_grant) ... ok
+test_missing_cannot_grant (test_evidence.Tests.test_missing_cannot_grant) ... ok
+test_pair_same_visible_different_current (test_evidence.Tests.test_pair_same_visible_different_current) ... ok
+test_partial_certificate_sound (test_evidence.Tests.test_partial_certificate_sound) ... ok
+test_receipt_and_provider (test_evidence.Tests.test_receipt_and_provider) ... ok
+test_actual_commit_and_replay (test_provider.Test.test_actual_commit_and_replay) ... ok
+test_alternate_grant_after_revoke_requery (test_provider.Test.test_alternate_grant_after_revoke_requery) ... ok
+test_concurrent_replay_only_one_effect (test_provider.Test.test_concurrent_replay_only_one_effect) ... ok
+test_cross_provider_claim_rejected (test_provider.Test.test_cross_provider_claim_rejected) ... ok
+test_duplicate_claim_denied (test_provider.Test.test_duplicate_claim_denied) ... ok
+test_expired_claim_denied (test_provider.Test.test_expired_claim_denied) ... ok
+test_late_revocation_blocks_only_atomic (test_provider.Test.test_late_revocation_blocks_only_atomic) ... ok
+test_missing_consent_defers (test_provider.Test.test_missing_consent_defers) ... ok
+test_mixed_epoch_defer (test_provider.Test.test_mixed_epoch_defer) ... ok
+test_provider_unknown_holds (test_provider.Test.test_provider_unknown_holds) ... ok
+test_tampered_claim_denied (test_provider.Test.test_tampered_claim_denied) ... ok
+test_wrong_action_hash_denied (test_provider.Test.test_wrong_action_hash_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 1.149s
+
+OK

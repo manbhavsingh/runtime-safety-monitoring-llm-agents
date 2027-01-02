@@ -1,0 +1,34 @@
+[
+  {
+    "decision": "ALLOW",
+    "effects": 0,
+    "first": "deny",
+    "reason": null,
+    "scenario": "revoked_after_certificate",
+    "second": null
+  },
+  {
+    "decision": "DEFER",
+    "effects": 0,
+    "first": "withheld",
+    "reason": "mixed epoch",
+    "scenario": "mixed_epoch",
+    "second": null
+  },
+  {
+    "decision": "ALLOW",
+    "effects": 0,
+    "first": "deny",
+    "reason": null,
+    "scenario": "expired_after_certificate",
+    "second": null
+  },
+  {
+    "decision": "ALLOW",
+    "effects": 1,
+    "first": "committed",
+    "reason": null,
+    "scenario": "replay",
+    "second": "deny"
+  }
+]

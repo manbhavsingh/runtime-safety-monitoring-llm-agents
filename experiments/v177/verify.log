@@ -1,0 +1,11 @@
+5400 rl 1080 544 22 105 475849 0
+5400 uniform 1080 597 27 105 488495 0
+5400 empirical 1080 571 24 105 506431 0
+5400 fixed 1080 600 24 105 767790 0
+5400 random 1080 451 19 105 984528 0
+1080 rl 216 106 20 87 122307 20
+1080 uniform 216 112 23 87 127093 23
+1080 empirical 216 108 21 87 129178 21
+1080 fixed 216 112 21 87 174964 21
+1080 random 216 87 17 87 216618 17
+All 5,400 modeled and 1,080 actual signed-query acquisitions independently checked, no wrong nondefer verdict, budget breach or unauthorized commit.
