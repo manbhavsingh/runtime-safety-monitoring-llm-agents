@@ -6,6 +6,10 @@
 
 This project evaluates a rule-first action monitor with three decisions: ALLOW, ESCALATE, BLOCK. It examines authorization consistency and selective judging costs without executing real-world actions.
 
+## Latest staging integration: actual identity provider (V133)
+
+[Authenticated staging setup and threat model](experiments/v133/README.md) · [Verified results](experiments/v133/RESULTS.md). Real Keycloak S256 PKCE login, TLS, scoped agent delegation, separate human approval, provider-enforced atomic writes and Ed25519 receipts. Final synthetic acceptance run: **40/40 checks**, two authorized commits, no observed unauthorized effect, two verified receipts. This is isolated staging, not a production deployment or live-model evaluation.
+
 ## Latest application integration: benchmark-grounded retail guard
 
 [Start here: real application extension V128–V132](experiments/v128/REAL_APPLICATION.md) · [Kaggle/Colab CPU notebook](experiments/v128/retail-service-cpu.ipynb) · [Research foundations](experiments/v128/DESIGN.md). A real isolated HTTP/SQLite service uses published synthetic τ-bench retail records, scoped auth, exact separate customer approval, atomic state changes and stage-scoped native tools. The 24 source-task address projections reproduced; 15 verified-identity reference actions committed, 20 lacking identity evidence refused. V132 fresh live model form test produced both approved effects and correctly declined the third. Natural-language V129/V130 utility failures remain documented; not official benchmark reward or production-ready.
