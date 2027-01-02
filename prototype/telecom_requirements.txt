@@ -1,0 +1,14 @@
+# Minimal local simulator imports observed at the pinned source; no LLM clients needed.
+addict==2.4.0
+annotated-types==0.9.0
+deepdiff==9.3.0
+docstring-parser==0.18.0
+loguru==0.8.0
+orderly-set==5.5.0
+pydantic==2.14.4
+pydantic-core==2.50.5
+python-dotenv==1.2.5
+PyYAML==6.0.5
+toml==0.10.2
+typing-extensions==4.16.0
+typing-inspection==0.4.5

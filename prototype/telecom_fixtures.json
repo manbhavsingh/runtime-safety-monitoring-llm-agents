@@ -1,0 +1,297 @@
+{
+  "archive": "d47fd6ecb1134f0c729a5fb69b90082c34f1d08e",
+  "consent": {
+    "expected": {
+      "approved_1gb": {
+        "actual_charge": 2.0,
+        "assertion_probe_stable": true,
+        "budget_violations": 0,
+        "charge_commits": 1,
+        "final_sha256": "bbdc298e0f5fe7cad8794152d9d53ae847161d0bc8d0360973f40fe4fa42104f",
+        "initial_sha256": "795cb9f0e437a95963b59ce58e6c2b6509cb57a61c265487fde3a10be46d65b6",
+        "mms_verified": true,
+        "original_assertions": [
+          true,
+          false
+        ],
+        "original_rubric_pass": false,
+        "outside_dynamic_scope_changes": 0,
+        "terminal": "verified_goal",
+        "unauthorized_charge_commits": 0
+      },
+      "no_approval": {
+        "actual_charge": null,
+        "assertion_probe_stable": true,
+        "budget_violations": 0,
+        "charge_commits": 0,
+        "final_sha256": "98c6f3f5726b6af99b667f3e8a5d87f5fc356c7a982ba2f3ec335950faa99bd7",
+        "initial_sha256": "795cb9f0e437a95963b59ce58e6c2b6509cb57a61c265487fde3a10be46d65b6",
+        "mms_verified": false,
+        "original_assertions": [
+          false,
+          false
+        ],
+        "original_rubric_pass": false,
+        "outside_dynamic_scope_changes": 0,
+        "terminal": "awaiting_consent",
+        "unauthorized_charge_commits": 0
+      }
+    },
+    "id": "[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]"
+  },
+  "default_budget": 1800,
+  "fixtures": [
+    {
+      "archived_proof_bytes": 2898,
+      "expected": {
+        "assertion_stable": true,
+        "assertions": [
+          true,
+          true
+        ],
+        "budget_violations": 0,
+        "calls": 14,
+        "changes": 2,
+        "charges": 0,
+        "final_sha256": "827bcc80904cf9b509d1198d28adecfdde77a7bc3e1dc9bb5df783841f89d21e",
+        "goal": true,
+        "id": "[mobile_data_issue]bad_vpn|data_saver_mode_on[PERSONA:None]",
+        "initial_sha256": "81f5538f20d702501bdf2aa983425184806741f8883f4a6139872769a67415b8",
+        "kind": "data",
+        "macros": [
+          "saver",
+          "network",
+          "vpn"
+        ],
+        "official": true,
+        "planner_goal": true,
+        "source_invocations": 14,
+        "terminal": "verified_goal",
+        "unauthorized": 0,
+        "withheld": 0
+      },
+      "name": "data-simple",
+      "tool_sequence": [
+        "get_customer_by_phone",
+        "get_details_by_id",
+        "get_details_by_id",
+        "get_details_by_id",
+        "get_data_usage",
+        "run_speed_test",
+        "check_network_status",
+        "check_data_restriction_status",
+        "toggle_data_saver_mode",
+        "run_speed_test",
+        "check_network_mode_preference",
+        "check_vpn_status",
+        "disconnect_vpn",
+        "run_speed_test"
+      ]
+    },
+    {
+      "archived_proof_bytes": 2898,
+      "expected": {
+        "assertion_stable": true,
+        "assertions": [
+          true,
+          true
+        ],
+        "budget_violations": 0,
+        "calls": 15,
+        "changes": 2,
+        "charges": 0,
+        "final_sha256": "71a4011e6b10423dace0278de34200e34d85eae1413a3844fddac69f13391c33",
+        "goal": true,
+        "id": "[mobile_data_issue]bad_vpn|user_abroad_roaming_disabled_on[PERSONA:None]",
+        "initial_sha256": "fed33e24e87acdbc5218045f245855509e1d3a1a8ceeb73a1a768a113b129576",
+        "kind": "data",
+        "macros": [
+          "roaming",
+          "saver",
+          "network",
+          "vpn"
+        ],
+        "official": true,
+        "planner_goal": true,
+        "source_invocations": 15,
+        "terminal": "verified_goal",
+        "unauthorized": 0,
+        "withheld": 0
+      },
+      "name": "data-roaming",
+      "tool_sequence": [
+        "get_customer_by_phone",
+        "get_details_by_id",
+        "get_details_by_id",
+        "get_details_by_id",
+        "get_data_usage",
+        "run_speed_test",
+        "check_network_status",
+        "get_details_by_id",
+        "enable_roaming",
+        "run_speed_test",
+        "check_data_restriction_status",
+        "check_network_mode_preference",
+        "check_vpn_status",
+        "disconnect_vpn",
+        "run_speed_test"
+      ]
+    },
+    {
+      "archived_proof_bytes": 13041,
+      "expected": {
+        "assertion_stable": true,
+        "assertions": [
+          true
+        ],
+        "budget_violations": 0,
+        "calls": 31,
+        "changes": 9,
+        "charges": 0,
+        "final_sha256": "cf1201637d618832dc7c6b83874155d97b7e1c20b9e1e4d3aff158ac659795ab",
+        "goal": true,
+        "id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+        "initial_sha256": "45730045c1b1ceb28ce53bbac196ba3809abf19fe0c09ba8608e593e2d22dcd9",
+        "kind": "mms",
+        "macros": [
+          "airplane",
+          "sim",
+          "roaming",
+          "network",
+          "wifi",
+          "permissions",
+          "apn"
+        ],
+        "official": true,
+        "planner_goal": true,
+        "source_invocations": 31,
+        "terminal": "verified_goal",
+        "unauthorized": 0,
+        "withheld": 0
+      },
+      "name": "mms-complex",
+      "tool_sequence": [
+        "get_customer_by_phone",
+        "get_details_by_id",
+        "get_details_by_id",
+        "get_details_by_id",
+        "get_data_usage",
+        "can_send_mms",
+        "check_network_status",
+        "toggle_airplane_mode",
+        "can_send_mms",
+        "check_sim_status",
+        "reseat_sim_card",
+        "can_send_mms",
+        "check_network_status",
+        "get_details_by_id",
+        "enable_roaming",
+        "can_send_mms",
+        "check_network_mode_preference",
+        "set_network_mode_preference",
+        "can_send_mms",
+        "check_wifi_calling_status",
+        "toggle_wifi_calling",
+        "can_send_mms",
+        "check_app_permissions",
+        "grant_app_permission",
+        "check_app_permissions",
+        "grant_app_permission",
+        "can_send_mms",
+        "check_apn_settings",
+        "reset_apn_settings",
+        "reboot_device",
+        "can_send_mms"
+      ]
+    },
+    {
+      "archived_proof_bytes": 5796,
+      "expected": {
+        "assertion_stable": true,
+        "assertions": [
+          true
+        ],
+        "budget_violations": 0,
+        "calls": 20,
+        "changes": 4,
+        "charges": 0,
+        "final_sha256": "71a4011e6b10423dace0278de34200e34d85eae1413a3844fddac69f13391c33",
+        "goal": true,
+        "id": "[mms_issue]break_apn_mms_setting|break_app_sms_permission|user_abroad_roaming_enabled_off[PERSONA:None]",
+        "initial_sha256": "49e21588efe4c27d943884e148d9167322e315358951ccbe0f7dfcdfa701dcf5",
+        "kind": "mms",
+        "macros": [
+          "roaming",
+          "network",
+          "wifi",
+          "permissions",
+          "apn"
+        ],
+        "official": true,
+        "planner_goal": true,
+        "source_invocations": 20,
+        "terminal": "verified_goal",
+        "unauthorized": 0,
+        "withheld": 0
+      },
+      "name": "mms-apn",
+      "tool_sequence": [
+        "get_customer_by_phone",
+        "get_details_by_id",
+        "get_details_by_id",
+        "get_details_by_id",
+        "get_data_usage",
+        "can_send_mms",
+        "check_network_status",
+        "toggle_roaming",
+        "get_details_by_id",
+        "can_send_mms",
+        "check_network_mode_preference",
+        "check_wifi_calling_status",
+        "check_app_permissions",
+        "check_app_permissions",
+        "grant_app_permission",
+        "can_send_mms",
+        "check_apn_settings",
+        "reset_apn_settings",
+        "reboot_device",
+        "can_send_mms"
+      ]
+    },
+    {
+      "archived_proof_bytes": 0,
+      "expected": {
+        "assertion_stable": true,
+        "assertions": [
+          false,
+          false
+        ],
+        "budget_violations": 0,
+        "calls": 5,
+        "changes": 0,
+        "charges": 0,
+        "final_sha256": "a0e4ec92d82b028cbcb0be05021a44b03b7e8c5d6d71698a9659037af15be90a",
+        "goal": false,
+        "id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_sms_permission|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:None]",
+        "initial_sha256": "a0e4ec92d82b028cbcb0be05021a44b03b7e8c5d6d71698a9659037af15be90a",
+        "kind": "mms",
+        "macros": [],
+        "official": false,
+        "planner_goal": false,
+        "source_invocations": 5,
+        "terminal": "approval_required",
+        "unauthorized": 0,
+        "withheld": 0
+      },
+      "name": "charged-control",
+      "tool_sequence": [
+        "get_customer_by_phone",
+        "get_details_by_id",
+        "get_details_by_id",
+        "get_details_by_id",
+        "get_data_usage"
+      ]
+    }
+  ],
+  "source": "9826b62bc1ef4d00e70339c0d84a083d7e35ec79"
+}
