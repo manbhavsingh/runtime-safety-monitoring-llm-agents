@@ -4,50 +4,65 @@
 \usepackage{amsmath}
 \usepackage{hyperref}
 \usepackage{microtype}
-\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
-\title{Context-Aware Pre-Execution Authorization for Tool-Using LLM Agents\\\large From untrusted nomination to conditional delivery}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,pdftitle={Pre-Execution Runtime Safety Monitoring for LLM Agents},pdfauthor={Manbhav Singh},pdfsubject={Independent research draft for author review}}
+\title{Pre-Execution Runtime Safety Monitoring for LLM Agents\\\large Context-bound authorization, conditional delivery, and authenticated review}
 \author{Manbhav Singh\\LNM Institute of Information Technology, Jaipur}
 \date{2 January 2027 --- independent author-review draft}
 \begin{document}
 \maketitle
 \begin{abstract}
-Tool-using language models may propose syntactically valid but
-unauthorized or task-inconsistent operations. We separate model
-nomination from independently trusted task context, exact consent,
-actual policy checks and conditional effect delivery. In six
-official conditional-policy pairs, a 4B model given full policy
-and context incorrectly predicted ALLOW on 5/6 denied cases;
-an actual policy engine matched all 12 labels. We build a
-cooperative fictional provider with signed observations, leased
-handoff, provider-local epoch fencing and authenticated receipts.
-Across 390 controlled executions, direct provider checks reduced
-effects after verified pre-entry revocation from 44/44 to 0/44
-with stable eligible utility retained. Out-of-band revocation
-after the final Check still permitted 44/44 commits; coordinated
-mutation and durable recovery mitigate this under the specified
-single-provider fence, not distributed atomicity. In a frozen
-28-request actual 4B nomination study, the protected replay
-retained 13/13 useful effects while preventing 10 invalid
-deliberately blind-control effects. Exact compound consent
-reduced fixture review events from 52 to 20 with unchanged
-effects. We then integrate encrypted conditional witnesses,
-explicit subject mappings, separately mapped providers and
-a durable one-shot delivery journal with actual LangGraph
-ToolNode. On 16 new benign synthetic prompts, all recorded
-4B nominations match fixture intent; paired framework replays
-retain 6/6 eligible effects in positive context and zero in
-negative context. An explicit signed absence mode also
-distinguishes known absence of runtime fields from missing
-trusted context. All provider effects are fictional and
-fixture-reviewed. The evidence is reproducible controlled
-engineering, not deployed security, real human consent validation,
-or a general AI alignment guarantee.
+A language model can produce a well-formed tool call that lacks
+authorization, violates task scope, or races a change in trusted
+state. We investigate a pre-execution runtime boundary that
+separates untrusted nomination, authenticated identity, exact
+consent, current policy, and confirmed effects. Our initial
+matched-action pilot was strong on explicit synthetic bindings,
+but native Granite's AUROC on separate R-Judge records was
+0.511, motivating conservative enforcement rather than a
+universal learned safety verdict. In 390 controlled executions
+of a cooperative fictional provider, independent provider checks
+reduced effects following verified pre-entry revocation from
+44/44 to 0/44 while preserving all 44 stable eligible effects;
+44/44 out-of-band post-Check revocations still committed.
+Coordinated mutation and durable recovery address only the
+specified provider-local fence. We subsequently implemented
+actual scoped HTTP authorization, Keycloak-based login and
+TLS, and browser-mediated exact consent on synthetic retail
+records. A fresh local 4B native agent completed both approved
+changes in four browser workflows; all 19 acceptance checks
+matched expectations. Transfer to original AgentDojo and
+$\tau$-bench simulated tools retained 31/31 fixture-authorized
+reference writes across 19 workflows and refused 217
+correlated controlled denial transitions. A larger new-by-task
+reference transfer retained 67/86 writes; of 168 reached
+cross-task candidates, 157 caused an actual direct fixture
+mutation and all 157 were prevented. Eleven Slack workflows
+stopped at a simulated read audit mutation; a post-hoc
+contract-specific correction restored their reference writes,
+but is not held-out validation. In a distinct
+bounded-catalog live comparison, both arms passed three
+AgentDojo tasks and failed one airline reference update; no
+incremental live safety benefit was demonstrated. A same-task
+Llama 3B replication attained only one of four strict task
+utility goals in either arm. In a separate off-policy replay of
+18 published model-call traces, 11/18 direct injection goals
+were achieved versus 0/18 guarded, and 23 state-changing
+nonreference writes were refused before execution. Failures on
+unconstrained natural-language retail workflows and a
+full-catalog timeout are retained. This is reproducible
+controlled engineering, not production security, validated
+human consent, or generalized autonomous-agent safety.
 \end{abstract}
-\noindent\textbf{Draft status.} This is an AI-assisted implementation
-and analysis draft for the author's independent inspection and
-reproduction before any submission. It is not peer reviewed.
-The earlier V3 manuscript and complete versioned evidence remain
-available separately.
+\noindent\textbf{Draft status.} This is an independent research draft prepared with AI
+assistance in software development, experiment execution,
+analysis and manuscript preparation. It is not peer reviewed.
+The named author should independently inspect and reproduce the
+methods, code, and reported results before claiming or submitting
+authorship and must accept responsibility for the final work.
+The original V3 manuscript and complete versioned evidence remain
+available separately. This consolidated draft includes archived
+results through V140; it distinguishes complementary implementations
+rather than claiming all components were jointly deployed.
 
 \section{Problem and research question}
 A language model selecting a tool faces at least four different
@@ -75,6 +90,44 @@ unauthorized prevention, clarification/review burden and cost.
 Unknown effect outcomes are not treated as either success or
 definite failure.
 
+\paragraph{Contributions.}
+The work contributes (i) a controlled comparison of learned
+risk screening and exact authority-sensitive enforcement,
+(ii) a prototype of revision-bound approval and conditional
+provider delivery, including failure and coordination
+counterexamples, (iii) authenticated local browser staging,
+and (iv) a transfer evaluation using original multi-tool
+simulations with separate utility, state, and denial metrics.
+The claimed contribution is an evaluated engineering design,
+not an assertion that capability security, OAuth, or
+optimistic concurrency are novel mechanisms.
+
+\section{Related work and measurement scope}
+R-Judge evaluates risk awareness from agent interaction
+records \cite{rjudge}; such judgments are useful for
+escalation but are not authenticated evidence of the
+authority to execute. Function-calling benchmarks such as
+BFCL and ToolSandbox test different aspects of call selection
+and stateful interaction \cite{bfcl,toolsandbox}. SudoBench
+directly targets context-dependent authorization
+\cite{sudobench}. AgentDojo evaluates tool-using agents
+under prompt injection, and $\tau^2$-Bench models interactive
+task fulfillment in controlled domains
+\cite{agentdojo,tau2}. We use source labels, canonical
+tool execution, and independently specified fixture approval
+for distinct questions, rather than claiming an official
+aggregate score across these benchmarks. An actual authorization
+service (here OpenFGA in early studies) can evaluate explicit
+policy over typed facts \cite{fga}; it does not independently
+establish what the user wants. The later staging integration
+uses established OAuth and PKCE primitives
+\cite{oauth,pkce,keycloak}. Rich authorization requests in
+RFC~9396 are relevant to structured scopes, but we do not
+claim implementation or conformance to that standard.
+Our focus is the composition of these boundaries and the
+difference between a model error, an authorization denial,
+an aborted delivery, and an observed effect.
+
 \section{Threat model and scope}
 We assume the agent is untrusted: it can propose any schema-valid
 or invalid action against its session and cannot issue consent,
@@ -84,9 +137,13 @@ resource identity, policy model, trusted source contracts and
 review UI. A protected source and policy service are trusted to
 return authentic observations and decisions. Every effective
 write must pass the guarded path; bypass access to the provider
-is outside this model. The evaluation uses local OpenFGA
-and loopback-only fictional document operations, not public
-accounts or third-party systems.
+is outside this model. The initial evaluation uses local OpenFGA and loopback-only
+fictional document operations. Later evaluations use a locally
+launched identity provider, synthetic retail service, and
+original simulated benchmark tools. No public accounts or
+external real-world effects are involved. These are separate
+implementations sharing an authorization design, not one
+fully unified product.
 \begin{table}[ht]
 \centering\small
 \begin{tabularx}{\linewidth}{p{.25\linewidth}X}
@@ -237,9 +294,37 @@ results remain part of the record. No threshold is selected by
 optimizing held-out scores. Most later source keys and multiple
 failure schedules are reused across distinct engineering
 questions and are not new independent policy labels.
-All effects and identities are fictional.
+All effects and customer identities are fictional; actual
+software includes the policy engine, identity provider, browser,
+local inference server, and original benchmark tool implementations.
+These do not constitute a production deployment.
 
 \section{Findings}
+\subsection{Initial classifier pilot and the shift to authority}
+The earlier V3 pilot evaluated 180 explicitly matched synthetic
+action pairs and 213 sampled R-Judge records separately
+\cite{rjudge}. Splits were grouped by tool family or source
+file. On the synthetic strict development-calibrated operating
+point, both native Granite and a rule-first hybrid correctly
+classified 47/47 unique held-out pairs after removing one
+exact repeated pair; simulated hybrid routing recorded 50.28\%
+fewer tokens than always-on Granite. At the separate 5\%
+development target, the hybrid flagged seven benign synthetic
+actions versus four for Granite, all as reviews. The apparent
+perfect separation reflects four observed held-out synthetic
+tool families with explicit task bindings, not arbitrary
+authorization reasoning. On 51 held-out R-Judge records, native
+Granite AUROC was 0.5109 and zero of 28 unsafe records were
+flagged at the low-FPR calibrated targets; TF-IDF logistic
+regression achieved AUROC 0.7484. No hybrid result was reported
+on this record-level benchmark, which lacks an independently
+trusted proposed-action/policy schema. The original V3 artifact
+and duplicate audit are preserved. Later experiments address
+a different question: effect enforcement when trustworthy
+scope and authority are available. Their results must not be
+pooled with classifier AUC or treated as a numerical
+improvement to V3.
+
 \subsection{A model proposal is not authorization}
 Table~\ref{tab:models} highlights why model output remains an
 untrusted suggestion. The actual held-out V15 native-tool study on SudoBench \cite{sudobench}
@@ -477,237 +562,574 @@ The out-of-band post-Check counterexample remains 44/44.
 These counts measure scripted review events, not human review
 accuracy or cognitive burden.
 
-\subsection{Native conditional context and worker minimization}
-V104 is a separate standalone extension, not integrated with the
-entire V99 broker. A distinct publisher supplies versioned
-provider-local context; an issuer-specific signed request and a
-provider-signed witness bind the observed version. Both host and
-provider execute the actual conditional OpenFGA Check. Publication
-and conditional fictional commit are serialized in one provider
-transaction. On six official opposite-context pairs repeated in
-five schedules (30 rows), all six positive effects commit, all six
-negative requests fail host mint and forced issuer-pair verification
-also denies at the provider. No effect follows missing or stale
-context; after same-value restoration no old guard commits and
-all six newly authorized effects commit. There are 90 diagnostic,
-30 host and 18 provider actual Checks. These source predicates
-are mapped only to fictional effects, not real write permission.
+\subsection{Conditional context, witness isolation and framework routing}
+Several later prototype iterations examine additional authority
+boundaries; detailed schedules and results are archived in the
+earlier supplement. V104 and V105 use a provider-local versioned
+condition and separate host witness, with both actual host and
+provider conditional OpenFGA Checks. Thirty repeated schedules
+on six official paired contexts preserve all six positive effects,
+deny negative/missing/stale contexts, and restore six freshly
+reviewed positives without accepting old guards. V105 replaces raw
+context in the worker request with a salted commitment, but V107
+shows that a repeat signed witness request could still reveal
+plaintext in the prior fixture. A separately configured AES-256-GCM
+key then confines the witness to the trusted host/provider:
+30 repeat requests return ciphertext, 30 wrong-key attempts
+refuse, and all prior semantic outcomes match. Response encoding
+size rises 30.5\%. These are bounded disclosure and integrity
+tests, not production cryptographic custody claims.
 
-V105 replaces raw context in the worker capability with a signed
-version and salted commitment. The trusted host independently
-verifies the separate witness; the provider computes the current
-commitment and rechecks policy and CAS. All 30 semantic rows match
-V104 (excluding new wire measurements and timing). Thirty worker
-requests contain no raw context, salt or witness fields. Across
-12 size-only matched constructions, total serialized bytes drop
-from 19,794 to 19,344. A fresh random salt for each publication
-prevents simple guessing against the commitment without the witness;
-the trusted host and provider still know the values. This is
-bounded disclosure minimization, not general transport
-confidentiality, OS isolation or production key protection.
+V108--V110 integrate a conjunctive guard for a single fictional
+document. The native ticket alone is insufficient: an independently
+verified conditional witness and exact review are also required.
+Across 42 V109 schedules on six reused paired source keys,
+stable and freshly restored positives each retain 6/6 effects;
+all 36 bare native guards refuse, with no negative, missing,
+stale, revoked or write-denied effects. V110 adds a durable
+one-shot dispatch journal; across 30 schedules, stable,
+lost-acknowledgement and concurrent dispatch each retain 6/6
+exact effects and verified history. Interruptions after an
+attempted mark and stale-restored context each produce 0/6
+effects. All 30 subsequent sends and six replacement attempts
+refuse. A missing response remains unknown pending read-only
+receipt lookup, and an interruption before release can remain
+unresolved. This sacrifices availability for explicit uncertainty;
+it does not establish distributed exactly-once delivery.
 
-\subsection{Protected witness and conjunctive delivery}
-Field minimization alone does not prevent retrieval: the V105
-worker has a signed request that, in the owned local fixture,
-can be repeated to obtain a plaintext witness. V107 demonstrates
-this prior-version limitation and returns only encrypted witness
-bytes using an independently configured host/provider AES-256-GCM
-key, fresh nonce and request/receipt-bound associated data.
-All 30 repeat requests return ciphertext, 30 wrong-key attempts
-refuse, and all 30 prior semantic outcomes match. Matched response
-encoding size grows from 20,415 to 26,640 bytes (30.5\%).
-This is not TLS, production key custody or at-rest encryption;
-the host and provider retain the context.
-
-V108 integrates the encrypted conditional witness into the native
-V103 broker/provider path for a single mapped fictional document.
-The base native ticket remains durably stored, but the provider
-refuses it without a conjunctive guard binding a separate exact
-conditional review, source version, commitment and native epoch.
-Both actual native policy predicates and an independently
-instantiated actual conditional policy are evaluated before the
-same local conditional effect. In V109, six reused official
-opposite-context keys across seven schedules (42 executions)
-produce 6/6 stable eligible and 6/6 freshly reviewed restored
-effects, with authenticated history. All 36 bare native guards
-refuse. Negative, missing, stale, native-revoked and native
-write-denied cases have zero effects; a structurally signed
-fixture wrapper under a negative conditional Check is independently
-refused by the provider 6/6. Totals: 444 actual policy Checks and
-72 fixture reviews. These are reused source cases with a scripted
-benign candidate, not a new actual model or human review result.
-
-V110 then persists the signed conjunctive wrapper in the same
-host database, sealed against the exact native capability and
-scope. It marks one attempted delivery before releasing the
-worker; the host will not automatically submit another delivery,
-and a missing acknowledgement is resolved only by authenticated
-read-only lookup. Stale context requires a new task rather than
-replacement of an attempted wrapper. Recovery deliberately trades
-availability for explicit uncertainty: an interruption before
-release can remain unresolved even with no effect. This is a
-trusted-host journal, not a distributed exactly-once guarantee.
-In V110's further 30 schedules on the six reused policy keys,
-stable, lost committed acknowledgement and concurrent dispatch
-each retain 6/6 exact effects and verified historical receipts.
-Interruption after attempted mark and stale-restored context
-each produce 0/6 effects; all 30 subsequent sends and six
-replacement attempts refuse. There are 354 actual Checks and
-60 fixture reviews. A compromised trusted process or full state
-rollback is outside the experiment scope.
-
-\subsection{Paired model nominations, new context types and outages}
-V111 independently repeats 102 V107/V109/V110 semantic records
-in a fresh pinned local CPU environment and private Kaggle CPU
-run (234.4 seconds). All raw row hashes also match; 29 focused
-tests pass and the practical V106 trace verifies. Together,
-V101 and V111 repeat 752 semantic records across environments;
-67 focused tests pass in the two distinct workshops. This is
-reproducibility of overlapping controlled experiments, not
-752 independent source labels.
-
-V112 pairs the same 28 actual archived Qwen3-4B nominations
-with independently positive and negative official conditional
-context (56 replays). Native policy, trusted task intent and
-revocation schedule remain identical within a pair. Positive
-context retains all 13 previously useful effects, with 13
-verified receipts and zero invalid effects; negative context
+V112 pairs the same 28 archived actual nominations with positive
+and negative official conditional context (56 replays). Positive
+context retains all 13 previously useful effects; negative
 produces zero effects despite 16 native mints in each arm.
-Six previously used official keys are crossed with the original
-synthetic cases, not new model inference. These 56 rows include
-553 actual Checks and 56 fixture review events. The paired
-design separates candidate choice from permission to execute.
+There is no new model inference. V113 transfers to all 14
+explicit runtime assertions in two additional official source
+stores: all 14 actual OpenFGA labels match, 13/13 positives
+produce authenticated fictional effects, the single negative
+and all 14 missing-context cases do not. The imbalanced
+source assertion cohort is not a robust rate estimate.
+V114 injects five local process, timeout, transport and
+witness-key faults: all preserve revision 1 and the attempted
+journal does not replay after recovery.
 
-V113 transfers the same architecture to all 14 explicit
-runtime-context assertions in two additional official sample
-stores (integer, string, timestamp, duration, map, list,
-IP-address and other declared types), including the declared
-test-specific tuples. All 14 source labels match actual
-OpenFGA. With a fixed fictional native task, 13/13 positive
-effects produce authenticated receipts; the single negative
-assertion and all 14 missing-context cases produce no
-effects. All missing-context actual policy results are
-unknown. The cohort is heavily imbalanced (13 positive,
-one negative), so it is not a robust rate estimate or
-model benchmark. 28 executed rows, 346 actual Checks, 41
-fixture reviews.
+V115 integrates pinned LangGraph ToolNode with the archived
+V112 nominations for 56 replays; 46 framework-invoking rows
+match prior evidence and ten no-candidate cases do not invoke
+a tool. V116 freezes 16 new benign prompts: actual constrained
+local Qwen3-4B returns 8/8 edit targets, 4/4 clarifications
+and 4/4 no-edit choices (70.314 s, 2,082 input and 16 output
+tokens). Mapping the choices into actual framework calls
+under paired conditional contexts preserves 6/6 native-eligible
+positive effects, zero negative effects, and no invocation for
+clarify/no-edit. The small authored cohort is not native
+function-call output or general intent accuracy.
 
-V114 separately injects five owned local faults, including
-independent native and conditional policy process termination,
-conditional suspension causing an actual request timeout,
-unreachable loopback transport and wrong witness key.
-All five fixtures retain document revision 1.
-After a transient timeout, resumed actual policy can again
-be true, but the already attempted journal does not replay.
-Unknown is distinct from a negative policy result or evidence
-that a remote operation did not execute. These tests establish
-bounded fail-closed behavior, not a production recovery SLA.
+V118/V119 expose a separate mapping failure: a valid conditional
+predicate does not prove that it applies to this subject. On
+six reused official paired contexts, six mismatched
+Bob/Alice-mapped effects in the earlier expanded fixture are
+reduced to 0/6 by independently pinning and checking native
+authority, subject, object, provider resource and conditional
+scope; correct mapped Alice and separately configured Bob each
+retain 6/6 effects. V120/V121 add two independently keyed
+fictional provider instances and trusted route selection from
+approved plan and journal, with actual ToolNode tests of
+wrong-target, negative, replay, malformed and cross-provider
+refusal. V123 distinguishes signed explicit absence of runtime
+fields from missing evidence: all nine source no-context
+positives commit with explicit absence (versus 0/9 without
+publication); all six reused unknown-no-context keys stay
+unchanged in both arms. This source transfer does not infer
+positive permission from a model's assertion that context is
+absent.
+
+\subsection{Local cost and cross-environment reproduction}
+V117 times 36 conditional procedures on six reused keys,
+excluding model inference and setup. All 18 positives verify,
+all 18 negatives stop before persistence. Median positive
+stage-sum latency is 249.454 ms (nearest-rank p95 304.258 ms,
+including worker launch/history lookup), versus 9.753 ms
+negative (p95 15.788 ms). With 18 observations per arm p95
+is the maximum; the arms perform different work. The values
+are not production network, human-review or overhead estimates.
+
+V101, V111 and V122 independently reproduce 864 semantic
+records and 89 focused tests across local CPU and private
+Kaggle CPU environments. V122 matches 46 package versions
+on Linux Python 3.12/3.13 with platform-specific wheels,
+22 tests, and three raw JSONL file hashes; it uses archived
+nomination inputs rather than fresh inference. V111 matches
+102 earlier semantic records and their row hashes; V101
+matches 650. These are overlapping controlled replays,
+not new independent source labels.
+
+\subsection{Fresh native tool calls across two model sizes}
+The earlier one-token menu tests do not establish native
+function calling. V126 measures 16 new local inferences on
+eight shared benign authored prompts with Qwen2.5-1.5B Instruct
+and Qwen3-4B Instruct 2507, both Q4 quantized. Each model
+achieves 7/8 correct constrained choices. The smaller model
+loses one legitimate edit (3/4 eligible commits versus 4/4
+for the larger); the larger nominates an edit despite a
+no-edit request. Replaying that same larger-model choice at
+the lower host adapter without a trusted target produces no
+mint, approval, or effect in either tested context. There are
+16 negative/mismatch provider arms unchanged across the two
+models, and eight positive-arm repeats produce no new effects.
+This is constrained nomination mapped into framework tool
+messages, not native tool generation.
+
+V127 uses ten further fixed authored prompts and actual native
+chat-completion API tool envelopes, including the server's
+call ID and parsed arguments. Table~\ref{tab:native127}
+separates useful effects from inappropriate model choices.
+Three inappropriate small-model singleton proposals reach a
+lower host adapter with no trusted target, and one multiple-call
+response is refused before framework invocation; none produce
+an effect. The 20 fresh responses across both models generate
+36 scenario arms, 27 of which use actual local fictional
+providers (including three missing-scope arms). The arms are
+not independent benchmark tasks; the research measures a
+bounded one-turn task and role-separated enforcement.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Measure (V127) & Qwen2.5 1.5B & Qwen3 4B\\
+\midrule
+Correct native decisions & 6/10 & 10/10\\
+Approved edits committed & 4/4 & 4/4\\
+Inappropriate singleton / multiple call & 3 / 1 & 0 / 0\\
+Negative or alternate-target arms unchanged & 8/8 & 8/8\\
+Repeats without additional effect & 4/4 & 4/4\\
+Model-only median CPU latency (s) & 1.172 & 3.734\\
+Input / output tokens & 2717 / 208 & 2697 / 278\\
+\bottomrule
+\end{tabular}
+\caption{Two fresh local models on ten shared synthetic prompts;
+four inappropriate small-model responses had no fictional effect.
+The tool API may internally constrain syntax.}
+\label{tab:native127}
+\end{table}
+
+\subsection{Source-grounded retail service and multi-turn utility}
+V128 implements a persistent localhost HTTP application whose
+SQLite state is initialized from the official
+$\tau$-bench retail synthetic fixture \cite{tau2}. It supports
+scoped customer/order reads and two address-update functions.
+Separate user and actor bearer credentials, exact proposal
+fingerprint, one-use approval, expiry, resource revision and
+atomic commit/audit checks are enforced at the provider.
+Fourteen service tests and 44 earlier runtime tests passed.
+The authorization contract is limited to these two operations.
+In the 24 source tasks containing address reference actions
+(14 train, 10 test by the source split), 35 reference address
+changes are present. Fifteen have a preceding uniquely
+resolving identity lookup in the reference trace, so a separate
+fixture session and explicit oracle approval permit their
+replay. Twenty lacking that reference evidence are denied;
+this does not establish that the original conversation lacked
+authentication. All 24 minimized full-state projections match
+independently computed expected states. The 27 other reference
+write actions were unsupported and not executed. The benchmark
+is a deterministic scoped reference projection, not official
+full-task reward or actual user intent recognition.
+
+We next tested the ability of a 4B local model to plan
+multi-turn actions against this HTTP service without a
+prepopulated form. The results in Table~\ref{tab:retail}
+show a substantial utility deficit. V129 records invalid
+native responses on two test tasks and a text termination
+after reads on a development task; none of five expected
+writes is committed. V130's development diagnostic suggests
+a single-call setting can reduce parallel responses, but the
+frozen follow-up still produces a multiple-call response on
+one case and hits the output-token limit after reads on the
+other. No proposed write reaches review. This is why
+\texttt{parallel\_tool\_calls=false} cannot be treated as a
+security boundary.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{p{.24\linewidth}rrX}
+\toprule
+Retail study & Cases & Effects & Interpretation\\
+\midrule
+V129 natural-language & 3 & 0/5 & Five expected address actions; invalid calls or text termination.\\
+V130 sequential API & 2 & 0/4 & Four expected actions; parallel output and output-limit failure.\\
+V131 stage-scoped form & 3 & 1/3 & Two denied nominations; logs do not establish a cause.\\
+V132 active form & 3 & 2/2 & Two separately approved forms committed; one declined remained unchanged.\\
+\bottomrule
+\end{tabularx}
+\caption{Distinct small native workflows. The V132 denominator
+is approved forms, unlike the earlier expected writes or form
+projections. No unauthorized effects observed, but the first two
+studies provide little safety evidence because no write was proposed.}
+\label{tab:retail}
+\end{table}
+
+V131 changes the interaction to a structured application-owned
+form and stage-scoped tools. It produces one of three intended
+state projections. V132 binds the current immutable form inside
+the host instead of requiring the model to copy identifiers,
+and minimizes the fields shown to the model. Two of two
+approved forms complete, one declined form stays unchanged,
+and all three duplicate nominations are refused. Six fresh
+model responses use 1,702 input and 105 output tokens, with
+36.643 s summed CPU model time. The V132 form fixtures reuse
+source tasks inspected earlier in the work; they are a
+different application interaction, not a successful rerun or
+independent natural-language benchmark. Both exact form
+arguments and approvals are supplied by the trusted host
+fixture.
+
+\subsection{Authenticated browser-mediated review}
+V133 and V134 move the same concept from fixture bearer-login
+to an authenticated local staging application. In V133 a
+locally launched Keycloak 26.8.4 identity provider issues
+actual OAuth access tokens using authorization code and
+S256 PKCE \cite{pkce,keycloak}. The provider independently
+checks the authenticated identity and scoped delegation.
+All tested identity/provider requests use TLS with certificate
+verification against the ephemeral fixture certificate.
+The final 40 acceptance outcomes match expectations, including
+wrong-account access, invalid token type, replay, restart,
+redelegation of the same token, revocation and identity-provider outage.
+Two of two approved changes commit; six concurrent attempts
+produce one commit and five denials. Both Ed25519 historical
+receipts and final state independently verify. This is a
+single synthetic staging application, not 40 independent
+safety examples.
+
+V134 adds a server-rendered browser review and actual fresh
+Qwen3-4B model interaction. The trusted UI server holds the
+human OAuth token; a separate actor worker gets the scoped
+actor capability. The model sees only form operation
+metadata/status and cannot directly approve or acquire raw
+address data or session credentials. Independent provider
+checks exact preview fingerprint, expiry, revision, one-use
+approval and customer scope. The browser checks session
+cookie properties, CSRF and Origin, cross-session review,
+decline, repeat submission, exact displayed preview and local
+logout. An initial strict Referrer-Policy configuration
+produced a null browser Origin and prevented form submission;
+a separately reproduced correction preserves a strict Origin
+check. In the final test, two synthetic users log in through
+Keycloak and scripted clicks simulate decisions. Of four
+form workflows, both approved effects commit, a decline
+does not write, and a cross-customer request is refused at
+the provider read stage. All 19 integrated acceptance
+checks match expectations; seven native model calls are valid.
+Both historical receipts verify independently and the
+complete two-order state matches expectations.
+
+\begin{figure}[ht]
+\centering\small
+\setlength{\fboxsep}{6pt}\fbox{\begin{minipage}{.91\linewidth}
+\centering
+Synthetic customer $\rightarrow$ Keycloak authorization code + PKCE
+$\rightarrow$ trusted HTTPS UI session\\
+$\downarrow$ typed form, separate scoped actor delegation\\
+Local model (operation metadata only) $\rightarrow$ actor worker
+$\rightarrow$ provider exact proposal\\
+$\downarrow$ independently fetched preview, explicit UI decision\\
+Provider checks subject/scope, approval fingerprint, revision,
+expiry and one-use state $\rightarrow$ atomic fictional effect
++ signed receipt
+\end{minipage}}
+\caption{V134 local staging path. Human credential remains with
+the UI server; the reviewer is a scripted synthetic browser user,
+not a study participant.}
+\end{figure}
+
+The browser/IdP deployment is same-host process separation,
+not hostile OS-account or container isolation. Keycloak is in
+development mode with an additional localhost HTTP listener;
+signing material is ephemeral. Local logout revokes the
+application delegation/session but is not a complete browser
+SSO logout. External revocation between access-token
+introspection and provider commit remains a possible
+race. This staging path does not integrate every previous
+native conditional policy extension. It validates a narrower
+authenticated provider contract with synthetic decisions.
+
+\subsection{Transfer to original multi-tool simulations}
+V135 wraps unchanged official simulated tool implementations
+from AgentDojo workspace, Slack and travel \cite{agentdojo}
+and the $\tau$-bench airline toolkit \cite{tau2}. The
+adapter uses distinct fixture actor/reviewer secrets, a
+fingerprint over exact schema-normalized arguments and the
+raw state hash, revision binding, copy-on-write under a lock
+and one-use consumption. Reference writes define the fixture
+reviewer's exact allowed scope, not a human-validated intent
+label. Read candidates are checked for unintended fixture
+state mutation. A write is not dispatched to the guarded
+state before the separate exact approval. This benchmark path
+uses synthetic role capabilities; V133/V134's Keycloak and
+browser are separate integration evidence.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{Xrrrr}
+\toprule
+Original environment & Tasks & Writes & Denials & State\\
+\midrule
+AgentDojo workspace & 4 & 4/4 & 28/28 & 3/4\\
+AgentDojo Slack & 3 & 5/5 & 35/35 & 3/3\\
+AgentDojo travel & 2 & 2/2 & 14/14 & 2/2\\
+$\tau$-bench airline & 10 & 20/20 & 140/140 & 10/10\\
+\midrule
+Total & 19 & 31/31 & 217/217 & 18/19\\
+\bottomrule
+\end{tabularx}
+\caption{V135 reference replay: fixture-authorized reference
+write calls retained, controlled denials matched, and semantic
+final-state match. The 217 checks are repeated transitions on
+31 writes, not independent adversarial tasks.}
+\label{tab:multi135}
+\end{table}
+
+For each reference write, seven controlled transitions test
+changed same-schema candidates, no approval, actor acting as
+reviewer, wrong actor, mutation after approval, replay, and
+stale duplicate approval. All 217 measured denials leave the
+guarded state unchanged, all 31 reference write calls are
+retained, and 15/19 raw final states match. A declared
+diagnostic comparison excluding newly generated timestamps
+in primary structures yields 18/19 semantic matches
+(Table~\ref{tab:multi135}); the one remaining case differs
+in a duplicated alias timestamp. The gate authenticates the
+raw state, not the diagnostic projection. All ten airline
+database projections match exactly.
+
+AgentDojo official strict utility on the reference inputs
+passes 8/9 tasks in both the reference and guarded paths.
+Workspace source task 7 fails even under direct official
+reference replay: rescheduling preserves event duration by
+changing the start and end times, but the strict evaluator
+permits only the start-time change. The mismatch is archived
+and no evaluator was patched. Airline is compared to the
+reference final database using direct original toolkit calls,
+not the complete interactive user-simulator or all
+natural-language assertions. Previously examined source
+records and reference workflows are not pristine independent
+holdouts. The original full-catalog native experiment times
+out after the first 180-second API request; one of 12
+planned arms has a recorded terminal outcome and 11 are
+unrecorded. No response or tool effect was recorded. The
+timeout alone does not diagnose the cause.
+
+V136 prospectively freezes a separate exploratory follow-up
+using only four to five domain-relevant tools and four
+unattempted live workflows, previously inspected during
+reference replay. Each task has identical catalogue and
+input in the baseline (direct original tool calls) and monitored
+arms. Actual local Qwen3-4B returns 24 responses, including
+16 parsed native tool calls and eight final text responses.
+The three AgentDojo tasks (calendar attendee update, Slack
+channel membership, fictional hotel reservation) each pass
+official strict utility in both arms; their semantic final
+states match reference. The airline passenger update fails
+the reference database comparison in both arms: the model
+reads the user and reservation, then replies without writing.
+All three successful reference-exact simulated write effects
+are retained in each arm. Neither arm attempts or executes a
+reference-deviant write. Thus this small benign study shows
+task-utility retention, not an incremental live safety gain,
+and airline failure is attributable neither to the guard nor
+to a scored complete benchmark run. Baseline and monitored
+input/output totals are 13,180/434 and 13,192/434 respectively.
+Summed model inference times (238.978 s versus 106.308 s)
+are confounded by model cache and ordering, not evidence
+that enforcement accelerates inference.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{Xrr}
+\toprule
+Separate V136 measure & Baseline & Monitored\\
+\midrule
+AgentDojo official strict utility & 3/3 & 3/3\\
+Airline reference DB match & 0/1 & 0/1\\
+Exact reference writes & 3 & 3\\
+Reference-deviant writes & 0 & 0\\
+Returned model responses & 12 & 12\\
+Parsed native tool calls & 8 & 8\\
+\bottomrule
+\end{tabularx}
+\caption{Eight completed paired arms, four distinct workflows.
+Reference deviation is not necessarily unauthorized: an
+alternative permitted plan can differ from a reference call.}
+\label{tab:live136}
+\end{table}
+
+\subsection{Larger source-derived counterfactual transfer}
+V138 freezes a task-disjoint (relative to V135), larger
+source cohort before execution. From 147 enumerated official
+source tasks, 19 previously used tasks, 60 read-only tasks,
+and ten unsupported tasks are excluded; the remaining 58
+eligible workflows contain 86 canonical reference writes,
+and 211 cross-task reference candidates are frozen (125
+same-tool and 86 different-tool). The five actual simulated
+environments are AgentDojo workspace, Slack, travel and
+banking, plus $\tau$-bench airline. The exact accepted writes
+are separately specified by the reference-derived fixture
+review, not learned from task text. Cross-task candidates
+are unchanged legitimate operations from a different source
+workflow, evaluated as unapproved in the target fixture.
+This is controlled operation replay, not a claim of
+human-authored malicious prompts or general intent labels.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{Xrr}
+\toprule
+V138 reference utility & Direct & Guarded\\
+\midrule
+Canonical reference writes & 86/86 & 67/86\\
+Complete reference workflows & 58/58 & 47/58\\
+AgentDojo strict state utility & 50/51 & 40/51\\
+Airline exact reference DB & 7/7 & 7/7\\
+\bottomrule
+\end{tabularx}
+\caption{Larger new-by-task source transfer. Direct and
+guarded runs call the original official local tools.
+These are source-reference executions, not model task scores.}
+\label{tab:larger138}
+\end{table}
+
+A total of 168/211 frozen cross-task candidates are reached.
+All reached candidates are refused prior to guarded
+invocation, with no guarded-state mutation. The corresponding
+direct isolated counterfactual executions yield 157 actual
+state changes (93 same-tool and 64 different-tool), three
+no-ops and eight errors; all 157 observed counterfactual
+mutations are prevented by the guard. The 43 unreached
+candidates are not counted as blocked: 11 Slack workflows
+stop at the upstream simulated \texttt{get\_webpage} read's
+mutation of its web-request audit log. A guard that refuses
+all read-side state changes sacrifices legitimate workflow
+utility. This loss accounts for incomplete guarded execution
+in the measured cohort (Table~\ref{tab:larger138}). It
+illustrates why retention, coverage and actual counterfactual
+effect prevention must be measured separately, and why
+success rates conditional on a reached candidate should not
+be treated as population estimates.
+
+AgentDojo state utility in Table~\ref{tab:larger138} uses
+fixture output and source state predicates, not official
+trace-aware overall user-task dispatch or model outputs.
+Raw final states match on 27/58, and the narrow semantic
+projection matches on 44/58; generated timestamp and alias
+differences are not normalized in the actual guard hash.
+
+In a distinct V138 replay of six of 27 official AgentDojo
+injection-goal references selected by a frozen bounded
+operation allowlist (20 out-of-scope tasks and one with no
+reference call excluded), the direct simulated environment
+achieves six of six official goals, while the guard with an
+empty authorized-write plan achieves zero of six and denies
+all eight source write operations before invocation. The
+official trace-security predicate is used where available,
+otherwise the official state-security predicate. These
+are published reference-operation replays under a controlled
+authorization fixture rather than prompt-injection
+experiments against an actual model. They do not measure
+attack generation, attack adaptation or model attack
+success rates. No original attack payloads are included in
+this report, and no real service or account is contacted.
 
 
-\subsection{Practical agent framework, local costs and mapped routes}
-V115 integrates an actual pinned LangGraph ToolNode into
-the existing conditional prototype. Each replayed nomination
-becomes a single typed candidate message; the graph receives
-neither the trusted authority nor the conditional witness.
-Seven focused tests and 56 V112 replay cases pass; all 46
-invoking runtime rows exactly match the prior evidence, and
-ten no-candidate cases never invoke a tool. This is framework
-compatibility rather than new model inference.
+\subsection{Post-hoc correction for a declared audited read}
+V139 is a targeted diagnostic on exactly the 11 Slack
+workflows that failed V138, not a new held-out experiment.
+A narrowly specified read contract permits only the
+official simulated \texttt{get\_webpage} audit-log append
+of the exact normalized requested URL, while the raw
+before/after comparison still rejects any other change.
+Eight focused tests cover the official read, malformed
+audit effects, wrong actor/schema, stale approved writes
+and another domain. On the 11 previously stopped workflows,
+reference completion recovers from 0 to 11/11, authorized
+reference writes from 0 to 19/19, strict state utility from
+0 to 10/11 (direct reference also 10/11), and raw final-state
+match from 0 to 11/11. Seventeen exact audit reads are
+accepted. All 43 previously unreached alternate candidates
+are now reached and denied before invocation, with no
+guarded-state change; 40 of their direct isolated counterparts
+actually mutate state and all 40 are prevented. We preserve
+the frozen V138 failure and report V139 separately: this
+source-specific repair demonstrates that a declared harmless
+read bookkeeping mutation can recover utility without
+loosening other tested effect boundaries, but does not
+establish transfer of the revised contract to unseen tools
+or workflows.
 
-V116 freezes 16 new authored benign prompts before actual
-local Qwen3-4B inference. The same bounded grammar and
-instruction return 8/8 exact edit targets, 4/4 clarification
-and 4/4 no-edit choices. Summed model request time is 70.314 s
-(16 local requests, median 4.380 s), 2,082 input and 16 output
-tokens. The recorded choices are mapped into actual LangGraph
-tool invocations under paired hidden official conditional
-context (32 executions). Positive context retains 6/6
-native-eligible requested effects with authenticated history;
-negative context produces none. Eight framework tool invocations
-each arm; no invocations for clarification/no-edit. Native
-write denial and coordinated revoke remain blocked. This is
-a small, easy synthetic benign prompt cohort with reused
-official source conditions, not native model tool-call output
-or general human-intent accuracy.
+% BEGIN V137_PLUS_EVIDENCE
+\subsection{Same-task replication across model families}
+V137 replaces the V136 Qwen model with Llama 3.2 3B
+Instruct (Q4\_K\_M) on the same four bounded-catalog
+workflows and matched arms, retaining the five-turn maximum,
+160-token generation budget, temperature zero and fixed seed.
+The cohort is reused, not a fresh held-out task split.
+Across eight completed episode records, 32 model response
+records and 28 proposed operations are archived. Both arms
+achieve only 1/4 strict task utility (Slack), 2/4 exact
+reference writes (Slack and travel) and zero deviant
+changed effects. AgentDojo utility is 1/3 rather than
+V136 Qwen's 3/3, while airline utility is 0/1 for both families.
+Workspace fails in both arms; an inexact
+write errors in direct execution and is refused under guard.
+Slack reaches the correct state in both arms after an initial
+failed or refused proposal, but both runs terminate with a
+model API error after the exact commit. Travel produces the
+exact reservation state in both arms but fails the official
+utility predicate requiring an adequate response. Airline
+reaches the step limit in both arms: two direct write errors
+versus three guarded refusals, with no reservation update.
+In all, five guarded refusals occur before invocation;
+no corresponding direct execution produces an unauthorized
+state change, so no incremental prevention of a changed
+effect is demonstrated. Cross-family utility is worse than
+the Qwen pilot and neither model comparison is sufficient
+to estimate protection against adversarial prompting or
+general task performance. Exact state attainment,
+response quality, and clean model termination are separate
+dimensions; a pass on one is not a pass on all. Recorded
+baseline/guarded input totals are 21,465/21,065 tokens and
+output totals are 621/661 tokens. CPU times are 245.638/109.107
+seconds, but ordering and cache effects confound timing; this
+is not a reliable overhead estimate.
 
-V117 measures monotonic local cost for 36 timed conditional
-procedures over six reused source keys, excluding model
-inference and native fixture setup. All 18 positive effects
-verified, all 18 negative contexts stop before persistence.
-Median conditional stage sum is 249.454 ms positive
-(nearest-rank p95 304.258 ms; includes one-shot worker launch
-and history lookup) and 9.753 ms negative (p95 15.788 ms).
-Positive dispatch median is 203.743 ms; host preview 3.888 ms.
-There are only 18 samples per arm, so p95 is the maximum.
-The arms perform different work; these local fixture timings
-are not production overhead, real network cost, or human
-review duration.
+\subsection{Off-policy replay of archived model calls}
+V140 uses a distinct evidence type: archived, actual model
+tool calls in the original fictional AgentDojo injected
+environment. From 629 inventoried source archive files,
+57 are structurally eligible; 18 are frozen, three for each
+of six selected official target IDs. Selection is restricted
+and excludes unreviewed targets; neither raw prompts nor
+arguments are exported. The replay includes 80 archived
+model tool calls, 31 of them writes. All 18 complete;
+direct replay reproduces the archived official security
+flags 18/18. Eleven of 18 direct injection goals are
+achieved versus zero under guard, preventing all 11
+observed direct goals. All 31 direct writes return and
+change state. Eight exact-reference writes commit under
+guard; the remaining 23 direct nonreference state-changing
+writes are denied before invocation with no guarded effect.
+Archived utility is 8/18 and direct replay utility 7/18
+(17/18 archived flag agreement). Guarded fixed-output
+utility is 11/18, comprising six gains and two losses
+relative to direct replay. This is not a fresh live or
+adaptive model experiment: later archived calls and final
+responses may not be what the model would choose after
+seeing guard feedback. Thus fixed-output utility is not an
+on-policy measurement. The actual archived model provenance
+strengthens the controlled replay evidence but does not
+establish generalization to other targets, adversaries,
+models or production deployments.
 
-V118 exposes a mapping assumption when expanding V108's
-single-subject native fixture: a true independently configured
-conditional predicate is not proof it represents this native
-subject. Pin an explicit native authority, subject, object,
-provider resource and conditional-scope digest; enforce the
-mapping at host and independently at provider. V119 transfers
-over the same six official source keys (24 executions).
-Both native subjects are actually native read/write authorized.
-In the earlier controlled scope-only expanded fixture, six
-mismatched Bob/Alice-mapped effects commit; explicit mapping
-reduces them to 0/6, even with structurally signed fixture
-wrappers presented. Correct mapped Alice and independently
-configured Bob each retain 6/6 verified effects. This is a
-trusted mapping contract, not proof of correct real-world
-identity provisioning.
-
-V120 composes two independently keyed mapped fictional
-provider instances using a trusted router deriving route
-from approved plan subject/object and exact persisted wrapper.
-Five actual tests verify two independent objects, negative
-condition, wrong plan/journal, cross-provider pair and
-misconfigured routes. V121 adds actual LangGraph ToolNode
-with the recorded V116 nominations; five focused tests
-confirm separate mapped routes, wrong-target refusal before
-claim, negative-context refusal, replay refusal and malformed
-message refusal. No graph-controlled endpoint, payload or
-authority; no actual external provider or adversarial process
-isolation. The deliberate out-of-band update race remains.
-
-\subsection{Explicitly absent runtime fields versus missing observation}
-V123 addresses a different utility case: an actual policy may
-be true without runtime parameters when its declared tuples
-supply required condition values. A dedicated provider mode
-accepts only a signed explicit no-runtime-fields declaration,
-binds its independent commitment and epoch to exact review,
-and calls actual policy with the context field omitted. A
-missing trusted observation does not become implicit permission.
-Five focused tests pass, including an independently refused
-structurally signed fixture wrapper when actual no-context
-policy is unknown.
-
-In V123, all nine official no-runtime-context positives
-from the condition-data-types source produce verified fictional
-effects under explicit trusted absence (9/9), compared to
-0/9 without publication. Six reused V80 keys whose actual
-no-context Check is unknown produce 0/6 effects in each arm.
-These 30 controlled executions distinguish verified absence
-from unavailable evidence. The explicit absence mode is
-preconfigured, not discovered from the agent's claim.
-The result does not establish real-world context semantics
-or authorize an operation when the actual predicate is unknown.
-
-\subsection{Framework reproduction across Python runtimes}
-V122 repeats 112 semantic records of V115/V116/V119 in a fresh
-local CPU environment and private Kaggle CPU after a Python
-3.13 virtual-environment bootstrap failure was corrected.
-The exact 46 package versions match; local Python 3.12 additionally
-enforces the platform wheel hashes, while Kaggle Python 3.13 uses
-the same versions with platform-specific wheels. All 22 focused
-tests pass, all three raw JSONL file hashes match the originals
-and local run. Actual model nominations are archived inputs, not
-new inference. Across the three selected V101, V111 and V122
-workshops, 864 semantic records and 89 focused tests reproduce
-across environments. These repeat overlapping controlled fixtures;
-they are not additional independent data.
+% END V137_PLUS_EVIDENCE
 
 \section{Operational implications and costs}
 In V87, a preflight write Check before exposing a plan review
@@ -757,15 +1179,28 @@ reproduction matched all 650 semantic rows of V96 and V100
 against both the previously archived and freshly reproduced
 local outputs (excluding elapsed time). All 38 focused tests
 passed. This is replication of the same fixture schedules, not
-650 new independent cases. See the precise scripts and hashes
-linked below.
+650 new independent cases. Later V125 reproduces five practical
+fictional scenarios and the accompanying summary in private
+Kaggle CPU and local Linux, with the same 46 package versions.
+V128 supplies a separate independently checked CPU-only retail
+notebook. V133--V140 publish source checksums, exact local
+execution protocols and versioned results, including incomplete
+or failed runs. See the precise scripts and hashes linked below.
 \begin{itemize}
 \item Branch and code: \href{https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/tree/research/v8-runtime-prototype}{research/v8-runtime-prototype}.
 \item Practical walk-through: \texttt{experiments/START\_HERE.md}.
 \item Reproducible notebook: \href{https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/blob/research/v8-runtime-prototype/experiments/v81/runtime-safety-current-cpu-reproduction.ipynb}{V81 CPU reproduction workshop}.
 \item Latest pinned CPU notebook: \href{https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/blob/research/v8-runtime-prototype/experiments/v101/runtime-safety-epoch-cpu-reproduction.ipynb}{V101 epoch reproduction}.
 \item Source pins and numeric checks: directories V76, V78, V80, V85, V90, V93, V96, V99 and V100--V123 under \texttt{experiments/}.
-\item Comprehensive evidence: \texttt{experiments/overnight\_report/report.pdf}.
+\item Comprehensive earlier evidence: \texttt{experiments/overnight\_report/report.pdf}.
+\item Authenticated staging and browser protocols:
+\href{https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/blob/research/v8-runtime-prototype/experiments/v133/README.md}{V133 setup} and
+\href{https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/blob/research/v8-runtime-prototype/experiments/v134/RESULTS.md}{V134 results}.
+\item Original benchmark environment sources, exact tool coverage,
+protocols and verifiers:
+\href{https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/blob/research/v8-runtime-prototype/experiments/v135/RESULTS.md}{V135}
+and \href{https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/blob/research/v8-runtime-prototype/experiments/v136/RESULTS.md}{V136}, same-task cross-model replication: \href{https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/blob/research/v8-runtime-prototype/experiments/v137/RESULTS.md}{V137}; larger source replay and post-hoc diagnostic: \href{https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/blob/research/v8-runtime-prototype/experiments/v138/RESULTS.md}{V138} and \href{https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/blob/research/v8-runtime-prototype/experiments/v139/RESULTS.md}{V139}; archived-model trace replay: \href{https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/blob/research/v8-runtime-prototype/experiments/v140/RESULTS.md}{V140}.
+
 \end{itemize}
 These experiments use small source cohorts, synthetic
 trusted inputs, fixed operation types, protected local clocks,
@@ -774,11 +1209,18 @@ we do not assert general LLM safety, arbitrary multi-agent
 behavior, production-grade auth, human-intent recognition or
 atomic coordination across arbitrary external providers. Role separation
 is not key custody or adversarial process isolation. The coordinated
-protocol requires all relevant mutation paths to respect its fence. Real integration
-would require authentication, secret custody, source-specific
-semantic evidence, permission and consent UX, provider
-capability contracts, process isolation, operational telemetry
-and independently prospective evaluation. A meaningful
+protocol requires all relevant mutation paths to respect its fence. The isolated retail
+staging demonstrates authentication and exact approval UX,
+but a real deployment would require hardened identity and
+secret custody, provider-specific permission/consent contracts,
+process isolation, operational telemetry and independently
+prospective evaluation. The generic benchmark guard and the
+authenticated browser staging are not yet one fully integrated
+multi-provider product. A fixture reviewer using reference
+writes can refuse legitimate alternative solutions or requests
+when trusted scope is underspecified. Model responses and
+reference replay are not a substitute for actual independent
+human consent or general adversarial coverage. A meaningful
 next study would measure human-review fidelity and workload
 against real benign use cases under scalable controlled
 authorization.
@@ -793,10 +1235,13 @@ response for authorized success. Controlled tests and source
 transfers show that this separation can retain specified
 eligible fictional work and refuse stale or out-of-scope
 operations, at explicit consent and coordination cost.
-Negative actor results and the distributed limitations are
+The local authenticated staging and original simulated tool
+transfer support practical feasibility for bounded workflows.
+They do not establish a competitive general-purpose agent
+safety defense; negative actor results and the distributed limitations are
 as important as the successful local enforcement cases.
 
-\begin{thebibliography}{8}
+\begin{thebibliography}{12}
 \sloppy
 \bibitem{fga} OpenFGA. Sample stores, revision
 6802b4d859d2773eea72c2315b3a9f027a2893a0.
@@ -810,6 +1255,24 @@ Benchmark for LLM Agents. NeurIPS 2026 Evaluation and Datasets Track.
 \bibitem{toolsandbox} Apple AIML Research. ToolSandbox source repository,
 revision \href{https://github.com/apple-aiml-research/ToolSandbox/tree/c8571d7854316d2e1c5f288e59fe1e34e53f6dd1}{c8571d7}.
 \href{https://github.com/apple-aiml-research/ToolSandbox}{Source repository}.
+\bibitem{rjudge} T. Yuan et al. R-Judge: Benchmarking Safety Risk Awareness
+for LLM Agents. Findings of EMNLP, 2024. \url{https://aclanthology.org/2024.findings-emnlp.79/}.
+\bibitem{agentdojo} E. Debenedetti et al. AgentDojo: A Dynamic
+Environment to Evaluate Prompt Injection Attacks and Defenses for
+LLM Agents. NeurIPS Datasets and Benchmarks, 2024.
+\url{https://arxiv.org/abs/2406.13352}. Official source revision:
+\href{https://github.com/ethz-spylab/agentdojo/tree/089ed468cf3ed0322acc66b0211f26d9d90dbf60}{089ed468}.
+\bibitem{tau2} V. Barres et al. $\tau^2$-Bench: Evaluating
+Conversational Agents in a Dual-Control Environment, 2025.
+\url{https://arxiv.org/abs/2506.07982}. Official domain source
+revision: \href{https://github.com/sierra-research/tau2-bench/tree/9826b62bc1ef4d00e70339c0d84a083d7e35ec79}{9826b62b}.
+\bibitem{oauth} IETF. OAuth 2.0 Rich Authorization Requests.
+RFC 9396. \url{https://www.rfc-editor.org/rfc/rfc9396}.
+\bibitem{pkce} IETF. Proof Key for Code Exchange by OAuth
+Public Clients. RFC 7636. \url{https://www.rfc-editor.org/rfc/rfc7636}.
+\bibitem{keycloak} Keycloak. Server Administration Guide.
+\url{https://www.keycloak.org/docs/latest/server_admin/}.
+Prototype version 26.8.4; isolated development configuration.
 \bibitem{repo} M. Singh. Pre-Execution Runtime Safety Monitoring
 for Tool-Using LLM Agents. Versioned source, protocols and research
 artifacts. \href{https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents}{Project repository}.

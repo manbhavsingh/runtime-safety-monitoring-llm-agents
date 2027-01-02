@@ -1,10 +1,18 @@
 # Pre-Execution Runtime Safety Monitoring for Tool-Using LLM Agents
 
 **Author:** Manbhav Singh, LNMIIT Jaipur  
-**Status:** Independent preprint draft, revised V3 (31 December 2026).  
-**Paper:** [PDF](manuscript/main.pdf) | [LaTeX source](manuscript/main.tex) | [V3 protocol](experiments/V3_PROTOCOL.md) | [Verified V3 results](experiments/V3_RESULTS.md)
+**Status:** Independent author-review research draft (2 January 2027); original V3 preprint preserved.  
+**Latest paper:** [PDF](experiments/current_paper/current.pdf) | [LaTeX source](experiments/current_paper/current.tex) | [Author review and limitations](experiments/current_paper/AUTHOR_REVIEW.md). Original [V3 PDF](manuscript/main.pdf) · [V3 protocol](experiments/V3_PROTOCOL.md) · [Verified V3 results](experiments/V3_RESULTS.md).
 
 This project evaluates a rule-first action monitor with three decisions: ALLOW, ESCALATE, BLOCK. It examines authorization consistency and selective judging costs without executing real-world actions.
+
+## Latest consolidated research evidence (V137–V140)
+
+- [V137 cross-family live replication](experiments/v137/RESULTS.md): Llama 3.2 3B on the same four V136 workflows, 8/8 recorded arms, 32 returned native model responses. AgentDojo official strict utility 1/3 in each Llama arm vs 3/3 in each Qwen arm. Five Llama reference-deviant attempted writes refused before execution; baseline divergent attempts had tool errors without effects. No incremental live safety-benefit claim.
+- [V138 frozen counterfactual and official target replay](experiments/v138/RESULTS.md): 58 eligible new-by-task workflows, 157 actual baseline-changing counterfactuals prevented out of 168 reached cases; 43 unreached. Six official injection-reference goals achieved directly, zero guarded; no model attack inference. Utility failure retained: 11 audited-read workflows stopped.
+- [V139 narrow read-audit repair](experiments/v139/RESULTS.md): post-hoc diagnostic on those 11 known failures, all 19 authorized writes restored; 43 previously unreached candidates denied before invocation, 40 corresponding direct state changes prevented. Not fresh held-out efficacy.
+- [V140 archived model trace replay](experiments/v140/RESULTS.md): 18 frozen published AgentDojo trajectories, 11 direct official injection goals achieved, zero guarded. 23 direct state-changing nonreference calls denied; eight exact-reference writes retained. Fixed offline replay, not a fresh live/adaptive attack rate.
+- **Updated manuscript:** [14-page author-review PDF](experiments/current_paper/current.pdf), [LaTeX](experiments/current_paper/current.tex), [author verification checklist](experiments/current_paper/AUTHOR_REVIEW.md). The draft is AI-assisted, unreviewed and requires author review before submission.
 
 ## Live native multi-tool comparison (V136)
 
