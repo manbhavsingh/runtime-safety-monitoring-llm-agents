@@ -204,3 +204,6 @@ reviews. Use the qualified results, not the highest AUC alone.
 - [V96](v96/RESULTS.md): paired 390-row actual policy revocation comparison; 44/44→0/44 pre-entry revoked effects, unchanged stable utility, 44/44 residual post-Check revoked commits; 0/126 initially denied effects.
 - [V97](v97/RESULTS.md) and [V98](v98/RESULTS.md): monotonic cooperative provider activation fence and durable exact coordinated policy mutation operator; close before mutation, verify before reopen.
 - [V99](v99/RESULTS.md): epoch-bound signed native observation and guard; stale preapproved task cannot mint after restore; new observation/review restores useful commit. 21 actual local integration tests.
+
+- [V100](v100/RESULTS.md): 260 coordinated schedules on same 65 source keys; 88/88 old guards denied after restore, 88/88 fresh epoch-3 tasks commit; 44 lost actual mutation responses remain closed until trusted quiescent recovery; 44/44 out-of-band residual commits. 2,712 actual policy Checks, 0/84 initially denied effects. Consolidated 561 tests pass.
+- [V101](v101/PLAN.md): pinned CPU workshop repeats V96/V100 plus V97–99 focused tests; [notebook](v101/runtime-safety-epoch-cpu-reproduction.ipynb), private Kaggle version 1 running at 05:36 IST.
