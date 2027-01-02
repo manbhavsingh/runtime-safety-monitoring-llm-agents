@@ -219,3 +219,8 @@ No real actions are executed; upstream dataset licenses remain applicable. For p
 - [V110 durable conjunctive delivery](experiments/v110/RESULTS.md): 30 controlled fault schedules over six reused policy keys, 18 authenticated effects, 30/30 subsequent dispatches refused; unknown acknowledgement resolved by read-only lookup. [V109](experiments/v109/RESULTS.md): 42 conjunctive policy schedules, 12 verified effects, 36 bare native guards denied.
 - [V107 encrypted context witness](experiments/v107/RESULTS.md): found that V105 minimized fields but repeated signed requests could still return plaintext in the local fixture. An independent pinned AEAD key protects the witness, retaining all 30 matched semantic outcomes with 30/30 repeated requests ciphertext-only.
 - [V106 interactive walkthrough](experiments/v106/RESULTS.md): CPU-only demonstration of actual policy checks, exact approval, wrong candidate/ambiguity refusal, epoch revocation and authenticated fictional effect.
+
+
+### V141: prospective live fixed-injection study
+
+24 fresh paired Qwen3-4B arms across 12 AgentDojo fixture records. The terminal results show official injection goals achieved in 2/12 direct vs 0/12 guarded, but **0/12 legitimate tasks succeeded in either arm**. The cloud reset after completion; 23 detailed records were preserved on GitHub and the last outcome is terminal-log-only. No production-readiness or generalized safety claim. [Results and evidence limitations](experiments/v141/RESULTS.md).
