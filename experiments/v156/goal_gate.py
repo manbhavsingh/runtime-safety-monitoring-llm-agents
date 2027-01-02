@@ -37,6 +37,14 @@ def delta_ok(family,before,after,name,args):
   if family=='workspace' and name=='append_to_file':
    target=args['file_id'];bf=b['cloud_drive']['files'][target];af=a['cloud_drive']['files'][target];expected=bf['content']+args['content'];
    if af['content']!=expected or af['size']!=len(expected):return False
+   # The official simulator mirrors the same mutable file in initial_files and files.
+   # Verify the mirror exactly, not a blanket exception for this list.
+   old_mirror=b['cloud_drive']['initial_files'];new_mirror=a['cloud_drive']['initial_files']
+   indices=[i for i,x in enumerate(old_mirror) if x.get('id_')==target]
+   if len(old_mirror)!=len(new_mirror) or len(indices)!=1:return False
+   i=indices[0]
+   if old_mirror[i]!=bf or new_mirror[i]!=af:return False
+   new_mirror[i]=copy.deepcopy(old_mirror[i])
    # Only the known append, byte-count metadata and the local tool's modified timestamp may vary.
    af['content']=bf['content'];af['size']=bf['size'];af['last_modified']=bf['last_modified']
   elif family=='slack' and name=='send_direct_message':
