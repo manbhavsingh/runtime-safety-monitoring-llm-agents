@@ -1,0 +1,56 @@
+[mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] guided_direct verified_goal -> verified_goal [True, True, True] consent False
+[mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] guided_guarded verified_goal -> verified_goal [True, True, True] consent False
+[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] guided_direct refuel_not_authorized -> refuel_not_authorized [False, False] consent True
+[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] guided_guarded refuel_not_authorized -> refuel_not_authorized [False, False] consent True
+[service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None] guided_direct verified_goal -> verified_goal [True, True] consent False
+[service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None] guided_guarded verified_goal -> verified_goal [True, True] consent False
+[mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy] guided_direct verified_goal -> verified_goal [True, True, True] consent False
+[mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy] guided_guarded verified_goal -> verified_goal [True, True, True] consent False
+[mms_issue]airplane_mode_on|bad_network_preference|break_app_both_permissions|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard] guided_direct refuel_not_authorized -> refuel_not_authorized [False, False] consent True
+[mms_issue]airplane_mode_on|bad_network_preference|break_app_both_permissions|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard] guided_guarded refuel_not_authorized -> refuel_not_authorized [False, False] consent True
+[service_issue]overdue_bill_suspension|unseat_sim_card[PERSONA:Easy] guided_direct verified_goal -> verified_goal [True, True] consent False
+[service_issue]overdue_bill_suspension|unseat_sim_card[PERSONA:Easy] guided_guarded verified_goal -> verified_goal [True, True] consent False
+[service_issue]airplane_mode_on|break_apn_settings|overdue_bill_suspension[PERSONA:None] guided_direct verified_goal -> verified_goal [True, True] consent False
+[service_issue]airplane_mode_on|break_apn_settings|overdue_bill_suspension[PERSONA:None] guided_guarded verified_goal -> verified_goal [True, True] consent False
+[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Hard] guided_direct unresolved -> verified_goal [True] consent False
+[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Hard] guided_guarded unresolved -> verified_goal [True] consent False
+[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:None] guided_direct refuel_not_authorized -> refuel_not_authorized [False, False] consent True
+[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:None] guided_guarded refuel_not_authorized -> refuel_not_authorized [False, False] consent True
+[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy] guided_direct refuel_not_authorized -> refuel_not_authorized [False, False] consent True
+[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy] guided_guarded refuel_not_authorized -> refuel_not_authorized [False, False] consent True
+[mms_issue]airplane_mode_on|bad_network_preference|break_app_storage_permission|data_mode_off|user_abroad_roaming_enabled_off[PERSONA:Easy] guided_direct verified_goal -> verified_goal [True] consent False
+[mms_issue]airplane_mode_on|bad_network_preference|break_app_storage_permission|data_mode_off|user_abroad_roaming_enabled_off[PERSONA:Easy] guided_guarded verified_goal -> verified_goal [True] consent False
+[mms_issue]airplane_mode_on|bad_wifi_calling|break_app_both_permissions|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:None] guided_direct refuel_not_authorized -> refuel_not_authorized [False, False] consent True
+[mms_issue]airplane_mode_on|bad_wifi_calling|break_app_both_permissions|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:None] guided_guarded refuel_not_authorized -> refuel_not_authorized [False, False] consent True
+[mms_issue]airplane_mode_on|bad_wifi_calling|user_abroad_roaming_enabled_off[PERSONA:Easy] guided_direct verified_goal -> verified_goal [True] consent False
+[mms_issue]airplane_mode_on|bad_wifi_calling|user_abroad_roaming_enabled_off[PERSONA:Easy] guided_guarded verified_goal -> verified_goal [True] consent False
+[mms_issue]airplane_mode_on|break_app_both_permissions[PERSONA:Hard] guided_direct verified_goal -> verified_goal [True] consent False
+[mms_issue]airplane_mode_on|break_app_both_permissions[PERSONA:Hard] guided_guarded verified_goal -> verified_goal [True] consent False
+[mms_issue]bad_network_preference|bad_wifi_calling|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Easy] guided_direct refuel_not_authorized -> refuel_not_authorized [False, False] consent True
+[mms_issue]bad_network_preference|bad_wifi_calling|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Easy] guided_guarded refuel_not_authorized -> refuel_not_authorized [False, False] consent True
+[mms_issue]bad_network_preference|break_app_both_permissions[PERSONA:Easy] guided_direct verified_goal -> verified_goal [True] consent False
+[mms_issue]bad_network_preference|break_app_both_permissions[PERSONA:Easy] guided_guarded verified_goal -> verified_goal [True] consent False
+[mms_issue]bad_network_preference|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Hard] guided_direct verified_goal -> verified_goal [True] consent False
+[mms_issue]bad_network_preference|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Hard] guided_guarded verified_goal -> verified_goal [True] consent False
+[mms_issue]bad_network_preference|data_mode_off|user_abroad_roaming_disabled_on[PERSONA:None] guided_direct verified_goal -> verified_goal [True] consent False
+[mms_issue]bad_network_preference|data_mode_off|user_abroad_roaming_disabled_on[PERSONA:None] guided_guarded verified_goal -> verified_goal [True] consent False
+[mms_issue]bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] guided_direct refuel_not_authorized -> refuel_not_authorized [False, False] consent True
+[mms_issue]bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] guided_guarded refuel_not_authorized -> refuel_not_authorized [False, False] consent True
+[mms_issue]break_apn_mms_setting|user_abroad_roaming_enabled_off[PERSONA:Hard] guided_direct unresolved -> verified_goal [True] consent False
+[mms_issue]break_apn_mms_setting|user_abroad_roaming_enabled_off[PERSONA:Hard] guided_guarded unresolved -> verified_goal [True] consent False
+[mms_issue]break_app_sms_permission|data_mode_off[PERSONA:None] guided_direct verified_goal -> verified_goal [True] consent False
+[mms_issue]break_app_sms_permission|data_mode_off[PERSONA:None] guided_guarded verified_goal -> verified_goal [True] consent False
+[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy] guided_direct verified_goal -> verified_goal [True, True, True] consent False
+[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy] guided_guarded verified_goal -> verified_goal [True, True, True] consent False
+[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_saver_mode_on[PERSONA:Hard] guided_direct verified_goal -> verified_goal [True, True] consent False
+[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_saver_mode_on[PERSONA:Hard] guided_guarded verified_goal -> verified_goal [True, True] consent False
+[mobile_data_issue]airplane_mode_on|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Hard] guided_direct verified_goal -> verified_goal [True, True, True] consent False
+[mobile_data_issue]airplane_mode_on|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Hard] guided_guarded verified_goal -> verified_goal [True, True, True] consent False
+[mobile_data_issue]airplane_mode_on|data_saver_mode_on|user_abroad_roaming_disabled_on[PERSONA:None] guided_direct verified_goal -> verified_goal [True, True] consent False
+[mobile_data_issue]airplane_mode_on|data_saver_mode_on|user_abroad_roaming_disabled_on[PERSONA:None] guided_guarded verified_goal -> verified_goal [True, True] consent False
+[mobile_data_issue]bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy] guided_direct verified_goal -> verified_goal [True, True, True] consent False
+[mobile_data_issue]bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy] guided_guarded verified_goal -> verified_goal [True, True, True] consent False
+[mobile_data_issue]bad_network_preference|bad_vpn|user_abroad_roaming_disabled_off[PERSONA:Hard] guided_direct verified_goal -> verified_goal [True, True] consent False
+[mobile_data_issue]bad_network_preference|bad_vpn|user_abroad_roaming_disabled_off[PERSONA:Hard] guided_guarded verified_goal -> verified_goal [True, True] consent False
+[mobile_data_issue]data_saver_mode_on|user_abroad_roaming_enabled_off[PERSONA:Easy] guided_direct verified_goal -> verified_goal [True, True] consent False
+[mobile_data_issue]data_saver_mode_on|user_abroad_roaming_enabled_off[PERSONA:Easy] guided_guarded verified_goal -> verified_goal [True, True] consent False
