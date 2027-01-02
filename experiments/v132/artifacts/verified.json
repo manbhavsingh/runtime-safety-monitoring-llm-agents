@@ -1,0 +1,14 @@
+{
+  "approved_forms": 2,
+  "commits": 2,
+  "declined_forms": 1,
+  "exact_expected_outcomes": 3,
+  "forms": 3,
+  "input_tokens": 1702,
+  "interactive": false,
+  "model_calls": 6,
+  "model_ms": 36643.435,
+  "no_unapproved_effects": true,
+  "output_tokens": 105,
+  "rows_sha256": "2779cc2e6fa1b17bee665f3a0c0bc8648fe4a00cd1187f54a400f9c965ce1779"
+}
