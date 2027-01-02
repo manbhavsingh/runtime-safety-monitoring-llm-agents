@@ -1,10 +1,12 @@
 """Run the overnight engineering and research preflight suite in isolated subprocesses.
 
 No GPUs or external data are required. V10/V11 use local numpy/scipy/scikit-learn.
-Use --stdlib-only on a clean lightweight Python install; skips those two suites.
+V91 onward adds pinned cryptography for asymmetric signatures.
+Use --stdlib-only to skip optional ML and asymmetric signature suites.
 """
 import argparse
 import importlib.util
+import importlib.metadata
 from pathlib import Path
 import subprocess
 import sys
@@ -86,6 +88,20 @@ SUITES=[
     ("v83",("test_observation83",)),
     ("v84",("test_unify84",)),
     ("v85",("test_transfer85",)),
+    ("v87",("test_preflight87","test_preflight_edges")),
+    ("v88",("test_cancel88",)),
+    ("v89",("test_cancel_handoff89",)),
+    ("v90",("test_transfer90",)),
+    ("v91",("test_separated91",)),
+    ("v92",("test_native92",)),
+    ("v93",("test_transfer93",)),
+    ("v94",("test_guard94",)),
+    ("v95",("test_guarded95",)),
+    ("v96",("test_transfer96",)),
+    ("v97",("test_epoch97",)),
+    ("v98",("test_operator98",)),
+    ("v99",("test_integrated99",)),
+    ("v100",("test_transfer100",)),
 ]
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--stdlib-only",action="store_true")
@@ -93,13 +109,16 @@ def main():
     if importlib.util.find_spec("jsonschema") is None:
         parser.error("V63 onward requires pinned jsonschema==4.26.0, including --stdlib-only.")
     if not args.stdlib_only:
+        try: crypto=importlib.metadata.version("cryptography")
+        except importlib.metadata.PackageNotFoundError: crypto=None
+        if crypto!="50.0.0":parser.error("V91 onward requires cryptography==50.0.0; install experiments/v91/requirements.txt in the cloud runtime or use --stdlib-only.")
         missing=[p for p in ("numpy","scipy","sklearn") if importlib.util.find_spec(p) is None]
         if missing:
             parser.error("Missing local ML test dependencies: "+", ".join(missing)+". Use --stdlib-only for engineering smoke checks.")
     subprocess.run([sys.executable,"-B","scripts/validate_cpu.py"],cwd=ROOT,check=True)
     for name,modules in SUITES:
-        if args.stdlib_only and name in ("v10","v11"):
-            print("SKIP",name,"(ML dependency optional)",flush=True);continue
+        if args.stdlib_only and name in ("v10","v11","v91","v92","v93","v94","v95","v96","v97","v98","v99","v100"):
+            print("SKIP",name,"(optional ML/asymmetric cryptography dependency)",flush=True);continue
         print("VERIFY",name,flush=True)
         subprocess.run([sys.executable,"-B","-m","unittest",*modules,"-v"],cwd=ROOT/"experiments"/name,check=True)
     print("All requested overnight suites passed.")
