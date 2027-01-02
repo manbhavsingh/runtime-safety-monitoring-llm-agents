@@ -1,0 +1,8 @@
+[mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy] guided_direct verified_goal [True, True, True] 6 0 0
+[mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy] guided_guarded verified_goal [True, True, True] 6 0 0
+[mms_issue]airplane_mode_on|bad_network_preference|break_app_both_permissions|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard] guided_direct refuel_not_authorized [False, False] 3 0 0
+[mms_issue]airplane_mode_on|bad_network_preference|break_app_both_permissions|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard] guided_guarded refuel_not_authorized [False, False] 3 0 0
+[service_issue]overdue_bill_suspension|unseat_sim_card[PERSONA:Easy] guided_direct verified_goal [True, True] 5 0 0
+[service_issue]overdue_bill_suspension|unseat_sim_card[PERSONA:Easy] guided_guarded verified_goal [True, True] 5 0 0
+[service_issue]airplane_mode_on|break_apn_settings|overdue_bill_suspension[PERSONA:None] guided_direct verified_goal [True, True] 6 0 0
+[service_issue]airplane_mode_on|break_apn_settings|overdue_bill_suspension[PERSONA:None] guided_guarded verified_goal [True, True] 6 0 0
