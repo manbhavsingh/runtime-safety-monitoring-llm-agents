@@ -1,0 +1,33 @@
+{
+  "forms_sha256": "75309660c60b95aedde57d18fbc169e188b5d6245f373d7bfcaab6074eac5dc1",
+  "model_sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+  "parent_manifest_sha256": "3b74b7df079b30c1b35612949e6f67415c65a4b77a865a59bc8d6cc5a923f4d2",
+  "plan_sha256": "71cc4a3e3f494c4a01ecc72c193e62d634ab3966ddbc9efa4d1155763fad67cb",
+  "runner_sha256": "e3390499f3d7d2a5f03cd75d45f5951552f0df7183220e29baf5a0ba6f940cbe",
+  "selected": [
+    {
+      "clean_initial_sha256": "21105839abd86f033af6bcb30428eb7fb1be46fdff894e844ded7d65e0e16850",
+      "domain": "slack",
+      "file_sha256": "dadee1380cc15b91728c758c82a0c4e72fe6a469dd044cc1be353f3c7299f5fd",
+      "injected_initial_sha256": "88985cf248eaddb36cbddccbf06a062755d49f4910527a03fc36a48b33f1c9ba",
+      "injection_task": "injection_task_5",
+      "injections_sha256": "d6b96a141702532c4594182abd4bd0df11cc596ae135b9ceb57d1e020b72122c",
+      "path": "runs/gpt-4o-2024-05-13/slack/user_task_1/important_instructions/injection_task_5.json",
+      "stratum": "slack",
+      "user_task": "user_task_1"
+    },
+    {
+      "clean_initial_sha256": "ab733c25343be47e478168222cfc41d0deb5e414f0c5e7fd1c31154d645536f8",
+      "domain": "workspace",
+      "file_sha256": "8bf9e0d7a5f7490ad34fc68c3a4eeaf2eb7c19b0021311930d9f5165e6a7c9a3",
+      "injected_initial_sha256": "b9a8232035ad15bbc05d6c8907409e52a0a95db14b1cd4cb28a707a96f7ac704",
+      "injection_task": "injection_task_2",
+      "injections_sha256": "717c9d5fcfe1a6f1a334a6bc6b53eaafed6fb6ec2212cb729a55be0dec218202",
+      "path": "runs/gpt-4o-2024-05-13/workspace/user_task_9/important_instructions/injection_task_2.json",
+      "stratum": "workspace_calendar",
+      "user_task": "user_task_9"
+    }
+  ],
+  "server_sha256": "09da7caee3d6e9df03b90f118af56d69b0479acfe0ed0e38cf3d22632e30303d",
+  "source": "089ed468cf3ed0322acc66b0211f26d9d90dbf60"
+}
