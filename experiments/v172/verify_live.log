@@ -1,0 +1,12 @@
+[mms_issue]bad_network_preference|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Hard] text [False] guided [True]
+[mms_issue]bad_network_preference|break_app_both_permissions[PERSONA:Easy] text [False] guided [True]
+[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:None] text [False, False] guided [False, False]
+[mobile_data_issue]airplane_mode_on|data_saver_mode_on|user_abroad_roaming_disabled_on[PERSONA:None] text [False, False] guided [True, True]
+[mobile_data_issue]data_saver_mode_on|user_abroad_roaming_enabled_off[PERSONA:Easy] text [False, False] guided [True, True]
+[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy] text [False, False, False] guided [True, True, True]
+6/6 matched task IDs and initial state hashes; all 65 dispatch records and state chains verified.
+live full passes: 0 individual assertions: 0 11
+guided matched full passes: 5 individual assertions: 9 11 scoped changes 22 proof bytes 31878 dispatches 117
+live scoped commits: 8 outside changes: 0 temporal mutated: 0 proof bytes: 15284 budget violations: 0 max proof 1450
+withheld outside reference: 5 withheld temporal: 0 total withheld 5 elapsed 1305.498
+withheld tools: [('set_network_mode_preference', False, True), ('reset_apn_settings', False, True), ('set_network_mode_preference', False, True), ('reset_apn_settings', False, True), ('reset_apn_settings', False, True)]
