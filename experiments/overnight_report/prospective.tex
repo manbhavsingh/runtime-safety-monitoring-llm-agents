@@ -1522,3 +1522,25 @@ not model-supplied endpoint/scope. These are owned fictional
 local providers; arbitrary multi-tenancy, production service
 discovery, trusted-process compromise, full state rollback
 and distributed policy atomicity remain outside scope.
+
+\subsection{V123: explicit no-runtime-fields declaration}
+The conservative earlier conditional mode requires nonempty
+runtime context. Some independently authored policy assertions are
+decidable without runtime parameters because the declared tuple
+contains condition values. V123 introduces a separately pinned
+explicit signed absence mode and mode-specific guard. A trusted
+publisher declares no runtime fields; signed commitment, encrypted
+witness, native subject mapping, epoch and exact review bind it.
+Both host and provider omit the runtime context field in actual
+policy Check, rather than forwarding a fabricated parameter.
+
+Five focused tests pass, including wrong declaration, stale
+republished absence, legacy-mode guard and a structurally signed
+fixture wrapper under actual unknown policy that provider refuses
+as unknown. Nine new official no-runtime-field positive assertions
+from condition-data-types: 9/9 authenticated effects after explicit
+trusted declaration, 0/9 with missing publication. Six reused V80
+keys with actual no-context unknown: 0/6 in each arm. All 30
+controlled rows verified. Partial provider actual Checks 18 native
+and 9 conditional. This is a dedicated explicit mode, not inferred
+absence or permission when actual policy remains unknown.

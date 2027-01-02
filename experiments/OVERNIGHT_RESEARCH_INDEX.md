@@ -224,3 +224,5 @@ reviews. Use the qualified results, not the highest AUC alone.
 
 - [V115](v115/RESULTS.md): actual LangGraph, 7 tests and 56 V112 repeated framework cases, all 46 invoking runtime rows exact. [V116](v116/RESULTS.md): 16 fresh actual CPU nominations, 32 paired graph replays, 6/6 useful effects positive and 0 negative. [V117](v117/RESULTS.md): 36 actual stage timing samples, 18/18 authorized eligible and 0/18 denied, local stage median 249.454ms/9.753ms.
 - [V118](v118/RESULTS.md): 5 explicit mapping tests. [V119](v119/RESULTS.md): 24 controlled schedules, 6/6 legacy mismatch effects → 0/6 mapped mismatch, 6/6 matching native Alice and Bob each. [V120](v120/RESULTS.md): 5 separately mapped routes tests; [V121](v121/RESULTS.md): 5 actual LangGraph routed composition tests, recorded V116 choices.
+
+- [V123](v123/RESULTS.md): explicit signed absence mode, 5 focused tests; 30 controlled rows on nine official no-context positive assertions and six no-context unknown keys; 9/9 explicit known positive effects, 0/9 unpublished, 0/6 source unknown in either arm.

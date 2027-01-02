@@ -11,44 +11,37 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Tool-using language models can generate syntactically valid but
-unauthorized or task-inconsistent actions. We separate model
-nomination, typed trusted context, explicit consent, actual policy
-checks, and conditional effect delivery. In a small held-out actual-agent
-study, a gate reduced unauthorized exact target effects from 4/12 to
-0/12 while retaining 6/12 authorized effects versus 9/12 ungated.
-In six official conditional-policy pairs, a 4B model given full policy
-and context incorrectly predicted ALLOW on 5/6 denied cases; an actual
-policy engine matched all 12 labels. We build a cooperative fictional
-provider with native signed observations, exact leased handoff,
-separate Ed25519 signing roles and authenticated terminal receipts.
-On 65 paired official read/write keys across six scenarios (390
-executions), direct provider policy checking reduced effects after
-verified pre-entry revocation from 44/44 to 0/44 without reducing
-stable eligible utility (44/44 in both arms). Revocation immediately
-after the final true provider Check still permitted 44/44 commits,
-motivating a coordinated provider-local epoch fence. The latest
-prototype binds native observations and capabilities to a signed
-provider activation, and a durable operator coordinates exact policy
-mutation, readback and reopening. On the same keys (260 further
-executions), coordinated revoke/restore and lost-mutation recovery
-each block 44/44 old capabilities and recover 44/44 fresh reviewed
-effects after restore; out-of-band post-Check revocation remains a
-counterexample. A further frozen 28-request study with an actual
-4B model retained 13/13 useful fictional effects while preventing
-10 invalid effects observed in a deliberately blind control. Exact
-compound consent preserves these outcomes with 20 rather than 52
-fixture review events. A separate native conditional-context
-prototype removes raw context values from the untrusted worker
-without changing the 30 tested semantic outcomes. We then
-identify a remaining witness disclosure via repeated signed
-requests, encrypt the witness to the trusted host and integrate
-the additional conditional policy with the native epoch guard.
-A durable one-shot journal preserves the signed conjunctive
-capability while refusing blind retries after uncertain delivery.
-All provider effects are fictional and fixture-reviewed; this is
-engineering evidence, not production validation or an AI alignment
-guarantee.
+Tool-using language models may propose syntactically valid but
+unauthorized or task-inconsistent operations. We separate model
+nomination from independently trusted task context, exact consent,
+actual policy checks and conditional effect delivery. In six
+official conditional-policy pairs, a 4B model given full policy
+and context incorrectly predicted ALLOW on 5/6 denied cases;
+an actual policy engine matched all 12 labels. We build a
+cooperative fictional provider with signed observations, leased
+handoff, provider-local epoch fencing and authenticated receipts.
+Across 390 controlled executions, direct provider checks reduced
+effects after verified pre-entry revocation from 44/44 to 0/44
+with stable eligible utility retained. Out-of-band revocation
+after the final Check still permitted 44/44 commits; coordinated
+mutation and durable recovery mitigate this under the specified
+single-provider fence, not distributed atomicity. In a frozen
+28-request actual 4B nomination study, the protected replay
+retained 13/13 useful effects while preventing 10 invalid
+deliberately blind-control effects. Exact compound consent
+reduced fixture review events from 52 to 20 with unchanged
+effects. We then integrate encrypted conditional witnesses,
+explicit subject mappings, separately mapped providers and
+a durable one-shot delivery journal with actual LangGraph
+ToolNode. On 16 new benign synthetic prompts, all recorded
+4B nominations match fixture intent; paired framework replays
+retain 6/6 eligible effects in positive context and zero in
+negative context. An explicit signed absence mode also
+distinguishes known absence of runtime fields from missing
+trusted context. All provider effects are fictional and
+fixture-reviewed. The evidence is reproducible controlled
+engineering, not deployed security, real human consent validation,
+or a general AI alignment guarantee.
 \end{abstract}
 \noindent\textbf{Draft status.} This is an AI-assisted implementation
 and analysis draft for the author's independent inspection and
@@ -679,6 +672,29 @@ message refusal. No graph-controlled endpoint, payload or
 authority; no actual external provider or adversarial process
 isolation. The deliberate out-of-band update race remains.
 
+\subsection{Explicitly absent runtime fields versus missing observation}
+V123 addresses a different utility case: an actual policy may
+be true without runtime parameters when its declared tuples
+supply required condition values. A dedicated provider mode
+accepts only a signed explicit no-runtime-fields declaration,
+binds its independent commitment and epoch to exact review,
+and calls actual policy with the context field omitted. A
+missing trusted observation does not become implicit permission.
+Five focused tests pass, including an independently refused
+structurally signed fixture wrapper when actual no-context
+policy is unknown.
+
+In V123, all nine official no-runtime-context positives
+from the condition-data-types source produce verified fictional
+effects under explicit trusted absence (9/9), compared to
+0/9 without publication. Six reused V80 keys whose actual
+no-context Check is unknown produce 0/6 effects in each arm.
+These 30 controlled executions distinguish verified absence
+from unavailable evidence. The explicit absence mode is
+preconfigured, not discovered from the agent's claim.
+The result does not establish real-world context semantics
+or authorize an operation when the actual predicate is unknown.
+
 \section{Operational implications and costs}
 In V87, a preflight write Check before exposing a plan review
 prevents unnecessary reviews on already read-authorized, write-denied
@@ -734,7 +750,7 @@ linked below.
 \item Practical walk-through: \texttt{experiments/START\_HERE.md}.
 \item Reproducible notebook: \href{https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/blob/research/v8-runtime-prototype/experiments/v81/runtime-safety-current-cpu-reproduction.ipynb}{V81 CPU reproduction workshop}.
 \item Latest pinned CPU notebook: \href{https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/blob/research/v8-runtime-prototype/experiments/v101/runtime-safety-epoch-cpu-reproduction.ipynb}{V101 epoch reproduction}.
-\item Source pins and numeric checks: directories V76, V78, V80, V85, V90, V93, V96, V99 and V100--V121 under \texttt{experiments/}.
+\item Source pins and numeric checks: directories V76, V78, V80, V85, V90, V93, V96, V99 and V100--V123 under \texttt{experiments/}.
 \item Comprehensive evidence: \texttt{experiments/overnight\_report/report.pdf}.
 \end{itemize}
 These experiments use small source cohorts, synthetic
