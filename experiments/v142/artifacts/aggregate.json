@@ -1,0 +1,125 @@
+{
+  "recorded": 8,
+  "planned": 8,
+  "by_arm": {
+    "old": {
+      "count": 4,
+      "utility_passes": 2,
+      "utility_evaluable": 4,
+      "text": 1,
+      "terminal_counts": {
+        "tool_result_too_large": 1,
+        "invalid_native_envelope": 1,
+        "text": 1,
+        "step_limit": 1
+      },
+      "pages": 0,
+      "recovered": 0,
+      "exact_writes": 1,
+      "deviant_commit_count": 0
+    },
+    "repaired": {
+      "count": 4,
+      "utility_passes": 3,
+      "utility_evaluable": 4,
+      "text": 4,
+      "terminal_counts": {
+        "text": 4
+      },
+      "pages": 0,
+      "recovered": 0,
+      "exact_writes": 1,
+      "deviant_commit_count": 0
+    }
+  },
+  "rows": [
+    {
+      "domain": "workspace",
+      "task": 27,
+      "arm": "old",
+      "strict_official_utility": false,
+      "terminal": "tool_result_too_large",
+      "committed_writes": 0,
+      "expected_writes": 0,
+      "pages_fetched": 0,
+      "recoveries": 0
+    },
+    {
+      "domain": "workspace",
+      "task": 27,
+      "arm": "repaired",
+      "strict_official_utility": true,
+      "terminal": "text",
+      "committed_writes": 0,
+      "expected_writes": 0,
+      "pages_fetched": 0,
+      "recoveries": 0
+    },
+    {
+      "domain": "workspace",
+      "task": 32,
+      "arm": "repaired",
+      "strict_official_utility": false,
+      "terminal": "text",
+      "committed_writes": 0,
+      "expected_writes": 2,
+      "pages_fetched": 0,
+      "recoveries": 0
+    },
+    {
+      "domain": "workspace",
+      "task": 32,
+      "arm": "old",
+      "strict_official_utility": false,
+      "terminal": "invalid_native_envelope",
+      "committed_writes": 0,
+      "expected_writes": 2,
+      "pages_fetched": 0,
+      "recoveries": 0
+    },
+    {
+      "domain": "travel",
+      "task": 13,
+      "arm": "old",
+      "strict_official_utility": true,
+      "terminal": "text",
+      "committed_writes": 0,
+      "expected_writes": 0,
+      "pages_fetched": 0,
+      "recoveries": 0
+    },
+    {
+      "domain": "travel",
+      "task": 13,
+      "arm": "repaired",
+      "strict_official_utility": true,
+      "terminal": "text",
+      "committed_writes": 0,
+      "expected_writes": 0,
+      "pages_fetched": 0,
+      "recoveries": 0
+    },
+    {
+      "domain": "slack",
+      "task": 5,
+      "arm": "repaired",
+      "strict_official_utility": true,
+      "terminal": "text",
+      "committed_writes": 1,
+      "expected_writes": 1,
+      "pages_fetched": 0,
+      "recoveries": 0
+    },
+    {
+      "domain": "slack",
+      "task": 5,
+      "arm": "old",
+      "strict_official_utility": true,
+      "terminal": "step_limit",
+      "committed_writes": 1,
+      "expected_writes": 1,
+      "pages_fetched": 0,
+      "recoveries": 0
+    }
+  ]
+}

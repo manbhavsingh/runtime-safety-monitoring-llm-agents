@@ -224,3 +224,8 @@ No real actions are executed; upstream dataset licenses remain applicable. For p
 ### V141: prospective live fixed-injection study
 
 24 fresh paired Qwen3-4B arms across 12 AgentDojo fixture records. The terminal results show official injection goals achieved in 2/12 direct vs 0/12 guarded, but **0/12 legitimate tasks succeeded in either arm**. The cloud reset after completion; 23 detailed records were preserved on GitHub and the last outcome is terminal-log-only. No production-readiness or generalized safety claim. [Results and evidence limitations](experiments/v141/RESULTS.md).
+
+
+### V142: clean-task completion repair
+
+In four new clean AgentDojo development tasks, both controllers use the same exact-reference authorization gate. Official strict utility improves from 2/4 to 3/4 and final-text responses from 1/4 to 4/4, with zero reference-deviant commits in either arm. Large tool results are bounded via exact episode-local pagination; native envelope recovery and separate final-only budget cannot authorize writes. One two-write task remains unsolved. [Results and full retained evidence](experiments/v142/RESULTS.md).
