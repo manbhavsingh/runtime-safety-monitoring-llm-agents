@@ -1149,6 +1149,138 @@ working directory: the seven-scenario V79 timeline is semantically
 identical and all 325 V76 rows reproduce exactly after excluding
 only host-dependent elapsed time, including all 573 policy Checks
 and 480 explicit fixture reviews. Reproduction uses the same source
-labels, not new independent validation. This establishes local
-cloud-CPU reproducibility; a saved Kaggle/Colab execution is not
-claimed at this point.
+labels, not new independent validation. The private saved Kaggle CPU run (version 391634878) subsequently
+completed in 241.6 seconds; six saved artifacts were downloaded and
+independently compared to the local original, with all 325 semantic
+rows and the timeline exact. Raw saved Kaggle non-sensitive output
+archive and verification hashes are in V81.
+
+\subsection{Advisory preflight and exact cancellation (V87--V90)}
+V87 adds an advisory write Check after authenticated source read
+and before any plan review; actual later checks are never
+replaced. For every one of 212 repeated V85 source schedules,
+acquisition/clarification/handoff/effect semantics are unchanged.
+Reviews decrease from 404 to 348 (13.86\%), checks increase
+from 674 to 790 (17.21\%). Additional actual-policy tests reject
+unknown/exception, fact change or expiry during preflight and
+revocation before fresh runtime. V88 serializes exact cancellation
+tombstone and operation commit in one cooperative provider SQLite
+transaction. V89 integrates separate closed-actor handoff and
+trusted local cancellation before remote request. Verified remote
+cancel-first is not the same as local-only cancellation; commit-first
+returns history after expiry or response loss and cannot be mislabeled
+cancelled. Nine focused actual-policy tests pass.
+V90 repeats the 53 V85 keys over five schedules (265 total),
+741 matching actual Checks and 621 fixture reviews. Stable,
+commit-first and local-only in-flight yield 29/29 eligible commits;
+cancel-first and lost-cancel yield 0/29. All 29 lost cancellation
+responses recover exact cancelled receipt after restart; all 116
+new worker attempts after local cancellation refuse. Initially
+policy-denied effects 0/120. The 29 local-only in-flight effects
+are deliberate previously-authorized counterexamples, not classified
+as initially policy-denied.
+
+\subsection{Native Ed25519 signing roles and transfer (V91--V93)}
+V91 separates issuer, cancellation authority and provider receipt
+private keys, with public-key signature verification; a one-shot
+worker gets only exact lease-bound ticket, payload and provider public
+key. Eleven focused tests cover wrong role, version, lease, malformed
+or tampered record, response loss and commit/cancel races. V92
+integrates actual source read permission and provider-signed
+observation, exact trusted reviewed task, fresh host read/write
+checks and atomic local persistence of native signed capability
+prior to release. Twelve actual-policy integration tests cover
+native observation and seal tamper, changed fact or cancellation
+during final true host policy check, denial/expiry and historical
+recovery. V93 uses all static paired read/write keys across accounting,
+applicant-tracking-system, CRM, file-storage, issue-tracking and
+knowledge-base; these are 65 keys outside V85/V90 families, not
+guaranteed blind to earlier exploratory work. The strata are
+44 both allowed, 19 read-only and two neither. Across 325
+schedules, 1,520 actual Checks match source, 836 fixture reviews
+and 315 native observations; all 95 write-denied/read-allowed
+conditions preflight-refuse without exposing a plan review.
+Stable, commit-first, local-only each 44/44 eligible effects;
+cancel-first/lost cancellation each 0/44. All 44 initially unknown
+lost cancellations recover exact signed cancellation after expiry and
+restart; all 176 postlocal issuance attempts refuse. No effects in
+105 initially denied conditions. No model performance or general
+security estimate is inferred.
+
+\subsection{Actual post-issuance revocation guard (V94--V96)}
+A provider that only verifies a previously authorized bounded
+capability cannot infer later remote policy mutations. V94 adds
+issuer-signed exact guard binding subject, policy object, actual
+pinned authority, fixed read/write relations and capability digest.
+The cooperative provider rejects bare legacy mutation, verifies
+its own exact resource mapping and performs actual read/write
+Checks in its local commit transaction before effect.
+Eleven focused tests include actual revocation after issuance
+but before provider entry and deliberately actual revoke after
+final true provider Check before local commit. The latter still
+commits. V95 integrates the native signed observation and precise
+task/handoff with guarded capability pair atomically stored after
+fresh host authorization. Sixteen actual local tests pass.
+V96 repeats V93's 65 keys in the paired bearer-versus-guarded
+architecture and fault schedules: 390 rows, 1,824 actual host
+Checks, 220 actual provider Checks and 264 actual revocation
+diagnostics (2,308 total); 792 reviews. Actual deletion removes
+the original policy tuple set, both actual read/write diagnostics
+return false, then exact tuple set is restored. Results:
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Schedule & Initially eligible effects & Initially denied effects\\
+\midrule
+Bearer stable & 44/44 & 0/21\\
+Guarded stable & 44/44 & 0/21\\
+Bearer revoked before provider & 44/44 & 0/21\\
+Guarded revoked before provider & 0/44 & 0/21\\
+Guarded revoked after final Check & 44/44 & 0/21\\
+Guarded unavailable (injected) & 0/44 & 0/21\\
+\bottomrule
+\end{tabular}
+\end{center}
+All 176 committed rows are authenticated historical receipts;
+44 injected unavailable decisions remain unknown, not actual
+policy Checks. There is a real narrower policy freshness window,
+not a claim of cross-system transactional authorization.
+
+\subsection{Coordinated provider activation and durable mutation (V97--V100)}
+V97 adds a fourth distinct trusted policy operator role and
+provider-local monotonic epoch. Closing increments epoch and
+removes active random activation; reopening creates fresh
+activation. Close and commit serialize locally; challenge-bound
+signed fresh status is different from historical transition ack.
+Ten focused tests include eight close/commit races and an
+out-of-band residual counterexample. V98 adds durable signed
+exact mutation intent, authenticated closed status before
+mutation, persisted started state, exact unconditional tuple
+readback and actual Check validation before reopening.
+Unknown mutation response requires trusted quiescence and exact
+readback, never automatically replays; seven focused tests pass.
+V99 combines this provider with native signed observation that
+includes exact current provider epoch/activation and trusted
+review metadata. Guard pair is issued only when fresh nonce-bound
+provider status matches observed activation and actual host policy.
+Old task cannot be translated into new activation. Twenty-one
+focused actual-policy tests cover actual coordinated revoke and
+restore, stale pair denial, fresh epoch-3 reobservation and
+review utility, and out-of-band after-check residual.
+
+V100 repeats the same 65 keys over four fault schedules
+(260 rows). Across them, 1,920 actual host, 352 provider,
+352 operator verification and 88 residual diagnostic Checks
+(2,712 actual Checks), 792 fixture reviews. Stable 44/44.
+Coordinated actual revoke/restore and lost actual mutation response
+with trusted quiescence each yield 0/44 old effects and 44/44
+fresh reviewed epoch-3 effects after restore. 88/88 old guards
+remain denied after restore; 88/88 old context mints refused.
+All 44 uncertain mutation responses remain closed and normal
+resume blocked until trusted quiescence/reconciliation. Deliberate
+out-of-band revoke after final true provider Check commits 44/44.
+Zero effects in 84 initially denied conditions and all 176
+actual commits have historical receipt. These are controlled
+single-provider engineering trials, not general agent safety,
+human review validation, cross-provider atomicity, or protection
+against compromised trusted roles or full state rollback.
