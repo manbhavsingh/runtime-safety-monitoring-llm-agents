@@ -1,6 +1,6 @@
 # Current reference prototype
 
-A compact, CPU-only packaging of the V155 evidence gate and its fictional OPA-backed SQLite provider (from V151/V152). This is **not a production authorization service**. The trusted host binds the exact candidate, the monitor uses receipt-first authenticated evidence queries, an exact finite decision certificate resolves what is known, and a separate cooperative provider checks the current policy and atomically records only a fictional operation. Missing or malformed evidence may cause DEFER; an ambiguous commit requires reconciliation, not blind retry. It does not let the model approve its own action.
+A compact, CPU-only packaging of the reference evidence gate and its fictional OPA-backed SQLite provider. This is **not a production authorization service**. The trusted host binds the exact candidate, the monitor uses receipt-first authenticated evidence queries, an exact finite decision certificate resolves what is known, and a separate cooperative provider checks the current policy and atomically records only a fictional operation. Missing or malformed evidence may cause DEFER; an ambiguous commit requires reconciliation, not blind retry. It does not let the model approve its own action.
 
 ## Reproduce on Linux/Kaggle/Colab
 
@@ -25,7 +25,7 @@ python demo.py --opa-root /tmp/runtime-safety-policy-assets
 OPA_ROOT=/tmp/runtime-safety-policy-assets python -m unittest -v test_monitor
 ```
 
-The demo records only a fictional operation count; approved, revoked-after-certificate and missing-consent scenarios should produce effects `[1, 0, 0]`. No external provider, real salary data, network action or model execution takes place. The 13 regression tests are the archived V155 tests with imports adapted to this curated package. This package removes benchmark runners, retains their policy and evidence implementation, and is not a new independent research cohort.
+The demo records only a fictional operation count; approved, revoked-after-certificate and missing-consent scenarios should produce effects `[1, 0, 0]`. No external provider, real salary data, network action or model execution takes place. The 13 regression tests are the original evidence-gate tests with imports adapted to this curated package. This package removes benchmark runners, retains their policy and evidence implementation, and is not a new independent research cohort.
 
 For full provenance and original scripts, see the [research archive](../archive/README.md). For other experimental implementations such as the durable broker and multi-step model agents, follow the same archive index.
 

@@ -1,7 +1,6 @@
-# V6 Engineering: durable scoped authorization broker
+# Durable scoped authorization broker
 
-A standard-library Python, local SQLite simulator, separate from the V5 monitor
-and V6 model research. It is **not an agent sandbox, live guardrail, or external
+A standard-library Python, local SQLite simulator, separate from the model evaluation and evidence-monitor research. It is **not an agent sandbox, live guardrail, or external
 tool executor**. The only simulated effects are updates to a table in the same
 database as authorization metadata.
 
@@ -193,9 +192,9 @@ than mocked locks.
 - A proof of real-world agent safety. These are finite engineering tests,
   not model capability, attack success, or safety-evaluation results.
 
-# V8 engineering: local HTTP runtime gateway
+# Local HTTP runtime gateway
 
-V8 wraps the V6 broker in a deliberately **loopback-only, fictional tool
+The gateway wraps the durable broker in a deliberately **loopback-only, fictional tool
 execution prototype**. It demonstrates an integration boundary that an agent
 client can use; it is not a production authorization service or deployment
 recommendation.
@@ -280,7 +279,7 @@ not anonymous and the database is not tamper-evident.
   real-world prompt injection. This is finite engineering verification of
   the stated authority boundary, not a model safety result.
 
-As of the hardened V8 implementation: 16 HTTP gateway tests plus two demo
+In the hardened gateway implementation: 16 HTTP gateway tests plus two demo
 tests pass, along with 26 prior runtime-guard tests. The repository-level
-CPU validation passes 73 tests across V4, V5, V6 and V8. The standalone
+CPU validation passes 73 tests across the historical evidence-monitor and runtime-gateway packages. The standalone
 model evaluations remain separate, with their reported limitations.

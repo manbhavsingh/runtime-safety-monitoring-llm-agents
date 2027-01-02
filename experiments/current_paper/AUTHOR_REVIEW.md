@@ -1,6 +1,6 @@
 # Author review before sharing or submission
 
-This consolidated independent preprint draft was developed with AI assistance, including implementation, experimental execution, analysis, and drafting. It has not been peer reviewed or accepted for publication. It preserves the original V3 result files and paper, and does not change the project's main branch.
+This consolidated independent preprint draft was developed with AI assistance, including implementation, experimental execution, analysis, and drafting. It has not been peer reviewed or accepted for publication. It preserves the original benchmark result files and paper.
 
 Manbhav should independently:
 
@@ -11,7 +11,7 @@ Manbhav should independently:
 5. Check citations and prior work, scope the claims to synthetic controlled experiments, and do not represent browser-scripted decisions as real human consent or the local system as production-ready.
 6. Check any venue's current authorship/AI assistance policy, disclose assistance appropriately and take responsibility for the final work. Do not indicate publication, peer review, affiliation beyond actual LNMIIT status, or personal authorship of unverified work.
 
-The replacement is intended only for the later research branch's current-paper directory, not the original V3 manuscript or published results. 
+The original preprint and historical results remain unchanged. 
 
-7. Inspect the V141 frozen manifest and recovery aggregate. The final baseline arm is supported by terminal output alone, not a retained complete raw trace; do not describe it as independently artifact-verified. Both arms failed legitimate utility.
+7. Inspect the [prospective multi-tool frozen manifest and recovery aggregate](https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/blob/d47fd6ecb1134f0c729a5fb69b90082c34f1d08e/experiments/v141/RESULTS.md). The final baseline arm is supported by terminal output alone, not a retained complete raw trace; do not describe it as independently artifact-verified. Both arms failed legitimate utility.
 
