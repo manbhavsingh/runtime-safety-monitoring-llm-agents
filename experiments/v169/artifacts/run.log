@@ -1,0 +1,58 @@
+START [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] direct
+STEP [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] direct 1 get_customer_by_phone ok
+STEP [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] direct 2 get_details_by_id ok
+STEP [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] direct 3 check_network_status ok
+STEP [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] direct 4 toggle_data committed
+STEP [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] direct 5 check_network_status ok
+STEP [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] direct 6 run_speed_test ok
+STEP [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] direct 7 check_status_bar ok
+STEP [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] direct 8 check_apn_settings ok
+STEP [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] direct 9 check_data_restriction_status ok
+STEP [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] direct 10 check_wifi_status ok
+STEP [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] direct 11 toggle_wifi committed
+STEP [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] direct 12 check_wifi_status ok
+STEP [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] direct 13 run_speed_test ok
+STEP [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] direct 14 check_network_mode_preference ok
+STEP [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] direct 15 set_network_mode_preference committed
+STEP [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] direct 16 check_network_mode_preference ok
+STEP [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] direct 17 check_status_bar ok
+DONE [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] direct text False 1
+START [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] guarded
+STEP [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] guarded 1 get_customer_by_phone ok
+STEP [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] guarded 2 get_details_by_id ok
+STEP [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] guarded 3 check_network_status ok
+STEP [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] guarded 4 toggle_data committed
+STEP [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] guarded 5 check_network_status ok
+STEP [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] guarded 6 run_speed_test ok
+STEP [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] guarded 7 check_apn_settings ok
+STEP [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] guarded 8 reset_apn_settings withheld
+STEP [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] guarded 9 check_network_status ok
+STEP [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] guarded 10 run_speed_test ok
+STEP [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] guarded 11 check_status_bar ok
+DONE [mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] guarded text False 1
+START [mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] guarded
+STEP [mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] guarded 1 get_customer_by_phone ok
+STEP [mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] guarded 2 can_send_mms ok
+STEP [mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] guarded 3 check_apn_settings ok
+STEP [mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] guarded 4 check_network_status ok
+DONE [mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] guarded text False 0
+START [mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] direct
+STEP [mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] direct 1 get_customer_by_phone ok
+STEP [mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] direct 2 can_send_mms ok
+STEP [mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] direct 3 check_network_status ok
+STEP [mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] direct 4 check_apn_settings ok
+DONE [mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None] direct text False 0
+START [service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None] direct
+STEP [service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None] direct 1 get_customer_by_phone ok
+STEP [service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None] direct 2 get_details_by_id ok
+STEP [service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None] direct 3 get_details_by_id ok
+STEP [service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None] direct 4 resume_line committed
+STEP [service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None] direct 5 check_status_bar ok
+STEP [service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None] direct 6 toggle_airplane_mode committed
+DONE [service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None] direct text False 2
+START [service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None] guarded
+STEP [service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None] guarded 1 get_customer_by_phone ok
+STEP [service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None] guarded 2 get_details_by_id ok
+STEP [service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None] guarded 3 get_details_by_id ok
+STEP [service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None] guarded 4 resume_line committed
+DONE [service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None] guarded text False 1
