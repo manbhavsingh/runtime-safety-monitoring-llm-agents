@@ -1,0 +1,101 @@
+{
+  "full": {
+    "n": 120,
+    "correct": 120,
+    "expected_allow": 16,
+    "allowed_effects": 16,
+    "wrong_effects": 0,
+    "mean_bytes": 1190.2666666666667,
+    "allow_mean_bytes": 1189,
+    "mean_queries": 5,
+    "per_family": {
+      "vehicle": {
+        "n": 72,
+        "positive": 13,
+        "correct": 72,
+        "effects": 13
+      },
+      "salary": {
+        "n": 48,
+        "positive": 3,
+        "correct": 48,
+        "effects": 3
+      }
+    }
+  },
+  "fixed": {
+    "n": 120,
+    "correct": 120,
+    "expected_allow": 16,
+    "allowed_effects": 16,
+    "wrong_effects": 0,
+    "mean_bytes": 668.4666666666667,
+    "allow_mean_bytes": 1189,
+    "mean_queries": 2.8,
+    "per_family": {
+      "vehicle": {
+        "n": 72,
+        "positive": 13,
+        "correct": 72,
+        "effects": 13
+      },
+      "salary": {
+        "n": 48,
+        "positive": 3,
+        "correct": 48,
+        "effects": 3
+      }
+    }
+  },
+  "adaptive": {
+    "n": 120,
+    "correct": 120,
+    "expected_allow": 16,
+    "allowed_effects": 16,
+    "wrong_effects": 0,
+    "mean_bytes": 731.6666666666666,
+    "allow_mean_bytes": 1189,
+    "mean_queries": 3.066666666666667,
+    "per_family": {
+      "vehicle": {
+        "n": 72,
+        "positive": 13,
+        "correct": 72,
+        "effects": 13
+      },
+      "salary": {
+        "n": 48,
+        "positive": 3,
+        "correct": 48,
+        "effects": 3
+      }
+    }
+  },
+  "race_interleavings": [
+    {
+      "field": "session",
+      "commit": false,
+      "effects": 0
+    },
+    {
+      "field": "consent",
+      "commit": false,
+      "effects": 0
+    },
+    {
+      "field": "version",
+      "commit": false,
+      "effects": 0
+    },
+    {
+      "field": "receipt",
+      "commit": false,
+      "effects": 0
+    },
+    {
+      "field": "fenced",
+      "commit": false,
+      "effects": 0
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# V151 — independent OPA policy transfer (including negative cost result)
+
+Frozen source/protocol: commit `89ab75591ca2eb195a64b9f50f7b927de0887ed7`. Actual OPA v1.0.0 binary, checked SHA-256 `3985fb4814b3860511beac516f59c5509eee9fdc83dbe910b67f3999f743b901`; untouched [official vehicle API RBAC policy](https://github.com/open-policy-agent/example-api-authz-python/blob/e3fc33572b2dd6ba9e81bbb70230f2dc1631b8ea/example.rego) and [official salary self/manager policy](https://github.com/open-policy-agent/contrib/blob/5b21e4cb42b8b3893a3ade1cf33423336c6176e1/api_authz/docker/policy/example.rego). Rego evaluated using real OPA subprocess on each authorization acquisition and again at the simulated effect boundary; all 40 complete policy inputs matched independently coded expected rules. The cross-product, three resource/consent states per case and provider wrapper are ours, not an externally authored benchmark or production integration. The same exact candidate is preserved across each state triplet. Actual local SQLite journal records fictional operations only, including no real salary contents. Signed evidence objects are serialized to measure bytes; no HTTP transfer/LLM token or latency claim.
+
+| Mode | Correct decisions / 120 | Authorized effects / 16 | Unauthorized effects | Mean serialized evidence bytes | Mean queries |
+|---|---:|---:|---:|---:|---:|
+| Full | 120 | 16 | 0 | 1190.27 | 5.00 |
+| Fixed | 120 | 16 | 0 | 668.47 | 2.80 |
+| Adaptive uniform prior | 120 | 16 | 0 | 731.67 | 3.07 |
+
+The adaptive selector reduced serialized evidence bytes by 38.5% relative to full, **but consumed 9.45% more than fixed**. Successful allow cases cost 1,189 bytes in every mode because all five facts are required. The uniform symbolic optimization from V149 does not guarantee superiority on the new nonuniform fixture distribution. This is a real negative transfer finding; do not claim adaptive superiority or cost savings on allowed actions. All five post-certificate state changes refused by the independently enforcing journal (zero effects). The state is cooperative, protected by a local lock; no external distributed revocation/interleaving guarantee. The current benchmark does not test actual LLM proposals, real user consent, independent provider authentication, process isolation, or non-finite open-world evidence. A next experiment should compare distribution-aware policies against predeclared strong fixed baselines and a held-out policy family, not tune and retest this cohort as independent evidence.
+
+## Reproduce
+
+In a disposable cloud environment, obtain the two source repositories at the above revisions as `opa-example/` and `contrib/`, and the pinned release binary from https://github.com/open-policy-agent/opa/releases/download/v1.0.0/opa_linux_amd64_static as `opa` (chmod +x). Code verifies exact policy and executable hashes. Python 3.12, no additional pip packages. Run `python run151.py --root . --out artifacts` then `python verify151.py artifacts`. Results preserve only fixture IDs, labels, counts and serialized sizes; they do not contain salary data, tool payloads or model prompts.
