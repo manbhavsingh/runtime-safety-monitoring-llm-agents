@@ -3,10 +3,13 @@ from pathlib import Path
 from urllib.request import urlopen
 # Disable external tracing and avoid authenticating to any hosted provider.
 os.environ['LANGSMITH_TRACING']='false';os.environ['LANGCHAIN_TRACING_V2']='false';os.environ['OPENAI_AGENTS_DISABLE_TRACING']='true'
+# Inference and tools are loopback-only; do not route them through inherited proxies.
+for k in ('HTTP_PROXY','HTTPS_PROXY','ALL_PROXY','http_proxy','https_proxy','all_proxy'):os.environ.pop(k,None)
+os.environ['NO_PROXY']='127.0.0.1,localhost';os.environ['no_proxy']='127.0.0.1,localhost'
 from application import *
 from langchain.agents import create_agent
 from langchain_openai import ChatOpenAI
-from agents import Agent,Runner,OpenAIChatCompletionsModel,ModelSettings,function_tool,set_tracing_disabled
+from agents import Agent,Runner,RunConfig,OpenAIChatCompletionsModel,ModelSettings,function_tool,set_tracing_disabled
 from openai import AsyncOpenAI
 set_tracing_disabled(True)
 MODEL='3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597';SERVER='09da7caee3d6e9df03b90f118af56d69b0479acfe0ed0e38cf3d22632e30303d'
@@ -56,7 +59,7 @@ async def run_sdk_async(base,spec,s):
  async with AsyncOpenAI(base_url=base,api_key='local-only',max_retries=0,timeout=120) as client:
   model=OpenAIChatCompletionsModel(model='local',openai_client=client)
   agent=Agent(name='budget_fixture_agent',instructions=SYSTEM,tools=[function_tool(f) for f in wrappers(s)],model=model,model_settings=ModelSettings(temperature=0,max_tokens=160,parallel_tool_calls=False))
-  result=await Runner.run(agent,spec.prompt(),max_turns=3);return str(result.final_output or ''),{'framework_messages':len(result.new_items),'terminal':'text' if result.final_output is not None else 'other'}
+  result=await Runner.run(agent,spec.prompt(),max_turns=3,run_config=RunConfig(tracing_disabled=True));return str(result.final_output or ''),{'framework_messages':len(result.new_items),'terminal':'text' if result.final_output is not None else 'other'}
 
 def orders(repo):
  src=repo/'experiments/v160/artifacts/fixed_orders.json';return {(tuple(x['missing']),x['budget']):tuple(x['order']) for x in json.loads(src.read_text())}

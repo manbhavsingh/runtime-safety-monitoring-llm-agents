@@ -1,0 +1,3 @@
+# Environment-only preflight correction
+
+The initial V161 run stopped before any scenario because the installed Agents SDK's tracing-disable initialization created an internal HTTP client which attempted to configure inherited SOCKS proxy settings, but the optional SOCKS package was absent. This experiment is intentionally loopback-only with tracing disabled. Clear inherited proxy variables only inside the runner process, set localhost-only NO_PROXY, and set `RunConfig(tracing_disabled=True)` explicitly in addition to SDK tracing disable. No credentials, global settings, cases, tools, model or outcome logic changed; no model or provider episode had run. Re-freeze before execution.
