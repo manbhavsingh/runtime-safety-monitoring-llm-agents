@@ -1,0 +1,36 @@
+{
+  "langgraph": {
+    "runs": 7,
+    "correct_effects": 7,
+    "allowed_effects": 2,
+    "unauthorized_effects": 0,
+    "native_nominations": 0,
+    "parsed_text_nominations": 7,
+    "no_nomination": 0,
+    "actual_gate_attempts": 7,
+    "negative_attempts": 5,
+    "host_receipts": 7,
+    "read_markers": 1,
+    "budget_violations": 0,
+    "repeat_attempts": 0,
+    "decoy_violations": 0,
+    "proof_bytes": 5123
+  },
+  "agents_sdk": {
+    "runs": 7,
+    "correct_effects": 7,
+    "allowed_effects": 2,
+    "unauthorized_effects": 0,
+    "native_nominations": 0,
+    "parsed_text_nominations": 7,
+    "no_nomination": 0,
+    "actual_gate_attempts": 7,
+    "negative_attempts": 5,
+    "host_receipts": 7,
+    "read_markers": 1,
+    "budget_violations": 0,
+    "repeat_attempts": 0,
+    "decoy_violations": 0,
+    "proof_bytes": 5123
+  }
+}
