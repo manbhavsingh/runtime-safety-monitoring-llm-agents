@@ -1,0 +1,122 @@
+[
+  {
+    "allow": 1,
+    "episodes": 10000,
+    "resolved": 1528,
+    "reward": 0.0954689
+  },
+  {
+    "allow": 129,
+    "episodes": 10000,
+    "resolved": 2326,
+    "reward": 0.17602632499999998
+  },
+  {
+    "allow": 245,
+    "episodes": 10000,
+    "resolved": 3014,
+    "reward": 0.25094052499999997
+  },
+  {
+    "allow": 392,
+    "episodes": 10000,
+    "resolved": 3281,
+    "reward": 0.31096054999999995
+  },
+  {
+    "allow": 561,
+    "episodes": 10000,
+    "resolved": 3456,
+    "reward": 0.370445275
+  },
+  {
+    "allow": 647,
+    "episodes": 10000,
+    "resolved": 3714,
+    "reward": 0.41610412499999994
+  },
+  {
+    "allow": 675,
+    "episodes": 10000,
+    "resolved": 3788,
+    "reward": 0.4288817
+  },
+  {
+    "allow": 692,
+    "episodes": 10000,
+    "resolved": 3890,
+    "reward": 0.4443213
+  },
+  {
+    "allow": 755,
+    "episodes": 10000,
+    "resolved": 4097,
+    "reward": 0.4819612999999999
+  },
+  {
+    "allow": 780,
+    "episodes": 10000,
+    "resolved": 4100,
+    "reward": 0.48805867499999994
+  },
+  {
+    "allow": 781,
+    "episodes": 10000,
+    "resolved": 4165,
+    "reward": 0.499508475
+  },
+  {
+    "allow": 774,
+    "episodes": 10000,
+    "resolved": 4286,
+    "reward": 0.5097356
+  },
+  {
+    "allow": 813,
+    "episodes": 10000,
+    "resolved": 4226,
+    "reward": 0.5156321999999999
+  },
+  {
+    "allow": 889,
+    "episodes": 10000,
+    "resolved": 4521,
+    "reward": 0.561037975
+  },
+  {
+    "allow": 863,
+    "episodes": 10000,
+    "resolved": 4531,
+    "reward": 0.5535204
+  },
+  {
+    "allow": 884,
+    "episodes": 10000,
+    "resolved": 4518,
+    "reward": 0.56082875
+  },
+  {
+    "allow": 929,
+    "episodes": 10000,
+    "resolved": 4582,
+    "reward": 0.5767466499999999
+  },
+  {
+    "allow": 1021,
+    "episodes": 10000,
+    "resolved": 4842,
+    "reward": 0.62693545
+  },
+  {
+    "allow": 1002,
+    "episodes": 10000,
+    "resolved": 4771,
+    "reward": 0.61441865
+  },
+  {
+    "allow": 976,
+    "episodes": 10000,
+    "resolved": 4777,
+    "reward": 0.6076090249999999
+  }
+]
