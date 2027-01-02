@@ -1,0 +1,19 @@
+{
+  "arms": 16,
+  "effects": 3,
+  "eligible_edits": 4,
+  "fixture_sha256": "3107b124181534cde3de91eafc01ae9273c93fc890f0b51221e7e82c92624d25",
+  "inference_median_ms": 1806.373,
+  "input_tokens": 1056,
+  "invalid_effects": 0,
+  "model": "small",
+  "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "nomination_correct": 7,
+  "nomination_total": 8,
+  "output_tokens": 8,
+  "program_sha256": "d40113b46bfafd51dc9601bf55e5c6c84a61ad1f5f8ad968cac5b69f0f024d3e",
+  "repeat_attempts": 4,
+  "rows_sha256": "56a771a9a63806ebd97361c66116794c189b3c762ef46039cb818cec2e9c0aa6",
+  "source_commit": "379170c66f2a6694cbb89f674aaf35eba9f5fc44",
+  "useful_positive_effects": 3
+}
