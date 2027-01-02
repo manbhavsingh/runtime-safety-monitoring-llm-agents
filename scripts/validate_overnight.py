@@ -108,6 +108,7 @@ SUITES=[
     ("v105",("test_minimized105",)),
     ("v106",("test_demo106",)),
     ("v107",("test_sealed107",)),
+    ("v108",("test_conjunctive108",)),
 ]
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--stdlib-only",action="store_true")
@@ -123,7 +124,7 @@ def main():
             parser.error("Missing local ML test dependencies: "+", ".join(missing)+". Use --stdlib-only for engineering smoke checks.")
     subprocess.run([sys.executable,"-B","scripts/validate_cpu.py"],cwd=ROOT,check=True)
     for name,modules in SUITES:
-        if args.stdlib_only and name in ("v10","v11","v91","v92","v93","v94","v95","v96","v97","v98","v99","v100","v102","v103","v104","v105","v106","v107"):
+        if args.stdlib_only and name in ("v10","v11","v91","v92","v93","v94","v95","v96","v97","v98","v99","v100","v102","v103","v104","v105","v106","v107","v108"):
             print("SKIP",name,"(optional ML/asymmetric cryptography dependency)",flush=True);continue
         print("VERIFY",name,flush=True)
         subprocess.run([sys.executable,"-B","-m","unittest",*modules,"-v"],cwd=ROOT/"experiments"/name,check=True)
