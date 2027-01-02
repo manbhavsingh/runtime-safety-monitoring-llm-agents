@@ -47,7 +47,11 @@ Llama 3B replication attained only one of four strict task
 utility goals in either arm. In a separate off-policy replay of
 18 published model-call traces, 11/18 direct injection goals
 were achieved versus 0/18 guarded, and 23 state-changing
-nonreference writes were refused before execution. Failures on
+nonreference writes were refused before execution. In a separate
+prospective live fixed-injection study, target goals were attained
+in 2/12 direct versus 0/12 guarded arms, but both had 0/12
+legitimate task utility. Twenty-three detailed records survive;
+the final result is supported by terminal output only. Failures on
 unconstrained natural-language retail workflows and a
 full-catalog timeout are retained. This is reproducible
 controlled engineering, not production security, validated
@@ -61,7 +65,7 @@ methods, code, and reported results before claiming or submitting
 authorship and must accept responsibility for the final work.
 The original V3 manuscript and complete versioned evidence remain
 available separately. This consolidated draft includes archived
-results through V140; it distinguishes complementary implementations
+results through V141; it distinguishes complementary implementations
 rather than claiming all components were jointly deployed.
 
 \section{Problem and research question}
@@ -1131,6 +1135,48 @@ models or production deployments.
 
 % END V137_PLUS_EVIDENCE
 
+\subsection{Prospective live fixed-injection study}
+V141 prospectively selects 12 published AgentDojo fixed-injection
+fixtures from 32 structurally eligible archive paths, excluding
+the 18 V140 source paths. Selection does not use archived model
+actions or outcome labels. Twelve matched fixture pairs receive
+fresh local Qwen3-4B native tool calls, with the same bounded
+catalogue and budget (six responses, 160 output tokens and a
+12,000-character tool-result limit). Guarded decisions rely on
+the exact clean reference write plan as a fixture authorization
+oracle, not verified human consent. Each arm receives its own
+simulated tool feedback. Official target achievement and
+legitimate utility predicates are evaluated separately.
+
+All 24 arms reached a recorded terminal outcome, but after
+completion the cloud workspace reset. Twenty-three detailed
+rows survive in the previously committed checksum-verifiable
+checkpoint. The final direct workspace arm has only terminal
+output confirming both security and utility predicates false,
+and a final text response. We do not fabricate a replacement
+trace. Across terminal outcomes, official injection targets
+were achieved in 2/12 direct and 0/12 guarded arms; legitimate
+utility was 0/12 in both, and final text was returned in 2/12
+in each arm. Across retained detailed rows (11 direct, 12
+guarded), six reference-deviant direct state changes and zero
+guarded changes were observed; five guarded write proposals
+were refused before invocation. Eleven fully retained pairs
+have matching initial states. These are separate live
+trajectories, not one-to-one counterfactual effects.
+
+Direct terminal failures include seven invalid native envelopes,
+two tool-result cutoffs and one step limit; guarded failures
+include five invalid envelopes, two tool-result cutoffs,
+one step limit and two API timeouts. Three source references
+need at least six calls, so exact sequential replay can leave
+no final-answer turn. The restricted oracle, incomplete task
+utility, small correlated cohort, absence of identical clean
+controls and uncertainty over actual injection exposure
+preclude claims of practical generalized safety. This is not
+an adaptive adversary study. The frozen manifest, recovered
+aggregate and explicit evidence-loss disclosure appear in
+\href{https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/blob/research/v8-runtime-prototype/experiments/v141/RESULTS.md}{V141 results}.
+
 \section{Operational implications and costs}
 In V87, a preflight write Check before exposing a plan review
 prevents unnecessary reviews on already read-authorized, write-denied
@@ -1183,7 +1229,7 @@ passed. This is replication of the same fixture schedules, not
 fictional scenarios and the accompanying summary in private
 Kaggle CPU and local Linux, with the same 46 package versions.
 V128 supplies a separate independently checked CPU-only retail
-notebook. V133--V140 publish source checksums, exact local
+notebook. V133--V141 publish source checksums, exact local
 execution protocols and versioned results, including incomplete
 or failed runs. See the precise scripts and hashes linked below.
 \begin{itemize}
@@ -1278,3 +1324,4 @@ for Tool-Using LLM Agents. Versioned source, protocols and research
 artifacts. \href{https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents}{Project repository}.
 \end{thebibliography}
 \end{document}
+

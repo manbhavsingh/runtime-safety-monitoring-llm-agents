@@ -12,3 +12,6 @@ Manbhav should independently:
 6. Check any venue's current authorship/AI assistance policy, disclose assistance appropriately and take responsibility for the final work. Do not indicate publication, peer review, affiliation beyond actual LNMIIT status, or personal authorship of unverified work.
 
 The replacement is intended only for the later research branch's current-paper directory, not the original V3 manuscript or published results. 
+
+7. Inspect the V141 frozen manifest and recovery aggregate. The final baseline arm is supported by terminal output alone, not a retained complete raw trace; do not describe it as independently artifact-verified. Both arms failed legitimate utility.
+
