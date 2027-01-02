@@ -11,3 +11,13 @@ no fresh model inference. Local checksums: local_verified.json.
 Private Kaggle CPU run queued/running; do not claim remote reproduction
 until downloaded output has been independently checked. No GPU, model
 weights, real external tool or paid API.
+
+Version 1 (Kaggle 391666893) failed at setup after 27.4 seconds:
+the actual Kaggle Python 3.13 venv bootstrap's ensurepip command failed.
+Pinned repository/source/binary setup passed; no framework tests or transfer
+rows had run, so this is an environment failure, not a research result.
+Corrected the notebook to create an isolated venv without pip and use the
+notebook's existing pip --python to install/check that interpreter. Exact
+package versions, research commit, frozen rows, tests and acceptance remain
+unchanged. CPython3.13 uses version pins without the CPython3.12 wheel hashes,
+as explicitly planned; dependency verification records this distinction.
