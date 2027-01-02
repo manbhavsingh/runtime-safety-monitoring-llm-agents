@@ -1,0 +1,9 @@
+test_frozen (test175.TestPolicy.test_frozen) ... ok
+test_invalid_menu (test175.TestPolicy.test_invalid_menu) ... ok
+test_learning (test175.TestPolicy.test_learning) ... ok
+test_mask (test175.TestPolicy.test_mask) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.003s
+
+OK
