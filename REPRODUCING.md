@@ -6,6 +6,8 @@ The default branch is the curated reference implementation and manuscript. The [
 
 Use a disposable Linux environment such as Kaggle or Colab with internet enabled for pinned source and binary downloads. The runnable [prototype guide](prototype/README.md) explains how to reproduce the actual OPA-backed local policy and minimum-evidence demonstrations. No GPU, external provider account, paid model API or real user records are required for these engineering checks.
 
+For the final multi-step implementation, follow the [telecom CPU setup](prototype/TELECOM.md). The command `python -B prototype/telecom_demo.py --tau-root /tmp/runtime-safety-tau2 --verify --consent` (after installing the pinned local dependencies and source) exercises the deterministic non-charge controller and separate exact fictional approval/resume bridge. Five archived fixed fixtures reproduced their outcomes, including four service goals and a missing-consent case. The focused combined regression run passed 47 tests across the two proof/demo paths. No real billing or network account is accessed.
+
 The [durable authorization broker](runtime_guard/README.md) is a separate standard-library local effect demonstrator. Its tests cover exact scope, expiry, revocation, restart and concurrency within the local SQLite transaction model. This is different from external payment, email or remote-service execution.
 
 ## Study-specific reproduction

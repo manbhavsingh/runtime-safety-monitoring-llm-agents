@@ -3,7 +3,7 @@
 **Manbhav Singh · Final-year B.Tech, LNMIIT Jaipur**  
 Independent AI safety research prototype · Author-review draft · Not peer reviewed
 
-[Research overview](studies/README.md) · [Read the manuscript](experiments/current_paper/current.pdf) · [Run the prototype](prototype/README.md) · [Reproduce the studies](archive/README.md)
+[Read the consolidated paper](experiments/current_paper/current.pdf) · [Run the prototype](prototype/TELECOM.md) · [Research studies](studies/README.md) · [Reproduce the results](REPRODUCING.md) · [Limitations](LIMITATIONS.md)
 
 ## Research question
 
@@ -43,13 +43,13 @@ Negative results are retained. Initial classifier performance did not transfer r
 
 ## Run the reference implementation
 
-The [CPU-only prototype](prototype/README.md) runs on Linux, Kaggle or Colab using Python and a hash-verified OPA executable. No GPU, paid API, or real user data is required. The demonstration covers approval, insufficient evidence budget, missing consent, and revocation after proof acquisition. The [durable authorization broker](runtime_guard/README.md) is a separate standard-library SQLite engineering demo.
+The [CPU-only telecom reference implementation](prototype/TELECOM.md) runs the optimized deterministic controller with the independent proof gate. It reproduces five frozen simulator fixtures, including four supported service goals and an explicit missing-consent control; a separate optional fictional exact-approval bridge demonstrates reviewed refueling and replay rejection. The [OPA evidence gate](prototype/README.md) demonstrates approved effects, insufficient budget, missing evidence, and revocation after proof acquisition. Together the focused suites passed 47 regression tests. No GPU, paid API, or real user data is required. The [durable authorization broker](runtime_guard/README.md) remains a separate local engineering demo. Follow the [reproduction guide](REPRODUCING.md) for pinned setup and study-specific instructions.
 
 ## Repository layout
 
 | Directory | Purpose |
 |---|---|
-| [prototype/](prototype/) | Runnable reference evidence gate, policy provider, demos and tests |
+| [prototype/](prototype/) | Runnable deterministic workflow controller, budget-aware evidence gate, consent demo and tests |
 | [studies/](studies/) | Research organized by question, with verified outcomes and limitations |
 | [experiments/](experiments/) | Manuscript PDF, LaTeX and author-review materials |
 | [runtime_guard/](runtime_guard/) | Durable scoped authorization and local gateway demo |
@@ -58,4 +58,4 @@ The [CPU-only prototype](prototype/README.md) runs on Linux, Kaggle or Colab usi
 
 ## Scope and limitations
 
-This is a research prototype, not a production security boundary or a guarantee of safe AI agents. Most effects are fictional and local; external benchmarks, model runs, constructed cases and counterfactual approvals are reported separately. The manuscript is an earlier author-review draft; later experiments are summarized in the thematic studies. The work was developed with AI assistance and requires independent author review before formal submission.
+This is a research prototype, not a production security boundary or a guarantee of safe AI agents. Most effects are fictional and local; external benchmarks, model runs, constructed cases and counterfactual approvals are reported separately. The consolidated nine-page [manuscript](experiments/current_paper/current.pdf) incorporates the verified evidence, agent, planning, learning and consent studies. See the [full limitations and trust assumptions](LIMITATIONS.md). The work was developed with AI assistance and requires independent author review before formal submission.
