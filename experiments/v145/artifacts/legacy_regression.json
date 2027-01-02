@@ -1,0 +1,21 @@
+{
+  "repository_revision": "8b4f0d55a650e1e24e13d1fcd1bf8e3d3f4ff589",
+  "validator": "scripts/validate_overnight.py",
+  "groups": 105,
+  "tests_collected": 633,
+  "initial_passed": 632,
+  "initial_skipped": 1,
+  "skipped_test": "test_cross_actor.CrossActorTests.test_full_runner_stub_and_numeric_verifier",
+  "skip_reason": "V19_UPSTREAM absent",
+  "separate_recheck": "passed after pinned SudoBench checkout; CPU stub, not model evidence",
+  "total_passed_after_recheck": 633,
+  "failed": 0,
+  "initial_missing_prerequisite": "V21_UPSTREAM/V21_OPENFGA/V21_FGA_CLI; recovered with pinned binaries and checkout",
+  "openfga_engine_sha256": "a336d403a4e77e0a2f470e25975317ad30cc9c51df06846055bcc56770be342b",
+  "openfga_cli_sha256": "013cb47f88ea347df9e9817301b716a722449e2bd58d5122f7306a23c91df23f",
+  "sample_stores_commit": "6802b4d859d2773eea72c2315b3a9f027a2893a0",
+  "sudobench_commit": "c1b294396640d89339702414d97e02126f41f405",
+  "legacy_log_sha256": "2ddfdd9b13871e2d16f6e8d2010c3aa0d1d2369d1a634addc91882e8c1226cf8",
+  "recheck_log_sha256": "01dfc18dbc585a5a1dcd510910aef8c45bb13869719b2f018f7c7db61f510897",
+  "preflight_patch_check": "missing env rejected at startup; pinned prerequisites accepted; original suite run was completed with actual prerequisites supplied"
+}

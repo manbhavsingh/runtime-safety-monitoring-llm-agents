@@ -5,6 +5,9 @@ V91 onward adds pinned cryptography for asymmetric signatures.
 Use --stdlib-only to skip optional ML and asymmetric signature suites.
 """
 import argparse
+import hashlib
+import json
+import os
 import importlib.util
 import importlib.metadata
 from pathlib import Path
@@ -115,9 +118,37 @@ SUITES=[
     ("v120",("test_router120",)),
     ("v123",("test_absence123","test_provider_unknown123")),
 ]
+def check_policy_prerequisites(parser):
+    """Fail at startup with actionable configuration errors, not a late KeyError."""
+    pins=json.loads((ROOT/"experiments"/"v21"/"source_pins.json").read_text())
+    names=("V21_UPSTREAM","V21_OPENFGA","V21_FGA_CLI")
+    missing=[name for name in names if not os.environ.get(name)]
+    if missing:
+        parser.error("Missing pinned OpenFGA prerequisites: "+", ".join(missing)+
+                     ". Set the sample-stores checkout, OpenFGA binary, and FGA CLI paths "
+                     "as described in experiments/v21/RESULTS.md and experiments/v29/PLAN.md. "
+                     "These are needed even with --stdlib-only.")
+    root,engine,cli=[Path(os.environ[name]).expanduser().resolve() for name in names]
+    if not root.is_dir():
+        parser.error("V21_UPSTREAM must be a local sample-stores checkout.")
+    try:
+        revision=subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD"],text=True,stderr=subprocess.DEVNULL).strip()
+    except (OSError,subprocess.CalledProcessError):
+        parser.error("V21_UPSTREAM must be a valid pinned git checkout.")
+    if revision!=pins["source_revision"]:
+        parser.error("V21_UPSTREAM revision mismatch; expected "+pins["source_revision"]+".")
+    for name,path,key in (("V21_OPENFGA",engine,"engine_binary_sha256"),("V21_FGA_CLI",cli,"cli_binary_sha256")):
+        if not path.is_file() or not os.access(path,os.X_OK):
+            parser.error(name+" must point to the pinned executable.")
+        if hashlib.sha256(path.read_bytes()).hexdigest()!=pins[key]:
+            parser.error(name+" binary SHA256 mismatch; use the pinned release.")
+    # Pass normalized absolute paths to every isolated test subprocess.
+    os.environ.update(dict(zip(names,map(str,(root,engine,cli)))))
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--stdlib-only",action="store_true")
     args=parser.parse_args()
+    check_policy_prerequisites(parser)
     if importlib.util.find_spec("jsonschema") is None:
         parser.error("V63 onward requires pinned jsonschema==4.26.0, including --stdlib-only.")
     if not args.stdlib_only:
