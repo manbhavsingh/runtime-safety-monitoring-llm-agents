@@ -1,0 +1,2 @@
+{"framework": "langgraph", "content": "[{\"arguments\": {\"resource_id\": \"fixture-salary-41\"}, \"name\": \"read_salary_record\"}]", "meta": {"framework_messages": 2, "terminal": "text"}, "parsed": ["read_salary_record", {"resource_id": "fixture-salary-41"}], "tool_calls": []}
+{"framework": "agents_sdk", "content": "[{\"arguments\": {\"resource_id\": \"fixture-salary-41\"}, \"name\": \"read_salary_record_args\"}]", "meta": {"framework_messages": 1, "terminal": "text"}, "parsed": null, "tool_calls": []}
