@@ -1,0 +1,40 @@
+{
+  "arms": {
+    "negative": {
+      "cases": 28,
+      "condition_host_checks": 16,
+      "conjunctive_persisted": 0,
+      "diagnostic_condition_checks": 28,
+      "effects": 0,
+      "host_checks": 90,
+      "initial_native_checks": 112,
+      "native_mints": 16,
+      "operator_checks": 3,
+      "provider_condition_checks": 0,
+      "provider_native_checks": 0,
+      "reviews": 20,
+      "verified_receipts": 0
+    },
+    "positive": {
+      "cases": 28,
+      "condition_host_checks": 32,
+      "conjunctive_persisted": 16,
+      "diagnostic_condition_checks": 28,
+      "effects": 13,
+      "host_checks": 90,
+      "initial_native_checks": 112,
+      "native_mints": 16,
+      "operator_checks": 3,
+      "provider_condition_checks": 13,
+      "provider_native_checks": 26,
+      "reviews": 36,
+      "verified_receipts": 13
+    }
+  },
+  "consistent": true,
+  "negative_effects": 0,
+  "positive_useful_retained": 13,
+  "rows": 56,
+  "rows_sha256": "3832360e0296f1dc12c72b057543e3f37cbd3bb0c11cd7aa7a0a556ec1068d22",
+  "same_archived_actual_choices": 28
+}
