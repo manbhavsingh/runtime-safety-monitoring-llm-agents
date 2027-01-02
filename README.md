@@ -9,7 +9,7 @@ Independent AI safety research prototype · Author-review draft · Not peer revi
 
 Can a tool-using LLM agent's proposed action be checked against current, trusted authorization evidence **before** execution, preserving useful actions even when identical proposals require different decisions after a permission or state change?
 
-The project investigates runtime authorization rather than treating model-generated text or a model's safety score as permission. A trusted host binds the exact proposed effect, a separate monitor gathers and validates evidence, and a cooperating provider independently enforces current authorization and safe receipt handling at the effect boundary.
+The project investigates runtime authorization rather than treating model-generated text or a model's safety score as permission. The current budgeted extension compiles a mathematically minimal sufficient signed proof from a cooperative local authoritative snapshot within a hard response-body budget, recognizes insufficient evidence, verifies current authority at effect time, and records actual committed effects. A separate online optimizer proves optimal expected lexicographic acquisition under an explicit finite policy, prior and cost model. A trusted host binds the exact proposed effect, a separate monitor gathers and validates evidence, and a cooperating provider independently enforces current authorization and safe receipt handling at the effect boundary.
 
 ```text
 LLM proposes an action (not authority)
@@ -35,13 +35,16 @@ Fictional SQLite effect + receipt
 | Distribution shift / missing evidence | 960 rows; no wrong nondefer decisions or unauthorized effects; empirical adaptation cost more than fixed | Constructed independent-policy fixture, only two allowed states per stratum |
 | External live AgentDojo holdout | 16 live arms; security target 0/4 direct and guarded; utility 6/8 direct vs 2/8 guarded | Exact-reference guard over-constrained legitimate alternative workflows |
 | Goal-scoped alternatives and bundled invitation effects | 10/10 controlled alternatives retained, 32/32 negative checks denied; 6/6 native model-choice tasks passed across repair and task transfer | V156–V157 task-specific reviewed host contracts; two new-by-task groups, no direct live comparator |
-| Current reference implementation | 13 focused tests, plus a three-scenario demonstration with actual local OPA | Engineering validation, fictional local effects |
+| Exact minimum proof retrieval | 10,080 actual HTTP acquisitions, 2,496 minimum certificates, zero wrong nondefer decisions, unauthorized effects or budget violations | V158 cooperative snapshot, declared proof encoding; 6.03% less than strongest fixed at equal high-budget coverage |
+| Optimal online evidence acquisition | Independent Bellman root verifier, 1,152 actual signed HTTP acquisitions; no unauthorized effect or observed budget violation | V159 optimal on declared finite budget/prior model, not pointwise clairvoyant minimum |
+| OPA minimum-proof transfer | 1,080 acquisitions; 205 minimum resolved certificates; 8.50% fewer proof bytes than strongest fixed at equal coverage | V160 independent original policy examples, constructed local fixtures |
+| Current reference implementation | 28 focused tests and four-scenario budget-aware demonstration with actual local OPA | Engineering validation, fictional local effects |
 
 The negative findings are as important as the favorable ones. The initial synthetic classifier did not transfer reliably to external AgentDojo traces. Adaptive acquisition did not consistently beat the strong fixed-order comparator, so the reference gate now uses a fixed short-circuit ordering. Pure model monitors sometimes withhold legitimate tasks even when shown current facts. The independent V148 live holdout found no incremental security improvement and a material guarded utility loss; V156–V157 subsequently tested the alternative goal-scoped architecture using reviewed typed intent and complete effect checks, including both an event and its invitation email. It is promising on a narrow task-transfer cohort, not a rerun of the original autonomous-agent protocol. The archive contains the full results and exact limitations.
 
 ## Try it
 
-The [CPU-only current prototype](prototype/README.md) runs on disposable Linux/Kaggle/Colab with Python and a hash-verified OPA executable. It does not require GPU, paid API access or real user data. It demonstrates approved, revoked-after-certificate and unavailable-consent cases. The [durable broker](runtime_guard/README.md) is retained as a separate earlier standard-library SQLite engineering demo.
+The [CPU-only current prototype](prototype/README.md) runs on disposable Linux/Kaggle/Colab with Python and a hash-verified OPA executable. It does not require GPU, paid API access or real user data. It demonstrates a minimum-evidence approved operation, insufficient byte budget, revoked-after-proof and unavailable-consent cases. The [durable broker](runtime_guard/README.md) is retained as a separate earlier standard-library SQLite engineering demo.
 
 ## Repository layout
 

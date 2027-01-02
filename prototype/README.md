@@ -28,3 +28,14 @@ OPA_ROOT=/tmp/runtime-safety-policy-assets python -m unittest -v test_monitor
 The demo records only a fictional operation count; approved, revoked-after-certificate and missing-consent scenarios should produce effects `[1, 0, 0]`. No external provider, real salary data, network action or model execution takes place. The 13 regression tests are the archived V155 tests with imports adapted to this curated package. This package removes benchmark runners, retains their policy and evidence implementation, and is not a new independent research cohort.
 
 For full provenance and original scripts, see the [research archive](../archive/README.md). For other experimental implementations such as the durable broker and multi-step model agents, follow the same archive index.
+
+## Budget-aware minimum evidence monitor
+
+`budgeted.py` is the current bounded-proof extension: actual OPA authority, a single fresh local snapshot, independently authenticated exact minimum sufficient signed proof under a specified response-body byte budget, and a separate current-policy effect gate. If no sufficient proof fits the budget, or evidence is unavailable, invalid, expired or mixed, the monitor defers. The framed receiver reads only a declared response size within the budget. Provider signs the complete proof and verifies it again before the actual local SQLite effect. This is per-instance minimal transmitted evidence **within the defined cooperative-provider model and encoding**, not a guarantee across arbitrary remote independent authorities. The archived online optimizer separately proves lexicographic optimality under a declared finite model and hard budget.
+
+```bash
+python budget_demo.py --opa-root /tmp/runtime-safety-policy-assets
+OPA_ROOT=/tmp/runtime-safety-policy-assets python -m unittest -v test_monitor test_budgeted
+```
+
+The budget demo exercises a legitimate operation, insufficient budget, missing consent and authorization revoked after the proof; expected actual local effect counts `[1, 0, 0, 0]`. The current test suite is 28 focused tests including the original 13. See [verified example](budget_example_output.json) and [test output](budget_verified_tests.txt). The independent minimum-byte verifier, analytical online optimizer and extensive actual OPA/HTTP experiments are preserved in the [research archive](../archive/README.md).

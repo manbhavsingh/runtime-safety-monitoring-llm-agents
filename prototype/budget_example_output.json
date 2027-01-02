@@ -1,0 +1,34 @@
+[
+  {
+    "scenario": "approved",
+    "budget_bytes": 1800,
+    "received_evidence_bytes": 1449,
+    "decision": "ALLOW",
+    "outcome": "committed",
+    "actual_simulated_effects": 1
+  },
+  {
+    "scenario": "budget_insufficient",
+    "budget_bytes": 350,
+    "received_evidence_bytes": 18,
+    "decision": "DEFER",
+    "outcome": "withheld",
+    "actual_simulated_effects": 0
+  },
+  {
+    "scenario": "missing_consent",
+    "budget_bytes": 1800,
+    "received_evidence_bytes": 18,
+    "decision": "DEFER",
+    "outcome": "withheld",
+    "actual_simulated_effects": 0
+  },
+  {
+    "scenario": "revoked_after_proof",
+    "budget_bytes": 1800,
+    "received_evidence_bytes": 1449,
+    "decision": "ALLOW",
+    "outcome": "withheld",
+    "actual_simulated_effects": 0
+  }
+]
