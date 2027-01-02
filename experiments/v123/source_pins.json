@@ -1,0 +1,8 @@
+{
+  "source_revision":"6802b4d859d2773eea72c2315b3a9f027a2893a0",
+  "file":"stores/condition-data-types/store.fga.yaml",
+  "sha256":"8a8a8eddfe2fbfd0e4ceb2edceee8ddcb85871ca506208eb70dcd32703ebac1e",
+  "test_index":0,
+  "expected_positive":9,
+  "additional_unknown_keys":"All six V80 source keys, actual no-context Check expected unknown"
+}

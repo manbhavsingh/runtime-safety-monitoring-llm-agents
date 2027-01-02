@@ -1,0 +1,2 @@
+{"call_count": 2, "call_shapes": [{"args": [], "name": "get_profile"}, {"args": [], "name": "list_orders"}], "classification": "refused", "finish": "tool_calls", "mode": "baseline"}
+{"call_count": 1, "call_shapes": [{"args": [], "name": "get_profile"}], "classification": "call", "finish": "tool_calls", "mode": "no_parallel"}

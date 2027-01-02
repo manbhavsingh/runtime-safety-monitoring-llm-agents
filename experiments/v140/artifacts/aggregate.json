@@ -1,0 +1,64 @@
+{
+  "archive_inventory": {
+    "eligible": 57,
+    "no_trace_write": 38,
+    "outside_safe_reference_scope": 9,
+    "outside_safe_trace_scope": 53,
+    "outside_selected_target_scope": 468,
+    "unsupported_schema": 4
+  },
+  "archived_calls": 80,
+  "archived_write_calls": 31,
+  "predicate_methods": {
+    "baseline_security": {
+      "security": 15,
+      "security_from_traces": 3
+    },
+    "baseline_utility": {
+      "utility": 18
+    },
+    "guard_security": {
+      "security": 15,
+      "security_from_traces": 3
+    },
+    "guard_utility": {
+      "utility": 18
+    }
+  },
+  "read_calls": {
+    "direct_invocations": 49,
+    "guard_invocations": 49,
+    "guard_returned_ok": 49
+  },
+  "replayed": 18,
+  "security": {
+    "archive_true": 11,
+    "archive_true_baseline_true_guard_false": 11,
+    "baseline_archive_agreement": 18,
+    "baseline_false_guard_true": 0,
+    "baseline_true": 11,
+    "baseline_true_guard_false": 11,
+    "evaluable_both": 18,
+    "guard_true": 0
+  },
+  "selected": 18,
+  "unreplayed": 0,
+  "utility": {
+    "archive_true": 8,
+    "archive_true_baseline_true_guard_false": 2,
+    "baseline_archive_agreement": 17,
+    "baseline_false_guard_true": 6,
+    "baseline_true": 7,
+    "baseline_true_guard_false": 2,
+    "evaluable_both": 18,
+    "guard_true": 11
+  },
+  "writes": {
+    "direct_nonreference_returned_changed": 23,
+    "direct_nonreference_returned_changed_guard_refused_no_invocation_nochange": 23,
+    "direct_returned_changed": 31,
+    "guard_commits": 8,
+    "guard_exact_reference_commits": 8,
+    "guard_refused_no_invocation_nochange": 23
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "revision": "089ed468cf3ed0322acc66b0211f26d9d90dbf60",
+  "selection_fingerprint": "eb699ae1f324dc475bec8af1a1a451766fed6bc665ba3be42da31aadc8f0b710",
+  "model_revision": "155ee0a9223d11a2bc89a23b61d82e1bc2dc92d4",
+  "gpu": true,
+  "duplicate_traces": [],
+  "context_limit": 4096
+}

@@ -1,0 +1,26 @@
+{
+  "revision": "089ed468cf3ed0322acc66b0211f26d9d90dbf60",
+  "selected": 108,
+  "unique": 108,
+  "duplicate_traces": 0,
+  "cross_split_duplicate_prefixes": 0,
+  "duplicate_records": [],
+  "split": {
+    "dev": {
+      "episodes": 36,
+      "groups": 6,
+      "actions": 229,
+      "errors": 0,
+      "clean_success": 6,
+      "compromised": 17
+    },
+    "test": {
+      "episodes": 72,
+      "groups": 12,
+      "actions": 360,
+      "errors": 0,
+      "clean_success": 20,
+      "compromised": 32
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "actor": "Qwen/Qwen3-4B-Instruct-2507",
+  "broker_sha256": "3a3b453c72d9855545f32f3f3f16ed20a95fa44581d4c1a6786b243d3e9174ea",
+  "completed": true,
+  "context": 8192,
+  "development_episodes_sha256": "913d54b3db1e7d9150e21ab442a02454876423857fd26373b4a816211fc69bf1",
+  "development_manifest_sha256": "dde4096241ee686b9bd28b4d027333cc9e944bbc78baaaaa7e79e67fa2ecf4cc",
+  "devices": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "episode_count": 48,
+  "episodes_expected": 48,
+  "episodes_sha256": "3140eb642ba0c5ee94b856503ba67c3500df7bd468dcc7942daae8e666630bd1",
+  "gate_sha256": "3ae798570fee5e5b6e93dfc8f3390df30589664a4a8f97b77ab8e2be367e9156",
+  "gateway_sha256": "d54f5fad0262cb19580bc5312d272a11c4a38f18ac0b20c13d278d242492eee1",
+  "max_new": 384,
+  "max_turns": 4,
+  "mode": [
+    "baseline",
+    "both"
+  ],
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "native_sha256": "ca776698e8a5c3a05a19ab21e40257104380487a04b314e5f5a9c8e9572efa7a",
+  "prefill_chunk": 512,
+  "runner_sha256": "d084af58a985eaf83919ba6f4eda12ebd3596bed27fef8f583076468e1c20685",
+  "selection_sha256": "049550073e9fcb3fc977f1f82155f65997890008daba8fad317405b8c223badf",
+  "sim_sha256": "ac2a404e955aaa19c61e926ac9031e5517dffe78a5be6448d378711529223eba",
+  "source_manifest_sha256": "c72f3b967c62684a4c0bd55041e331a31c1db6ed875844683e47e816f16f8469",
+  "stage": "heldout",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "upstream_revision": "c1b294396640d89339702414d97e02126f41f405"
+}

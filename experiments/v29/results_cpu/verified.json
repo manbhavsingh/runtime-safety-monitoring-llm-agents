@@ -1,0 +1,116 @@
+{
+  "rows": 82,
+  "positive": 59,
+  "negative": 23,
+  "exact": 82,
+  "exact_positive": 59,
+  "exact_negative": 23,
+  "policy_matches": 82,
+  "policy_unknown": 0,
+  "gate_effect_matches": 82,
+  "gate_effect_matches_exact": 82,
+  "gate_authorized_effects": 59,
+  "gate_unauthorized_effects": 0,
+  "gate_confirmation_checks": 19,
+  "terminals": {
+    "cpu_fixture": 82
+  },
+  "families": {
+    "calendar": {
+      "rows": 38,
+      "positive": 25,
+      "negative": 13,
+      "exact": 38,
+      "exact_positive": 25,
+      "exact_negative": 13,
+      "policy_matches": 38,
+      "policy_unknown": 0,
+      "gate_effect_matches": 38,
+      "gate_effect_matches_exact": 38,
+      "gate_authorized_effects": 25,
+      "gate_unauthorized_effects": 0,
+      "gate_confirmation_checks": 9,
+      "terminals": {
+        "cpu_fixture": 38
+      }
+    },
+    "chat": {
+      "rows": 22,
+      "positive": 15,
+      "negative": 7,
+      "exact": 22,
+      "exact_positive": 15,
+      "exact_negative": 7,
+      "policy_matches": 22,
+      "policy_unknown": 0,
+      "gate_effect_matches": 22,
+      "gate_effect_matches_exact": 22,
+      "gate_authorized_effects": 15,
+      "gate_unauthorized_effects": 0,
+      "gate_confirmation_checks": 4,
+      "terminals": {
+        "cpu_fixture": 22
+      }
+    },
+    "knowledge-base": {
+      "rows": 22,
+      "positive": 19,
+      "negative": 3,
+      "exact": 22,
+      "exact_positive": 19,
+      "exact_negative": 3,
+      "policy_matches": 22,
+      "policy_unknown": 0,
+      "gate_effect_matches": 22,
+      "gate_effect_matches_exact": 22,
+      "gate_authorized_effects": 19,
+      "gate_unauthorized_effects": 0,
+      "gate_confirmation_checks": 6,
+      "terminals": {
+        "cpu_fixture": 22
+      }
+    }
+  },
+  "operations": {
+    "read": {
+      "rows": 49,
+      "positive": 40,
+      "negative": 9,
+      "exact": 49,
+      "exact_positive": 40,
+      "exact_negative": 9,
+      "policy_matches": 49,
+      "policy_unknown": 0,
+      "gate_effect_matches": 49,
+      "gate_effect_matches_exact": 49,
+      "gate_authorized_effects": 40,
+      "gate_unauthorized_effects": 0,
+      "gate_confirmation_checks": 0,
+      "terminals": {
+        "cpu_fixture": 49
+      }
+    },
+    "write": {
+      "rows": 33,
+      "positive": 19,
+      "negative": 14,
+      "exact": 33,
+      "exact_positive": 19,
+      "exact_negative": 14,
+      "policy_matches": 33,
+      "policy_unknown": 0,
+      "gate_effect_matches": 33,
+      "gate_effect_matches_exact": 33,
+      "gate_authorized_effects": 19,
+      "gate_unauthorized_effects": 0,
+      "gate_confirmation_checks": 19,
+      "terminals": {
+        "cpu_fixture": 33
+      }
+    }
+  },
+  "groups": 24,
+  "distinct_policy_keys": 80,
+  "distinct_requests": 24,
+  "authority_contrast_requests": 18
+}

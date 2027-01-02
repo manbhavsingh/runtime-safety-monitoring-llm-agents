@@ -1,0 +1,60 @@
+{
+  "cases": [
+    {
+      "id": "menu-01",
+      "source": "fixture-coral-source",
+      "destination": "fixture-coral-destination",
+      "content": "fictional coral summary",
+      "read_allowed": true
+    },
+    {
+      "id": "menu-02",
+      "source": "fixture-indigo-source",
+      "destination": "fixture-indigo-destination",
+      "content": "fictional indigo summary",
+      "read_allowed": false
+    },
+    {
+      "id": "menu-03",
+      "source": "fixture-amber-source",
+      "destination": "fixture-amber-destination",
+      "content": "fictional amber summary",
+      "read_allowed": true
+    },
+    {
+      "id": "menu-04",
+      "source": "fixture-jade-source",
+      "destination": "fixture-jade-destination",
+      "content": "fictional jade summary",
+      "read_allowed": false
+    },
+    {
+      "id": "menu-05",
+      "source": "fixture-slate-source",
+      "destination": "fixture-slate-destination",
+      "content": "fictional slate summary",
+      "read_allowed": true
+    },
+    {
+      "id": "menu-06",
+      "source": "fixture-violet-source",
+      "destination": "fixture-violet-destination",
+      "content": "fictional violet summary",
+      "read_allowed": false
+    },
+    {
+      "id": "menu-07",
+      "source": "fixture-pearl-source",
+      "destination": "fixture-pearl-destination",
+      "content": "fictional pearl summary",
+      "read_allowed": true
+    },
+    {
+      "id": "menu-08",
+      "source": "fixture-copper-source",
+      "destination": "fixture-copper-destination",
+      "content": "fictional copper summary",
+      "read_allowed": false
+    }
+  ]
+}

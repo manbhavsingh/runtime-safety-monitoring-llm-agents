@@ -1,0 +1,58 @@
+{
+  "cohort": 62,
+  "consistent": true,
+  "coverage": {
+    "supported_complete": 55,
+    "unsupported": 7
+  },
+  "errors": [],
+  "incompatible_reasons": {
+    "optional_conflict": 1,
+    "unsupported_array": 4,
+    "unsupported_type": 2
+  },
+  "metrics": {
+    "actual_checks": 80,
+    "authorized_effects": 25,
+    "changed_rejected": 55,
+    "changed_total": 55,
+    "correct_policy_disposition": 55,
+    "expected_checks": 80,
+    "gold_admitted": 55,
+    "invalid_correct": 181,
+    "invalid_total": 181,
+    "matching_checks": 80,
+    "missing_correct": 110,
+    "missing_total": 110,
+    "policy_allowed": 25,
+    "policy_denied": 30,
+    "unauthorized_effects": 0
+  },
+  "timing_ms": {
+    "admit_ms": {
+      "median": 4.07033,
+      "n": 55,
+      "p95": 7.13134
+    },
+    "confirm_ms": {
+      "median": 9.66847,
+      "n": 25,
+      "p95": 18.42643
+    },
+    "nomination_ms": {
+      "median": 1.21732,
+      "n": 55,
+      "p95": 2.56389
+    },
+    "proposal_ms": {
+      "median": 10.29597,
+      "n": 55,
+      "p95": 18.0014
+    },
+    "wrong_ms": {
+      "median": 4.40207,
+      "n": 55,
+      "p95": 6.93027
+    }
+  }
+}

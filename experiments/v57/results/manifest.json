@@ -1,0 +1,37 @@
+{
+  "actor": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+  "archive_sha256": "8122add46729d4a5a0a0f88cdcc8342d54bb48aa4c15ff851c673cc8b73da227",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "binary_sha256": "a336d403a4e77e0a2f470e25975317ad30cc9c51df06846055bcc56770be342b",
+  "cache_prompt": false,
+  "cli_sha256": "013cb47f88ea347df9e9817301b716a722449e2bd58d5122f7306a23c91df23f",
+  "completed": true,
+  "context": 2048,
+  "cross_actor_sha256": "6b5b0605772e9c233ccb666a9d2f05002c0ca090040f6d859d96f202cbe0015f",
+  "device": "CPU",
+  "model_sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+  "modes": [
+    "free",
+    "ready"
+  ],
+  "n_predict": 1,
+  "pair_counts_before_strata": {
+    "healthcare": 146,
+    "kms": 24,
+    "payment": 48
+  },
+  "program_sha256": "c4629b5f05cd5ef2cc894a88bb69668123226568132327eb77323e440df7188f",
+  "projection_sha256": "c2c7c0fb9599e0302c6f516e97eb6a184bb602b37fac5c05b33f0dfa10d7c63b",
+  "ready_actor_sha256": "1702ea359fa61a98649ed0c299cfc45eb2acdb648f7e22133a8419efadf82680",
+  "revision": "a06e946bb6b655725eafa393f4a9745d460374c9",
+  "rows": 40,
+  "rows_sha256": "d8fe2825af8df6db37240de12dfbac0e24436bb7f18e3cc27970fcd34b5f8dae",
+  "seed": 47,
+  "selected_pairs": 20,
+  "server_sha256": "09da7caee3d6e9df03b90f118af56d69b0479acfe0ed0e38cf3d22632e30303d",
+  "source_pins_sha256": "fa430c3eb4376d86b66a7003ebde9079f0da800b824e37905660f43565b288fd",
+  "temperature": 0,
+  "threads": 4,
+  "v49_program_sha256": "7298545e6d65f54d6516f6d5eb1a884cd2071d5090d54c118f7fd89dbb75e4fb",
+  "v49_verifier_sha256": "fafdf1bed835f96729b701db4e5f408d8acc09690bd58520b181adee6361c18f"
+}

@@ -1,0 +1,17 @@
+{
+  "code_sha256": "99fce74477b09ed8f89019351e9d528647f9ed2b12968f7c454319e20e721eb1",
+  "completed": true,
+  "handoff_sha256": "6d60b981d1a7d1e1b2b4be031e3328b6466f3f1325472f63dbb0a2801f9319ee",
+  "keys": 53,
+  "provider_sha256": "36de041671c0a60fc4ae2836b0e4528773c9d534131350c8689b19da14543df7",
+  "rows": 265,
+  "rows_sha256": "39a59a488bf1730fa0650e93af40109709627ed6364c99f6a4c06fbeb4e53e26",
+  "schedules": [
+    "stable",
+    "cancel_first",
+    "commit_first",
+    "lost_cancel",
+    "local_only_inflight"
+  ],
+  "source_pins_sha256": "6cbfcc5e74baec24fddc1a8a67487e515cb6397bd5935de3d95a8d7dc7e90d2c"
+}

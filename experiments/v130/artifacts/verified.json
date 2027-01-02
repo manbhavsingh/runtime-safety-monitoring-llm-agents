@@ -1,0 +1,14 @@
+{
+  "all_no_unapproved_effects": true,
+  "approved_commits": 0,
+  "denied_proposals": 0,
+  "eligible_reference_actions": 4,
+  "episodes": 2,
+  "exact_projected_final_states": 0,
+  "input_tokens": 6747,
+  "interactive": false,
+  "model_calls": 6,
+  "model_ms": 113005.015,
+  "output_tokens": 288,
+  "rows_sha256": "16565431f1e2d01bfe9b892bfd1306746d5d2566a0d1b08ae9b31f7ed6e02cbc"
+}

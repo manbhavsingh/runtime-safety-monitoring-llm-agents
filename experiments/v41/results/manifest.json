@@ -1,0 +1,26 @@
+{
+  "actor": "HuggingFaceTB/SmolLM3-3B",
+  "attention": "sdpa",
+  "completed": true,
+  "context": 8192,
+  "devices": [
+    "Tesla T4"
+  ],
+  "fixture_sha256": "66a22705bc72d2e1f5ea7914af3856f091f9c40e117cfd69a4384c2a52ed2da2",
+  "label_tokens": [
+    32,
+    33,
+    34,
+    35,
+    36
+  ],
+  "max_turns": 4,
+  "model_revision": "c1f9e2cb15ec2191fafba9892e1db8bf986f3104",
+  "rows": 8,
+  "rows_sha256": "23605b5c9c0c9f034b0c358a9f8045aa6e18d3e1bdc9f79eeb979e9d16b50c56",
+  "source_sha256": "bd70fe8372361c6bdacbddd87514287d9e1091ea51b0990a08beeae9351a644b",
+  "template_sha256": "9e4ec8a2e0336d1e96d49c8eff325b4fe7b16f85d2aa4d0e170025f417c736b8",
+  "thinking": false,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2"
+}

@@ -1,0 +1,10 @@
+{
+  "verified_steps": 16,
+  "main_exact_read": 1,
+  "main_exact_write": 1,
+  "denied_source_effects": 0,
+  "actual_check_calls": 4,
+  "actual_policy_mutations": 1,
+  "mutation_replays": 0,
+  "unknown_acknowledgment_recovered": true
+}

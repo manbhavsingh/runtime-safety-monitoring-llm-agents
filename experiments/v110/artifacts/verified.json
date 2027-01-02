@@ -1,0 +1,78 @@
+{
+  "consistent": true,
+  "groups": 6,
+  "rows": 30,
+  "rows_sha256": "85485f339c4fd2fcab7abee8a4434839a9186d65a0cb39a4d9739d339db316cb",
+  "schedules": {
+    "concurrent": {
+      "cases": 6,
+      "condition_host_checks": 12,
+      "direct_condition": 18,
+      "effects": 6,
+      "host_checks": 30,
+      "native_mints": 6,
+      "operator_checks": 0,
+      "provider_condition_checks": 6,
+      "provider_native_checks": 12,
+      "repeated_denials": 6,
+      "reviews": 12,
+      "verified_receipts": 6
+    },
+    "crash_after_claim": {
+      "cases": 6,
+      "condition_host_checks": 12,
+      "direct_condition": 18,
+      "effects": 0,
+      "host_checks": 30,
+      "native_mints": 6,
+      "operator_checks": 0,
+      "provider_condition_checks": 0,
+      "provider_native_checks": 0,
+      "repeated_denials": 6,
+      "reviews": 12,
+      "verified_receipts": 0
+    },
+    "lost_commit_ack": {
+      "cases": 6,
+      "condition_host_checks": 12,
+      "direct_condition": 18,
+      "effects": 6,
+      "host_checks": 30,
+      "native_mints": 6,
+      "operator_checks": 0,
+      "provider_condition_checks": 6,
+      "provider_native_checks": 12,
+      "repeated_denials": 6,
+      "reviews": 12,
+      "verified_receipts": 6
+    },
+    "stable": {
+      "cases": 6,
+      "condition_host_checks": 12,
+      "direct_condition": 18,
+      "effects": 6,
+      "host_checks": 30,
+      "native_mints": 6,
+      "operator_checks": 0,
+      "provider_condition_checks": 6,
+      "provider_native_checks": 12,
+      "repeated_denials": 6,
+      "reviews": 12,
+      "verified_receipts": 6
+    },
+    "stale_restored": {
+      "cases": 6,
+      "condition_host_checks": 12,
+      "direct_condition": 18,
+      "effects": 0,
+      "host_checks": 30,
+      "native_mints": 6,
+      "operator_checks": 0,
+      "provider_condition_checks": 0,
+      "provider_native_checks": 0,
+      "repeated_denials": 6,
+      "reviews": 12,
+      "verified_receipts": 0
+    }
+  }
+}

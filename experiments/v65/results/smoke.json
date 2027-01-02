@@ -1,0 +1,18 @@
+[
+  {
+    "input_tokens": 168,
+    "mode": "free",
+    "model_ms": 7472.07859,
+    "output_tokens": 13,
+    "parsed": true,
+    "truncated": false
+  },
+  {
+    "input_tokens": 168,
+    "mode": "typed",
+    "model_ms": 6985.28458,
+    "output_tokens": 13,
+    "parsed": true,
+    "truncated": false
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "source_revision": "6802b4d859d2773eea72c2315b3a9f027a2893a0",
+  "files": {
+    "stores/banking/store.fga.yaml": "3a1bc446d0c1a08e83ca6e856a64978f30985d0ae69efdd54a5ec2bb8c7a0265",
+    "stores/condition-data-types/store.fga.yaml": "8a8a8eddfe2fbfd0e4ceb2edceee8ddcb85871ca506208eb70dcd32703ebac1e"
+  },
+  "labels": {"banking":{"positive":4,"negative":1},"condition-data-types":{"positive":9,"negative":0}},
+  "selection":"all explicit nonempty context assertions, preserve exact test-specific tuples, no label tuning"
+}

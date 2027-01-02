@@ -1,0 +1,19 @@
+{
+  "code_sha256": "f953c5d8d6782cf7067ce054d6ff9569b39800fb96dd42203d1f06ceff80e69e",
+  "completed": true,
+  "guarded_sha256": "e7e265fd8b72d58c0a74ffe19de2f6d08cf331537a609906f7e312ddfdbb51b1",
+  "keys": 65,
+  "native_sha256": "73ad5596ddd6d85c0de7f3c65091289249ac498cabf8d8ef475c3c649cc95d04",
+  "provider_sha256": "915aadf53d4ce07a4bf348b0258cfaa5ece1a51ec5411640981826c8bb5ac19b",
+  "rows": 390,
+  "rows_sha256": "6875665ef5ec9f180a6505307436c1eb697e0ea27b42fdd657e5172fdfdf97df",
+  "schedules": [
+    "unguarded_stable",
+    "guarded_stable",
+    "unguarded_revoked",
+    "guarded_revoked",
+    "guarded_postcheck_revoked",
+    "guarded_unavailable"
+  ],
+  "source_pins_sha256": "b30f97db025f1c88a0ca4ab2769f4341981955c5734c384250f24450c417bfa3"
+}

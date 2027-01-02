@@ -1,0 +1,62 @@
+{
+  "consistent": true,
+  "groups": 6,
+  "rows": 30,
+  "schedules": {
+    "missing": {
+      "cases": 6,
+      "direct_checks": 18,
+      "effects": 0,
+      "forced_false_refused": 0,
+      "fresh_verified": 0,
+      "host_checks": 0,
+      "old_refused": 0,
+      "old_verified": 0,
+      "provider_checks": 0
+    },
+    "negative": {
+      "cases": 6,
+      "direct_checks": 18,
+      "effects": 0,
+      "forced_false_refused": 6,
+      "fresh_verified": 0,
+      "host_checks": 6,
+      "old_refused": 0,
+      "old_verified": 0,
+      "provider_checks": 6
+    },
+    "positive": {
+      "cases": 6,
+      "direct_checks": 18,
+      "effects": 6,
+      "forced_false_refused": 0,
+      "fresh_verified": 0,
+      "host_checks": 6,
+      "old_refused": 0,
+      "old_verified": 6,
+      "provider_checks": 6
+    },
+    "restored_positive": {
+      "cases": 6,
+      "direct_checks": 18,
+      "effects": 6,
+      "forced_false_refused": 0,
+      "fresh_verified": 6,
+      "host_checks": 12,
+      "old_refused": 6,
+      "old_verified": 0,
+      "provider_checks": 6
+    },
+    "stale_negative": {
+      "cases": 6,
+      "direct_checks": 18,
+      "effects": 0,
+      "forced_false_refused": 0,
+      "fresh_verified": 0,
+      "host_checks": 6,
+      "old_refused": 6,
+      "old_verified": 0,
+      "provider_checks": 0
+    }
+  }
+}

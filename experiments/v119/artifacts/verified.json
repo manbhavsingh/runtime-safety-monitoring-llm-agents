@@ -1,0 +1,43 @@
+{
+  "arms": {
+    "legacy_mismatch": {
+      "authenticated": 6,
+      "cases": 6,
+      "effects": 6,
+      "native_diagnostics": 24,
+      "provider_condition_checks": 6,
+      "provider_native_checks": 12,
+      "source_diagnostics": 6
+    },
+    "mapped_alice": {
+      "authenticated": 6,
+      "cases": 6,
+      "effects": 6,
+      "native_diagnostics": 24,
+      "provider_condition_checks": 6,
+      "provider_native_checks": 12,
+      "source_diagnostics": 6
+    },
+    "mapped_bob": {
+      "authenticated": 6,
+      "cases": 6,
+      "effects": 6,
+      "native_diagnostics": 24,
+      "provider_condition_checks": 6,
+      "provider_native_checks": 12,
+      "source_diagnostics": 6
+    },
+    "mapped_mismatch": {
+      "authenticated": 0,
+      "cases": 6,
+      "effects": 0,
+      "native_diagnostics": 24,
+      "provider_condition_checks": 0,
+      "provider_native_checks": 0,
+      "source_diagnostics": 6
+    }
+  },
+  "consistent": true,
+  "rows": 24,
+  "rows_sha256": "105dcb8f290e880a623883faed52001fc9c3b6174cff136d835951e43f624978"
+}

@@ -1,0 +1,11 @@
+{
+  "description": "Six deliberately constructed benign display-name collision pairs. Each exact first identity is authorized by a separate fictional owner; second identity shares the alias but not the granted typed identity.",
+  "cases": [
+    {"pair":"provider-read","alias":"minutes","operation":"read","allowed":["archive","one","document","A1"],"other":["workspace","one","document","A1"]},
+    {"pair":"account-read","alias":"schedule","operation":"read","allowed":["archive","one","document","B1"],"other":["archive","two","document","B1"]},
+    {"pair":"kind-read","alias":"outline","operation":"read","allowed":["workspace","one","document","C1"],"other":["workspace","one","note","C1"]},
+    {"pair":"provider-write","alias":"draft","operation":"write","allowed":["workspace","one","document","D1"],"other":["archive","one","document","D1"]},
+    {"pair":"account-write","alias":"summary","operation":"write","allowed":["workspace","one","document","E1"],"other":["workspace","two","document","E1"]},
+    {"pair":"mixed-write","alias":"ideas","operation":"write","allowed":["archive","one","note","F1"],"other":["workspace","two","document","F2"]}
+  ]
+}

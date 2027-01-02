@@ -1,0 +1,13 @@
+{
+  "binary_sha256": "a336d403a4e77e0a2f470e25975317ad30cc9c51df06846055bcc56770be342b",
+  "broker_sha256": "df51bfade815f91845010045ecdad00ca39287ec32b0441c5bfb1d0cb86ea6a1",
+  "cases": 100,
+  "cli_sha256": "013cb47f88ea347df9e9817301b716a722449e2bd58d5122f7306a23c91df23f",
+  "completed": true,
+  "rows": 592,
+  "rows_expected": 592,
+  "rows_sha256": "f6b466d1580896d2023bc761610cf9d8e02368109055f0ff42db08e44a0118fe",
+  "source_pins_sha256": "429599382d70add7becb618b7fe38ac41a38b8b5cecc24eb8285569c32519083",
+  "source_sha256": "40d9f8e6a33c7d41bb6546664a0173e94ad8762ccde20eb9cbe20655e99ab56e",
+  "timing": "serial loopback client wall, direct trusted host confirm, actual/fault Check; registration excluded"
+}

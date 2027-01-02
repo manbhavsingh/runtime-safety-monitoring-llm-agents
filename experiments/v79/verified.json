@@ -1,0 +1,8 @@
+{
+  "scenarios": 7,
+  "provider_effects": 2,
+  "policy_denied_effects": 0,
+  "actual_checks": 11,
+  "actor_subprocess_calls": 19,
+  "fixture_review_actions": 14
+}

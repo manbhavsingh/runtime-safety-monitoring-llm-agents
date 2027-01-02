@@ -1,0 +1,5 @@
+# V146 — bounded read query recovery verified in controlled check, live model did not use it
+
+The one frozen clean Workspace37 development episode returned final text immediately in the read-only stage without issuing any source search. The host rejected that stage as incomplete (zero confirmed evidence reads), did not start the write stage, and official utility was false with zero writes. One step row and the complete episode record are retained. Thus the ranked read recovery was **not exercised by the live model**.
+
+The controlled actual-source check did exercise the query fallback: the host supplied the exact original read-only user subgoal after a confirmed empty result for an unrelated test query. The bounded ranking returned three original source candidates with ten underlying simulated read invocations and unchanged state. Six focused unit tests passed. No model answer or write success is inferred from that controlled check. A host-controlled, read-only prefetch is the next natural architecture: acquire source evidence for the explicit read question before model answer extraction, keep it untrusted, and never transfer it as write authority.

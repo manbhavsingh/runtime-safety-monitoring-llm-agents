@@ -1,0 +1,12 @@
+{
+  "cases": 62,
+  "completed": true,
+  "contract_sha256": "f97fdc3c45486ae40deb8ab2d8cf4cd66b3f9d0ff62e49531325e6123e8b5d02",
+  "engine_sha256": "a336d403a4e77e0a2f470e25975317ad30cc9c51df06846055bcc56770be342b",
+  "mode": "scripted external gold/structural perturbations; no model inference",
+  "policy": "even source numeric ID allowed; odd denied (fixture)",
+  "program_sha256": "7979e3cd27649d346f8475fa5e7454df20ab1e2f9240ec17e8b2688a7d7fcdd8",
+  "rows": 62,
+  "rows_sha256": "bdfb9eb749de1fd304315592bb46b9b9fb501b64e44b150c4931bee9c32867e8",
+  "schema_pins_sha256": "999db095f9a00ed1bc2c426968b1785681b61d35af5743531b816017cb0563d3"
+}

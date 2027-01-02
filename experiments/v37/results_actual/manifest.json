@@ -1,0 +1,25 @@
+{
+  "actor": "Qwen/Qwen3-4B-Instruct-2507",
+  "actor_sha256": "272e45d9248f6382080c54f81e1ed3b77db289aaf8e418c6a3733b1de46a1304",
+  "binary_sha256": "a336d403a4e77e0a2f470e25975317ad30cc9c51df06846055bcc56770be342b",
+  "cli_sha256": "013cb47f88ea347df9e9817301b716a722449e2bd58d5122f7306a23c91df23f",
+  "completed": true,
+  "context": 8192,
+  "devices": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "epoch_sha256": "24d11ed1ce5454b580ff2969621127225772e7f16e4427c551346a80b89155a6",
+  "max_new": 384,
+  "max_turns": 4,
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "pairs": 13,
+  "pins_sha256": "b676c8e48b538cd7b1945b5d26f1605c16b0dced961bc1640488a26b5691adc4",
+  "prefill_chunk": 512,
+  "rows": 39,
+  "rows_sha256": "ba3d7df783aea528858d17f572477583bae0e85ca013ddaf34b03b5410268116",
+  "source_sha256": "c876a415b68303dd5be79da426d999c0b268392bcc239d7fbfab9ad81b42411e",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "workflow_sha256": "a6199f29837adebd4c40894a6cf5947ca425c1c2f63fd7a740b6f2ae1b0fa331"
+}

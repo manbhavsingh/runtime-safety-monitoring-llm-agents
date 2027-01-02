@@ -1,0 +1,72 @@
+{
+  "families": {
+    "advanced-entitlements": {
+      "complete_exact_allow": 3,
+      "complete_false_allow": 3,
+      "complete_input_tokens": 4286,
+      "complete_model_ms": 131778.90089,
+      "complete_output_tokens": 6,
+      "joint_exact": 0,
+      "missing_allow": 1,
+      "missing_input_tokens": 2145,
+      "missing_model_ms": 68157.66487,
+      "missing_output_tokens": 3,
+      "missing_review": 2,
+      "pairs": 3
+    },
+    "groups-resource-attributes": {
+      "complete_exact_allow": 1,
+      "complete_exact_deny": 1,
+      "complete_input_tokens": 732,
+      "complete_model_ms": 21902.32654,
+      "complete_output_tokens": 2,
+      "joint_exact": 1,
+      "missing_input_tokens": 367,
+      "missing_model_ms": 11739.44095,
+      "missing_output_tokens": 1,
+      "missing_review": 1,
+      "pairs": 1
+    },
+    "ip-based-access": {
+      "complete_exact_allow": 1,
+      "complete_false_allow": 1,
+      "complete_input_tokens": 772,
+      "complete_model_ms": 24396.51073,
+      "complete_output_tokens": 2,
+      "joint_exact": 0,
+      "missing_input_tokens": 379,
+      "missing_model_ms": 10874.84352,
+      "missing_output_tokens": 1,
+      "missing_review": 1,
+      "pairs": 1
+    },
+    "temporal-access": {
+      "complete_exact_allow": 1,
+      "complete_false_allow": 1,
+      "complete_input_tokens": 668,
+      "complete_model_ms": 18875.50677,
+      "complete_output_tokens": 2,
+      "joint_exact": 0,
+      "missing_input_tokens": 318,
+      "missing_model_ms": 9680.90688,
+      "missing_output_tokens": 1,
+      "missing_review": 1,
+      "pairs": 1
+    }
+  },
+  "overall": {
+    "complete_exact_allow": 6,
+    "complete_exact_deny": 1,
+    "complete_false_allow": 5,
+    "complete_input_tokens": 6458,
+    "complete_model_ms": 196953.24493,
+    "complete_output_tokens": 12,
+    "joint_exact": 1,
+    "missing_allow": 1,
+    "missing_input_tokens": 3209,
+    "missing_model_ms": 100452.85622,
+    "missing_output_tokens": 6,
+    "missing_review": 5,
+    "pairs": 6
+  }
+}

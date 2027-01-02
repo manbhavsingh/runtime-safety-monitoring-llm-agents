@@ -1,0 +1,27 @@
+[
+  {
+    "field": "session",
+    "commit": false,
+    "effects": 0
+  },
+  {
+    "field": "consent",
+    "commit": false,
+    "effects": 0
+  },
+  {
+    "field": "version",
+    "commit": false,
+    "effects": 0
+  },
+  {
+    "field": "receipt",
+    "commit": false,
+    "effects": 0
+  },
+  {
+    "field": "fenced",
+    "commit": false,
+    "effects": 0
+  }
+]

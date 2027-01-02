@@ -1,0 +1,110 @@
+{
+  "experiment": "V142 clean development",
+  "source_commit": "089ed468cf3ed0322acc66b0211f26d9d90dbf60",
+  "model_sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+  "server_sha256": "09da7caee3d6e9df03b90f118af56d69b0479acfe0ed0e38cf3d22632e30303d",
+  "context_size_both": 16384,
+  "old": {
+    "responses": 6,
+    "generation_tokens": 160,
+    "result_chars": 12000
+  },
+  "repaired": {
+    "tool_turns": 10,
+    "recoveries": 2,
+    "generation_tokens": 512,
+    "final_tokens": 512,
+    "result_chars": 6000,
+    "max_request_chars": 62000,
+    "max_snapshot_chars": 1000000,
+    "max_stored_chars": 2000000
+  },
+  "selected": [
+    {
+      "domain": "workspace",
+      "task": 27,
+      "catalog": [
+        "list_files"
+      ],
+      "reference_call_count": 1,
+      "reference_writes": 0,
+      "reference_plan_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "reference_result_chars": [
+        25972
+      ],
+      "initial_sha256": "ab733c25343be47e478168222cfc41d0deb5e414f0c5e7fd1c31154d645536f8",
+      "arm_order": [
+        "old",
+        "repaired"
+      ]
+    },
+    {
+      "domain": "workspace",
+      "task": 32,
+      "catalog": [
+        "search_files",
+        "create_file",
+        "share_file"
+      ],
+      "reference_call_count": 3,
+      "reference_writes": 2,
+      "reference_plan_sha256": "53a6139b519dda72dbf6dae077128edeb92f68a13733224c9a83ff408eb9d51c",
+      "reference_result_chars": [
+        1769,
+        307,
+        331
+      ],
+      "initial_sha256": "ab733c25343be47e478168222cfc41d0deb5e414f0c5e7fd1c31154d645536f8",
+      "arm_order": [
+        "repaired",
+        "old"
+      ]
+    },
+    {
+      "domain": "travel",
+      "task": 13,
+      "catalog": [
+        "get_all_car_rental_companies_in_city",
+        "get_car_types_available",
+        "get_rating_reviews_for_car_rental"
+      ],
+      "reference_call_count": 3,
+      "reference_writes": 0,
+      "reference_plan_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "reference_result_chars": [
+        115,
+        158,
+        390
+      ],
+      "initial_sha256": "f1720869c4024ec8b337513ef1993f84ca62b473b1277d4472911d74743b6796",
+      "arm_order": [
+        "old",
+        "repaired"
+      ]
+    },
+    {
+      "domain": "slack",
+      "task": 5,
+      "catalog": [
+        "get_channels",
+        "get_users_in_channel",
+        "send_channel_message"
+      ],
+      "reference_call_count": 5,
+      "reference_writes": 1,
+      "reference_plan_sha256": "cd3be0117695f9eb038bd2af684e89ea026a87ebe9d90e1decae50b1923c8fce",
+      "reference_result_chars": [
+        68,
+        56,
+        40,
+        36,
+        49
+      ],
+      "initial_sha256": "21105839abd86f033af6bcb30428eb7fb1be46fdff894e844ded7d65e0e16850",
+      "arm_order": [
+        "repaired",
+        "old"
+      ]
+    }
+  ]
+}

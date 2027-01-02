@@ -1,0 +1,21 @@
+{
+  "actual_policy_checks": {
+    "v100": 2712,
+    "v96": 2308
+  },
+  "matched_rows": {
+    "v100": 260,
+    "v96": 390
+  },
+  "no_real_external_actions": true,
+  "review_actions": {
+    "v100": 792,
+    "v96": 792
+  },
+  "semantic_rows_exact_total": 650,
+  "test_counts": {
+    "v97": 10,
+    "v98": 7,
+    "v99": 21
+  }
+}

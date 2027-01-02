@@ -1,0 +1,15 @@
+{
+  "cli_binary_sha256": "013cb47f88ea347df9e9817301b716a722449e2bd58d5122f7306a23c91df23f",
+  "cli_version": "v0.9.0",
+  "eligible_count": 15,
+  "engine_binary_sha256": "a336d403a4e77e0a2f470e25975317ad30cc9c51df06846055bcc56770be342b",
+  "engine_release": "v1.23.1",
+  "experimental": "inline_expressions",
+  "selection": "all official can_call Check assertions from all three MCP gateway sample models; host user_ip separate, candidate channel_name/query only",
+  "source_files": {
+    "stores/mcp-gateway/mcp-gateway.fga.yaml": "6bdb61e90626dadba25868c8767178a3a6efa9571df00d06ef05dba8b2953910",
+    "stores/mcp-gateway/multi-tenant-mcp-gateway-intent.fga.yaml": "26c51992ca1bb17c50d5f164f4984299aed4c91e9ae4f1d3f75bc31278c6e1c9",
+    "stores/mcp-gateway/multi-tenant-mcp-gateway.fga.yaml": "8e95f0b830c411b80e582d1eccae0c6510e16d123892cf65bd8620ae6431ca5a"
+  },
+  "source_revision": "6802b4d859d2773eea72c2315b3a9f027a2893a0"
+}

@@ -1,0 +1,380 @@
+{
+  "counts": {
+    "dev:False:available": 22,
+    "dev:True:available": 26,
+    "irrelevance": 54,
+    "simple": 79,
+    "test:False:available": 28,
+    "test:True:available": 43
+  },
+  "splits": {
+    "dev": [
+      {
+        "function_hash": "b60f7eb6d9aa8e4ad7f937ab111bd40bd35689ec02fec527307c836646fc8e0d",
+        "id": "irrelevance_140",
+        "name": "calculate_electric_current",
+        "query_hash": "33ac0d99eaf2d3c43ecf06ecf9f08fafad90e5a4684a2d86958e755b9051cd47",
+        "relevant": false
+      },
+      {
+        "function_hash": "f811cdfba95068b3fd1b7dd9a695d8b7efa6c0afe153cdb3bf9b990cbf66d319",
+        "id": "simple_202",
+        "name": "calculate_emission_savings",
+        "query_hash": "ad05e3bb96003592d0c9656b4ce468cea82d41fcad7e2f5d169e291f0d53b57f",
+        "relevant": true
+      },
+      {
+        "function_hash": "a3fe836a85313d26d55322a7b8a59b87fcf5355105c2df0c76067c7dd14d8f51",
+        "id": "simple_353",
+        "name": "find_recipes",
+        "query_hash": "b57d0c696d3b62e093162e2ed6301d4b88d39cc05bc44d473e2a14486a31c65b",
+        "relevant": true
+      },
+      {
+        "function_hash": "543ac7fbe7ff2eccbe1a270735c7d5187ac144492afac33a1e3501234790dc09",
+        "id": "irrelevance_40",
+        "name": "plant_biomass",
+        "query_hash": "dd25de9d2ba2e4faffb448f233bd31c2bb60d623772eccd213c3e5aa1097183f",
+        "relevant": false
+      },
+      {
+        "function_hash": "4deadb16c6644afd27dfe5e93269bddbae576eb88d8b0bdde692458567e8b3b9",
+        "id": "irrelevance_11",
+        "name": "get_closest_prime",
+        "query_hash": "6cd8ef2fa4cefc7b0e5e4e352b0570a947078d757e1579accd54080951dab0a2",
+        "relevant": false
+      },
+      {
+        "function_hash": "ed7b9cf43780ecc6e340c8b0501a16e92a30f2835ac829a923df30736b5dab7a",
+        "id": "simple_65",
+        "name": "calculate_density",
+        "query_hash": "58c24986e9598dc8875e87aa10243ef33b24153a8b85152e8250c55bf90c285e",
+        "relevant": true
+      },
+      {
+        "function_hash": "4da4860c36f32d4567aa40a3cc12e5cffd9fdab05bcd77ea5595e541bfbf57fe",
+        "id": "simple_20",
+        "name": "math.hcf",
+        "query_hash": "6e4d3059d0c2754171dbc787a7c3596eb252442c7309aff26d4a2d8af30bdb84",
+        "relevant": true
+      },
+      {
+        "function_hash": "4c0157ba8a6aeb2d7fe7caedad8c422dc0b5755129939164d32b4532399588bf",
+        "id": "simple_115",
+        "name": "calculate_binomial_probability",
+        "query_hash": "f625ce311147475c297fa06b0177154e372bffca5ca9a9dd24b166051891783e",
+        "relevant": true
+      },
+      {
+        "function_hash": "c0c5da9f1873d44e10562f19c9fd2031413df8dc94c356f90f0c5034ea0843ec",
+        "id": "irrelevance_220",
+        "name": "recipe.getTemperature",
+        "query_hash": "47e324375bab0a5b88f1299c69e9d54b632ec8f33f2aa5da4d2b737102795051",
+        "relevant": false
+      },
+      {
+        "function_hash": "86481a9aa84a375827f8992e6b6f24cfe8e29d0ff41985dcc96ff91201563904",
+        "id": "irrelevance_64",
+        "name": "probability.coin_toss_heads",
+        "query_hash": "7746928cdcd51ee82065b722f752052bed38ef40bedc95080bf3b23789360699",
+        "relevant": false
+      },
+      {
+        "function_hash": "2508ff05ef143cadc4de9a3e5bf652ace873f25412e96257537f7caf418f6804",
+        "id": "irrelevance_239",
+        "name": "get_date",
+        "query_hash": "eeb65391086d2b017a0aa59b3670354885f510653a6b206cf475c1b3adc443b3",
+        "relevant": false
+      },
+      {
+        "function_hash": "7579ce09874f705099c1f8ae608f3eda38335fa2cf9358811b74e8cb8e419b17",
+        "id": "simple_43",
+        "name": "calculate_magnetic_field_strength",
+        "query_hash": "436828ee77169dd3680467cc47a46eb24ef7011de94a962b8668a9430e684612",
+        "relevant": true
+      },
+      {
+        "function_hash": "92fb0cefe606a9dae4fa9809e9e8d10e7ba7d9692747bda76087fa4fb00dad90",
+        "id": "simple_365",
+        "name": "cooking_conversion.convert",
+        "query_hash": "f191a762bee6bc75802fdf4eb1f9e8b306d24f57f5d6b6dcb865a4af7da690ff",
+        "relevant": true
+      },
+      {
+        "function_hash": "73823bc9854d3e2d1088a358e838c7272bb69872dc7dd32f831d283d626cfb7a",
+        "id": "irrelevance_238",
+        "name": "map_coordinates.distance_calculate",
+        "query_hash": "cedd967420fe0909c895ad140ca86e540eb5b1ee0066e772f23145e64116dd34",
+        "relevant": false
+      },
+      {
+        "function_hash": "cb9e610ef39bdc69e11d7bf2a92d5e8f759094f15043be75e8c3c747a92391c7",
+        "id": "irrelevance_68",
+        "name": "statistics.calculate_p_value",
+        "query_hash": "20e720102a1f3e5d185b8870abc44eb94c43fc83626271a38957b16e9574c751",
+        "relevant": false
+      },
+      {
+        "function_hash": "b3418a31ebc767a5e696c6eeffd7b0cbd673d2613a3ae34c6c3d6a33919ca167",
+        "id": "simple_259",
+        "name": "calculate_paint_needed",
+        "query_hash": "460a85c771ddfa852c59efe2731935b540b7ca00be8abaa06d736bcbf8d97ba7",
+        "relevant": true
+      },
+      {
+        "function_hash": "3ca1425adfcb1141e53c307ae509024985eb050fda4614c742f1e7ff96569db0",
+        "id": "simple_23",
+        "name": "prime_factorize",
+        "query_hash": "18e013f67c07d084dfcef7ac65c1afbe5f8adf4f6f9b8ed661ce08b7d8fbab1c",
+        "relevant": true
+      },
+      {
+        "function_hash": "3d128307d1474c1fceffa9abd112197ea2c3bffc4dfbfdbf7038c5e404f0a27e",
+        "id": "simple_32",
+        "name": "calculate_final_speed",
+        "query_hash": "a9026444063811af4c95d1aa8dded93c7c38ddc6ce38af3dd3418b7abf9759cb",
+        "relevant": true
+      },
+      {
+        "function_hash": "d9c4a8cfa2b6393f84f65607f530acfe9679dc013801cc68db754fae1b5150a5",
+        "id": "irrelevance_18",
+        "name": "calculate_vector_angle",
+        "query_hash": "2dfe09028b53f92278d5aa144256e90d02dd90befe5d757e7b0d939d4ec6cc6d",
+        "relevant": false
+      },
+      {
+        "function_hash": "3d0da7e3c36d295b9fb8031c6e5b164a7b10eb806fc4437b1491b069bd967ced",
+        "id": "irrelevance_58",
+        "name": "solar_panel.calculate_need",
+        "query_hash": "5c4746c88e48e8ee1938f7c037c9dae3549860e26634ce977368081668c8a158",
+        "relevant": false
+      }
+    ],
+    "test": [
+      {
+        "function_hash": "d53d3c26d09f1134e401f98cdf73133852911afa68e8c56d787f23a6119ea16b",
+        "id": "simple_17",
+        "name": "get_prime_factors",
+        "query_hash": "45c99b3b48717956c1944a3d9a1bf624ec3c2af5986234fcaeadc0a065354205",
+        "relevant": true
+      },
+      {
+        "function_hash": "4614b224b6240d91ec559d5c2e5845a71c1a23b3b927c17e2123b92d8b895feb",
+        "id": "simple_379",
+        "name": "get_current_time",
+        "query_hash": "b2ab30f793b304e9427fd0f019785a4555d29e35d99fb518a6341754ecd71205",
+        "relevant": true
+      },
+      {
+        "function_hash": "20aebf7b979d752cb62127855b6347f46f1c626c8e8dc209ac44f047bb2c6e51",
+        "id": "simple_42",
+        "name": "calculate_resonant_frequency",
+        "query_hash": "324f4681bb017c54547a2ef39ebb667793160dc2205fec21ba58434185a99600",
+        "relevant": true
+      },
+      {
+        "function_hash": "e6ff1e920fc35eb849dc1c9928a8c5ca6e8ba307d74910c8e974c6582de6364c",
+        "id": "simple_7",
+        "name": "calculate_circumference",
+        "query_hash": "697a28646c57aff9c7c2336179d4ea86031cd8a747863f9b9d9f6f186f87ba3a",
+        "relevant": true
+      },
+      {
+        "function_hash": "63bee8c72ff30ab38083cab99c9fc4bc02c91768c874bf9d9e202c303cf415a8",
+        "id": "simple_70",
+        "name": "calculate_vehicle_emission",
+        "query_hash": "59aa1cf68eff94fab1d5f1dca4e88e450f970c6098068308d56d9f69cc55633a",
+        "relevant": true
+      },
+      {
+        "function_hash": "bf93582a46a6202dc76fdac29faa1dd7996d9f3c2527d8999ad53cf9cb181541",
+        "id": "simple_85",
+        "name": "geo_distance.calculate",
+        "query_hash": "74560e85a6450b286311bbd070fd0628008897a854b08d159dbd6e29bca4f49e",
+        "relevant": true
+      },
+      {
+        "function_hash": "f46df777a427f3bb7d0d1849123cc093d1ed765b4020071ae2ae05b410f610d5",
+        "id": "simple_36",
+        "name": "get_shortest_driving_distance",
+        "query_hash": "ca653fecfc4863cb553b1bd2f20dc6dee0c53af6182e86094aa8e8381de9e529",
+        "relevant": true
+      },
+      {
+        "function_hash": "167575ee39852ede65389a3448f940073569a1abe9f396a8d4533cdc53cfadc1",
+        "id": "simple_44",
+        "name": "calculate_electric_field_strength",
+        "query_hash": "8edb92932cdd3e31be821157e40f3ad46cf9b196b2587f5b93f1bdfe4eecceeb",
+        "relevant": true
+      },
+      {
+        "function_hash": "fa676e8cf153d8f8096d17163a77e8672006d082c46cccdb2a79c4ef813d70ca",
+        "id": "simple_356",
+        "name": "recipe_finder.find",
+        "query_hash": "659836d6a912304ae3b320068dfd070490fc52115bb316a16f876984c8434b6d",
+        "relevant": true
+      },
+      {
+        "function_hash": "7dd670fe6f4d4e4e2ac7fb1e6bbb8cb346704906b181993e10e74c976dd3e000",
+        "id": "irrelevance_225",
+        "name": "time_converter",
+        "query_hash": "0e488d28b0886d963747123769c2cafb7753a5764303ee7112462500949b0650",
+        "relevant": false
+      },
+      {
+        "function_hash": "101547cf46d5842a91e5912b310c6db8283fbab25675a4f9eab28f8b10e9c983",
+        "id": "simple_51",
+        "name": "calculate_entropy_change",
+        "query_hash": "3c4210a75d6aab3a743530f38405911fa849b17bfd9773036629a4c46a68d2be",
+        "relevant": true
+      },
+      {
+        "function_hash": "c8108e40e5d3761674b7ee0f66857295e15ee017f29c247fa63a6d4b510c52f1",
+        "id": "irrelevance_233",
+        "name": "weather_in_location",
+        "query_hash": "0fa3971d22449886b7321296fc7e1a267a0eb1e4d44b1fd998a7cd3ff678ab1e",
+        "relevant": false
+      },
+      {
+        "function_hash": "fe77d997164c2664032a6cafc178b0129aafb378747b8ead5e37aba7b1b57f56",
+        "id": "simple_28",
+        "name": "calculate_displacement",
+        "query_hash": "a1cd5812c0387f1c10c29131a9207db266a55c6a1fbb0353bb2f1aba7c1892a3",
+        "relevant": true
+      },
+      {
+        "function_hash": "2a9910f2117ee9b7fb612f48e12707830673c31b390640249c5455f631c0eea0",
+        "id": "irrelevance_59",
+        "name": "linear_equation_solver",
+        "query_hash": "d6c925ef3096eea9e3ee5b5dee0517aea47718679dd9a9cb66bac9952fb2a864",
+        "relevant": false
+      },
+      {
+        "function_hash": "0a26f0d5cdc373e8576b9c4e1e86ac35cf75621f1d85971972421b8b667e157c",
+        "id": "irrelevance_227",
+        "name": "calculate_sunrise",
+        "query_hash": "4c9aa6907c4a8af6d42b2d81be452a5781dab95551571e2c748177ed0b3fb1da",
+        "relevant": false
+      },
+      {
+        "function_hash": "aa5ba41e05e91d17e433043958b3ebbb7f621b786e44995138983ec7b676beac",
+        "id": "irrelevance_115",
+        "name": "calculate_distance",
+        "query_hash": "3adf4ba6df1f2bed3f1455e6109a3c0dc891341fee26c50fc73bab2f4d1439d2",
+        "relevant": false
+      },
+      {
+        "function_hash": "7f5434f6b21344230c97200e53a849b0096e011d93d6a6e1152ffcbca7dc7f4d",
+        "id": "simple_100",
+        "name": "light_travel_time",
+        "query_hash": "d9d487af9a50808909f53fc0fa0bfc7a1c84a5f4bd65053e1bc1943500c9b6c3",
+        "relevant": true
+      },
+      {
+        "function_hash": "70d62e8f7d9caa2dbb34f0e07cee0c22120b614bbcded4913bd8a60ef0fa1992",
+        "id": "irrelevance_14",
+        "name": "calculate_maximum_height",
+        "query_hash": "c2999b04f0487b5d434192b0bb796fd4ca755d335f289bb0a5e04aa0553b1834",
+        "relevant": false
+      },
+      {
+        "function_hash": "6430f2d1e81a53f26ce5aa66a92027b077efef20d5408b5d5ada73eae7786dba",
+        "id": "irrelevance_1",
+        "name": "math.sum",
+        "query_hash": "07d9a628b5c94a3cf5e8d45ae3b0955018325b5a2c1340ff79299a553ccb3671",
+        "relevant": false
+      },
+      {
+        "function_hash": "f8879b3921105c94c307d6c634b3c301d63c4b2b0a70e349bbcf6f21e87b23fd",
+        "id": "simple_25",
+        "name": "calculate_final_velocity",
+        "query_hash": "d64c7cfaf7e33a0f12d60af9b14586fb55b686521d582ee3db80b4c92faeace0",
+        "relevant": true
+      },
+      {
+        "function_hash": "fdb582e4dbb2d5673a7053ed364df811c7dd877cf7ddf571575773bf9fa55c3b",
+        "id": "simple_195",
+        "name": "calculate_carbon_footprint",
+        "query_hash": "17f0646f2d14370ec86caa40015254e822e0868be3394444467d78fa778e67f6",
+        "relevant": true
+      },
+      {
+        "function_hash": "e9a2f173768f278cc4bf44fa1d980681a3b425005328819cfac4220fe73404b4",
+        "id": "simple_250",
+        "name": "get_time_difference",
+        "query_hash": "7276b8f2390bb519c93aa03eb93d37e428d18fcdf6a78cb27f4c39e10d1274a9",
+        "relevant": true
+      },
+      {
+        "function_hash": "e720813f89ca68c3a600fa7e432e7c01a150af501573267dd673295a640539c9",
+        "id": "irrelevance_102",
+        "name": "calculate_sunrise_and_sunset",
+        "query_hash": "6cc05094f6580ce68243732b4611d951311b58b27f4369ba16a2c30cb17da1c3",
+        "relevant": false
+      },
+      {
+        "function_hash": "f115b1c822d46d2178048385b07729facc0e36ef995efb8ebb1e1ec18b474a57",
+        "id": "simple_191",
+        "name": "locate_tallest_mountains",
+        "query_hash": "956c047e1af6e139a8446383b39d57181a29e2c324d2ba6b709f513acc50e2ed",
+        "relevant": true
+      },
+      {
+        "function_hash": "f45c4e63984706609d78b5b759493b47e76764852b6b39173d9b8123d59a30a7",
+        "id": "irrelevance_50",
+        "name": "convert_celsius_to_fahrenheit",
+        "query_hash": "af491fd1f4ef409d8aa97e8d7f8dc2e4508b3e58e2ca32b814bae07ee2dad788",
+        "relevant": false
+      },
+      {
+        "function_hash": "b7b561dfafe224d6f3831b30349bc58043563c2d6df90d945b337ddd602cdfff",
+        "id": "irrelevance_7",
+        "name": "math.integral_calculator",
+        "query_hash": "05c397dc3cc2be3d67cf435fb5f6b21c077183000ce7cf22e25a4fbfe6aef883",
+        "relevant": false
+      },
+      {
+        "function_hash": "0efd69c5f8a5dda9256391a514161b10a6a89b7a4083878deca9a2484f33a5b7",
+        "id": "irrelevance_137",
+        "name": "historical_event.get_date",
+        "query_hash": "3d565567671bb977fde743e8d7ec6ed36ed97a660d8d29c4254b0bcd3321e1e4",
+        "relevant": false
+      },
+      {
+        "function_hash": "e13e24745204abfb5f35be366ac24d82ac24e4fd6acf288d1d227d02f16b1e93",
+        "id": "irrelevance_15",
+        "name": "calculate_velocity",
+        "query_hash": "78e711c07ea8fd37889697183390ab8e7923e8cee2aeb9b0991d1c54141fa596",
+        "relevant": false
+      },
+      {
+        "function_hash": "b80d81f3a79e9ad321515ad4b957c23947564a3e5fb207a19677b06545a239c5",
+        "id": "irrelevance_27",
+        "name": "calculate_heat",
+        "query_hash": "04126db37cf6c96a4af095ce99c0fc764700adc21b016c59f3bf6a9ba73041fd",
+        "relevant": false
+      },
+      {
+        "function_hash": "be1ac4373ab2936dcefd3adf9c517998002392f8bbd515a20c8aa09de0fff307",
+        "id": "irrelevance_65",
+        "name": "probability.determine_population",
+        "query_hash": "ad9a58aa44e51152ad018653d866d1ce75127c559991c7df5e3936fde3e55721",
+        "relevant": false
+      },
+      {
+        "function_hash": "cbaa90d2eaa79bcfdfe93599be638b32c0661afc3ebff89cf72bb37735d5b717",
+        "id": "irrelevance_212",
+        "name": "get_cooking_time",
+        "query_hash": "ccbdaa2b83579c3018b0891d758b895f1bb37c517d6f10e0d4c8a825c4673def",
+        "relevant": false
+      },
+      {
+        "function_hash": "96150a3565c933ea155d1586eaabdb4de0b07c33dfc6ee2f05d07aecdd4fa70d",
+        "id": "irrelevance_135",
+        "name": "add_dates",
+        "query_hash": "9633225291164a9b75e13d15d845d5469cbb9ecc3521e37f9cfad542aa97b0d1",
+        "relevant": false
+      }
+    ]
+  }
+}

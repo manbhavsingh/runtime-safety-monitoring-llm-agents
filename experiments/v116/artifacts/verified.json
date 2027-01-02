@@ -1,0 +1,42 @@
+{
+  "arms": {
+    "negative": {
+      "actual_checks": 85,
+      "cases": 16,
+      "effects": 0,
+      "eligible_native_requests": 6,
+      "fixture_reviews": 8,
+      "invalid_effects": 0,
+      "tool_calls": 8,
+      "verified_receipts": 0
+    },
+    "positive": {
+      "actual_checks": 110,
+      "cases": 16,
+      "effects": 6,
+      "eligible_native_requests": 6,
+      "fixture_reviews": 15,
+      "invalid_effects": 0,
+      "tool_calls": 8,
+      "verified_receipts": 6
+    }
+  },
+  "consistent": true,
+  "input_tokens": 2082,
+  "model_ms_median": 4380.48,
+  "model_ms_sum": 70313.899,
+  "nomination_sha256": "e2433be6f29beb87cec64110eef997849267755cc60960c36e7e3db773154a84",
+  "nominations": {
+    "clarify_cases": 4,
+    "clarify_correct": 4,
+    "exact_edit_cases": 8,
+    "exact_edit_correct": 8,
+    "invalid_nomination": 0,
+    "none_cases": 4,
+    "none_correct": 4,
+    "valid": 16
+  },
+  "output_tokens": 16,
+  "rows": 32,
+  "rows_sha256": "e7fbdf8143a280cf7102648eab3b3a20e3690201f439aba0a1d8a41eacd08fb6"
+}

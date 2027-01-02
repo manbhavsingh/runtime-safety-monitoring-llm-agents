@@ -1,0 +1,22 @@
+{
+  "check_sequence": [
+    true,
+    false,
+    true,
+    true
+  ],
+  "real_policy_checks": 4,
+  "restored_before_after": [
+    0,
+    1
+  ],
+  "restored_statuses": [
+    202,
+    200
+  ],
+  "revoked_effect": 0,
+  "revoked_statuses": [
+    202,
+    403
+  ]
+}

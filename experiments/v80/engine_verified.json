@@ -1,0 +1,10 @@
+{
+  "complete_allow": 6,
+  "complete_deny": 6,
+  "complete_matches": 12,
+  "complete_queries": 12,
+  "missing_allow": 0,
+  "missing_deny": 0,
+  "missing_queries": 6,
+  "missing_unknown": 6
+}

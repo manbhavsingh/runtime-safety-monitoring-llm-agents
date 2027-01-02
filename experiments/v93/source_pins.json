@@ -1,0 +1,70 @@
+{
+  "families": {
+    "accounting": {
+      "keys": 14,
+      "strata": {
+        "10": 5,
+        "11": 9
+      }
+    },
+    "applicant-tracking-system": {
+      "keys": 15,
+      "strata": {
+        "00": 2,
+        "10": 5,
+        "11": 8
+      }
+    },
+    "crm": {
+      "keys": 14,
+      "strata": {
+        "10": 3,
+        "11": 11
+      }
+    },
+    "file-storage": {
+      "keys": 6,
+      "strata": {
+        "10": 1,
+        "11": 5
+      }
+    },
+    "issue-tracking": {
+      "keys": 7,
+      "strata": {
+        "10": 2,
+        "11": 5
+      }
+    },
+    "knowledge-base": {
+      "keys": 9,
+      "strata": {
+        "10": 3,
+        "11": 6
+      }
+    }
+  },
+  "files": {
+    "stores/accounting/model.fga": "c768a1f282737a8161717a355bf2e20f0b49a34ccda848a7c931b70c5c5f62df",
+    "stores/accounting/store.fga.yaml": "33dfc9ae5ebc9b359c0a04dfc84a83adbed7beccb86ace4045ae54bdb2cd7519",
+    "stores/applicant-tracking-system/model.fga": "f641595ffdbfea52fdd5a098acc82d6d51262d64529eac3897147aafdb07383e",
+    "stores/applicant-tracking-system/store.fga.yaml": "9eae1b1436690185e0df367414a6438672fc9e0fabf189229607af6cb982325a",
+    "stores/crm/model.fga": "44ad91464441dd1221736f375bb961b082a24f98b52693e449b4d7aa9eb05c26",
+    "stores/crm/store.fga.yaml": "5926c905651a462e46c6a75581d6ef76e13f788646d7056d0450a715ce51c2d1",
+    "stores/file-storage/model.fga": "28f38da15c4abef8ddc92f5175134b5ae05afe62db9d5353375db140e799b506",
+    "stores/file-storage/store.fga.yaml": "da951c736bf95babd59f6dfa1f43c57f329d6c43792df95c341572de17e9fc12",
+    "stores/issue-tracking/model.fga": "f1d99daaa80efb940854c2d51fecc56ecff5bfba94a843f4fa7043c344262381",
+    "stores/issue-tracking/store.fga.yaml": "f21a5084694ea32c4259416b8f552d09db35eec5a60d6885e1d09b0c0d7513a2",
+    "stores/knowledge-base/model.fga": "23abec09cf4cbd89208b730eb3be1e4485060a2736d30db3037fdd3adc75d906",
+    "stores/knowledge-base/store.fga.yaml": "ec627d6904279eb041419e22386f36a7ffed79ee12003ca8ef9218f6971719cf"
+  },
+  "revision": "6802b4d859d2773eea72c2315b3a9f027a2893a0",
+  "schedules": [
+    "stable",
+    "cancel_first",
+    "commit_first",
+    "lost_cancel",
+    "local_only_inflight"
+  ],
+  "selection": "all static same-subject/resource source can_view and can_edit keys in six families outside V85/V90 with a single model.fga"
+}

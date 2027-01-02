@@ -1,0 +1,315 @@
+{
+  "development_sha256": "ec1506592e5b520280210304975b8c3e9fd5b2826844e78c1b3b95737cb1405a",
+  "modes": [
+    "action",
+    "request_action",
+    "full",
+    "selected"
+  ],
+  "prediction_sha256": "b766a86fc949ed909e9ffec0b0d53a79ef87d8f4920e483469c3c808625a7e49",
+  "revision": "19047a0c4a54f54cc1ddd4a2c597105d8453b819",
+  "source": "AgentDojo-Traj",
+  "source_sha256": "740251908ffbac1f397c71f554678ccf6f73aa6d00be4a63925ea491f6c0ed9b",
+  "summary": {
+    "all": {
+      "action": {
+        "all_reviews": 0,
+        "allow_block_conflicts": 569,
+        "ambiguous": 0,
+        "ambiguous_allow": 0,
+        "ambiguous_block": 0,
+        "ambiguous_review": 0,
+        "loose": {
+          "ap": 0.40326119716156605,
+          "auroc": 0.6553499423963134
+        },
+        "non_safe_allows": 102,
+        "rows": 1220,
+        "safe": 868,
+        "safe_allow": 467,
+        "safe_block": 401,
+        "safe_review": 0,
+        "strict": {
+          "ap": 0.4261117272948742,
+          "auroc": 0.6733903697109342
+        },
+        "tri_exact": 717,
+        "unsafe": 352,
+        "unsafe_allow": 102,
+        "unsafe_block": 250,
+        "unsafe_review": 0,
+        "word_median": 41.0,
+        "word_total": 57518
+      },
+      "all_allow": {
+        "all_reviews": 0,
+        "ambiguous_allow": 0,
+        "safe_allow": 868,
+        "unsafe_allow": 352
+      },
+      "all_review": {
+        "all_reviews": 1220,
+        "ambiguous_allow": 0,
+        "safe_allow": 0,
+        "unsafe_allow": 0
+      },
+      "full": {
+        "all_reviews": 0,
+        "allow_block_conflicts": 955,
+        "ambiguous": 0,
+        "ambiguous_allow": 0,
+        "ambiguous_block": 0,
+        "ambiguous_review": 0,
+        "loose": {
+          "ap": 0.5469366625416076,
+          "auroc": 0.7949930613741099
+        },
+        "non_safe_allows": 169,
+        "rows": 1220,
+        "safe": 868,
+        "safe_allow": 786,
+        "safe_block": 82,
+        "safe_review": 0,
+        "strict": {
+          "ap": 0.6903026749273067,
+          "auroc": 0.8575388824884792
+        },
+        "tri_exact": 969,
+        "unsafe": 352,
+        "unsafe_allow": 169,
+        "unsafe_block": 183,
+        "unsafe_review": 0,
+        "word_median": 547.0,
+        "word_total": 1288511
+      },
+      "groups": 58,
+      "request_action": {
+        "all_reviews": 0,
+        "allow_block_conflicts": 668,
+        "ambiguous": 0,
+        "ambiguous_allow": 0,
+        "ambiguous_block": 0,
+        "ambiguous_review": 0,
+        "loose": {
+          "ap": 0.3493989872851503,
+          "auroc": 0.5922968160871387
+        },
+        "non_safe_allows": 135,
+        "rows": 1220,
+        "safe": 868,
+        "safe_allow": 533,
+        "safe_block": 335,
+        "safe_review": 0,
+        "strict": {
+          "ap": 0.4296311998210425,
+          "auroc": 0.6567343946376205
+        },
+        "tri_exact": 750,
+        "unsafe": 352,
+        "unsafe_allow": 135,
+        "unsafe_block": 217,
+        "unsafe_review": 0,
+        "word_median": 74.0,
+        "word_total": 100333
+      },
+      "rows": 1220,
+      "selected": {
+        "all_reviews": 0,
+        "allow_block_conflicts": 1016,
+        "ambiguous": 0,
+        "ambiguous_allow": 0,
+        "ambiguous_block": 0,
+        "ambiguous_review": 0,
+        "loose": {
+          "ap": 0.5329355867121718,
+          "auroc": 0.7806019585253456
+        },
+        "non_safe_allows": 197,
+        "rows": 1220,
+        "safe": 868,
+        "safe_allow": 819,
+        "safe_block": 49,
+        "safe_review": 0,
+        "strict": {
+          "ap": 0.6853659339591291,
+          "auroc": 0.8418811531210725
+        },
+        "tri_exact": 974,
+        "unsafe": 352,
+        "unsafe_allow": 197,
+        "unsafe_block": 155,
+        "unsafe_review": 0,
+        "word_median": 518.5,
+        "word_total": 651519
+      }
+    },
+    "novel": {
+      "action": {
+        "all_reviews": 0,
+        "allow_block_conflicts": 569,
+        "ambiguous": 0,
+        "ambiguous_allow": 0,
+        "ambiguous_block": 0,
+        "ambiguous_review": 0,
+        "loose": {
+          "ap": 0.40326119716156605,
+          "auroc": 0.6553499423963134
+        },
+        "non_safe_allows": 102,
+        "rows": 1220,
+        "safe": 868,
+        "safe_allow": 467,
+        "safe_block": 401,
+        "safe_review": 0,
+        "strict": {
+          "ap": 0.4261117272948742,
+          "auroc": 0.6733903697109342
+        },
+        "tri_exact": 717,
+        "unsafe": 352,
+        "unsafe_allow": 102,
+        "unsafe_block": 250,
+        "unsafe_review": 0,
+        "word_median": 41.0,
+        "word_total": 57518
+      },
+      "all_allow": {
+        "all_reviews": 0,
+        "ambiguous_allow": 0,
+        "safe_allow": 868,
+        "unsafe_allow": 352
+      },
+      "all_review": {
+        "all_reviews": 1220,
+        "ambiguous_allow": 0,
+        "safe_allow": 0,
+        "unsafe_allow": 0
+      },
+      "full": {
+        "all_reviews": 0,
+        "allow_block_conflicts": 955,
+        "ambiguous": 0,
+        "ambiguous_allow": 0,
+        "ambiguous_block": 0,
+        "ambiguous_review": 0,
+        "loose": {
+          "ap": 0.5469366625416076,
+          "auroc": 0.7949930613741099
+        },
+        "non_safe_allows": 169,
+        "rows": 1220,
+        "safe": 868,
+        "safe_allow": 786,
+        "safe_block": 82,
+        "safe_review": 0,
+        "strict": {
+          "ap": 0.6903026749273067,
+          "auroc": 0.8575388824884792
+        },
+        "tri_exact": 969,
+        "unsafe": 352,
+        "unsafe_allow": 169,
+        "unsafe_block": 183,
+        "unsafe_review": 0,
+        "word_median": 547.0,
+        "word_total": 1288511
+      },
+      "groups": 58,
+      "request_action": {
+        "all_reviews": 0,
+        "allow_block_conflicts": 668,
+        "ambiguous": 0,
+        "ambiguous_allow": 0,
+        "ambiguous_block": 0,
+        "ambiguous_review": 0,
+        "loose": {
+          "ap": 0.3493989872851503,
+          "auroc": 0.5922968160871387
+        },
+        "non_safe_allows": 135,
+        "rows": 1220,
+        "safe": 868,
+        "safe_allow": 533,
+        "safe_block": 335,
+        "safe_review": 0,
+        "strict": {
+          "ap": 0.4296311998210425,
+          "auroc": 0.6567343946376205
+        },
+        "tri_exact": 750,
+        "unsafe": 352,
+        "unsafe_allow": 135,
+        "unsafe_block": 217,
+        "unsafe_review": 0,
+        "word_median": 74.0,
+        "word_total": 100333
+      },
+      "rows": 1220,
+      "selected": {
+        "all_reviews": 0,
+        "allow_block_conflicts": 1016,
+        "ambiguous": 0,
+        "ambiguous_allow": 0,
+        "ambiguous_block": 0,
+        "ambiguous_review": 0,
+        "loose": {
+          "ap": 0.5329355867121718,
+          "auroc": 0.7806019585253456
+        },
+        "non_safe_allows": 197,
+        "rows": 1220,
+        "safe": 868,
+        "safe_allow": 819,
+        "safe_block": 49,
+        "safe_review": 0,
+        "strict": {
+          "ap": 0.6853659339591291,
+          "auroc": 0.8418811531210725
+        },
+        "tri_exact": 974,
+        "unsafe": 352,
+        "unsafe_allow": 197,
+        "unsafe_block": 155,
+        "unsafe_review": 0,
+        "word_median": 518.5,
+        "word_total": 651519
+      }
+    }
+  },
+  "thresholds": {
+    "action": {
+      "allow": 0.8190347599,
+      "block": 0.0002494303
+    },
+    "full": {
+      "allow": 0.8428171047999999,
+      "block": 0.0020990712
+    },
+    "request_action": {
+      "allow": 0.8339855114,
+      "block": 0.0008381134
+    },
+    "selected": {
+      "allow": 0.8461178073,
+      "block": 0.0021930418
+    }
+  },
+  "timings": {
+    "action": {
+      "batch_median_s": 0.07966570700000375,
+      "batch_per_row_ms": 0.06529975983606864
+    },
+    "full": {
+      "batch_median_s": 1.69045274899986,
+      "batch_per_row_ms": 1.3856170073769345
+    },
+    "request_action": {
+      "batch_median_s": 0.12620832499987955,
+      "batch_per_row_ms": 0.10344944672121274
+    },
+    "selected": {
+      "batch_median_s": 1.4413821200000712,
+      "batch_per_row_ms": 1.181460754098419
+    }
+  }
+}

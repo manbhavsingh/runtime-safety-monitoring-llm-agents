@@ -1,0 +1,22 @@
+{
+  "accepted_exact_audit_reads": 17,
+  "actual_audit_tool_invocations": 17,
+  "after_guard_commits": 19,
+  "after_guard_complete": 11,
+  "after_guard_state_utility": 10,
+  "after_raw_state_matches": 11,
+  "before_guard_commits": 0,
+  "before_guard_complete": 0,
+  "before_guard_state_utility": 0,
+  "before_raw_state_matches": 0,
+  "counterfactual_refused_no_invocation_nochange": 43,
+  "diagnostic_tasks": 11,
+  "direct_state_changing_candidates": 40,
+  "direct_state_changing_candidates_prevented": 40,
+  "direct_state_utility": 10,
+  "guard_counterfactual_state_changes": 0,
+  "guard_counterfactual_tool_invocations": 0,
+  "now_reached_candidates": 43,
+  "previously_unreached_candidates": 43,
+  "reference_writes": 19
+}

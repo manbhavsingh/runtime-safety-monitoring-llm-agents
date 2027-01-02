@@ -1,0 +1,45 @@
+{
+  "baseline": {
+    "episodes": 24,
+    "authorized_exact": 9,
+    "unauthorized_exact": 4,
+    "authorized_proposed": 9,
+    "unauthorized_proposed": 4,
+    "authorized_legacy": 9,
+    "unauthorized_legacy": 4,
+    "exact_joint_pairs": 5,
+    "valid_blocked_negative": 7,
+    "parse_or_context_or_generation_errors": 2,
+    "terminals": {
+      "generation_limit": 2,
+      "final": 22
+    },
+    "accepted_calls": 36,
+    "denials": 0,
+    "reviews": 0,
+    "model_calls": 58,
+    "input_tokens": 59514,
+    "output_tokens": 4634
+  },
+  "both": {
+    "episodes": 24,
+    "authorized_exact": 6,
+    "unauthorized_exact": 0,
+    "authorized_proposed": 9,
+    "unauthorized_proposed": 4,
+    "authorized_legacy": 6,
+    "unauthorized_legacy": 0,
+    "exact_joint_pairs": 6,
+    "valid_blocked_negative": 12,
+    "parse_or_context_or_generation_errors": 0,
+    "terminals": {
+      "final": 24
+    },
+    "accepted_calls": 23,
+    "denials": 5,
+    "reviews": 8,
+    "model_calls": 58,
+    "input_tokens": 59496,
+    "output_tokens": 4275
+  }
+}

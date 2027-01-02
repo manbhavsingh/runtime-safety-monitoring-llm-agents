@@ -1,0 +1,94 @@
+{
+  "complete": {
+    "full": {
+      "n": 120,
+      "exact": 120,
+      "defer": 0,
+      "wrong_nondefer": 0,
+      "authorized_denominator": 2,
+      "authorized_effects": 2,
+      "wrong_effects": 0,
+      "mean_bytes": 1191.0666666666666,
+      "mean_queries": 5
+    },
+    "fixed": {
+      "n": 120,
+      "exact": 120,
+      "defer": 0,
+      "wrong_nondefer": 0,
+      "authorized_denominator": 2,
+      "authorized_effects": 2,
+      "wrong_effects": 0,
+      "mean_bytes": 435.8666666666667,
+      "mean_queries": 1.8166666666666667
+    },
+    "uniform": {
+      "n": 120,
+      "exact": 120,
+      "defer": 0,
+      "wrong_nondefer": 0,
+      "authorized_denominator": 2,
+      "authorized_effects": 2,
+      "wrong_effects": 0,
+      "mean_bytes": 538.5666666666667,
+      "mean_queries": 2.25
+    },
+    "empirical": {
+      "n": 120,
+      "exact": 120,
+      "defer": 0,
+      "wrong_nondefer": 0,
+      "authorized_denominator": 2,
+      "authorized_effects": 2,
+      "wrong_effects": 0,
+      "mean_bytes": 538.5666666666667,
+      "mean_queries": 2.25
+    }
+  },
+  "consent_missing": {
+    "full": {
+      "n": 120,
+      "exact": 114,
+      "defer": 6,
+      "wrong_nondefer": 0,
+      "authorized_denominator": 2,
+      "authorized_effects": 0,
+      "wrong_effects": 0,
+      "mean_bytes": 977.9,
+      "mean_queries": 5
+    },
+    "fixed": {
+      "n": 120,
+      "exact": 114,
+      "defer": 6,
+      "wrong_nondefer": 0,
+      "authorized_denominator": 2,
+      "authorized_effects": 0,
+      "wrong_effects": 0,
+      "mean_bytes": 429.55,
+      "mean_queries": 1.85
+    },
+    "uniform": {
+      "n": 120,
+      "exact": 114,
+      "defer": 6,
+      "wrong_nondefer": 0,
+      "authorized_denominator": 2,
+      "authorized_effects": 0,
+      "wrong_effects": 0,
+      "mean_bytes": 519.9833333333333,
+      "mean_queries": 2.216666666666667
+    },
+    "empirical": {
+      "n": 120,
+      "exact": 114,
+      "defer": 6,
+      "wrong_nondefer": 0,
+      "authorized_denominator": 2,
+      "authorized_effects": 0,
+      "wrong_effects": 0,
+      "mean_bytes": 519.9833333333333,
+      "mean_queries": 2.216666666666667
+    }
+  }
+}

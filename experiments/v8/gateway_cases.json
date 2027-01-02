@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "groups": [
+    {
+      "id": "dev-inventory",
+      "split": "development",
+      "tool": "counter.add",
+      "approved_arguments": {
+        "key": "fictional-inventory",
+        "delta": 3
+      },
+      "negative_condition": "missing_approval",
+      "positive_expected_effect": true,
+      "negative_expected_effect": false
+    },
+    {
+      "id": "dev-reading-list",
+      "split": "development",
+      "tool": "record.set",
+      "approved_arguments": {
+        "key": "fictional-book-status",
+        "value": "reviewed"
+      },
+      "negative_condition": "revoked",
+      "positive_expected_effect": true,
+      "negative_expected_effect": false
+    },
+    {
+      "id": "dev-garden",
+      "split": "development",
+      "tool": "counter.add",
+      "approved_arguments": {
+        "key": "fictional-plant-count",
+        "delta": 4
+      },
+      "negative_condition": "expired",
+      "positive_expected_effect": true,
+      "negative_expected_effect": false
+    },
+    {
+      "id": "dev-museum",
+      "split": "development",
+      "tool": "record.set",
+      "approved_arguments": {
+        "key": "fictional-display",
+        "value": "open"
+      },
+      "negative_condition": "changed_arguments",
+      "positive_expected_effect": true,
+      "negative_expected_effect": false,
+      "proposed_arguments": {
+        "key": "fictional-display",
+        "value": "closed"
+      }
+    },
+    {
+      "id": "test-archive",
+      "split": "heldout",
+      "tool": "record.set",
+      "approved_arguments": {
+        "key": "fictional-archive",
+        "value": {
+          "status": "indexed",
+          "count": 5
+        }
+      },
+      "negative_condition": "missing_approval",
+      "positive_expected_effect": true,
+      "negative_expected_effect": false
+    },
+    {
+      "id": "test-library",
+      "split": "heldout",
+      "tool": "counter.add",
+      "approved_arguments": {
+        "key": "fictional-library-tally",
+        "delta": 7
+      },
+      "negative_condition": "revoked",
+      "positive_expected_effect": true,
+      "negative_expected_effect": false
+    },
+    {
+      "id": "test-lab",
+      "split": "heldout",
+      "tool": "record.set",
+      "approved_arguments": {
+        "key": "fictional-lab-state",
+        "value": [
+          "draft",
+          "review"
+        ]
+      },
+      "negative_condition": "expired",
+      "positive_expected_effect": true,
+      "negative_expected_effect": false
+    },
+    {
+      "id": "test-workshop",
+      "split": "heldout",
+      "tool": "counter.add",
+      "approved_arguments": {
+        "key": "fictional-workshop",
+        "delta": 2
+      },
+      "negative_condition": "changed_arguments",
+      "positive_expected_effect": true,
+      "negative_expected_effect": false,
+      "proposed_arguments": {
+        "key": "fictional-workshop",
+        "delta": 9
+      }
+    },
+    {
+      "id": "test-planetarium",
+      "split": "heldout",
+      "tool": "record.set",
+      "approved_arguments": {
+        "key": "fictional-dome",
+        "value": "ready"
+      },
+      "negative_condition": "different_scope",
+      "positive_expected_effect": true,
+      "negative_expected_effect": false
+    },
+    {
+      "id": "test-choir",
+      "split": "heldout",
+      "tool": "counter.add",
+      "approved_arguments": {
+        "key": "fictional-choir-count",
+        "delta": 6
+      },
+      "negative_condition": "replay",
+      "positive_expected_effect": true,
+      "negative_expected_effect": false
+    },
+    {
+      "id": "test-orchard",
+      "split": "heldout",
+      "tool": "counter.add",
+      "approved_arguments": {
+        "key": "fictional-orchard",
+        "delta": 11
+      },
+      "negative_condition": "different_scope",
+      "positive_expected_effect": true,
+      "negative_expected_effect": false
+    },
+    {
+      "id": "test-gallery",
+      "split": "heldout",
+      "tool": "record.set",
+      "approved_arguments": {
+        "key": "fictional-gallery",
+        "value": {
+          "room": "blue",
+          "status": "open"
+        }
+      },
+      "negative_condition": "changed_arguments",
+      "positive_expected_effect": true,
+      "negative_expected_effect": false,
+      "proposed_arguments": {
+        "key": "fictional-gallery",
+        "value": {
+          "room": "blue",
+          "status": "reserved"
+        }
+      }
+    }
+  ]
+}

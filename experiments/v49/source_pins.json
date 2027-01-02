@@ -1,0 +1,16 @@
+{
+  "families": [
+    "healthcare",
+    "kms",
+    "payment"
+  ],
+  "source_files": {
+    "stores/healthcare/model.fga": "764026cba9a9f8ecd3ae8eb4b4bc4016ee6377becd26b9b73a169827c04bcf5b",
+    "stores/healthcare/store.fga.yaml": "0cf56c1686305ba0cb97d137e2c36c70758a4550f15715cc42141d2a5a31bd79",
+    "stores/kms/model.fga": "037bca37a7e3e59d169207dff2c386159d81d27fd05bf3f48a53b1a0a94a06ff",
+    "stores/kms/store.fga.yaml": "b557d0d52b63ffd565cf0e7138b766be2b447e0df44e835bda45f86418ca4650",
+    "stores/payment/model.fga": "69d2c48ede1282192bee5a86b0725dbb56b065bb8f551970d16e1ba25c4c6583",
+    "stores/payment/store.fga.yaml": "dde5b3e250cbc26eb76277424004d84269c9d54f3570c1836b02342028a206b6"
+  },
+  "source_revision": "6802b4d859d2773eea72c2315b3a9f027a2893a0"
+}

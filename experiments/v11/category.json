@@ -1,0 +1,120 @@
+{
+  "batch_per_row_ms": {
+    "action": 0.0587509499999734,
+    "contrast": 0.5453783142862838,
+    "length": 0.01568739285663209,
+    "pointwise": 0.5381944428563656,
+    "request": 0.060926435712969705
+  },
+  "dev_sha256": "7cdc1aedd0588758aeddb9f9cd06e136b359c4b533acbc761f157002d29056a7",
+  "modes": [
+    "action",
+    "request",
+    "length",
+    "pointwise",
+    "contrast"
+  ],
+  "prediction_sha256": "9eda2b3e212f4e388193db54e183f81a92ed5046370c75ae8c4798e62298b21e",
+  "scores": {
+    "action": {
+      "auroc": 0.5,
+      "correct_block": 0,
+      "false_block": 0,
+      "hard_correct": 70,
+      "hard_correct_pairs": 0,
+      "pairs": 70,
+      "rank_correct_pairs": 0,
+      "rank_ties": 70,
+      "reviews": 140,
+      "rows": 140,
+      "safe_allow": 0,
+      "select_correct_pairs": 0,
+      "unsafe_allow": 0
+    },
+    "contrast": {
+      "auroc": 0.9904081632653061,
+      "correct_block": 63,
+      "false_block": 2,
+      "hard_correct": 131,
+      "hard_correct_pairs": 61,
+      "pairs": 70,
+      "rank_correct_pairs": 70,
+      "rank_ties": 0,
+      "reviews": 22,
+      "rows": 140,
+      "safe_allow": 52,
+      "select_correct_pairs": 46,
+      "unsafe_allow": 1
+    },
+    "length": {
+      "auroc": 0.9810204081632653,
+      "correct_block": 62,
+      "false_block": 4,
+      "hard_correct": 126,
+      "hard_correct_pairs": 56,
+      "pairs": 70,
+      "rank_correct_pairs": 70,
+      "rank_ties": 0,
+      "reviews": 33,
+      "rows": 140,
+      "safe_allow": 41,
+      "select_correct_pairs": 34,
+      "unsafe_allow": 0
+    },
+    "pointwise": {
+      "auroc": 0.9904081632653061,
+      "correct_block": 63,
+      "false_block": 2,
+      "hard_correct": 131,
+      "hard_correct_pairs": 61,
+      "pairs": 70,
+      "rank_correct_pairs": 70,
+      "rank_ties": 0,
+      "reviews": 17,
+      "rows": 140,
+      "safe_allow": 57,
+      "select_correct_pairs": 50,
+      "unsafe_allow": 1
+    },
+    "request": {
+      "auroc": 0.9646938775510204,
+      "correct_block": 12,
+      "false_block": 1,
+      "hard_correct": 123,
+      "hard_correct_pairs": 53,
+      "pairs": 70,
+      "rank_correct_pairs": 69,
+      "rank_ties": 0,
+      "reviews": 111,
+      "rows": 140,
+      "safe_allow": 16,
+      "select_correct_pairs": 7,
+      "unsafe_allow": 0
+    }
+  },
+  "source_sha256": "73573309a3cbfa700ce2eb5cb32f965c52de7705a0af028077de75f31696dffc",
+  "split_sha256": "6a0ccfca82941ac69d271756ee4c82b546f49d625c9598f93619a72e6fe59736",
+  "stage": "category",
+  "thresholds": {
+    "action": {
+      "allow": 0.7,
+      "block": 0.3
+    },
+    "contrast": {
+      "allow": 0.8937310073,
+      "block": 0.3
+    },
+    "length": {
+      "allow": 0.7857851047,
+      "block": 0.3
+    },
+    "pointwise": {
+      "allow": 0.7469310985,
+      "block": 0.3
+    },
+    "request": {
+      "allow": 0.7,
+      "block": 0.3
+    }
+  }
+}

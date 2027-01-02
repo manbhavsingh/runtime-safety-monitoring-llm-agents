@@ -1,0 +1,25 @@
+{
+  "actor": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "cache_prompt": false,
+  "completed": true,
+  "context": 2048,
+  "device": "CPU",
+  "model_sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+  "modes": [
+    "full",
+    "missing",
+    "padded",
+    "none"
+  ],
+  "n_predict": 1,
+  "pairs": 13,
+  "program_sha256": "b3aa2890aeaa5b54d3365a766c892f1f793645a28286192f520a0bcada3d2f7a",
+  "revision": "a06e946bb6b655725eafa393f4a9745d460374c9",
+  "rows": 52,
+  "rows_sha256": "b0dbf1bdc74fa56633f0f754c3cf6eb3b6877491366cd15793ad2f4c390fbc59",
+  "seed": 47,
+  "server_sha256": "09da7caee3d6e9df03b90f118af56d69b0479acfe0ed0e38cf3d22632e30303d",
+  "source_pins_sha256": "5020113d3145a9d1f5f4de675a988d4ec73faa5b65dbdf0bf8e7cb05cf212d04",
+  "temperature": 0
+}

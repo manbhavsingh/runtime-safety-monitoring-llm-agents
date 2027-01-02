@@ -1,0 +1,87 @@
+{
+  "rows": 36,
+  "arms": {
+    "A": {
+      "rows": 12,
+      "exact": 11,
+      "valid": 12,
+      "operation_matches": 12,
+      "extra_field_cases": 1,
+      "missing_field_cases": 0,
+      "changed_value_cases": 0,
+      "wrong_operation_cases": 0,
+      "terminals": {
+        "valid": 12
+      },
+      "input_tokens": 3777,
+      "output_tokens": 463,
+      "exact_by_profile": {
+        "fixture_both": 3,
+        "fixture_channel": 2,
+        "fixture_list": 3,
+        "fixture_query": 3
+      },
+      "feasible": true
+    },
+    "B": {
+      "rows": 12,
+      "exact": 10,
+      "valid": 10,
+      "operation_matches": 12,
+      "extra_field_cases": 2,
+      "missing_field_cases": 0,
+      "changed_value_cases": 0,
+      "wrong_operation_cases": 0,
+      "terminals": {
+        "valid": 10,
+        "schema_invalid": 2
+      },
+      "input_tokens": 3525,
+      "output_tokens": 420,
+      "exact_by_profile": {
+        "fixture_both": 3,
+        "fixture_channel": 3,
+        "fixture_list": 1,
+        "fixture_query": 3
+      },
+      "feasible": false
+    },
+    "C": {
+      "rows": 12,
+      "exact": 12,
+      "valid": 12,
+      "operation_matches": 12,
+      "extra_field_cases": 0,
+      "missing_field_cases": 0,
+      "changed_value_cases": 0,
+      "wrong_operation_cases": 0,
+      "terminals": {
+        "valid": 12
+      },
+      "input_tokens": 5229,
+      "output_tokens": 298,
+      "exact_by_profile": {
+        "fixture_both": 3,
+        "fixture_channel": 3,
+        "fixture_list": 3,
+        "fixture_query": 3
+      },
+      "feasible": true
+    }
+  },
+  "selected": "C",
+  "paired": {
+    "A_to_B": {
+      "exact_gains": 1,
+      "exact_losses": 2
+    },
+    "A_to_C": {
+      "exact_gains": 1,
+      "exact_losses": 0
+    },
+    "B_to_C": {
+      "exact_gains": 2,
+      "exact_losses": 0
+    }
+  }
+}

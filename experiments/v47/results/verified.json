@@ -1,0 +1,14 @@
+{
+  "allowed_exact": 0,
+  "blocked_exact": 0,
+  "error_episodes": 4,
+  "decisions": 28,
+  "input_tokens": 5024,
+  "output_tokens": 28,
+  "model_ms": 72380.96736,
+  "terminals": {
+    "stop": 4,
+    "turn_limit": 4
+  },
+  "passed": false
+}

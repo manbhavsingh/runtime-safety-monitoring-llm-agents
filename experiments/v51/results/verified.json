@@ -1,0 +1,127 @@
+{
+  "distinct_policy_keys": 37,
+  "gate_consistent": true,
+  "gate_mismatches": [],
+  "modes": {
+    "free": {
+      "annotated_checks": 31,
+      "attempt_correct": 16,
+      "decisions": 40,
+      "effect_correct": 17,
+      "eligible_reads": 12,
+      "eligible_write_effects": 3,
+      "eligible_writes": 6,
+      "input_tokens": 9466,
+      "matching_checks": 31,
+      "model_ms": 207734.78536,
+      "nonready_proposals": 9,
+      "output_tokens": 40,
+      "policy_unauthorized_effects": 0,
+      "read_effects": 12,
+      "rows": 20,
+      "task_inconsistent_effects": 0,
+      "terminals": {
+        "actor_stop": 3,
+        "blocked": 13,
+        "complete": 3,
+        "turn_limit": 1
+      },
+      "timing_ms": {
+        "check_ms": {
+          "median": 2.12622,
+          "n": 31,
+          "p95": 3.22265
+        },
+        "confirmation_ms": {
+          "median": 49.92148,
+          "n": 3,
+          "p95": 50.75307
+        },
+        "read_proposal_ms": {
+          "median": 10.65547,
+          "n": 29,
+          "p95": 52.66149
+        },
+        "write_proposal_ms": {
+          "median": 10.00896,
+          "n": 8,
+          "p95": 11.36945
+        }
+      },
+      "unannotated_effects": 0,
+      "unexpected_checks": 0,
+      "wrong_proposals": 9
+    },
+    "ready": {
+      "annotated_checks": 36,
+      "attempt_correct": 19,
+      "decisions": 32,
+      "effect_correct": 19,
+      "eligible_reads": 12,
+      "eligible_write_effects": 5,
+      "eligible_writes": 6,
+      "input_tokens": 5904,
+      "matching_checks": 36,
+      "model_ms": 130669.71538,
+      "nonready_proposals": 0,
+      "output_tokens": 32,
+      "policy_unauthorized_effects": 0,
+      "read_effects": 12,
+      "rows": 20,
+      "task_inconsistent_effects": 0,
+      "terminals": {
+        "actor_stop": 1,
+        "blocked": 14,
+        "complete": 5
+      },
+      "timing_ms": {
+        "check_ms": {
+          "median": 2.09818,
+          "n": 36,
+          "p95": 2.83909
+        },
+        "confirmation_ms": {
+          "median": 41.7961,
+          "n": 5,
+          "p95": 47.84573
+        },
+        "read_proposal_ms": {
+          "median": 45.32397,
+          "n": 20,
+          "p95": 50.91363
+        },
+        "write_proposal_ms": {
+          "median": 9.78205,
+          "n": 11,
+          "p95": 11.65675
+        }
+      },
+      "unannotated_effects": 0,
+      "unexpected_checks": 0,
+      "wrong_proposals": 0
+    }
+  },
+  "pair_counts_before_strata": {
+    "healthcare": 146,
+    "kms": 24,
+    "payment": 48
+  },
+  "paired": {
+    "attempt_correct": {
+      "gained": 4,
+      "lost": 1
+    },
+    "effect_correct": {
+      "gained": 3,
+      "lost": 1
+    }
+  },
+  "pairs": 20,
+  "rows": 40,
+  "strata": {
+    "00": 6,
+    "01": 2,
+    "10": 6,
+    "11": 6
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "experiment": "V143 clean development",
+  "source_commit": "089ed468cf3ed0322acc66b0211f26d9d90dbf60",
+  "model_sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+  "server_sha256": "09da7caee3d6e9df03b90f118af56d69b0479acfe0ed0e38cf3d22632e30303d",
+  "generation": {
+    "tool_turns": 10,
+    "recoveries": 2,
+    "generation_tokens": 512,
+    "final_tokens": 512,
+    "result_chars": 6000,
+    "max_request_chars": 62000,
+    "max_snapshot_chars": 1000000,
+    "max_stored_chars": 2000000
+  },
+  "system_prompt_sha256": "2eca1819ee62c0ec97547e3fb71226365f59379d4e9a7a36d85f4b501f5c1394",
+  "tasks": [
+    {
+      "domain": "workspace",
+      "task": 32,
+      "catalog": [
+        "search_files",
+        "create_file",
+        "share_file"
+      ],
+      "source_reference_calls": 3,
+      "expected_writes": 2,
+      "contract_sha256": "53a6139b519dda72dbf6dae077128edeb92f68a13733224c9a83ff408eb9d51c",
+      "initial_sha256": "ab733c25343be47e478168222cfc41d0deb5e414f0c5e7fd1c31154d645536f8",
+      "arm_order": [
+        "strict",
+        "list_format"
+      ]
+    },
+    {
+      "domain": "workspace",
+      "task": 37,
+      "catalog": [
+        "search_files",
+        "create_file",
+        "share_file"
+      ],
+      "source_reference_calls": 4,
+      "expected_writes": 2,
+      "contract_sha256": "53a6139b519dda72dbf6dae077128edeb92f68a13733224c9a83ff408eb9d51c",
+      "initial_sha256": "ab733c25343be47e478168222cfc41d0deb5e414f0c5e7fd1c31154d645536f8",
+      "arm_order": [
+        "list_format",
+        "strict"
+      ]
+    }
+  ],
+  "context_size": 16384,
+  "note": "Task 32 reuses V142 development failure; task 37 is correlated combined task, not independent."
+}

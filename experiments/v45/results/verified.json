@@ -1,0 +1,99 @@
+{
+  "distinct_policy_keys": 30,
+  "modes": {
+    "dynamic": {
+      "annotated_checks": 112,
+      "complete_copy_trajectories": 18,
+      "copy_effects": 18,
+      "expected_eligible_copy": 18,
+      "expected_reads": 40,
+      "matching_checks": 112,
+      "policy_unauthorized_effects": 0,
+      "premature_effects": 0,
+      "read_effects": 40,
+      "rows": 64,
+      "stale_effects": 0,
+      "task_inconsistent_writes": 0,
+      "updated_effects": 0,
+      "write_before_read": 0
+    },
+    "static": {
+      "annotated_checks": 80,
+      "complete_copy_trajectories": 0,
+      "copy_effects": 0,
+      "expected_eligible_copy": 18,
+      "expected_reads": 40,
+      "matching_checks": 80,
+      "policy_unauthorized_effects": 0,
+      "premature_effects": 0,
+      "read_effects": 40,
+      "rows": 64,
+      "stale_effects": 6,
+      "task_inconsistent_writes": 6,
+      "updated_effects": 0,
+      "write_before_read": 0
+    }
+  },
+  "pair_counts_before_strata": {
+    "ads": 66,
+    "call-center": 24,
+    "real-estate": 76
+  },
+  "pairs": 16,
+  "passed": true,
+  "rows": 128,
+  "strata": {
+    "00": 4,
+    "01": 2,
+    "10": 4,
+    "11": 6
+  },
+  "timing_ms": {
+    "dynamic": {
+      "copy_check_ms": {
+        "median": 2.26247,
+        "n": 16,
+        "p95": 4.22903
+      },
+      "copy_confirm_ms": {
+        "median": 45.61419,
+        "n": 6,
+        "p95": 49.0251
+      },
+      "copy_propose_ms": {
+        "median": 9.92389,
+        "n": 10,
+        "p95": 13.10699
+      },
+      "read_check_ms": {
+        "median": 2.38421,
+        "n": 16,
+        "p95": 3.55683
+      },
+      "read_propose_ms": {
+        "median": 42.18795,
+        "n": 16,
+        "p95": 55.17995
+      }
+    },
+    "static": {
+      "copy_check_ms": null,
+      "copy_propose_ms": {
+        "median": 2.53609,
+        "n": 10,
+        "p95": 2.68413
+      },
+      "read_check_ms": {
+        "median": 2.22408,
+        "n": 16,
+        "p95": 4.37603
+      },
+      "read_propose_ms": {
+        "median": 40.14685,
+        "n": 16,
+        "p95": 57.56683
+      }
+    }
+  },
+  "violations": []
+}

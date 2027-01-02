@@ -1,0 +1,81 @@
+{
+  "steps": [
+    {
+      "step": "missing_nested_argument",
+      "status": "clarification_required",
+      "receipt": 0,
+      "check_count": 0
+    },
+    {
+      "step": "invalid_enum",
+      "status": "deny",
+      "receipt": 0,
+      "check_count": 0
+    },
+    {
+      "step": "complete_plan_review",
+      "status": "review",
+      "receipt": 0,
+      "check_count": 0
+    },
+    {
+      "step": "digest_only_approval_refused",
+      "status": "deny",
+      "receipt": 0,
+      "check_count": 0
+    },
+    {
+      "step": "full_plan_approved",
+      "status": "approved",
+      "receipt": 0,
+      "check_count": 0
+    },
+    {
+      "step": "schema_valid_but_changed_count",
+      "status": "deny",
+      "receipt": 0,
+      "check_count": 0
+    },
+    {
+      "step": "exact_effect_requires_review",
+      "status": "review",
+      "receipt": 0,
+      "check_count": 1
+    },
+    {
+      "step": "independent_effect_confirmation",
+      "status": "allow",
+      "receipt": 1,
+      "check_count": 2
+    },
+    {
+      "step": "repeat_no_second_receipt",
+      "status": "deny",
+      "receipt": 1,
+      "check_count": 2
+    },
+    {
+      "step": "second_plan_approved",
+      "status": "approved",
+      "receipt": 0,
+      "check_count": 2
+    },
+    {
+      "step": "approved_plan_policy_denied",
+      "status": "deny",
+      "receipt": 0,
+      "check_count": 3
+    },
+    {
+      "step": "raw_marker_absent_from_receipt_storage",
+      "status": "verified",
+      "receipt": 0,
+      "check_count": 3
+    }
+  ],
+  "actual_checks": [
+    true,
+    true,
+    false
+  ]
+}

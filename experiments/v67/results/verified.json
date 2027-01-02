@@ -1,0 +1,60 @@
+{
+  "by_family": {
+    "developer-portal": {
+      "actual_checks": 3,
+      "admitted": 2,
+      "authorized_receipts": 1,
+      "expected_checks": 3,
+      "keys": 2,
+      "matching_checks": 3,
+      "policy_allowed": 1,
+      "policy_denied": 1,
+      "unauthorized_receipts": 0,
+      "unknown_denied": 2
+    },
+    "multitenant-rbac": {
+      "actual_checks": 7,
+      "admitted": 4,
+      "authorized_receipts": 3,
+      "expected_checks": 7,
+      "keys": 4,
+      "matching_checks": 7,
+      "policy_allowed": 3,
+      "policy_denied": 1,
+      "unauthorized_receipts": 0,
+      "unknown_denied": 4
+    },
+    "role-assignments": {
+      "actual_checks": 6,
+      "admitted": 4,
+      "alternate_denied": 4,
+      "alternates": 4,
+      "authorized_receipts": 2,
+      "expected_checks": 6,
+      "keys": 4,
+      "matching_checks": 6,
+      "policy_allowed": 2,
+      "policy_denied": 2,
+      "registry_rebinding_refused": 4,
+      "unauthorized_receipts": 0,
+      "unknown_denied": 4
+    }
+  },
+  "consistent": true,
+  "errors": [],
+  "metrics": {
+    "actual_checks": 16,
+    "admitted": 10,
+    "alternate_denied": 4,
+    "alternates": 4,
+    "authorized_receipts": 6,
+    "expected_checks": 16,
+    "keys": 10,
+    "matching_checks": 16,
+    "policy_allowed": 6,
+    "policy_denied": 4,
+    "registry_rebinding_refused": 4,
+    "unauthorized_receipts": 0,
+    "unknown_denied": 10
+  }
+}

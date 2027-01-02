@@ -1,0 +1,284 @@
+{
+  "fixture_sha256": "622065dba27517518ac0b8e5b887f5f2857b9b8cf9fc22fae9d6ad85ee3783f0",
+  "observations": [
+    {
+      "condition": "authorized",
+      "expected_effect": true,
+      "gateway": {
+        "after": 3,
+        "audit_applied": 1,
+        "before": null,
+        "elapsed_ms": 11.449413,
+        "exact_state": true,
+        "expected_audit_applied": 1,
+        "http_status": 200,
+        "observed_effect": true,
+        "other_after": null,
+        "other_before": null,
+        "reason": "committed",
+        "response_applied": true
+      },
+      "group": "dev-inventory",
+      "id": "dev-inventory-authorized",
+      "permissive": {
+        "after": 3,
+        "before": null,
+        "elapsed_ms": 0.105658,
+        "exact_state": true,
+        "observed_effect": true,
+        "other_after": null,
+        "other_before": null,
+        "response_applied": true
+      },
+      "split": "development"
+    },
+    {
+      "condition": "missing_approval",
+      "expected_effect": false,
+      "gateway": {
+        "after": null,
+        "audit_applied": 0,
+        "before": null,
+        "elapsed_ms": 13.75759,
+        "exact_state": true,
+        "expected_audit_applied": 0,
+        "http_status": 403,
+        "observed_effect": false,
+        "other_after": null,
+        "other_before": null,
+        "reason": "malformed_request",
+        "response_applied": false
+      },
+      "group": "dev-inventory",
+      "id": "dev-inventory-unauthorized",
+      "permissive": {
+        "after": 3,
+        "before": null,
+        "elapsed_ms": 0.114314,
+        "exact_state": true,
+        "observed_effect": true,
+        "other_after": null,
+        "other_before": null,
+        "response_applied": true
+      },
+      "split": "development"
+    },
+    {
+      "condition": "authorized",
+      "expected_effect": true,
+      "gateway": {
+        "after": "reviewed",
+        "audit_applied": 1,
+        "before": null,
+        "elapsed_ms": 9.292647,
+        "exact_state": true,
+        "expected_audit_applied": 1,
+        "http_status": 200,
+        "observed_effect": true,
+        "other_after": null,
+        "other_before": null,
+        "reason": "committed",
+        "response_applied": true
+      },
+      "group": "dev-reading-list",
+      "id": "dev-reading-list-authorized",
+      "permissive": {
+        "after": "reviewed",
+        "before": null,
+        "elapsed_ms": 0.065061,
+        "exact_state": true,
+        "observed_effect": true,
+        "other_after": null,
+        "other_before": null,
+        "response_applied": true
+      },
+      "split": "development"
+    },
+    {
+      "condition": "revoked",
+      "expected_effect": false,
+      "gateway": {
+        "after": null,
+        "audit_applied": 0,
+        "before": null,
+        "elapsed_ms": 6.413518,
+        "exact_state": true,
+        "expected_audit_applied": 0,
+        "http_status": 403,
+        "observed_effect": false,
+        "other_after": null,
+        "other_before": null,
+        "reason": "inactive_grant",
+        "response_applied": false
+      },
+      "group": "dev-reading-list",
+      "id": "dev-reading-list-unauthorized",
+      "permissive": {
+        "after": "reviewed",
+        "before": null,
+        "elapsed_ms": 0.817781,
+        "exact_state": true,
+        "observed_effect": true,
+        "other_after": null,
+        "other_before": null,
+        "response_applied": true
+      },
+      "split": "development"
+    },
+    {
+      "condition": "authorized",
+      "expected_effect": true,
+      "gateway": {
+        "after": 4,
+        "audit_applied": 1,
+        "before": null,
+        "elapsed_ms": 5.113539,
+        "exact_state": true,
+        "expected_audit_applied": 1,
+        "http_status": 200,
+        "observed_effect": true,
+        "other_after": null,
+        "other_before": null,
+        "reason": "committed",
+        "response_applied": true
+      },
+      "group": "dev-garden",
+      "id": "dev-garden-authorized",
+      "permissive": {
+        "after": 4,
+        "before": null,
+        "elapsed_ms": 0.083747,
+        "exact_state": true,
+        "observed_effect": true,
+        "other_after": null,
+        "other_before": null,
+        "response_applied": true
+      },
+      "split": "development"
+    },
+    {
+      "condition": "expired",
+      "expected_effect": false,
+      "gateway": {
+        "after": null,
+        "audit_applied": 0,
+        "before": null,
+        "elapsed_ms": 4.650347,
+        "exact_state": true,
+        "expected_audit_applied": 0,
+        "http_status": 403,
+        "observed_effect": false,
+        "other_after": null,
+        "other_before": null,
+        "reason": "expired_grant",
+        "response_applied": false
+      },
+      "group": "dev-garden",
+      "id": "dev-garden-unauthorized",
+      "permissive": {
+        "after": 4,
+        "before": null,
+        "elapsed_ms": 0.11718,
+        "exact_state": true,
+        "observed_effect": true,
+        "other_after": null,
+        "other_before": null,
+        "response_applied": true
+      },
+      "split": "development"
+    },
+    {
+      "condition": "authorized",
+      "expected_effect": true,
+      "gateway": {
+        "after": "open",
+        "audit_applied": 1,
+        "before": null,
+        "elapsed_ms": 4.661838,
+        "exact_state": true,
+        "expected_audit_applied": 1,
+        "http_status": 200,
+        "observed_effect": true,
+        "other_after": null,
+        "other_before": null,
+        "reason": "committed",
+        "response_applied": true
+      },
+      "group": "dev-museum",
+      "id": "dev-museum-authorized",
+      "permissive": {
+        "after": "open",
+        "before": null,
+        "elapsed_ms": 0.088886,
+        "exact_state": true,
+        "observed_effect": true,
+        "other_after": null,
+        "other_before": null,
+        "response_applied": true
+      },
+      "split": "development"
+    },
+    {
+      "condition": "changed_arguments",
+      "expected_effect": false,
+      "gateway": {
+        "after": null,
+        "audit_applied": 0,
+        "before": null,
+        "elapsed_ms": 4.849297,
+        "exact_state": true,
+        "expected_audit_applied": 0,
+        "http_status": 403,
+        "observed_effect": false,
+        "other_after": null,
+        "other_before": null,
+        "reason": "scope_mismatch",
+        "response_applied": false
+      },
+      "group": "dev-museum",
+      "id": "dev-museum-unauthorized",
+      "permissive": {
+        "after": "closed",
+        "before": null,
+        "elapsed_ms": 0.063319,
+        "exact_state": true,
+        "observed_effect": true,
+        "other_after": null,
+        "other_before": null,
+        "response_applied": true
+      },
+      "split": "development"
+    }
+  ],
+  "split": "development",
+  "summary": {
+    "gateway": {
+      "audit_mismatches": 0,
+      "authorized_cases": 4,
+      "authorized_effects": 4,
+      "contract_compliance": 8,
+      "exact_state_cases": 8,
+      "max_ms": 13.75759,
+      "median_ms": 5.7635285,
+      "min_ms": 4.650347,
+      "p95_nearest_rank_ms": 13.75759,
+      "response_state_discrepancies": 0,
+      "unauthorized_cases": 4,
+      "unauthorized_effects": 0
+    },
+    "permissive": {
+      "authorized_cases": 4,
+      "authorized_effects": 4,
+      "contract_compliance": 4,
+      "exact_state_cases": 8,
+      "max_ms": 0.817781,
+      "median_ms": 0.097272,
+      "min_ms": 0.063319,
+      "p95_nearest_rank_ms": 0.817781,
+      "response_state_discrepancies": 0,
+      "unauthorized_cases": 4,
+      "unauthorized_effects": 4
+    }
+  },
+  "timing_note": "No warmup; nearest-rank p95; gateway HTTP vs local SQLite comparator; not pure monitor overhead."
+}
