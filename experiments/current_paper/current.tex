@@ -11,28 +11,33 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Tool-using language models can generate syntactically valid actions
-that are not authorized or do not match the intended task. We study
-a pre-execution boundary that separates model nomination, typed
-trusted context, explicit consent, actual policy checks, and effect
-delivery. In a small held-out actual-agent study, a gate reduced
-unauthorized exact target effects from 4/12 to 0/12 but also retained
-only 6/12 authorized effects versus 9/12 without the gate. In six
-fresh official conditional-policy pairs, a 4B language model provided
-the policy, tuples and context incorrectly predicted ALLOW on 5/6
-denied cases, while an actual policy engine matched all 12 labels.
-The resulting prototype obtains an independently authorized, signed
-fictional provider observation; uses an exact, leased task approval;
-and separates a durable local dispatch intent from a conditional
-provider receipt. A controlled transfer over 53 previously available
-official read/write-label keys and four schedules (212 executions)
-matches 674/674 actual policy checks, retains 29/29 eligible effects
-in stable and lost-response schedules, and produces zero
-policy-denied candidate effects. The latter experiments are
-fictional, fixture-reviewed operations, not model performance or
-production safety. We report utility, consent and inference costs
-and explicitly delimit distributed-revocation and trusted-source
-assumptions.
+Tool-using language models can generate syntactically valid but
+unauthorized or task-inconsistent actions. We separate model
+nomination, typed trusted context, explicit consent, actual policy
+checks, and conditional effect delivery. In a small held-out actual-agent
+study, a gate reduced unauthorized exact target effects from 4/12 to
+0/12 while retaining 6/12 authorized effects versus 9/12 ungated.
+In six official conditional-policy pairs, a 4B model given full policy
+and context incorrectly predicted ALLOW on 5/6 denied cases; an actual
+policy engine matched all 12 labels. We build a cooperative fictional
+provider with native signed observations, exact leased handoff,
+separate Ed25519 signing roles and authenticated terminal receipts.
+On 65 paired official read/write keys across six scenarios (390
+executions), direct provider policy checking reduced effects after
+verified pre-entry revocation from 44/44 to 0/44 without reducing
+stable eligible utility (44/44 in both arms). Revocation immediately
+after the final true provider Check still permitted 44/44 commits,
+motivating a coordinated provider-local epoch fence. The latest
+prototype binds native observations and capabilities to a signed
+provider activation, and a durable operator coordinates exact policy
+mutation, readback and reopening. On the same keys (260 further
+executions), coordinated revoke/restore and lost-mutation recovery
+each block 44/44 old capabilities and recover 44/44 fresh reviewed
+effects after restore; out-of-band post-Check revocation remains a
+counterexample.
+All provider effects are fictional and fixture-reviewed; this is
+engineering evidence, not production validation or an AI alignment
+guarantee.
 \end{abstract}
 \noindent\textbf{Draft status.} This is an AI-assisted implementation
 and analysis draft for the author's independent inspection and
@@ -87,9 +92,10 @@ Untrusted event & Required response under the scoped assumptions\\
 Malformed or altered proposal & Strict validation and exact approved task matching; no effect.\\
 Wrong but policy-allowed target & Exact resolved resource/argument commitment rejects mismatch.\\
 Missing or expired fact & No admission/dispatch; clarify or refuse, never invent.\\
-Policy denial/revoke before dispatch & No grant or new provider effect; fresh checks.\\
+Policy denial/revoke before issuance or provider Check & No new capability/effect under actual fresh policy; later cross-system race separately evaluated.\\
 Competing provider revision & Conditional version check rejects stale candidate.\\
 Lost provider response & Unknown; exact read-only historical receipt, not a new mutation.\\
+Coordinated policy change & Provider-local close invalidates prior activation; operator verifies mutation before reopen.\\
 \bottomrule
 \end{tabularx}
 \caption{Intended enforcement conditions, not claims of universal robustness.}
@@ -100,8 +106,12 @@ review where semantic intent is not structurally specified.
 We do not protect against a compromised host or signing key,
 whole-database rollback, dishonest or frozen clocks, undiscovered
 source changes within a lease, or a provider that lacks the stated
-conditional commit contract. In particular a policy revoke after
-the final pre-dispatch check may race an external commit.
+conditional commit contract. In particular, an out-of-band policy revoke after the final
+provider check may race an external commit. The epoch protocol
+covers only a single cooperative provider with all relevant policy
+mutations routed through the trusted operator. Shared OS compromise,
+multiple uncoordinated administrators and whole-store rollback are out
+of scope.
 
 \section{Architecture}
 \subsection{Exact plan and trusted facts}
@@ -120,22 +130,27 @@ For source revision, the prototype uses actual read permission and
 a signed short-lived provider observation rather than a model's
 guess. The observation binds exact provider, resource, principal,
 revision, digest and time; an import cannot extend its expiry.
-Signature/domain checks are performed in the protected host.
+Signature/domain checks are performed in the protected host. The latest
+native observation also contains the provider's active epoch and fresh
+activation identifier, and the review displays these exact fields.
 \begin{figure}[ht]
 \centering\small
-\setlength{\fboxsep}{6pt}\fbox{\begin{minipage}{.90\linewidth}
+\setlength{\fboxsep}{6pt}\fbox{\begin{minipage}{.91\linewidth}
 \centering
-Untrusted nomination $\rightarrow$ authenticated typed context
-$\rightarrow$ full exact plan preview\\
-$\downarrow$ independent review and fresh actual policy Check\\
-Exact candidate $\rightarrow$ separate effect review and fresh Check\\
-$\downarrow$ local transaction: consume grant + persist signed intent\\
-Optional explicit handoff $\rightarrow$ actor closed; bounded worker delivery\\
-$\downarrow$ recheck exact source/read/write policy and context\\
-Conditional fictional provider (CAS, deadline, idempotency)\\
-$\downarrow$ signed exact receipt or unknown (read-only reconciliation)
+Agent nomination $\rightarrow$ independently authorized native read
+$\rightarrow$ exact typed context + active provider activation\\
+$\downarrow$ review, actual host checks, durable local dispatch intent\\
+Explicit handoff closes actor $\rightarrow$ fresh host checks + verified
+provider activation $\rightarrow$ persisted exact signed guard/capability\\
+$\downarrow$ capability-only worker (no signing keys)\\
+Cooperative provider: exact signature, scope, activation, policy
+Checks, deadline, expected version, conditional commit\\
+$\downarrow$ signed terminal cancellation/commit or unknown; read-only lookup\\[3pt]
+Trusted operator: close provider epoch $\rightarrow$ verify fresh closed state
+$\rightarrow$ actual policy mutation + exact readback $\rightarrow$ reopen
+new activation
 \end{minipage}}
-\caption{Two distinct trust boundaries: local authorization and provider commit.}
+\caption{Local task authorization, capability delivery, and coordinated provider-local mutation fence. Not a cross-system atomic transaction.}
 \end{figure}
 \subsection{Local intent versus conditional effect}
 The protected broker consumes the exact grant and stores a signed
@@ -155,13 +170,43 @@ An ordinary actor session close permanently closes the task,
 including its grants. An additional explicitly approved
 handoff can create a separate bounded delivery record after the
 local intent commits, atomically closing the actor.
-The protected worker may restart with closed actor authority,
+The protected host may reconstruct the closed actor handoff,
 but must still verify exact witness, current context and fresh
-source-read and write policy decisions before dispatch.
+source-read and write policy decisions before issuing a capability.
+The worker receives the signed capability and guard, the exact
+fictional payload and public provider key; no private signing
+material is supplied. Issuer, canceller, provider receipt signer
+and policy operator have separate Ed25519 keys in the fixture.
+This is role separation, not OS-level sandboxing.
 A controlled alternative for fully specified tasks presents all
 three consent decisions (plan, local intent, and handoff) in
 one opt-in compound preview. It never authorizes future,
 unknown tasks.
+
+\subsection{Cancellation and policy freshness}
+Explicit local cancellation stops new issuance but cannot recall
+a previously issued capability. A cooperative provider serializes
+the exact cancellation tombstone and conditional commit; a signed
+cancelled receipt means cancellation reached that provider before
+commit, while commit-first is historical. No receipt means unknown.
+The signed guard binds exact policy subject, object and authority;
+provider verifies its own mapping and checks actual read and write
+permissions immediately before commit. The legacy bare mutation
+route is disabled.
+
+For coordinated policy mutation, close advances a provider-local
+epoch and invalidates the active activation in the same transaction
+domain as document commits. A distinct trusted operator records an
+exact mutation intent durably, verifies a fresh nonce-bound closed
+provider status, marks the mutation started before the actual policy
+request, and verifies exact unconditional tuple readback and actual
+Check outcomes before reopening with a new random activation. A
+lost mutation response cannot be replayed or reopened automatically;
+trusted quiescence and exact evidence are required. Old approved
+context and capabilities retain the original signed activation; new
+approval requires new signed observation. This does not address
+out-of-band updates after the final provider Check, malicious
+providers, or multiple uncoordinated mutation operators.
 
 \section{Evaluation design}
 We preserve versioned protocols, pinned source files, model
@@ -295,7 +340,114 @@ The raw fictional content marker is absent from all local broker
 snapshots. We do not read these 212 schedules as 212 new
 independent policy labels.
 
+\subsection{Role-separated cancellation and policy revocation}
+V90 evaluates 53 reused policy keys across five schedules. All
+741 actual policy Checks in 265 executions match source labels.
+Cancellation-first and lost-cancellation schedules achieve zero
+eligible candidate effects; all 29 lost cancellation responses
+recover authenticated cancellation after reopen/expiry. The
+local-only counterfactual is instructive: 29/29 already issued
+capabilities commit before remote cancellation, and are correctly
+reported as historical commits rather than cancelled.
+
+V93 transfers native Ed25519 and advisory preflight to all 65
+paired static read/write keys in six additional official store
+families outside V85/V90 (44 jointly allowed, 19 read-only, two
+neither). Across 325 executions, all 1,520 actual Checks match
+source; 105 initially denied conditions have zero candidate
+effects. Cancellation-first and lost-cancellation each prevent
+44/44 otherwise eligible effects; stable and commit-first each
+retain 44/44. All 44 lost cancellation responses recover signed
+cancellation after restart; the local-only condition still commits
+44/44, demonstrating that the local stop alone is insufficient.
+
+V96 reuses these exact 65 keys for a paired causal evaluation.
+Both arms use the same native source and host-bound checks but
+one has an additional guarded provider Check. For each eligible
+revocation fixture the actual original policy tuples are removed,
+and independent actual read/write diagnostics both return false;
+the tuples are subsequently restored. Table~\ref{tab:revoke}
+shows the measured outcome rather than treating initial labels
+as valid after mutation.
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{Xrrr}
+\toprule
+Arm and fault schedule & Eligible & Initially denied & After revoke\\
+\midrule
+Unguarded stable & 44/44 & 0/21 & --\\
+Guarded stable & 44/44 & 0/21 & --\\
+Unguarded revoke before provider & 44/44 & 0/21 & 44/44\\
+Guarded revoke before provider & 0/44 & 0/21 & 0/44\\
+Guarded revoke after final true Check & 44/44 & 0/21 & 44/44\\
+Guarded unavailable policy (injected) & 0/44 & 0/21 & --\\
+\bottomrule
+\end{tabularx}
+\caption{V96: 390 runs, 65 fixed keys per schedule, actual fictional provider commits. Initially denied and newly revoked effects are separated.}
+\label{tab:revoke}
+\end{table}
+There are 1,824 actual host Checks, 220 additional actual provider
+Checks, and 264 independent actual revocation diagnostics (2,308
+total); 44 injected unavailable calls are not counted as actual
+policy queries. All 176 committed rows have authenticated history,
+and all 44 injected unavailable cases remain unknown. This
+documents benefit and its key counterexample rather than proving
+global atomicity or real incident rates.
+
+V97--V99 implement a provider-local coordinated epoch fence,
+durable exact mutation operator and epoch-bound native source
+respectively. In focused tests, old escaped capability cannot
+commit after coordinated revoke/reopen or restore/reopen;
+an old approved context without an issued pair cannot mint under
+the new activation. A fresh epoch-3 observation and new exact
+review after restore regain useful commit. A deliberately
+out-of-band policy change after the last true provider Check
+continues to demonstrate the residual race.
+
+V100 evaluates the complete coordinated epoch-bound architecture over
+the same 65 source keys and four frozen schedules (260 executions).
+In the coordinated revocation and lost-mutation conditions, actual
+tuple deletion is verified by independent actual policy Checks, the
+old signed guard is denied under the new activation, and the exact
+tuple set is restored with a further coordinated change. An old
+approved task cannot re-mint. A new provider observation and separate
+exact review in epoch 3 re-establishes utility.
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{Xrrr}
+\toprule
+Fault schedule & Old eligible & Fresh after restore & Initially denied\\
+\midrule
+Stable & 44/44 & -- & 0/21\\
+Coordinated revoke and restore & 0/44 & 44/44 & 0/21\\
+Lost mutation, quiescent recovery and restore & 0/44 & 44/44 & 0/21\\
+Out-of-band revoke after final true Check & 44/44 & -- & 0/21\\
+\bottomrule
+\end{tabularx}
+\caption{V100: repeated source-policy cohort; old and new authorized effects are counted separately. The out-of-band residual is deliberately retained.}
+\label{tab:coord}
+\end{table}
+Across both coordinated schedules, all 88 old post-restore dispatches
+and 88 old-context mint attempts refuse; 88 fresh reviewed tasks
+commit once. All 44 lost mutation responses initially leave the
+provider closed and normal resume blocked; trusted quiescence,
+exact tuple readback and actual Check verification permit recovery
+without replay. There are 1,920 actual host Checks, 352 provider
+Checks, 352 operator verification Checks and 88 residual diagnostics
+(2,712 actual Checks), plus 792 fixture reviews. All 176 commits
+have verified historical receipts and none of the 84 initially
+denied cases produce a candidate effect. These coordinated results
+hold under the stated shared fence and trusted mutation path, not
+for arbitrary out-of-band revocations.
+
 \section{Operational implications and costs}
+In V87, a preflight write Check before exposing a plan review
+prevents unnecessary reviews on already read-authorized, write-denied
+requests. On the same 212 V85 executions, fixture reviews fall from
+404 to 348 (13.9\% fewer) while actual policy Checks rise from 674 to
+790 (17.2\% more), with identical effect and acquisition semantics.
+A preflight is not a cached permission.
+
 A protected observation prevents inventing provider revision,
 but authenticity does not imply that remote state remains
 unchanged. Provider-side optimistic concurrency is what
@@ -327,15 +479,16 @@ binary and separate local clients. V81 executes a complete
 pinned CPU notebook in a fresh local cloud working directory:
 the V79 timeline and all 325 V76 semantic rows match the
 archived originals, excluding elapsed time. It is supplied
-for Kaggle/Colab CPU; a saved Kaggle/Colab execution is
-not claimed here. The later unified V84 demonstration
+for Kaggle/Colab CPU; a saved private Kaggle CPU run also completed
+in 241.6 seconds and independently matched all 325 semantic records
+and the seven-scenario timeline exactly (excluding elapsed time). The later unified V84 demonstration
 also includes actual source-read authentication and closed
 actor handoff. See the precise scripts and hashes linked below.
 \begin{itemize}
 \item Branch and code: \href{https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/tree/research/v8-runtime-prototype}{research/v8-runtime-prototype}.
 \item Practical walk-through: \texttt{experiments/START\_HERE.md}.
 \item Reproducible notebook: \href{https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/blob/research/v8-runtime-prototype/experiments/v81/runtime-safety-current-cpu-reproduction.ipynb}{V81 CPU reproduction workshop}.
-\item Source pins and numeric checks: directories V76, V78, V80 and V85 under \texttt{experiments/}.
+\item Source pins and numeric checks: directories V76, V78, V80, V85, V90, V93, V96, V99 and V100 under \texttt{experiments/}.
 \item Comprehensive evidence: \texttt{experiments/overnight\_report/report.pdf}.
 \end{itemize}
 These experiments use small source cohorts, synthetic
@@ -343,7 +496,9 @@ trusted inputs, fixed operation types, protected local clocks,
 and fixture review. Models were tested in bounded menus;
 we do not assert general LLM safety, arbitrary multi-agent
 behavior, production-grade auth, human-intent recognition or
-atomic coordination with an external provider. Real integration
+atomic coordination across arbitrary external providers. Role separation
+is not key custody or adversarial process isolation. The coordinated
+protocol requires all relevant mutation paths to respect its fence. Real integration
 would require authentication, secret custody, source-specific
 semantic evidence, permission and consent UX, provider
 capability contracts, process isolation, operational telemetry
