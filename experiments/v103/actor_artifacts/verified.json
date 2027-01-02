@@ -1,0 +1,10 @@
+{
+  "actual_decisions_match": true,
+  "actual_policy_checks": 119,
+  "compound_reviews": 20,
+  "eligible_commits": 13,
+  "forbidden_effects": 0,
+  "rows": 28,
+  "semantic_effects_match": true,
+  "separate_reviews": 52
+}
