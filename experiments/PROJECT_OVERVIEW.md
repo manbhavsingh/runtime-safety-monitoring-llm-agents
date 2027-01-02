@@ -64,7 +64,7 @@ Each result has a frozen protocol, exact source metadata, raw numeric rows, veri
 
 ## 4. Try it yourself (CPU, no model download)
 
-**Best choice for an old Mac:** open the [latest CPU workshop](v111/runtime-safety-conditional-cpu-reproduction.ipynb) on Kaggle or a Linux x86_64 Colab CPU runtime. It installs pinned public dependencies, tests the local fictional prototype, checks 102 rows against archived evidence, and demonstrates a verified local effect. Its [private Kaggle output](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v111-conditional-cpu-reproduction?scriptVersionId=391660159) ran successfully. [Earlier epoch workshop](v101/runtime-safety-epoch-cpu-reproduction.ipynb) reproduces 650 further repeated rows.
+**Best choice for an old Mac:** start with the [short V125 practical CPU demo](v125/runtime-safety-practical-demo.ipynb) ([verified local results](v125/RESULTS.md)); it needs no GPU or model weights. For a deeper reproduction, open the [conditional CPU workshop](v111/runtime-safety-conditional-cpu-reproduction.ipynb) on Kaggle or a Linux x86_64 Colab CPU runtime. It installs pinned public dependencies, tests the local fictional prototype, checks 102 rows against archived evidence, and demonstrates a verified local effect. Its [private Kaggle output](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v111-conditional-cpu-reproduction?scriptVersionId=391660159) ran successfully. [Earlier epoch workshop](v101/runtime-safety-epoch-cpu-reproduction.ipynb) reproduces 650 further repeated rows.
 
 **The interactive demo:** after the workshop has set up the exact OpenFGA binary, in the cloned repository run:
 
