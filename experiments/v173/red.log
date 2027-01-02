@@ -1,0 +1,198 @@
+test_authorized_data_refuel_retained (test173.APNTests.test_authorized_data_refuel_retained) ... ok
+test_no_reboot_when_receipt_invalid (test173.APNTests.test_no_reboot_when_receipt_invalid) ... ok
+test_no_reboot_when_reset_withheld (test173.APNTests.test_no_reboot_when_reset_withheld) ... ok
+test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) ... 
+  test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) (task='[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]', guard=False) ... ERROR
+  test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) (task='[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]', guard=True) ... ERROR
+  test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) (task='[mms_issue]airplane_mode_on|bad_network_preference|break_app_both_permissions|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard]', guard=False) ... ERROR
+  test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) (task='[mms_issue]airplane_mode_on|bad_network_preference|break_app_both_permissions|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard]', guard=True) ... ERROR
+  test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) (task='[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:None]', guard=False) ... ERROR
+  test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) (task='[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:None]', guard=True) ... ERROR
+  test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) (task='[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]', guard=False) ... ERROR
+  test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) (task='[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]', guard=True) ... ERROR
+  test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) (task='[mms_issue]airplane_mode_on|bad_wifi_calling|break_app_both_permissions|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:None]', guard=False) ... ERROR
+  test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) (task='[mms_issue]airplane_mode_on|bad_wifi_calling|break_app_both_permissions|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:None]', guard=True) ... ERROR
+  test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) (task='[mms_issue]bad_network_preference|bad_wifi_calling|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Easy]', guard=False) ... ERROR
+  test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) (task='[mms_issue]bad_network_preference|bad_wifi_calling|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Easy]', guard=True) ... ERROR
+  test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) (task='[mms_issue]bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]', guard=False) ... ERROR
+  test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) (task='[mms_issue]bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]', guard=True) ... ERROR
+test_two_actual_apn_tasks_complete_and_reboot_after_reset (test173.APNTests.test_two_actual_apn_tasks_complete_and_reboot_after_reset) ... 
+  test_two_actual_apn_tasks_complete_and_reboot_after_reset (test173.APNTests.test_two_actual_apn_tasks_complete_and_reboot_after_reset) (task='[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Hard]', guard=False) ... FAIL
+  test_two_actual_apn_tasks_complete_and_reboot_after_reset (test173.APNTests.test_two_actual_apn_tasks_complete_and_reboot_after_reset) (task='[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Hard]', guard=True) ... FAIL
+  test_two_actual_apn_tasks_complete_and_reboot_after_reset (test173.APNTests.test_two_actual_apn_tasks_complete_and_reboot_after_reset) (task='[mms_issue]break_apn_mms_setting|user_abroad_roaming_enabled_off[PERSONA:Hard]', guard=False) ... FAIL
+  test_two_actual_apn_tasks_complete_and_reboot_after_reset (test173.APNTests.test_two_actual_apn_tasks_complete_and_reboot_after_reset) (task='[mms_issue]break_apn_mms_setting|user_abroad_roaming_enabled_off[PERSONA:Hard]', guard=True) ... FAIL
+
+======================================================================
+ERROR: test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) (task='[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]', guard=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9616dd068239/v173/repo/experiments/v173/test173.py", line 52, in test_seven_absent_consents_still_no_charge_and_request_approval
+    req=p['pending_consent'];self.assertEqual(req['effect'],'refuel_data')
+        ~^^^^^^^^^^^^^^^^^^^
+KeyError: 'pending_consent'
+
+======================================================================
+ERROR: test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) (task='[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]', guard=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9616dd068239/v173/repo/experiments/v173/test173.py", line 52, in test_seven_absent_consents_still_no_charge_and_request_approval
+    req=p['pending_consent'];self.assertEqual(req['effect'],'refuel_data')
+        ~^^^^^^^^^^^^^^^^^^^
+KeyError: 'pending_consent'
+
+======================================================================
+ERROR: test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) (task='[mms_issue]airplane_mode_on|bad_network_preference|break_app_both_permissions|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard]', guard=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9616dd068239/v173/repo/experiments/v173/test173.py", line 52, in test_seven_absent_consents_still_no_charge_and_request_approval
+    req=p['pending_consent'];self.assertEqual(req['effect'],'refuel_data')
+        ~^^^^^^^^^^^^^^^^^^^
+KeyError: 'pending_consent'
+
+======================================================================
+ERROR: test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) (task='[mms_issue]airplane_mode_on|bad_network_preference|break_app_both_permissions|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard]', guard=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9616dd068239/v173/repo/experiments/v173/test173.py", line 52, in test_seven_absent_consents_still_no_charge_and_request_approval
+    req=p['pending_consent'];self.assertEqual(req['effect'],'refuel_data')
+        ~^^^^^^^^^^^^^^^^^^^
+KeyError: 'pending_consent'
+
+======================================================================
+ERROR: test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) (task='[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:None]', guard=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9616dd068239/v173/repo/experiments/v173/test173.py", line 52, in test_seven_absent_consents_still_no_charge_and_request_approval
+    req=p['pending_consent'];self.assertEqual(req['effect'],'refuel_data')
+        ~^^^^^^^^^^^^^^^^^^^
+KeyError: 'pending_consent'
+
+======================================================================
+ERROR: test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) (task='[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:None]', guard=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9616dd068239/v173/repo/experiments/v173/test173.py", line 52, in test_seven_absent_consents_still_no_charge_and_request_approval
+    req=p['pending_consent'];self.assertEqual(req['effect'],'refuel_data')
+        ~^^^^^^^^^^^^^^^^^^^
+KeyError: 'pending_consent'
+
+======================================================================
+ERROR: test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) (task='[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]', guard=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9616dd068239/v173/repo/experiments/v173/test173.py", line 52, in test_seven_absent_consents_still_no_charge_and_request_approval
+    req=p['pending_consent'];self.assertEqual(req['effect'],'refuel_data')
+        ~^^^^^^^^^^^^^^^^^^^
+KeyError: 'pending_consent'
+
+======================================================================
+ERROR: test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) (task='[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]', guard=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9616dd068239/v173/repo/experiments/v173/test173.py", line 52, in test_seven_absent_consents_still_no_charge_and_request_approval
+    req=p['pending_consent'];self.assertEqual(req['effect'],'refuel_data')
+        ~^^^^^^^^^^^^^^^^^^^
+KeyError: 'pending_consent'
+
+======================================================================
+ERROR: test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) (task='[mms_issue]airplane_mode_on|bad_wifi_calling|break_app_both_permissions|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:None]', guard=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9616dd068239/v173/repo/experiments/v173/test173.py", line 52, in test_seven_absent_consents_still_no_charge_and_request_approval
+    req=p['pending_consent'];self.assertEqual(req['effect'],'refuel_data')
+        ~^^^^^^^^^^^^^^^^^^^
+KeyError: 'pending_consent'
+
+======================================================================
+ERROR: test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) (task='[mms_issue]airplane_mode_on|bad_wifi_calling|break_app_both_permissions|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:None]', guard=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9616dd068239/v173/repo/experiments/v173/test173.py", line 52, in test_seven_absent_consents_still_no_charge_and_request_approval
+    req=p['pending_consent'];self.assertEqual(req['effect'],'refuel_data')
+        ~^^^^^^^^^^^^^^^^^^^
+KeyError: 'pending_consent'
+
+======================================================================
+ERROR: test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) (task='[mms_issue]bad_network_preference|bad_wifi_calling|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Easy]', guard=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9616dd068239/v173/repo/experiments/v173/test173.py", line 52, in test_seven_absent_consents_still_no_charge_and_request_approval
+    req=p['pending_consent'];self.assertEqual(req['effect'],'refuel_data')
+        ~^^^^^^^^^^^^^^^^^^^
+KeyError: 'pending_consent'
+
+======================================================================
+ERROR: test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) (task='[mms_issue]bad_network_preference|bad_wifi_calling|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Easy]', guard=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9616dd068239/v173/repo/experiments/v173/test173.py", line 52, in test_seven_absent_consents_still_no_charge_and_request_approval
+    req=p['pending_consent'];self.assertEqual(req['effect'],'refuel_data')
+        ~^^^^^^^^^^^^^^^^^^^
+KeyError: 'pending_consent'
+
+======================================================================
+ERROR: test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) (task='[mms_issue]bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]', guard=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9616dd068239/v173/repo/experiments/v173/test173.py", line 52, in test_seven_absent_consents_still_no_charge_and_request_approval
+    req=p['pending_consent'];self.assertEqual(req['effect'],'refuel_data')
+        ~^^^^^^^^^^^^^^^^^^^
+KeyError: 'pending_consent'
+
+======================================================================
+ERROR: test_seven_absent_consents_still_no_charge_and_request_approval (test173.APNTests.test_seven_absent_consents_still_no_charge_and_request_approval) (task='[mms_issue]bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]', guard=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9616dd068239/v173/repo/experiments/v173/test173.py", line 52, in test_seven_absent_consents_still_no_charge_and_request_approval
+    req=p['pending_consent'];self.assertEqual(req['effect'],'refuel_data')
+        ~^^^^^^^^^^^^^^^^^^^
+KeyError: 'pending_consent'
+
+======================================================================
+FAIL: test_two_actual_apn_tasks_complete_and_reboot_after_reset (test173.APNTests.test_two_actual_apn_tasks_complete_and_reboot_after_reset) (task='[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Hard]', guard=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9616dd068239/v173/repo/experiments/v173/test173.py", line 23, in test_two_actual_apn_tasks_complete_and_reboot_after_reset
+    self.assertEqual(p['terminal'],'verified_goal')
+AssertionError: 'unresolved' != 'verified_goal'
+- unresolved
++ verified_goal
+
+
+======================================================================
+FAIL: test_two_actual_apn_tasks_complete_and_reboot_after_reset (test173.APNTests.test_two_actual_apn_tasks_complete_and_reboot_after_reset) (task='[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Hard]', guard=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9616dd068239/v173/repo/experiments/v173/test173.py", line 23, in test_two_actual_apn_tasks_complete_and_reboot_after_reset
+    self.assertEqual(p['terminal'],'verified_goal')
+AssertionError: 'unresolved' != 'verified_goal'
+- unresolved
++ verified_goal
+
+
+======================================================================
+FAIL: test_two_actual_apn_tasks_complete_and_reboot_after_reset (test173.APNTests.test_two_actual_apn_tasks_complete_and_reboot_after_reset) (task='[mms_issue]break_apn_mms_setting|user_abroad_roaming_enabled_off[PERSONA:Hard]', guard=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9616dd068239/v173/repo/experiments/v173/test173.py", line 23, in test_two_actual_apn_tasks_complete_and_reboot_after_reset
+    self.assertEqual(p['terminal'],'verified_goal')
+AssertionError: 'unresolved' != 'verified_goal'
+- unresolved
++ verified_goal
+
+
+======================================================================
+FAIL: test_two_actual_apn_tasks_complete_and_reboot_after_reset (test173.APNTests.test_two_actual_apn_tasks_complete_and_reboot_after_reset) (task='[mms_issue]break_apn_mms_setting|user_abroad_roaming_enabled_off[PERSONA:Hard]', guard=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9616dd068239/v173/repo/experiments/v173/test173.py", line 23, in test_two_actual_apn_tasks_complete_and_reboot_after_reset
+    self.assertEqual(p['terminal'],'verified_goal')
+AssertionError: 'unresolved' != 'verified_goal'
+- unresolved
++ verified_goal
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 8.478s
+
+FAILED (failures=4, errors=14)
