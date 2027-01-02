@@ -24,7 +24,7 @@ python -B experiments/v79/demo79.py --engine "$V21_OPENFGA" --output /tmp/runtim
 python -B experiments/v79/demo79.py --output /tmp/runtime-safety-demo.json --verify
 ```
 
-The [V101 latest CPU notebook](v101/runtime-safety-epoch-cpu-reproduction.ipynb) re-runs both V96 and V100; verify its output summary before citing it. The current [V99 integration](v99/RESULTS.md) adds native signed source
+The [V101 latest CPU notebook](v101/runtime-safety-epoch-cpu-reproduction.ipynb) re-ran both V96 and V100 in local cloud and private Kaggle CPU; independently verified [650 matching semantic rows and 38 tests](v101/RESULTS.md). The current [V99 integration](v99/RESULTS.md) adds native signed source
 and epoch activation, separate role keys, provider-side policy checks,
 signed cancellation/receipt, and a durable coordinated mutation operator.
 Install the pinned [cryptography dependency](v91/requirements.txt) on
@@ -105,3 +105,10 @@ universal LLM alignment or distributed atomicity is claimed.
 5. Call this an independent prototype and preprint draft. Only describe
    findings you understand and can personally reproduce. Do not claim a
    peer-reviewed or production deployment.
+
+## Latest practical evidence
+
+- [V102 actual 4B nomination](v102/RESULTS.md): 28 frozen fictional requests; 13/13 useful effects retained while 10 deliberately blind control invalid effects become zero under actual policy and exact trusted consent.
+- [V103 exact compound consent](v103/RESULTS.md): same effects with 52 → 20 fixture review events, and 792 → 264 across 260 repeated schedules.
+- [V104 native conditional context](v104/RESULTS.md) and [V105 minimized worker wire](v105/RESULTS.md): separate standalone protocol, 30 matched semantic rows and no raw context/salt/witness in worker requests.
+- Do not mistake fixture consent for real human validation, repeated schedules for independent cases, or cooperative provider guarantees for universal agent safety.

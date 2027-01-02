@@ -206,4 +206,8 @@ reviews. Use the qualified results, not the highest AUC alone.
 - [V99](v99/RESULTS.md): epoch-bound signed native observation and guard; stale preapproved task cannot mint after restore; new observation/review restores useful commit. 21 actual local integration tests.
 
 - [V100](v100/RESULTS.md): 260 coordinated schedules on same 65 source keys; 88/88 old guards denied after restore, 88/88 fresh epoch-3 tasks commit; 44 lost actual mutation responses remain closed until trusted quiescent recovery; 44/44 out-of-band residual commits. 2,712 actual policy Checks, 0/84 initially denied effects. Consolidated 561 tests pass.
-- [V101](v101/PLAN.md): pinned CPU workshop repeats V96/V100 plus V97–99 focused tests; [notebook](v101/runtime-safety-epoch-cpu-reproduction.ipynb), private Kaggle version 1 running at 05:36 IST.
+- [V101](v101/RESULTS.md): pinned CPU reproduction V96/V100, 38 tests and all 650 semantic rows exact across original, local and Kaggle; archived output ZIP.
+- [V102](v102/RESULTS.md): actual 4B nominations, 28 synthetic requests, 13/13 useful effects both, 10 invalid effects → 0, 13 verified receipts.
+- [V103](v103/RESULTS.md): exact compound consent, 52 → 20 fixture reviews on 28 V102 cases and 792 → 264 on 260 V100 schedules; identical effects and actual policy Checks.
+- [V104](v104/RESULTS.md): separate native conditional context with versioned publisher and current provider Check; all 30 controlled schedule rows verified.
+- [V105](v105/RESULTS.md): same 30 semantic rows after removing context from worker wire, 30 worker requests contain no context/salt/witness; trusted host and provider retain it.

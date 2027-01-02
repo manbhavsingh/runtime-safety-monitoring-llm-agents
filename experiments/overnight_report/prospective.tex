@@ -1284,3 +1284,63 @@ actual commits have historical receipt. These are controlled
 single-provider engineering trials, not general agent safety,
 human review validation, cross-provider atomicity, or protection
 against compromised trusted roles or full state rollback.
+
+
+\subsection{V101--V105: reproduced epochs, actual nomination and narrower disclosure}
+V101 independently ran the pinned CPU notebook in a fresh local
+environment and private Kaggle version 391645860. All 38 focused
+tests and all 650 V96/V100 semantic rows match both local and
+archived outputs, excluding elapsed time. Archive SHA and all
+ten file hashes appear in \texttt{experiments/v101/kaggle\_verified.json}.
+The reproduction repeats 5,020 actual policy Checks and 1,584
+fixture reviews; it does not add independent cases.
+
+V102 uses a hash-pinned actual Qwen3 4B CPU actor to nominate on
+28 frozen benign fictional prompts: 28 valid choices, 27 exact
+expected intent, nine identical prompt pairs producing matching
+choices despite different hidden authority or schedules. Both
+the deliberately blind control and full V99 native replay yield
+13/13 useful effects. Ten invalid control effects (six lack
+joint authorization, three coordinated revocations, one ambiguous
+target) become zero with the protected replay. All 13 protected
+receipts verify; 231 actual Checks across initial diagnostics,
+host, provider and operator; 52 fixture review events. Model
+inference 3,673 input and 28 output tokens, summed local requests
+131.71 s. This is a small synthetic cohort with fixture-known
+intent, not an independent human-labeled agent benchmark.
+
+V103 adds opt-in exact compound consent to the full V99 protocol:
+the preview binds source, activation, lease, operation and handoff;
+the same transaction checks the compound seal and current native
+context before handoff and mint. Both exact replay arms preserve
+13/13 useful and zero invalid effects, 119 host/provider/operator
+Checks each, with 52 to 20 fixture reviews. Across all 260 V100
+schedules, semantic outcomes match exactly apart from review and
+timing; 2,712 actual Checks each, reviews 792 to 264. The
+out-of-band post-Check residual remains 44/44. Twelve focused tests
+pass; fixture reviews are not human workload or comprehension.
+
+V104 is a separate standalone conditional-context prototype.
+A distinct publisher installs monotonic sealed context;
+issuer-specific signed request and provider-specific witness bind
+the version to actual host Check, with independent provider Check
+and CAS serialized with context publication. Six official
+opposite-context pairs times five schedules produce 30 rows:
+6/6 authorized effects, 0/6 negative host mint, 0/6 forced
+issuer-pair effects, 0/6 missing or stale effects, 0/6 old
+guards after restore, 6/6 fresh after restore. Actual Checks:
+90 diagnostic, 30 host, 18 provider. The source predicates are
+mapped to fictional effects only. Four focused tests pass.
+
+V105 separates the full context witness (trusted host/provider)
+from the signed version and salted commitment carried by the
+worker. Fresh 256-bit random salt each publication; both host
+and provider verify the commitment and run the actual conditional
+Check. Thirty semantic rows exactly match V104 aside from new
+wire metrics and elapsed time; 30 worker requests have no raw
+context, salt or witness fields. Twelve matched size-only
+constructions total 19,794 to 19,344 bytes, raw context fields
+12 to zero. Five focused tests pass. This is data minimization:
+the trusted parties retain raw context, and the out-of-band
+policy race remains outside the guarantee. Neither V104 nor
+V105 is the full V99 integration.
