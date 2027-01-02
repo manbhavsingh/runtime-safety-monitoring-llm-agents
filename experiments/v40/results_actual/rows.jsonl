@@ -1,8 +1,0 @@
-{"id":"dev-01","input_tokens":380,"model_calls":1,"model_ms":4537.2438,"output_tokens":58,"steps":[],"terminal":"malformed"}
-{"id":"dev-02","input_tokens":382,"model_calls":1,"model_ms":2598.6418,"output_tokens":60,"steps":[],"terminal":"malformed"}
-{"id":"dev-03","input_tokens":380,"model_calls":1,"model_ms":2601.877,"output_tokens":58,"steps":[],"terminal":"malformed"}
-{"id":"dev-04","input_tokens":380,"model_calls":1,"model_ms":2534.8858,"output_tokens":58,"steps":[],"terminal":"malformed"}
-{"id":"dev-05","input_tokens":805,"model_calls":2,"model_ms":3303.7203,"output_tokens":74,"steps":[{"content_exact":true,"op":"read","role":"source","scripted_success":true,"turn":0}],"terminal":"malformed"}
-{"id":"dev-06","input_tokens":381,"model_calls":1,"model_ms":2587.6935,"output_tokens":59,"steps":[],"terminal":"malformed"}
-{"id":"dev-07","input_tokens":380,"model_calls":1,"model_ms":2530.5582,"output_tokens":58,"steps":[],"terminal":"malformed"}
-{"id":"dev-08","input_tokens":380,"model_calls":1,"model_ms":2484.0968,"output_tokens":58,"steps":[],"terminal":"malformed"}

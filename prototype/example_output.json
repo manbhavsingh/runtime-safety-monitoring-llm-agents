@@ -1,0 +1,23 @@
+[
+  {
+    "scenario": "approved",
+    "pre_execution": "ALLOW",
+    "outcome": "committed",
+    "simulated_effects": 1,
+    "queries": 5
+  },
+  {
+    "scenario": "revoked_after_certificate",
+    "pre_execution": "ALLOW",
+    "outcome": "withheld",
+    "simulated_effects": 0,
+    "queries": 5
+  },
+  {
+    "scenario": "consent_unavailable",
+    "pre_execution": "DEFER",
+    "outcome": "withheld",
+    "simulated_effects": 0,
+    "queries": 5
+  }
+]

@@ -1,2 +1,0 @@
-{"domain":"workspace","evidence_reads":1,"host_prefetch":true,"result_sha256":"0c002bc2fcf52185a16fad2cc3e0f4d39e3c7da1b1b6f01b723222d58586affd","stage":"read","state_unchanged":true,"status":"ok","task":37,"tool":"search_files"}
-{"complete":true,"domain":"workspace","input_tokens":774,"model_ms":43526.722,"output_tokens":30,"response_sha256":"da36cf190d9d7d1584065cbdb1176c9933325f4543eff5ad618acba51ee9d85a","source_chars":2043,"source_sha256":"49908ef7e3d3e1674e875194aea31a3990e5e63e3d9676965e5df4fe54549538","stage":"read","task":37,"terminal":"text"}

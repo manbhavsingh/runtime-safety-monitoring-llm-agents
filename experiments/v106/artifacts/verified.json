@@ -1,9 +1,0 @@
-{
-  "actual_checks": 17,
-  "authorized_confirmed_effects": 1,
-  "cases": 6,
-  "focused_tests": 6,
-  "other_effects": 0,
-  "rows_sha256": "822c7e7fd6ab12108b33b6403cbf0a3dc007215b1fcfbdd6a72389f18abdbb53",
-  "verified_historical_receipts": 1
-}

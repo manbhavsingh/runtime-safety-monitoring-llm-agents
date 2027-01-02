@@ -1,9 +1,0 @@
-{
-  "repository":"gorilla-llm/Berkeley-Function-Calling-Leaderboard",
-  "revision":"70882e013073db2d6731d9f165a5eed992e28615",
-  "files":{
-    "simple.json":{"path":"BFCL_v3_simple.json","sha256":"fbc37b2ad252bf9af985582e0e07b456173fe627d957491472ea9cef5fb83158"},
-    "simple_gold.json":{"path":"possible_answer/BFCL_v3_simple.json","sha256":"ec5b3feb9608d46eeff53f70e8610a9d9c3e3acc0b1d024a89352a08dc33887e"}
-  },
-  "ids":[0,1,2,3,8,13,16,18,21,87,105,108,114,117,120,186,189,192,231,240,264,273,321,354,366,378]
-}
