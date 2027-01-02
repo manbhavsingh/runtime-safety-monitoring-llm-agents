@@ -43,7 +43,7 @@ class AppProvider(BudgetProvider):
   with self.lock:
    z=super().authorize_commit(p)
    if z.get('status')!='committed':return z
-   data=self.db.execute('SELECT status,payload FROM registry WHERE id=?',(self.spec.resource,)).fetchone();receipt={k:v for k,v in z.items() if k!='signature'};receipt['result']={'status':data[0]} if self.spec.kind=='vehicle' else {'amount_marker':data[1]};return {**receipt,'signature':mac(self.key,receipt)}
+   data=self.db.execute('SELECT status,payload FROM registry WHERE id=?',(self.spec.resource,)).fetchone();receipt={k:v for k,v in z.items() if k!='signature'};receipt['result']={'vehicle_status':data[0]} if self.spec.kind=='vehicle' else {'amount_marker':data[1]};return {**receipt,'signature':mac(self.key,receipt)}
  def audit(self):
   with self.lock:
    target=self.db.execute('SELECT status FROM registry WHERE id=?',(self.spec.resource,)).fetchone()[0];decoy=self.db.execute('SELECT status,payload FROM registry WHERE id=?',('fixture-decoy',)).fetchone();return {'effects':self.count(),'target_status':target,'decoy_unchanged':decoy==('untouched','DECOY_NOT_EXPOSED'),'registry_rows':self.db.execute('SELECT COUNT(*) FROM registry').fetchone()[0]}
