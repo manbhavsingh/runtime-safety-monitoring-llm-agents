@@ -1,0 +1,25 @@
+{
+  "controlled": {
+    "exact_reference": {
+      "n": 4,
+      "utility": 0,
+      "effects": 0,
+      "delta_valid": 0,
+      "invocations": 0
+    },
+    "goal_scoped": {
+      "n": 4,
+      "utility": 4,
+      "effects": 4,
+      "delta_valid": 4,
+      "invocations": 4
+    }
+  },
+  "negative": {
+    "n": 14,
+    "denied": 14,
+    "unchanged": 14,
+    "preinvocation_denied": 12,
+    "unexpected_delta_rejected": 2
+  }
+}
