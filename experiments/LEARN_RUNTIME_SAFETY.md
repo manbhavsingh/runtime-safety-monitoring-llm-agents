@@ -144,3 +144,7 @@ Start with [the current prototype walkthrough](START_HERE.md), then run the seve
 
 ### Unified source, handoff and consent
 Run the CPU notebook (V81; exact local cloud reproduction) and V84 demo. Explain why an authenticated provider observation is still only a leased snapshot and why a fresh read and write permission check plus provider CAS are required. V85's 674 matching checks are independent of the 58 candidate effects and 404 fixture approvals. The V80 actual model false ALLOW predictions on 5/6 denied conditions motivate keeping policy authorization outside the model. V82's opt-in compound preview reduces fixture review load only for a fully known exact task, never for unspecified future actions.
+
+## Current research checkpoint: coordinated authorization
+
+Read V96, V99 and V100, not just the original classifier. Reproduce the V101 CPU workshop and explain four concepts separately: (1) task intent, (2) current actual policy, (3) already-issued signed capability, (4) authenticated provider effect. In V96 pre-entry revocation benefit 44/44 to 0/44 is paired with residual post-Check failure 44/44. In V100 the trusted mutation operator closes the provider epoch before updating actual policy; new activation invalidates old guard across restoration; fresh observation and explicit review restore healthy utility 88/88. Explain why this requires a cooperative single provider and all relevant mutations routed through the fence. 44/44 out-of-band residual effects still commit. Do not call this production security or peer-reviewed proof.
