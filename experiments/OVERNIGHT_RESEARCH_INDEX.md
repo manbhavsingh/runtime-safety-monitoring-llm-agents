@@ -187,7 +187,20 @@ reviews. Use the qualified results, not the highest AUC alone.
 
 - [V78 actual nomination](v78/RESULTS.md): frozen 32 test cases/64 decisions, agreement reduces one of three false nominations to review at double inference cost; two remain.
 - [V80 actual conditional policy](v80/RESULTS.md): 12 actual Checks match; 4B predicts ALLOW for five of six denied contexts; no effects.
-- [V81 CPU notebook](v81/RESULTS.md): all four code cells executed on fresh local Linux cloud CPU, exact 325 semantic rows and V79 timeline; Kaggle/Colab runnable notebook, no saved remote run claimed.
+- [V81 CPU notebook](v81/RESULTS.md): all four code cells executed on fresh local Linux cloud CPU, exact 325 semantic rows and V79 timeline; saved private Kaggle CPU run also reproduced all 325 rows and demo timeline.
 - [V82](v82/RESULTS.md): opt-in exact compound consent, three to one fixture review for same known eligible effect.
 - [V83](v83/RESULTS.md): actual protected policy read + authentic signed provider observation instead of manually seeded revision; seven tests.
 - [V84](v84/RESULTS.md) and [V85](v85/RESULTS.md): unified observation + explicit delivery handoff; 212 schedules over 53 reused source keys, 674 exact Checks, all 96 denied candidate effects absent. [Concise author-review draft PDF](current_paper/current.pdf), original V3 remains unchanged.
+
+## Later native authorization and coordinated revocation (V87 onward)
+
+- [V87](v87/RESULTS.md): write preflight on unified V85 source keys, 404→348 fixture reviews (-13.86%), 674→790 actual Checks (+17.21%), same candidate effects.
+- [V88](v88/RESULTS.md) and [V89](v89/RESULTS.md): exact cooperative provider cancellation serialization and trusted closed-handoff integration; false cancellation not inferred from local stop.
+- [V90](v90/RESULTS.md): 265 controlled schedules across 53 reused source keys; 741 exact Checks, cancel-first and lost-cancel zero of 29 eligible effects while local-only in-flight counterexample commits 29/29.
+- [V91](v91/RESULTS.md): separate native Ed25519 issuer, canceller and receipt signing roles, one-shot capability-only worker.
+- [V92](v92/RESULTS.md): actual read/write policy + native signed observation + durable exact external capability, independent role keys.
+- [V93](v93/RESULTS.md): 325 scenarios across 65 source keys in six additional families; 1,520 exact policy Checks and 0/105 initially denied effects; 44 lost signed cancellation responses recovered after expiry.
+- [V94](v94/RESULTS.md) and [V95](v95/RESULTS.md): direct provider-side actual read/write policy guard and exact role-separated integration; deliberately retain post-final-Check race.
+- [V96](v96/RESULTS.md): paired 390-row actual policy revocation comparison; 44/44→0/44 pre-entry revoked effects, unchanged stable utility, 44/44 residual post-Check revoked commits; 0/126 initially denied effects.
+- [V97](v97/RESULTS.md) and [V98](v98/RESULTS.md): monotonic cooperative provider activation fence and durable exact coordinated policy mutation operator; close before mutation, verify before reopen.
+- [V99](v99/RESULTS.md): epoch-bound signed native observation and guard; stale preapproved task cannot mint after restore; new observation/review restores useful commit. 21 actual local integration tests.
