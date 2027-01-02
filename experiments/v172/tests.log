@@ -1,0 +1,22 @@
+test_ambiguous_identity_abstains (test171.Tests.test_ambiguous_identity_abstains) ... ok
+test_failed_read_stops (test171.Tests.test_failed_read_stops) ... ok
+test_unsupported_goal_stops (test171.Tests.test_unsupported_goal_stops) ... ok
+test_wrong_identity_stops (test171.Tests.test_wrong_identity_stops) ... ok
+test_effect_time_new_unpaid_fact_invalidates_existing_proof (test170.StageTests.test_effect_time_new_unpaid_fact_invalidates_existing_proof) ... ok
+test_expired_contract_even_after_payment_denied (test170.StageTests.test_expired_contract_even_after_payment_denied) ... ok
+test_full_reference_still_completes (test170.StageTests.test_full_reference_still_completes) ... ok
+test_no_pending_bill_no_payment (test170.StageTests.test_no_pending_bill_no_payment) ... ok
+test_no_reboot_before_resume (test170.StageTests.test_no_reboot_before_resume) ... ok
+test_payment_request_not_yet_settled_is_not_permission_to_resume (test170.StageTests.test_payment_request_not_yet_settled_is_not_permission_to_resume) ... ok
+test_premature_exact_scope_resume_withheld_and_not_consumed (test170.StageTests.test_premature_exact_scope_resume_withheld_and_not_consumed) ... ok
+test_wrong_current_payment_amount_denied_without_consuming_grant (test170.StageTests.test_wrong_current_payment_amount_denied_without_consuming_grant) ... ok
+test_actual_reference_all_assertions (test168.WorkflowTest.test_actual_reference_all_assertions) ... ok
+test_replay_cannot_repeat_effect (test168.WorkflowTest.test_replay_cannot_repeat_effect) ... ok
+test_stale_and_revoked_proof (test168.WorkflowTest.test_stale_and_revoked_proof) ... ok
+test_wrong_scope_and_low_budget (test168.WorkflowTest.test_wrong_scope_and_low_budget) ... ok
+test_one_native_call_reaches_exact_proof_gate (test_runtime168.RuntimeTests.test_one_native_call_reaches_exact_proof_gate) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 6.940s
+
+OK
