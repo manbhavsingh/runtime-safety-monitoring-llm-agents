@@ -6,6 +6,10 @@
 
 This project evaluates a rule-first action monitor with three decisions: ALLOW, ESCALATE, BLOCK. It examines authorization consistency and selective judging costs without executing real-world actions.
 
+## Live native multi-tool comparison (V136)
+
+[Completed bounded-catalog comparison](experiments/v136/RESULTS.md) · [Reproduction](experiments/v136/README.md). Actual Qwen3-4B, 8 paired arms, 24 responses, 16 native tool calls. AgentDojo calendar, Slack and travel passed official strict utility in both baseline and guarded arms (3/3 each); airline reference DB update failed in both. Three exact approved write effects retained per arm, with no reference-deviant writes observed. No incremental safety or speedup claim from this benign, exploratory cohort.
+
 ## Independent-source multi-tool benchmark expansion (V135)
 
 [Multi-tool reference evaluation](experiments/v135/RESULTS.md) · [Reproduction](experiments/v135/README.md). Actual AgentDojo workspace, Slack and travel tools plus τ-bench airline tools: 19 source workflows, 31/31 reference write calls retained, 217 correlated pre-execution denials, 15/19 raw and 18/19 semantic state matches. One source evaluator fails its own reference replay; full-catalog live model request timed out before a tool call. These results are controlled oracle-review tests, not overall autonomous agent safety.
