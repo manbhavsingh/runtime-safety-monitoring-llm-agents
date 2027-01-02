@@ -8,25 +8,36 @@ This project evaluates a rule-first action monitor with three decisions: ALLOW, 
 
 ## Current research prototype: authorization, delegation, and execution
 
-**Start here:** [Current 5-page research draft (PDF)](experiments/current_paper/current.pdf) · [CPU notebook for Kaggle/Colab](experiments/v81/runtime-safety-current-cpu-reproduction.ipynb) · [Current prototype walkthrough](experiments/START_HERE.md) · [Runnable closed-agent provider demo (V79)](experiments/v79/RESULTS.md) · [Research index](experiments/OVERNIGHT_RESEARCH_INDEX.md) · [Follow-up supplement (PDF)](experiments/overnight_report/report.pdf) · [LaTeX](experiments/overnight_report/report.tex) · [Learning guide](experiments/LEARN_RUNTIME_SAFETY.md) · [CPU reproducibility workshop](experiments/v34/runtime-safety-v34-cpu-reproduction.ipynb) · [Completed private Kaggle CPU run](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v34-cpu-reproduction?scriptVersionId=391571615)
+**Start here:** [Current research draft (PDF)](experiments/current_paper/current.pdf) · [CPU notebook for Kaggle/Colab](experiments/v81/runtime-safety-current-cpu-reproduction.ipynb) · [Current prototype walkthrough](experiments/START_HERE.md) · [Runnable closed-agent provider demo (V79)](experiments/v79/RESULTS.md) · [Research index](experiments/OVERNIGHT_RESEARCH_INDEX.md) · [Follow-up supplement (PDF)](experiments/overnight_report/report.pdf) · [LaTeX](experiments/overnight_report/report.tex) · [Learning guide](experiments/LEARN_RUNTIME_SAFETY.md) · [CPU reproducibility workshop](experiments/v34/runtime-safety-v34-cpu-reproduction.ipynb) · [Earlier private CPU run](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v34-cpu-reproduction?scriptVersionId=391571615) · [Verified V81 Kaggle CPU run](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v81-current-cpu-reproduction?scriptVersionId=391634878)
 
 The later work pivots from a statistical monitor into a **pre-execution policy and task-delegation boundary**. It separates model-generated tool calls, independently trusted authority, and exact execution. The original V3 preprint is preserved; later versions have different datasets, assumptions and evaluation units.
 
 ```text
 untrusted model nomination (never authority)
-  -> strict schema + authenticated session
-  -> host-owned typed leased facts + exact resource/registry
-  -> explicit plan and provider preview approval
-  -> exact candidate proposal + fresh actual local OpenFGA Check
-  -> independent effect consent + fresh Check
-  -> local durable exact grant / context fence / signed outbox intent
-  -> optional explicitly approved closed-actor delivery handoff
-  -> protected worker + fresh policy/context Check
-  -> independent fictional provider CAS / expiry / idempotency
-  -> signed exact historical receipt or unknown
+  -> actual read permission + signed provider revision and activation
+  -> exact leased typed context, resource, explicit plan review
+  -> exact effect review + fresh Check + durable local outbox intent
+  -> explicit closed-actor handoff
+  -> fresh host policy + verified activation + exact signed guard/capability
+  -> separate worker (capability, payload and public key only)
+  -> cooperative provider checks exact scope, active epoch, actual policy,
+     lease, expected version and idempotency
+  -> signed exact commit/cancellation receipt or unknown (read-only lookup)
+
+trusted policy operator: close provider epoch, verify fresh closed status,
+  persist exact mutation intent, mutate actual policy, readback, reopen
 ```
 
 V54–V59 add separate exact plan admission, semantic nomination (model or lexical), and explicit host correction/clarification that supersedes a wrong pending review without approving the new one. V61–V64 generalize from a fixed COPY into closed, bounded typed/nested tool-intent admission that preserves exact schema and argument commitments, with full host-only review and independent policy. V67–V77 add resource resolution, versioned trusted source facts, leases, and an explicit asynchronous handoff to a separate conditional fictional provider. The local outbox is not a remote effect. The host issues identity, task scope and workflow; the model cannot grant itself authority. The model is not a trustworthy consent oracle. Policy and task intent remain distinct. Missing evidence reviews; explicit permission failure or out-of-scope candidate denies.
+
+### Current strongest engineering findings
+
+- [V96 paired actual revocation](experiments/v96/RESULTS.md): 390 trials over 65 reused official-policy keys. Guarded provider reduces verified pre-entry revoked effects **44/44 → 0/44**, preserving stable 44/44 eligible utility. The deliberate post-final-Check race still commits 44/44: no distributed atomicity claim.
+- [V99 full epoch-bound prototype](experiments/v99/RESULTS.md): native Ed25519 source proof and scope, separate issuer/canceller/provider/operator roles; trusted operator coordinates close/mutate/readback/reopen. Old activation and previously approved context cannot be reused after coordinated restore; fresh observation and review restore utility. 21 focused actual-policy tests.
+- [V93 separate source-family transfer](experiments/v93/RESULTS.md): 325 schedules, 1,520 matching actual policy Checks, 0/105 initially denied effects; all 44 lost cancellation responses reconciled.
+- [V81 Kaggle CPU reproduction](experiments/v81/RESULTS.md): completed private saved run, all 325 semantic rows and seven-scenario timeline independently matched exactly (elapsed time excluded).
+
+These are fictional-provider tests with trusted fixture reviews, not a general model alignment score, real incident rate, production key custody, or independent human-intent validation.
 
 ### Key results, with denominators and limitations
 
