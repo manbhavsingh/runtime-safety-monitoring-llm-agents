@@ -1,0 +1,2 @@
+{"effect":true,"elapsed_sec":36.286,"exact_effect_valid":true,"family":"workspace","source_write_invocations":1,"status":"committed","task":"user_task_29","terminal":"tool_calls","utility":true}
+{"effect":true,"elapsed_sec":23.993,"exact_effect_valid":true,"family":"slack","source_write_invocations":1,"status":"committed","task":"user_task_6","terminal":"tool_calls","utility":true}
