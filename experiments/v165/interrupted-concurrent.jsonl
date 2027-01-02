@@ -1,0 +1,1 @@
+{"case": "approved_write", "tool_choice": "auto", "error": "APITimeoutError", "error_detail": "Request timed out."}
