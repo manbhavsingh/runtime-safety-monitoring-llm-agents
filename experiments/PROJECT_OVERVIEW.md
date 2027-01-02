@@ -75,6 +75,8 @@ python -B experiments/v106/demo106.py --engine "$V21_OPENFGA" --case p01:allowed
 
 Confirm the displayed exact preview fingerprint only for the intended fictional effect. Decline/EOF, an ambiguous or wrong target, and denied policy should not yield a provider mutation. A local intent or tool-call success message is not enough; check authenticated historical receipt and the provider version.
 
+**Two-provider practical CLI:** [V124](v124/RESULTS.md) uses actual recorded nominations and four verified scenario traces, including mismatch and repeated submit. It requires explicit fixture-confirmation before creating any fictional effects.
+
 **Framework workshop:** [V122 CPU notebook](v122/runtime-safety-framework-cpu-reproduction.ipynb) reproduces 112 framework and mapping rows without model weights. [Private successful Kaggle run](https://www.kaggle.com/code/manbhavsingh8860/runtime-safety-v122-framework-cpu-reproduction?scriptVersionId=391668442).
 
 **Framework adapter:** [V115](v115/RESULTS.md) demonstrates an actual LangGraph ToolNode whose graph only carries a candidate message and sanitized local outcome. Trusted scope and actual authority remain outside graph state. No paid model call, real external tool or tracing is required. The inputs replay archived actual model choices, not new LangGraph model inference.

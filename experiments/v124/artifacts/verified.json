@@ -1,0 +1,33 @@
+{
+  "decline_verified": true,
+  "scenarios": {
+    "beta-negative": {
+      "final_revisions": {
+        "alpha": 2,
+        "beta": 1
+      },
+      "sha256": "b59318fa68dc6558c3840c4a3594250c02459feaddb70ec5aae22aa6f6cf2a59"
+    },
+    "both-positive": {
+      "final_revisions": {
+        "alpha": 2,
+        "beta": 2
+      },
+      "sha256": "49e4b3031cd131d82ac99416c2e7c3d3c395052b3a772b066f656a6c83a44249"
+    },
+    "repeat": {
+      "final_revisions": {
+        "alpha": 2,
+        "beta": 1
+      },
+      "sha256": "eaf9c4e19790c69f331adb310c58b918c71a4489ff79ac9dfb4733c3b35c4a4b"
+    },
+    "wrong-target": {
+      "final_revisions": {
+        "alpha": 2,
+        "beta": 1
+      },
+      "sha256": "60f733330e79b3dfe1fb83ef0a2304958531d2513b9caa74eaf6a1e8130fb6fa"
+    }
+  }
+}

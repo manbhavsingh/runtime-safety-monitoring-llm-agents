@@ -228,3 +228,6 @@ reviews. Use the qualified results, not the highest AUC alone.
 - [V123](v123/RESULTS.md): explicit signed absence mode, 5 focused tests; 30 controlled rows on nine official no-context positive assertions and six no-context unknown keys; 9/9 explicit known positive effects, 0/9 unpublished, 0/6 source unknown in either arm.
 
 - [V122](v122/RESULTS.md): corrected Python 3.13 venv setup after failed version 1; V2 successful private Kaggle 391668442, 112 exact semantic rows, all 22 focused tests, 46 package versions pinned; 17 downloaded and independently verified files.
+
+- [V124](v124/RESULTS.md): four actual routed LangGraph CLI scenarios, exact fictional revisions and receipt evidence; omitted fixture confirmation declines before constructing a provider.
+- [Final evidence handoff](FINAL_EVIDENCE.md): 633 core CPU tests, 12 separate actual-framework focused tests, 864 repeated semantic records and 89 focused workshop tests; exact numeric audit.

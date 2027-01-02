@@ -5,7 +5,7 @@ preserve useful, explicitly authorized agent actions while preventing
 known out-of-scope effects. It is **not** a general AI-safety classifier or
 production authorization system.
 
-**Read:** [project overview](PROJECT_OVERVIEW.md) · [author review checklist](AUTHOR_REVIEW_CHECKLIST.md) · [current author-review paper](current_paper/current.pdf) ·
+**Read:** [verified research handoff](FINAL_EVIDENCE.md) · [practical routed CLI](v124/RESULTS.md) · [project overview](PROJECT_OVERVIEW.md) · [author review checklist](AUTHOR_REVIEW_CHECKLIST.md) · [current author-review paper](current_paper/current.pdf) ·
 [complete evidence index](OVERNIGHT_RESEARCH_INDEX.md) · [V3 original preprint](../manuscript/main.pdf).
 
 ## 1. Run on cloud CPU; no GPU or API key
