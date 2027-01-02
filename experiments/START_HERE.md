@@ -114,3 +114,5 @@ universal LLM alignment or distributed atomicity is claimed.
 - Do not mistake fixture consent for real human validation, repeated schedules for independent cases, or cooperative provider guarantees for universal agent safety.
 
 - [V106 interactive walkthrough](v106/RESULTS.md): start with this live demo using archived actual nominations, exact fingerprint confirmation and actual loopback policy.
+
+- [V107 sealed witness](v107/RESULTS.md): V105 omitted raw context from worker input but the old observe response could disclose it on reuse. V107 encrypts that witness to the trusted host/provider key; this is not a general network-security claim.

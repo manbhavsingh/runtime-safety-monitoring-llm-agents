@@ -213,3 +213,5 @@ reviews. Use the qualified results, not the highest AUC alone.
 - [V105](v105/RESULTS.md): same 30 semantic rows after removing context from worker wire, 30 worker requests contain no context/salt/witness; trusted host and provider retain it.
 
 - [V106](v106/RESULTS.md): six practical demo tests, 1/1 exact approved effect, 0/5 other effects; archived actual nomination replay, not new inference.
+
+- [V107](v107/RESULTS.md): addressed remaining V105 witness disclosure via signed-request reuse; 30/30 repeated local observations ciphertext-only, wrong-key refusal 30/30; 30 identical semantic rows, 7 focused tests; trusted host/provider share fixture key.

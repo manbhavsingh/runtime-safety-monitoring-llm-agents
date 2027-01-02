@@ -155,3 +155,5 @@ Read [V102](v102/RESULTS.md) and [V103](v103/RESULTS.md). Explain why the same p
 
 
 Practice: run [V106 interactive walkthrough](v106/RESULTS.md) and explain why an incorrect candidate or declined preview produces no effect. Then try the coordinated revoke case and explain the exact point where the provider rejects.
+
+Study [V107](v107/RESULTS.md): why removal of sensitive fields from a capability is not equivalent to preventing their retrieval. Draw the trusted key boundary and explain AAD and the distinct encrypted response versus signed provider receipt. Do not claim production key management.

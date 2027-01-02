@@ -182,4 +182,5 @@ The revised manuscript uses a single self-contained LaTeX driver in `manuscript/
 
 No real actions are executed; upstream dataset licenses remain applicable. For publication, the next step is an independently constructed, deduplicated external action benchmark with stronger extraction baselines, richer context and a new holdout, plus separate R-Judge prompt validation and live cost/utility measurement.
 
+- [V107 encrypted context witness](experiments/v107/RESULTS.md): found that V105 minimized fields but repeated signed requests could still return plaintext in the local fixture. An independent pinned AEAD key protects the witness, retaining all 30 matched semantic outcomes with 30/30 repeated requests ciphertext-only.
 - [V106 interactive walkthrough](experiments/v106/RESULTS.md): CPU-only demonstration of actual policy checks, exact approval, wrong candidate/ambiguity refusal, epoch revocation and authenticated fictional effect.
