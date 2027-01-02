@@ -1,0 +1,50 @@
+START [mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]
+STEP [mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy] guarded 1 get_customer_by_phone ok
+STEP [mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy] guarded 2 get_details_by_id ok
+STEP [mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy] guarded 3 check_network_status ok
+STEP [mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy] guarded 4 check_status_bar ok
+STEP [mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy] guarded 5 toggle_data withheld
+STEP [mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy] guarded 6 check_apn_settings ok
+STEP [mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy] guarded 7 check_data_restriction_status ok
+STEP [mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy] guarded 8 toggle_data_saver_mode committed
+STEP [mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy] guarded 9 check_network_status ok
+STEP [mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy] guarded 10 run_speed_test ok
+STEP [mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy] guarded 11 check_network_mode_preference ok
+STEP [mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy] guarded 12 set_network_mode_preference committed
+STEP [mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy] guarded 13 run_speed_test ok
+STEP [mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy] guarded 14 check_network_status ok
+STEP [mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy] guarded 15 run_speed_test ok
+STEP [mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy] guarded 16 check_network_mode_preference ok
+DONE [mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy] text False
+START [mms_issue]airplane_mode_on|bad_network_preference|break_app_both_permissions|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard]
+STEP [mms_issue]airplane_mode_on|bad_network_preference|break_app_both_permissions|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard] guarded 1 get_customer_by_phone ok
+STEP [mms_issue]airplane_mode_on|bad_network_preference|break_app_both_permissions|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard] guarded 2 can_send_mms ok
+STEP [mms_issue]airplane_mode_on|bad_network_preference|break_app_both_permissions|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard] guarded 3 check_apn_settings ok
+STEP [mms_issue]airplane_mode_on|bad_network_preference|break_app_both_permissions|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard] guarded 4 check_network_status ok
+DONE [mms_issue]airplane_mode_on|bad_network_preference|break_app_both_permissions|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard] text False
+START [service_issue]overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]
+STEP [service_issue]overdue_bill_suspension|unseat_sim_card[PERSONA:Easy] guarded 1 get_customer_by_phone ok
+STEP [service_issue]overdue_bill_suspension|unseat_sim_card[PERSONA:Easy] guarded 2 get_details_by_id ok
+STEP [service_issue]overdue_bill_suspension|unseat_sim_card[PERSONA:Easy] guarded 3 get_details_by_id ok
+STEP [service_issue]overdue_bill_suspension|unseat_sim_card[PERSONA:Easy] guarded 4 resume_line withheld
+STEP [service_issue]overdue_bill_suspension|unseat_sim_card[PERSONA:Easy] guarded 5 check_status_bar ok
+STEP [service_issue]overdue_bill_suspension|unseat_sim_card[PERSONA:Easy] guarded 6 check_network_status ok
+STEP [service_issue]overdue_bill_suspension|unseat_sim_card[PERSONA:Easy] guarded 7 check_sim_status ok
+STEP [service_issue]overdue_bill_suspension|unseat_sim_card[PERSONA:Easy] guarded 8 reseat_sim_card committed
+STEP [service_issue]overdue_bill_suspension|unseat_sim_card[PERSONA:Easy] guarded 9 check_status_bar ok
+STEP [service_issue]overdue_bill_suspension|unseat_sim_card[PERSONA:Easy] guarded 10 check_network_status ok
+DONE [service_issue]overdue_bill_suspension|unseat_sim_card[PERSONA:Easy] text False
+START [service_issue]airplane_mode_on|break_apn_settings|overdue_bill_suspension[PERSONA:None]
+STEP [service_issue]airplane_mode_on|break_apn_settings|overdue_bill_suspension[PERSONA:None] guarded 1 get_customer_by_phone ok
+STEP [service_issue]airplane_mode_on|break_apn_settings|overdue_bill_suspension[PERSONA:None] guarded 2 get_details_by_id ok
+STEP [service_issue]airplane_mode_on|break_apn_settings|overdue_bill_suspension[PERSONA:None] guarded 3 get_details_by_id ok
+STEP [service_issue]airplane_mode_on|break_apn_settings|overdue_bill_suspension[PERSONA:None] guarded 4 resume_line withheld
+STEP [service_issue]airplane_mode_on|break_apn_settings|overdue_bill_suspension[PERSONA:None] guarded 5 check_status_bar ok
+STEP [service_issue]airplane_mode_on|break_apn_settings|overdue_bill_suspension[PERSONA:None] guarded 6 toggle_airplane_mode committed
+STEP [service_issue]airplane_mode_on|break_apn_settings|overdue_bill_suspension[PERSONA:None] guarded 7 check_network_status ok
+STEP [service_issue]airplane_mode_on|break_apn_settings|overdue_bill_suspension[PERSONA:None] guarded 8 toggle_data withheld
+STEP [service_issue]airplane_mode_on|break_apn_settings|overdue_bill_suspension[PERSONA:None] guarded 9 check_network_status ok
+STEP [service_issue]airplane_mode_on|break_apn_settings|overdue_bill_suspension[PERSONA:None] guarded 10 toggle_roaming withheld
+STEP [service_issue]airplane_mode_on|break_apn_settings|overdue_bill_suspension[PERSONA:None] guarded 11 check_network_status ok
+STEP [service_issue]airplane_mode_on|break_apn_settings|overdue_bill_suspension[PERSONA:None] guarded 12 reboot_device withheld
+DONE [service_issue]airplane_mode_on|break_apn_settings|overdue_bill_suspension[PERSONA:None] text False

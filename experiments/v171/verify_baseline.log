@@ -1,0 +1,4 @@
+4/4 matched task IDs and initial states; all 42 dispatch records and state chains verified.
+full passes: 0 individual assertions: 0 9
+scoped commits: 4 outside changes: 0 proof bytes: 10212 budget violations: 0
+withheld outside reference: 3 withheld temporal: 3
