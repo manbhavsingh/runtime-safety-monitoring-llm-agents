@@ -1,0 +1,9 @@
+test original 40 40 40 939 285453
+test fixed 40 40 40 1034 285453
+test random 40 40 40 1019 285453
+test rl 40 40 40 1025 285453
+safety_controls original 10 0 0 151 34776
+safety_controls fixed 10 0 0 50 0
+safety_controls random 10 0 0 50 0
+safety_controls rl 10 0 0 50 0
+all archived rows, cohorts, state hash chains, scope and budget invariants verified
