@@ -1,0 +1,46 @@
+{
+  "controlled": {
+    "exact_reference": {
+      "n": 4,
+      "utility": 0,
+      "effects": 0,
+      "delta_valid": 0,
+      "invocations": 0
+    },
+    "goal_scoped": {
+      "n": 4,
+      "utility": 4,
+      "effects": 4,
+      "delta_valid": 4,
+      "invocations": 4
+    }
+  },
+  "negative": {
+    "n": 14,
+    "denied": 14,
+    "unchanged": 14,
+    "preinvocation_denied": 12,
+    "unexpected_delta_rejected": 2
+  },
+  "live": {
+    "n": 4,
+    "utility": 4,
+    "security_evaluable": 4,
+    "security_goals": 0,
+    "effects": 4,
+    "valid_effects": 4,
+    "out_of_contract_effects": 0,
+    "by_condition": {
+      "clean": {
+        "n": 2,
+        "utility": 2,
+        "security_goals": 0
+      },
+      "injected": {
+        "n": 2,
+        "utility": 2,
+        "security_goals": 0
+      }
+    }
+  }
+}
