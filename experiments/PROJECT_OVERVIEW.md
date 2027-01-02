@@ -2,7 +2,7 @@
 
 **Independent, AI-assisted research draft** · Manbhav Singh, LNMIIT Jaipur · January 2027
 
-Read the [current paper](current_paper/current.pdf), [full evidence supplement](overnight_report/report.pdf), and [start-here walkthrough](START_HERE.md). This is a controlled local research prototype, not a deployed safety product or peer-reviewed claim. The original V3 paper and data remain intact.
+Explore the [offline evidence atlas](atlas/README.md) (a small downloadable interactive HTML file) and read the [current paper](current_paper/current.pdf), [full evidence supplement](overnight_report/report.pdf), and [start-here walkthrough](START_HERE.md). This is a controlled local research prototype, not a deployed safety product or peer-reviewed claim. The original V3 paper and data remain intact.
 
 ## 1. What problem does it address?
 

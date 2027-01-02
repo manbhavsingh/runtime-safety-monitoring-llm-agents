@@ -1455,3 +1455,70 @@ wrapper. This intentionally reduces availability when uncertainty
 cannot be resolved. No real providers, adversarial OS isolation,
 trusted-process compromise protection, distributed atomicity or
 production SLA established.
+
+\subsection{V115--V121: framework integration, new model choices, local timing and routes}
+V115 runs actual LangGraph 1.3.6 ToolNode with an isolated
+46-wheel SHA-256 locked Linux CPython 3.12 environment, no
+remote model or tracing. Seven focused tests; 56 replayed V112
+cases, 46 actual tool invocations with exactly matching complete
+numeric runtime rows; ten no-candidate messages route without
+actual protected invocation. Positive 13/13 retained effects,
+negative zero. Graph receives only candidate and bounded
+outcome; trusted authority remains in host closure.
+
+V116 freezes 16 new synthetic benign requests (eight exact
+edits, four ambiguous, four no-edit) before actual
+Qwen3-4B-Instruct-2507 Q4\_K\_M CPU inference. All 16 valid
+and exact according to fixture labels: 8/8 edit, 4/4 clarification,
+4/4 no edit. 2,082 input and 16 output tokens; summed model
+request 70.314 s and median 4,380.48 ms. Replay each recorded
+choice in an actual graph under positive and negative reused
+official conditional context (32 rows). Positive 6/6
+eligible native requests produce authenticated effects;
+negative 0/6, no invalid effects either arm. Eight framework
+ToolNode calls per arm, 110 vs. 85 actual Checks and 15 vs.
+8 fixture reviews. New authored prompts are easy synthetic
+cases, not independent human-intent ground truth; actual
+bounded nominations are converted to AIMessage calls,
+not native model tool-call output.
+
+V117 alternates three repetitions of six condition keys,
+positive and negative (36 local timed rows). Positive 18/18
+effects authenticated; negative 0/18. Conditional-stage
+sum median 249.454 ms vs. 9.753 ms, nearest-rank p95
+304.258 ms vs. 15.788 ms. Positive dispatch median
+203.743 ms (separate Python process), persist 22.748 ms,
+reconcile 11.210 ms; preview 3.888 vs. 3.765 ms. Fresh native
+fixture setup median 399.101 vs. 409.320 ms separately.
+Different work completed across arms; no real network, human
+review time, or production overhead. n=18 per arm, p95=max.
+
+V118 tests an explicit native authority, subject/object,
+provider resource and independently trusted conditional scope
+mapping in authenticated provider metadata; five focused tests.
+V119 controlled expansion across six reused source keys, 24
+rows. Both native subjects actually have native read/write,
+positive conditional Check. Legacy scope-only mismatch:
+6/6 effects. Explicit mapping mismatch: 0/6; host preview
+and persist refuse, provider rejects even a structurally
+signed fixture wrapper. Correct native Alice and independently
+mapped Bob retain 6/6 authenticated effects each. This is a
+single configured subject/resource mapping, not proof of
+real identity semantics. 96 native and 24 source diagnostics,
+36 native and 18 conditional provider Checks (partial counts,
+not total host checks).
+
+V120 trusted router over two independently keyed mapped local
+provider instances with distinct identity, resource and
+receipt key. Five focused tests: positive independent routes,
+one negative, mismatch before claim, cross-provider signed
+pair denial, duplicate or wrong route config. V121 actual
+LangGraph routed composition adds five focused tests using
+V116 recorded alpha/beta choices. Wrong goal does not
+redirect the approved plan; negative condition and repeated
+attempt refuse; malformed or multiple calls never invoke
+route. Trusted route derives from host-approved subject/object,
+not model-supplied endpoint/scope. These are owned fictional
+local providers; arbitrary multi-tenancy, production service
+discovery, trusted-process compromise, full state rollback
+and distributed policy atomicity remain outside scope.

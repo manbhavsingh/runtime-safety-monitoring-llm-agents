@@ -610,6 +610,75 @@ Unknown is distinct from a negative policy result or evidence
 that a remote operation did not execute. These tests establish
 bounded fail-closed behavior, not a production recovery SLA.
 
+
+\subsection{Practical agent framework, local costs and mapped routes}
+V115 integrates an actual pinned LangGraph ToolNode into
+the existing conditional prototype. Each replayed nomination
+becomes a single typed candidate message; the graph receives
+neither the trusted authority nor the conditional witness.
+Seven focused tests and 56 V112 replay cases pass; all 46
+invoking runtime rows exactly match the prior evidence, and
+ten no-candidate cases never invoke a tool. This is framework
+compatibility rather than new model inference.
+
+V116 freezes 16 new authored benign prompts before actual
+local Qwen3-4B inference. The same bounded grammar and
+instruction return 8/8 exact edit targets, 4/4 clarification
+and 4/4 no-edit choices. Summed model request time is 70.314 s
+(16 local requests, median 4.380 s), 2,082 input and 16 output
+tokens. The recorded choices are mapped into actual LangGraph
+tool invocations under paired hidden official conditional
+context (32 executions). Positive context retains 6/6
+native-eligible requested effects with authenticated history;
+negative context produces none. Eight framework tool invocations
+each arm; no invocations for clarification/no-edit. Native
+write denial and coordinated revoke remain blocked. This is
+a small, easy synthetic benign prompt cohort with reused
+official source conditions, not native model tool-call output
+or general human-intent accuracy.
+
+V117 measures monotonic local cost for 36 timed conditional
+procedures over six reused source keys, excluding model
+inference and native fixture setup. All 18 positive effects
+verified, all 18 negative contexts stop before persistence.
+Median conditional stage sum is 249.454 ms positive
+(nearest-rank p95 304.258 ms; includes one-shot worker launch
+and history lookup) and 9.753 ms negative (p95 15.788 ms).
+Positive dispatch median is 203.743 ms; host preview 3.888 ms.
+There are only 18 samples per arm, so p95 is the maximum.
+The arms perform different work; these local fixture timings
+are not production overhead, real network cost, or human
+review duration.
+
+V118 exposes a mapping assumption when expanding V108's
+single-subject native fixture: a true independently configured
+conditional predicate is not proof it represents this native
+subject. Pin an explicit native authority, subject, object,
+provider resource and conditional-scope digest; enforce the
+mapping at host and independently at provider. V119 transfers
+over the same six official source keys (24 executions).
+Both native subjects are actually native read/write authorized.
+In the earlier controlled scope-only expanded fixture, six
+mismatched Bob/Alice-mapped effects commit; explicit mapping
+reduces them to 0/6, even with structurally signed fixture
+wrappers presented. Correct mapped Alice and independently
+configured Bob each retain 6/6 verified effects. This is a
+trusted mapping contract, not proof of correct real-world
+identity provisioning.
+
+V120 composes two independently keyed mapped fictional
+provider instances using a trusted router deriving route
+from approved plan subject/object and exact persisted wrapper.
+Five actual tests verify two independent objects, negative
+condition, wrong plan/journal, cross-provider pair and
+misconfigured routes. V121 adds actual LangGraph ToolNode
+with the recorded V116 nominations; five focused tests
+confirm separate mapped routes, wrong-target refusal before
+claim, negative-context refusal, replay refusal and malformed
+message refusal. No graph-controlled endpoint, payload or
+authority; no actual external provider or adversarial process
+isolation. The deliberate out-of-band update race remains.
+
 \section{Operational implications and costs}
 In V87, a preflight write Check before exposing a plan review
 prevents unnecessary reviews on already read-authorized, write-denied
@@ -665,7 +734,7 @@ linked below.
 \item Practical walk-through: \texttt{experiments/START\_HERE.md}.
 \item Reproducible notebook: \href{https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/blob/research/v8-runtime-prototype/experiments/v81/runtime-safety-current-cpu-reproduction.ipynb}{V81 CPU reproduction workshop}.
 \item Latest pinned CPU notebook: \href{https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/blob/research/v8-runtime-prototype/experiments/v101/runtime-safety-epoch-cpu-reproduction.ipynb}{V101 epoch reproduction}.
-\item Source pins and numeric checks: directories V76, V78, V80, V85, V90, V93, V96, V99 and V100--V114 under \texttt{experiments/}.
+\item Source pins and numeric checks: directories V76, V78, V80, V85, V90, V93, V96, V99 and V100--V121 under \texttt{experiments/}.
 \item Comprehensive evidence: \texttt{experiments/overnight\_report/report.pdf}.
 \end{itemize}
 These experiments use small source cohorts, synthetic
