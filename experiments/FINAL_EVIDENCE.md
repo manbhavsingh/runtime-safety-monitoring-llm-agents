@@ -33,7 +33,7 @@ and [offline interactive atlas](atlas/README.md). The original V3 manuscript rem
 
 ## Reproduce without GPU or paid API
 
-Use [V122 CPU framework workshop](v122/runtime-safety-framework-cpu-reproduction.ipynb)
+Start with the [V125 practical CPU walkthrough](v125/runtime-safety-practical-demo.ipynb) ([verified results](v125/RESULTS.md)); it exactly reproduces five archived outcomes without additional model inference or benchmark cases. Use [V122 CPU framework workshop](v122/runtime-safety-framework-cpu-reproduction.ipynb)
 or the [V111 conditional workshop](v111/runtime-safety-conditional-cpu-reproduction.ipynb).
 Both independently ran in local cloud and private Kaggle CPU. See the
 [earlier epoch workshop](v101/runtime-safety-epoch-cpu-reproduction.ipynb)
