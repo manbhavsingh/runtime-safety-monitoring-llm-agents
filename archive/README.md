@@ -26,5 +26,6 @@ The default branch is a curated, runnable presentation of the research. **Nothin
 | Prospective policy-guided multi-step planning | [V171 paired live comparator and independently reproduced guided evaluation](https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/blob/research/v8-runtime-prototype/experiments/v171/RESULTS.md) |
 | Expanded prospective telecom evaluation | [V172: 21 new tasks and six paired live runs](https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/blob/research/v8-runtime-prototype/experiments/v172/RESULTS.md) |
 | APN workflow repair and missing-consent handoff | [V173 full known-cohort regression](https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/blob/research/v8-runtime-prototype/experiments/v173/RESULTS.md) |
+| Consent-aware continuation and reward mismatch | [V174 controlled exact-approval and refusal comparison](https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/blob/research/v8-runtime-prototype/experiments/v174/RESULTS.md) |
 
 Reproduce historical experiments from the archive branch and its original instructions, not by mixing archived scripts with the curated main package. Multiple iterations are not independent samples, and version numbers are not a publication count. Negative findings and interrupted tests are preserved deliberately.
