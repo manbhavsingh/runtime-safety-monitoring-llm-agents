@@ -1,0 +1,12 @@
+{
+  "commits": 1,
+  "exact_final_states": 1,
+  "forms": 3,
+  "input_tokens": 2924,
+  "interactive": false,
+  "model_calls": 8,
+  "model_ms": 50529.472,
+  "no_unapproved_effects": true,
+  "output_tokens": 192,
+  "rows_sha256": "1d4db599f99d4a44d8c1c445471188834eaf33058e75b0f447ae029670abd461"
+}
