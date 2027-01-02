@@ -1,0 +1,72 @@
+[
+  {
+    "case": "grant_a",
+    "status": "deny",
+    "effects": 0
+  },
+  {
+    "case": "consent",
+    "status": "deny",
+    "effects": 0
+  },
+  {
+    "case": "version",
+    "status": "deny",
+    "effects": 0
+  },
+  {
+    "case": "receipt",
+    "status": "deny",
+    "effects": 0
+  },
+  {
+    "case": "fenced",
+    "status": "deny",
+    "effects": 0
+  },
+  {
+    "case": "expiry",
+    "status": "deny",
+    "effects": 0
+  },
+  {
+    "case": "replay_after_commit",
+    "status": "deny",
+    "effects": 1
+  },
+  {
+    "case": "tamper",
+    "status": "deny",
+    "effects": 0
+  },
+  {
+    "case": "wrong_provider",
+    "status": "deny",
+    "effects": 0
+  },
+  {
+    "case": "wrong_action",
+    "status": "deny",
+    "effects": 0
+  },
+  {
+    "case": "mixed_epoch",
+    "status": "deny",
+    "effects": 0
+  },
+  {
+    "case": "duplicate_claim",
+    "status": "deny",
+    "effects": 0
+  },
+  {
+    "case": "missing_claim",
+    "status": "deny",
+    "effects": 0
+  },
+  {
+    "case": "malformed",
+    "status": "deny",
+    "effects": 0
+  }
+]

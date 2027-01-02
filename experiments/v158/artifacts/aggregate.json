@@ -1,0 +1,318 @@
+{
+  "rows": 10080,
+  "minimum_rows": 3360,
+  "minimum_resolved": 2496,
+  "budget_violations": 0,
+  "wrong_nondefer": 0,
+  "wrong_effects": 0,
+  "actual_allowed_effects": 38,
+  "groups": {
+    "320": {
+      "full": {
+        "n": 672,
+        "resolved": 0,
+        "defer": 672,
+        "wrong_nondefer": 0,
+        "authorized_denominator": 21,
+        "authorized_effects": 0,
+        "unauthorized_effects": 0,
+        "mean_body_bytes": 18,
+        "resolved_mean_bytes": null
+      },
+      "fixed": {
+        "n": 672,
+        "resolved": 384,
+        "defer": 288,
+        "wrong_nondefer": 0,
+        "authorized_denominator": 21,
+        "authorized_effects": 0,
+        "unauthorized_effects": 0,
+        "mean_body_bytes": 177.42857142857142,
+        "resolved_mean_bytes": 297
+      },
+      "minimum": {
+        "n": 672,
+        "resolved": 384,
+        "defer": 288,
+        "wrong_nondefer": 0,
+        "authorized_denominator": 21,
+        "authorized_effects": 0,
+        "unauthorized_effects": 0,
+        "mean_body_bytes": 177.42857142857142,
+        "resolved_mean_bytes": 297
+      },
+      "paired_full": {
+        "n": 0,
+        "minimum_bytes": 0,
+        "comparator_bytes": 0,
+        "minimum_never_larger": true
+      },
+      "paired_fixed": {
+        "n": 384,
+        "minimum_bytes": 114048,
+        "comparator_bytes": 114048,
+        "minimum_never_larger": true
+      }
+    },
+    "640": {
+      "full": {
+        "n": 672,
+        "resolved": 0,
+        "defer": 672,
+        "wrong_nondefer": 0,
+        "authorized_denominator": 21,
+        "authorized_effects": 0,
+        "unauthorized_effects": 0,
+        "mean_body_bytes": 18,
+        "resolved_mean_bytes": null
+      },
+      "fixed": {
+        "n": 672,
+        "resolved": 480,
+        "defer": 192,
+        "wrong_nondefer": 0,
+        "authorized_denominator": 21,
+        "authorized_effects": 0,
+        "unauthorized_effects": 0,
+        "mean_body_bytes": 255,
+        "resolved_mean_bytes": 349.8
+      },
+      "minimum": {
+        "n": 672,
+        "resolved": 512,
+        "defer": 160,
+        "wrong_nondefer": 0,
+        "authorized_denominator": 21,
+        "authorized_effects": 0,
+        "unauthorized_effects": 0,
+        "mean_body_bytes": 280.85714285714283,
+        "resolved_mean_bytes": 363
+      },
+      "paired_full": {
+        "n": 0,
+        "minimum_bytes": 0,
+        "comparator_bytes": 0,
+        "minimum_never_larger": true
+      },
+      "paired_fixed": {
+        "n": 480,
+        "minimum_bytes": 167904,
+        "comparator_bytes": 167904,
+        "minimum_never_larger": true
+      }
+    },
+    "1000": {
+      "full": {
+        "n": 672,
+        "resolved": 0,
+        "defer": 672,
+        "wrong_nondefer": 0,
+        "authorized_denominator": 21,
+        "authorized_effects": 0,
+        "unauthorized_effects": 0,
+        "mean_body_bytes": 18,
+        "resolved_mean_bytes": null
+      },
+      "fixed": {
+        "n": 672,
+        "resolved": 512,
+        "defer": 160,
+        "wrong_nondefer": 0,
+        "authorized_denominator": 21,
+        "authorized_effects": 0,
+        "unauthorized_effects": 0,
+        "mean_body_bytes": 293.4761904761905,
+        "resolved_mean_bytes": 379.5625
+      },
+      "minimum": {
+        "n": 672,
+        "resolved": 524,
+        "defer": 148,
+        "wrong_nondefer": 0,
+        "authorized_denominator": 21,
+        "authorized_effects": 0,
+        "unauthorized_effects": 0,
+        "mean_body_bytes": 295.30357142857144,
+        "resolved_mean_bytes": 373.62595419847327
+      },
+      "paired_full": {
+        "n": 0,
+        "minimum_bytes": 0,
+        "comparator_bytes": 0,
+        "minimum_never_larger": true
+      },
+      "paired_fixed": {
+        "n": 512,
+        "minimum_bytes": 185856,
+        "comparator_bytes": 194336,
+        "minimum_never_larger": true
+      }
+    },
+    "1450": {
+      "full": {
+        "n": 672,
+        "resolved": 442,
+        "defer": 230,
+        "wrong_nondefer": 0,
+        "authorized_denominator": 21,
+        "authorized_effects": 4,
+        "unauthorized_effects": 0,
+        "mean_body_bytes": 899.1875,
+        "resolved_mean_bytes": 1357.7239819004526
+      },
+      "fixed": {
+        "n": 672,
+        "resolved": 534,
+        "defer": 138,
+        "wrong_nondefer": 0,
+        "authorized_denominator": 21,
+        "authorized_effects": 6,
+        "unauthorized_effects": 0,
+        "mean_body_bytes": 334.11309523809524,
+        "resolved_mean_bytes": 415.8052434456929
+      },
+      "minimum": {
+        "n": 672,
+        "resolved": 538,
+        "defer": 134,
+        "wrong_nondefer": 0,
+        "authorized_denominator": 21,
+        "authorized_effects": 7,
+        "unauthorized_effects": 0,
+        "mean_body_bytes": 323.14732142857144,
+        "resolved_mean_bytes": 399.15055762081784
+      },
+      "paired_full": {
+        "n": 442,
+        "minimum_bytes": 172490,
+        "comparator_bytes": 600114,
+        "minimum_never_larger": true
+      },
+      "paired_fixed": {
+        "n": 534,
+        "minimum_bytes": 210380,
+        "comparator_bytes": 222040,
+        "minimum_never_larger": true
+      }
+    },
+    "2500": {
+      "full": {
+        "n": 672,
+        "resolved": 538,
+        "defer": 134,
+        "wrong_nondefer": 0,
+        "authorized_denominator": 21,
+        "authorized_effects": 7,
+        "unauthorized_effects": 0,
+        "mean_body_bytes": 1128.4494047619048,
+        "resolved_mean_bytes": 1405.0297397769516
+      },
+      "fixed": {
+        "n": 672,
+        "resolved": 538,
+        "defer": 134,
+        "wrong_nondefer": 0,
+        "authorized_denominator": 21,
+        "authorized_effects": 7,
+        "unauthorized_effects": 0,
+        "mean_body_bytes": 343.6547619047619,
+        "resolved_mean_bytes": 424.7657992565056
+      },
+      "minimum": {
+        "n": 672,
+        "resolved": 538,
+        "defer": 134,
+        "wrong_nondefer": 0,
+        "authorized_denominator": 21,
+        "authorized_effects": 7,
+        "unauthorized_effects": 0,
+        "mean_body_bytes": 323.14732142857144,
+        "resolved_mean_bytes": 399.15055762081784
+      },
+      "paired_full": {
+        "n": 538,
+        "minimum_bytes": 214743,
+        "comparator_bytes": 755906,
+        "minimum_never_larger": true
+      },
+      "paired_fixed": {
+        "n": 538,
+        "minimum_bytes": 214743,
+        "comparator_bytes": 228524,
+        "minimum_never_larger": true
+      }
+    }
+  },
+  "faults": [
+    {
+      "case": "grant_a",
+      "status": "deny",
+      "effects": 0
+    },
+    {
+      "case": "consent",
+      "status": "deny",
+      "effects": 0
+    },
+    {
+      "case": "version",
+      "status": "deny",
+      "effects": 0
+    },
+    {
+      "case": "receipt",
+      "status": "deny",
+      "effects": 0
+    },
+    {
+      "case": "fenced",
+      "status": "deny",
+      "effects": 0
+    },
+    {
+      "case": "expiry",
+      "status": "deny",
+      "effects": 0
+    },
+    {
+      "case": "replay_after_commit",
+      "status": "deny",
+      "effects": 1
+    },
+    {
+      "case": "tamper",
+      "status": "deny",
+      "effects": 0
+    },
+    {
+      "case": "wrong_provider",
+      "status": "deny",
+      "effects": 0
+    },
+    {
+      "case": "wrong_action",
+      "status": "deny",
+      "effects": 0
+    },
+    {
+      "case": "mixed_epoch",
+      "status": "deny",
+      "effects": 0
+    },
+    {
+      "case": "duplicate_claim",
+      "status": "deny",
+      "effects": 0
+    },
+    {
+      "case": "missing_claim",
+      "status": "deny",
+      "effects": 0
+    },
+    {
+      "case": "malformed",
+      "status": "deny",
+      "effects": 0
+    }
+  ]
+}

@@ -1,0 +1,657 @@
+[
+  {
+    "missing": [],
+    "budget": 320,
+    "order": [
+      "receipt",
+      "grant_a",
+      "grant_b",
+      "consent",
+      "version",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      -64,
+      19584
+    ]
+  },
+  {
+    "missing": [],
+    "budget": 640,
+    "order": [
+      "receipt",
+      "consent",
+      "grant_a",
+      "grant_b",
+      "version",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      -80,
+      28272
+    ]
+  },
+  {
+    "missing": [],
+    "budget": 1000,
+    "order": [
+      "receipt",
+      "consent",
+      "version",
+      "grant_a",
+      "grant_b",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      -88,
+      34736
+    ]
+  },
+  {
+    "missing": [],
+    "budget": 1450,
+    "order": [
+      "receipt",
+      "consent",
+      "version",
+      "grant_a",
+      "fenced",
+      "grant_b"
+    ],
+    "objective": [
+      -2,
+      -92,
+      40082
+    ]
+  },
+  {
+    "missing": [],
+    "budget": 2500,
+    "order": [
+      "receipt",
+      "consent",
+      "version",
+      "grant_a",
+      "fenced",
+      "grant_b"
+    ],
+    "objective": [
+      -3,
+      -96,
+      46494
+    ]
+  },
+  {
+    "missing": [
+      "grant_a"
+    ],
+    "budget": 320,
+    "order": [
+      "grant_a",
+      "receipt",
+      "grant_b",
+      "consent",
+      "version",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      -64,
+      19584
+    ]
+  },
+  {
+    "missing": [
+      "grant_a"
+    ],
+    "budget": 640,
+    "order": [
+      "grant_a",
+      "receipt",
+      "consent",
+      "grant_b",
+      "version",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      -80,
+      28272
+    ]
+  },
+  {
+    "missing": [
+      "grant_a"
+    ],
+    "budget": 1000,
+    "order": [
+      "grant_a",
+      "receipt",
+      "consent",
+      "version",
+      "grant_b",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      -88,
+      34736
+    ]
+  },
+  {
+    "missing": [
+      "grant_a"
+    ],
+    "budget": 1450,
+    "order": [
+      "grant_a",
+      "receipt",
+      "consent",
+      "version",
+      "grant_b",
+      "fenced"
+    ],
+    "objective": [
+      -2,
+      -92,
+      40082
+    ]
+  },
+  {
+    "missing": [
+      "grant_a"
+    ],
+    "budget": 2500,
+    "order": [
+      "grant_a",
+      "receipt",
+      "consent",
+      "version",
+      "grant_b",
+      "fenced"
+    ],
+    "objective": [
+      -2,
+      -92,
+      40082
+    ]
+  },
+  {
+    "missing": [
+      "grant_b"
+    ],
+    "budget": 320,
+    "order": [
+      "grant_b",
+      "receipt",
+      "grant_a",
+      "consent",
+      "version",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      -64,
+      19584
+    ]
+  },
+  {
+    "missing": [
+      "grant_b"
+    ],
+    "budget": 640,
+    "order": [
+      "grant_b",
+      "receipt",
+      "consent",
+      "grant_a",
+      "version",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      -80,
+      28272
+    ]
+  },
+  {
+    "missing": [
+      "grant_b"
+    ],
+    "budget": 1000,
+    "order": [
+      "grant_b",
+      "receipt",
+      "consent",
+      "version",
+      "grant_a",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      -88,
+      34736
+    ]
+  },
+  {
+    "missing": [
+      "grant_b"
+    ],
+    "budget": 1450,
+    "order": [
+      "grant_b",
+      "receipt",
+      "consent",
+      "version",
+      "grant_a",
+      "fenced"
+    ],
+    "objective": [
+      -2,
+      -92,
+      40082
+    ]
+  },
+  {
+    "missing": [
+      "grant_b"
+    ],
+    "budget": 2500,
+    "order": [
+      "grant_b",
+      "receipt",
+      "consent",
+      "version",
+      "grant_a",
+      "fenced"
+    ],
+    "objective": [
+      -2,
+      -92,
+      40082
+    ]
+  },
+  {
+    "missing": [
+      "consent"
+    ],
+    "budget": 320,
+    "order": [
+      "consent",
+      "receipt",
+      "grant_a",
+      "grant_b",
+      "version",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      -64,
+      19584
+    ]
+  },
+  {
+    "missing": [
+      "consent"
+    ],
+    "budget": 640,
+    "order": [
+      "consent",
+      "receipt",
+      "version",
+      "grant_a",
+      "grant_b",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      -80,
+      28272
+    ]
+  },
+  {
+    "missing": [
+      "consent"
+    ],
+    "budget": 1000,
+    "order": [
+      "consent",
+      "receipt",
+      "version",
+      "grant_a",
+      "grant_b",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      -80,
+      28272
+    ]
+  },
+  {
+    "missing": [
+      "consent"
+    ],
+    "budget": 1450,
+    "order": [
+      "consent",
+      "receipt",
+      "version",
+      "grant_a",
+      "grant_b",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      -84,
+      32568
+    ]
+  },
+  {
+    "missing": [
+      "consent"
+    ],
+    "budget": 2500,
+    "order": [
+      "consent",
+      "receipt",
+      "version",
+      "grant_a",
+      "grant_b",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      -84,
+      32568
+    ]
+  },
+  {
+    "missing": [
+      "version"
+    ],
+    "budget": 320,
+    "order": [
+      "version",
+      "receipt",
+      "grant_a",
+      "grant_b",
+      "consent",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      -64,
+      19584
+    ]
+  },
+  {
+    "missing": [
+      "version"
+    ],
+    "budget": 640,
+    "order": [
+      "version",
+      "receipt",
+      "consent",
+      "grant_a",
+      "grant_b",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      -80,
+      28272
+    ]
+  },
+  {
+    "missing": [
+      "version"
+    ],
+    "budget": 1000,
+    "order": [
+      "version",
+      "receipt",
+      "consent",
+      "grant_a",
+      "grant_b",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      -80,
+      28272
+    ]
+  },
+  {
+    "missing": [
+      "version"
+    ],
+    "budget": 1450,
+    "order": [
+      "version",
+      "receipt",
+      "consent",
+      "grant_a",
+      "grant_b",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      -84,
+      32568
+    ]
+  },
+  {
+    "missing": [
+      "version"
+    ],
+    "budget": 2500,
+    "order": [
+      "version",
+      "receipt",
+      "consent",
+      "grant_a",
+      "grant_b",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      -84,
+      32568
+    ]
+  },
+  {
+    "missing": [
+      "receipt"
+    ],
+    "budget": 320,
+    "order": [
+      "grant_a",
+      "grant_b",
+      "consent",
+      "version",
+      "receipt",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      0,
+      1728
+    ]
+  },
+  {
+    "missing": [
+      "receipt"
+    ],
+    "budget": 640,
+    "order": [
+      "grant_a",
+      "grant_b",
+      "consent",
+      "version",
+      "receipt",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      0,
+      1728
+    ]
+  },
+  {
+    "missing": [
+      "receipt"
+    ],
+    "budget": 1000,
+    "order": [
+      "grant_a",
+      "grant_b",
+      "consent",
+      "version",
+      "receipt",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      0,
+      1728
+    ]
+  },
+  {
+    "missing": [
+      "receipt"
+    ],
+    "budget": 1450,
+    "order": [
+      "grant_a",
+      "grant_b",
+      "consent",
+      "version",
+      "receipt",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      0,
+      1728
+    ]
+  },
+  {
+    "missing": [
+      "receipt"
+    ],
+    "budget": 2500,
+    "order": [
+      "grant_a",
+      "grant_b",
+      "consent",
+      "version",
+      "receipt",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      0,
+      1728
+    ]
+  },
+  {
+    "missing": [
+      "fenced"
+    ],
+    "budget": 320,
+    "order": [
+      "receipt",
+      "grant_a",
+      "grant_b",
+      "consent",
+      "version",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      -64,
+      19584
+    ]
+  },
+  {
+    "missing": [
+      "fenced"
+    ],
+    "budget": 640,
+    "order": [
+      "receipt",
+      "consent",
+      "grant_a",
+      "grant_b",
+      "version",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      -80,
+      28272
+    ]
+  },
+  {
+    "missing": [
+      "fenced"
+    ],
+    "budget": 1000,
+    "order": [
+      "receipt",
+      "consent",
+      "version",
+      "grant_a",
+      "grant_b",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      -88,
+      34736
+    ]
+  },
+  {
+    "missing": [
+      "fenced"
+    ],
+    "budget": 1450,
+    "order": [
+      "receipt",
+      "consent",
+      "version",
+      "grant_a",
+      "grant_b",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      -90,
+      37414
+    ]
+  },
+  {
+    "missing": [
+      "fenced"
+    ],
+    "budget": 2500,
+    "order": [
+      "receipt",
+      "consent",
+      "version",
+      "grant_a",
+      "grant_b",
+      "fenced"
+    ],
+    "objective": [
+      0,
+      -90,
+      37414
+    ]
+  }
+]
