@@ -5,7 +5,7 @@ preserve useful, explicitly authorized agent actions while preventing
 known out-of-scope effects. It is **not** a general AI-safety classifier or
 production authorization system.
 
-**Read:** [current author-review paper](current_paper/current.pdf) ·
+**Read:** [project overview](PROJECT_OVERVIEW.md) · [author review checklist](AUTHOR_REVIEW_CHECKLIST.md) · [current author-review paper](current_paper/current.pdf) ·
 [complete evidence index](OVERNIGHT_RESEARCH_INDEX.md) · [V3 original preprint](../manuscript/main.pdf).
 
 ## 1. Run on cloud CPU; no GPU or API key
@@ -118,3 +118,5 @@ universal LLM alignment or distributed atomicity is claimed.
 - [V107 sealed witness](v107/RESULTS.md): V105 omitted raw context from worker input but the old observe response could disclose it on reuse. V107 encrypts that witness to the trusted host/provider key; this is not a general network-security claim.
 
 - [V108–V110 conjunctive native workflow](v110/RESULTS.md): learn the second actual conditional check, durable wrapper and one-shot delivery. 42 + 30 reused policy schedules, not new independent model cases.
+
+- [V115 actual LangGraph adapter](v115/RESULTS.md), [V116 fresh actual nominations](v116/RESULTS.md), [V117 stage timing](v117/RESULTS.md), and [V121 routed framework composition](v121/RESULTS.md) demonstrate how an ordinary candidate tool interface can preserve a separate trusted authorization boundary.
