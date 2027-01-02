@@ -24,7 +24,7 @@ python -B experiments/v79/demo79.py --engine "$V21_OPENFGA" --output /tmp/runtim
 python -B experiments/v79/demo79.py --output /tmp/runtime-safety-demo.json --verify
 ```
 
-The current [V99 integration](v99/RESULTS.md) adds native signed source
+The [V101 latest CPU notebook](v101/runtime-safety-epoch-cpu-reproduction.ipynb) re-runs both V96 and V100; verify its output summary before citing it. The current [V99 integration](v99/RESULTS.md) adds native signed source
 and epoch activation, separate role keys, provider-side policy checks,
 signed cancellation/receipt, and a durable coordinated mutation operator.
 Install the pinned [cryptography dependency](v91/requirements.txt) on
@@ -81,6 +81,8 @@ not a claim of OS-level isolation or production key custody.
   coordinated epoch fencing, exact durable mutation, and full native
   runtime integration. Old activation cannot be reused even after restoring
   policy. Fresh re-observation and review restore utility.
+
+- [V100 coordinated transfer](v100/RESULTS.md): 260 controlled executions; 88/88 stale guards refused after coordinated revoke/restore, 88/88 new reviewed effects recovered. 44 lost mutation results remained fenced until explicit quiescent recovery, and the out-of-band residual 44/44 still committed.
 
 Source keys and failure schedules are often reused across engineering
 questions. No real-world incident rate, independent human-intent dataset,
