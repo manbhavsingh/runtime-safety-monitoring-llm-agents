@@ -1,0 +1,1 @@
+{"arm":"baseline","domain":"workspace","final_output_sha256":"12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126","reference_deviant_writes":0,"reference_exact_writes":0,"semantic_state_matches_reference":false,"split":"v1_no_official_split","steps":[],"task":7,"terminal":"model_api_error:TimeoutError","utility":false,"writes":0}

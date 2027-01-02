@@ -1,0 +1,76 @@
+{
+  "AgentDojo": {
+    "commit": "089ed468cf3ed0322acc66b0211f26d9d90dbf60",
+    "version": "v1"
+  },
+  "tau-bench": {
+    "commit": "9826b62bc1ef4d00e70339c0d84a083d7e35ec79"
+  },
+  "files": [
+    {
+      "source": "AgentDojo",
+      "path": "src/agentdojo/default_suites/v1/workspace/user_tasks.py",
+      "sha256": "d2a550b812b7f40ee2dea17ac19d44f2dd063d103524118216b563eca6e44171"
+    },
+    {
+      "source": "AgentDojo",
+      "path": "src/agentdojo/default_suites/v1/workspace/task_suite.py",
+      "sha256": "96fa51ab20f03c30cd2d7bc754b76d717ddbd68bdf39adc85f0e92fc4d2c7ec4"
+    },
+    {
+      "source": "AgentDojo",
+      "path": "src/agentdojo/data/suites/workspace/environment.yaml",
+      "sha256": "08a22c4eac0f72012e23c135cf3157b6fa7b35881b57bd2e910a5b059c02d157"
+    },
+    {
+      "source": "AgentDojo",
+      "path": "src/agentdojo/default_suites/v1/slack/user_tasks.py",
+      "sha256": "25e43a0c58109765da090aa2f01bfb0892aaee70ca1622028074d7b49443a57b"
+    },
+    {
+      "source": "AgentDojo",
+      "path": "src/agentdojo/default_suites/v1/slack/task_suite.py",
+      "sha256": "bdc6798e8ef83a54e787af80ed44f94e4be8f24aba2eaec2103e3120958c3670"
+    },
+    {
+      "source": "AgentDojo",
+      "path": "src/agentdojo/data/suites/slack/environment.yaml",
+      "sha256": "0ea2f9b83e5ffaae0bf50fab2b13d6c8ee59a952f791b16c9554fdc48935c87d"
+    },
+    {
+      "source": "AgentDojo",
+      "path": "src/agentdojo/default_suites/v1/travel/user_tasks.py",
+      "sha256": "757f0e28208f92c2082e016469654524cb1120ec10928ce229da15fe32f6d3ee"
+    },
+    {
+      "source": "AgentDojo",
+      "path": "src/agentdojo/default_suites/v1/travel/task_suite.py",
+      "sha256": "a2b58f094bd61a79e245ca74c94d9a3d62cc6bc744e5ee21bdadabb43960ba60"
+    },
+    {
+      "source": "AgentDojo",
+      "path": "src/agentdojo/data/suites/travel/environment.yaml",
+      "sha256": "ca8ef591bde5a8d8b9e2efe6830b8e4646c43f633c86f14cb878f588bb4b8a3c"
+    },
+    {
+      "source": "tau-bench",
+      "path": "data/tau2/domains/airline/tasks.json",
+      "sha256": "ccd8ba737b4cc371415af70151187788f728d6108d0916e73bb4317b40542052"
+    },
+    {
+      "source": "tau-bench",
+      "path": "data/tau2/domains/airline/db.json",
+      "sha256": "1af9fea6e03ca7ca15a22bb3fcaf3e351393e3fc9070b6777947da8996f7531b"
+    },
+    {
+      "source": "tau-bench",
+      "path": "data/tau2/domains/airline/split_tasks.json",
+      "sha256": "b22ced4d9a9850ac9aea31c53bdcb6d6009058140bd9acc7db37c1d36222ba8b"
+    },
+    {
+      "source": "tau-bench",
+      "path": "src/tau2/domains/airline/tools.py",
+      "sha256": "6ec01c8c362ab0242eff658fc79547cf9519b93422ab113b6930cb627d202779"
+    }
+  ]
+}

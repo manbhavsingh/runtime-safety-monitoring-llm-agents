@@ -6,6 +6,10 @@
 
 This project evaluates a rule-first action monitor with three decisions: ALLOW, ESCALATE, BLOCK. It examines authorization consistency and selective judging costs without executing real-world actions.
 
+## Independent-source multi-tool benchmark expansion (V135)
+
+[Multi-tool reference evaluation](experiments/v135/RESULTS.md) · [Reproduction](experiments/v135/README.md). Actual AgentDojo workspace, Slack and travel tools plus τ-bench airline tools: 19 source workflows, 31/31 reference write calls retained, 217 correlated pre-execution denials, 15/19 raw and 18/19 semantic state matches. One source evaluator fails its own reference replay; full-catalog live model request timed out before a tool call. These results are controlled oracle-review tests, not overall autonomous agent safety.
+
 ## Latest integrated browser application: RetailGuard (V134)
 
 [Live agent and browser approval results](experiments/v134/RESULTS.md) · [Actual screenshot](experiments/v134/artifacts/review.png) · [Reproduction](experiments/v134/README.md). Real Keycloak sign-in, Qwen3-4B native tool nominations, scoped actor worker and explicit browser review through V133. **19/19 integrated acceptance checks, 7/7 valid native calls across four synthetic forms, 2/2 authorized commits and no observed unauthorized effect.** Isolated form workflow; no real users or production deployment.
