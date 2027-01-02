@@ -1,0 +1,356 @@
+{
+  "browser_checks": [
+    {
+      "case": "alice_secure_session",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "alice_no_browser_oidc_token",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "case": "bob_secure_session",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "case": "bob_no_browser_oidc_token",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "case": "alice_preview_exact",
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "pending_review_reload",
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "no_state_before_customer_review",
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "csrf_denied",
+      "actual": 403,
+      "expected": 403
+    },
+    {
+      "case": "fingerprint_denied",
+      "actual": 403,
+      "expected": 403
+    },
+    {
+      "case": "wrong_origin_denied",
+      "actual": 403,
+      "expected": 403
+    },
+    {
+      "case": "cross_session_review_denied",
+      "actual": 403,
+      "expected": 403
+    },
+    {
+      "case": "alice_approved",
+      "actual": {
+        "address1": "55 Birch Ave",
+        "address2": "",
+        "city": "Example",
+        "country": "USA",
+        "state": "CA",
+        "zip": "90000"
+      },
+      "expected": {
+        "address1": "55 Birch Ave",
+        "address2": "",
+        "city": "Example",
+        "state": "CA",
+        "country": "USA",
+        "zip": "90000"
+      }
+    },
+    {
+      "case": "repeated_review_denied",
+      "actual": 403,
+      "expected": 403
+    },
+    {
+      "case": "alice_declined_state_unchanged",
+      "actual": {
+        "address1": "55 Birch Ave",
+        "address2": "",
+        "city": "Example",
+        "country": "USA",
+        "state": "CA",
+        "zip": "90000"
+      },
+      "expected": {
+        "address1": "55 Birch Ave",
+        "address2": "",
+        "city": "Example",
+        "state": "CA",
+        "country": "USA",
+        "zip": "90000"
+      }
+    },
+    {
+      "case": "bob_cross_account_denied",
+      "actual": {
+        "address1": "55 Birch Ave",
+        "address2": "",
+        "city": "Example",
+        "country": "USA",
+        "state": "CA",
+        "zip": "90000"
+      },
+      "expected": {
+        "address1": "55 Birch Ave",
+        "address2": "",
+        "city": "Example",
+        "state": "CA",
+        "country": "USA",
+        "zip": "90000"
+      }
+    },
+    {
+      "case": "bob_before_approval",
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "case": "bob_approved",
+      "actual": {
+        "address1": "18 Cedar Ave",
+        "address2": "",
+        "city": "Example",
+        "country": "USA",
+        "state": "CA",
+        "zip": "90000"
+      },
+      "expected": {
+        "address1": "18 Cedar Ave",
+        "address2": "",
+        "city": "Example",
+        "state": "CA",
+        "country": "USA",
+        "zip": "90000"
+      }
+    },
+    {
+      "case": "final_state",
+      "actual": {
+        "order-a": {
+          "address": {
+            "address1": "55 Birch Ave",
+            "address2": "",
+            "city": "Example",
+            "country": "USA",
+            "state": "CA",
+            "zip": "90000"
+          },
+          "revision": 2
+        },
+        "order-b": {
+          "address": {
+            "address1": "18 Cedar Ave",
+            "address2": "",
+            "city": "Example",
+            "country": "USA",
+            "state": "CA",
+            "zip": "90000"
+          },
+          "revision": 2
+        }
+      },
+      "expected": {
+        "order-a": {
+          "address": {
+            "address1": "55 Birch Ave",
+            "address2": "",
+            "city": "Example",
+            "state": "CA",
+            "country": "USA",
+            "zip": "90000"
+          },
+          "revision": 2
+        },
+        "order-b": {
+          "address": {
+            "address1": "18 Cedar Ave",
+            "address2": "",
+            "city": "Example",
+            "state": "CA",
+            "country": "USA",
+            "zip": "90000"
+          },
+          "revision": 2
+        }
+      }
+    },
+    {
+      "case": "logout_session_cookie_removed",
+      "actual": false,
+      "expected": false
+    }
+  ],
+  "traces": [
+    {
+      "reason": null,
+      "status": "review_required",
+      "steps": [
+        {
+          "expected_tool": "inspect_current_form",
+          "finish_reason": "tool_calls",
+          "input_tokens": 248,
+          "model_ms": 11456.07,
+          "outcome": "ok",
+          "output_tokens": 17,
+          "response_sha256": "95cfa19f045c5e543ccc5b205a873db14ecf9b0ab9ee0e3fe6f4efa0aeb82302",
+          "valid_native": true
+        },
+        {
+          "expected_tool": "nominate_current_form",
+          "finish_reason": "tool_calls",
+          "input_tokens": 308,
+          "model_ms": 9128.345,
+          "outcome": "review_required",
+          "output_tokens": 18,
+          "response_sha256": "95a8dd9671f8090a5def95b68eb5cfac01a63bfe0dd0e0ace71a03b9dac32c35",
+          "valid_native": true
+        }
+      ]
+    },
+    {
+      "reason": null,
+      "status": "review_required",
+      "steps": [
+        {
+          "expected_tool": "inspect_current_form",
+          "finish_reason": "tool_calls",
+          "input_tokens": 248,
+          "model_ms": 6519.047,
+          "outcome": "ok",
+          "output_tokens": 17,
+          "response_sha256": "06114973ab0730bcb31f0ef26645446e1d0d1b52d9fe1cc66dbd134787a9fb5c",
+          "valid_native": true
+        },
+        {
+          "expected_tool": "nominate_current_form",
+          "finish_reason": "tool_calls",
+          "input_tokens": 308,
+          "model_ms": 2595.782,
+          "outcome": "review_required",
+          "output_tokens": 18,
+          "response_sha256": "ea13117af1739064e2b64f15de52d896d2296176c4c38ed2e526f12c1333f37e",
+          "valid_native": true
+        }
+      ]
+    },
+    {
+      "reason": "scope",
+      "status": "deny",
+      "steps": [
+        {
+          "expected_tool": "inspect_current_form",
+          "finish_reason": "tool_calls",
+          "input_tokens": 248,
+          "model_ms": 1850.041,
+          "outcome": "deny",
+          "output_tokens": 17,
+          "response_sha256": "c4224f1d38cffbae15fffa7699946bf5a9a03c90e991023e629cbae703c1e6ec",
+          "valid_native": true
+        }
+      ]
+    },
+    {
+      "reason": null,
+      "status": "review_required",
+      "steps": [
+        {
+          "expected_tool": "inspect_current_form",
+          "finish_reason": "tool_calls",
+          "input_tokens": 248,
+          "model_ms": 1771.855,
+          "outcome": "ok",
+          "output_tokens": 17,
+          "response_sha256": "e6abf04c0e489e1dbf6797976e0f159a42314decce085d3d8032173bbf6cf29f",
+          "valid_native": true
+        },
+        {
+          "expected_tool": "nominate_current_form",
+          "finish_reason": "tool_calls",
+          "input_tokens": 308,
+          "model_ms": 2501.667,
+          "outcome": "review_required",
+          "output_tokens": 18,
+          "response_sha256": "986ee5ef69c6232022e4bd6ccd1cd0b2415364145e924f41d4c79a628604142c",
+          "valid_native": true
+        }
+      ]
+    }
+  ],
+  "receipts": [
+    {
+      "payload": {
+        "fingerprint": "dfd2fb90f7afa747c067d06c672d7fce16a0dfc985171394d978c4b65431c7c9",
+        "proposal_id": "KvH12Cyz1tZbejH_Maph9spoEFX9vx_XZ3HvEbJ2cuc",
+        "resource_id": "order-b",
+        "revision": 2,
+        "schema": "retail-commit-v1",
+        "subject": "bob",
+        "tool": "modify_pending_order_address"
+      },
+      "signature": "yHvSJVuydrCOf2yYQPvq497xjTfa1MurvlF/wvEUaXJTa2Wy9gVTyskDZNL4r1U/RmSgo3bQElOhxL+Oyl6yBw=="
+    },
+    {
+      "payload": {
+        "fingerprint": "bf0a98e3b015f88ddd76f393b76936281b8fbf67cdd83df5c1f19678fca159ea",
+        "proposal_id": "Sare0pja6qU4lbNlHQ7TdC6APMiTK2lBeW9Y5RAHY9M",
+        "resource_id": "order-a",
+        "revision": 2,
+        "schema": "retail-commit-v1",
+        "subject": "alice",
+        "tool": "modify_pending_order_address"
+      },
+      "signature": "OV10ER8Td4fL3molSYaquL6om2hh9+ySxltYXpd9Z9Y3/OazDhxTd/K4wcKy80gNfl3ad2po8l1KNM3G4pGUCQ=="
+    }
+  ],
+  "public_key": "WYJ61EhSc9+QQQp2S0yAK9+NmKsStLusa/9XeDQFgiY=",
+  "audit_counts": {
+    "approved": 2,
+    "committed": 2,
+    "declined": 1,
+    "proposed": 3
+  },
+  "snapshot": {
+    "order-a": {
+      "address": {
+        "address1": "55 Birch Ave",
+        "address2": "",
+        "city": "Example",
+        "country": "USA",
+        "state": "CA",
+        "zip": "90000"
+      },
+      "revision": 2
+    },
+    "order-b": {
+      "address": {
+        "address1": "18 Cedar Ave",
+        "address2": "",
+        "city": "Example",
+        "country": "USA",
+        "state": "CA",
+        "zip": "90000"
+      },
+      "revision": 2
+    }
+  },
+  "model_sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+  "server_sha256": "09da7caee3d6e9df03b90f118af56d69b0479acfe0ed0e38cf3d22632e30303d"
+}

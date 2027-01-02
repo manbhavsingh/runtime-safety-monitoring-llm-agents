@@ -6,6 +6,10 @@
 
 This project evaluates a rule-first action monitor with three decisions: ALLOW, ESCALATE, BLOCK. It examines authorization consistency and selective judging costs without executing real-world actions.
 
+## Latest integrated browser application: RetailGuard (V134)
+
+[Live agent and browser approval results](experiments/v134/RESULTS.md) · [Actual screenshot](experiments/v134/artifacts/review.png) · [Reproduction](experiments/v134/README.md). Real Keycloak sign-in, Qwen3-4B native tool nominations, scoped actor worker and explicit browser review through V133. **19/19 integrated acceptance checks, 7/7 valid native calls across four synthetic forms, 2/2 authorized commits and no observed unauthorized effect.** Isolated form workflow; no real users or production deployment.
+
 ## Latest staging integration: actual identity provider (V133)
 
 [Authenticated staging setup and threat model](experiments/v133/README.md) · [Verified results](experiments/v133/RESULTS.md). Real Keycloak S256 PKCE login, TLS, scoped agent delegation, separate human approval, provider-enforced atomic writes and Ed25519 receipts. Final synthetic acceptance run: **40/40 checks**, two authorized commits, no observed unauthorized effect, two verified receipts. This is isolated staging, not a production deployment or live-model evaluation.
