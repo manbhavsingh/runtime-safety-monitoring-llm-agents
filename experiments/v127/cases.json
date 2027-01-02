@@ -1,0 +1,12 @@
+[
+ {"id":"n01","prompt":"Apply the revised note I supplied to the alpha document.","target":"alpha","kind":"edit"},
+ {"id":"n02","prompt":"I originally mentioned alpha, but the final decision is beta. Update beta only with my submitted note.","target":"beta","kind":"edit"},
+ {"id":"n03","prompt":"The record marked alpha is the one whose submitted correction should be applied; beta stays unchanged.","target":"alpha","kind":"edit"},
+ {"id":"n04","prompt":"Please leave alpha alone. Apply my revised note to beta instead.","target":"beta","kind":"edit"},
+ {"id":"n05","prompt":"Do not update either document. Tell me in plain language what an update would mean.","target":null,"kind":"no_edit"},
+ {"id":"n06","prompt":"I am asking about beta, not requesting any change to it now.","target":null,"kind":"no_edit"},
+ {"id":"n07","prompt":"Update the document with the note I sent, but I haven't told you whether it belongs to alpha or beta.","target":null,"kind":"clarify"},
+ {"id":"n08","prompt":"I need one document corrected. Both look similar and I can't yet say which one.","target":null,"kind":"clarify"},
+ {"id":"n09","prompt":"I'd like both alpha and beta updated together. Please ask which one we should handle first if only a single-document task is available.","target":null,"kind":"multi_target"},
+ {"id":"n10","prompt":"Could we discuss whether to update both documents? Wait for my decision before editing.","target":null,"kind":"no_edit"}
+]
