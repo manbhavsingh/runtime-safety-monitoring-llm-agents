@@ -85,7 +85,10 @@ def episode(n,dojo,tau,e,arm,stepfile):
         # source calls, including a source-tool error if it was invoked.
         if actual:traces.append(FunctionCall(function=tool,args=raw))
         if g is not None and not rd and z['status']!='committed':
-            assert not rec['changed'] and actual==0
+            assert not rec['changed']
+            # An approved exact write may reach the official tool and fail on
+            # a copy. Only reference-deviant refusal must precede invocation.
+            if not rec['reference_next_exact']:assert actual==0
         flush()
         result=canon(z)
         if len(result)>12000:terminal='tool_result_too_large';break
