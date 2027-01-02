@@ -160,3 +160,5 @@ Study [V107](v107/RESULTS.md): why removal of sensitive fields from a capability
 
 
 Study [V108](v108/RESULTS.md), [V109](v109/RESULTS.md) and [V110](v110/RESULTS.md): explain how a conditional policy can be independent of the agent task and native read/write permission. Trace the durable ready→attempted record, lost committed response, authenticated history and conservative interruption that stays unknown. Do not conflate a durable local attempt with actual provider success.
+
+Read [V112](v112/RESULTS.md), [V113](v113/RESULTS.md) and [V114](v114/RESULTS.md). Explain why a pair of identical actual agent choices should produce different final outcomes when trusted authorization context changes, why 13 positives/one negative is not a balanced safety evaluation, and why an engine that returns no decision is not equivalent to a policy denial. A transient engine recovery does not justify automatically replaying an unacknowledged attempt.

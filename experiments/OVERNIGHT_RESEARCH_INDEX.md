@@ -218,4 +218,6 @@ reviews. Use the qualified results, not the highest AUC alone.
 
 - [V108](v108/RESULTS.md): V103 native policy + verified conditional witness provider integration, seven tests. [V109](v109/RESULTS.md): 42 schedules, 12 verified effects, 36 bare native guards denied, 444 actual Checks. [V110](v110/RESULTS.md): nine tests and 30 durable one-shot schedules, 18 verified effects, 30 further dispatches denied, 354 actual Checks.
 
-- [V111](v111/RESULTS.md): fresh pinned local CPU 29 focused tests, exact 102 rows; private Kaggle reproduction running. [V112](v112/RESULTS.md): 56 paired replays of actual archived 4B nominations and reused official policy keys; 13/13 useful effects retained with positive context and zero with negative.
+- [V111](v111/RESULTS.md): fresh pinned local and private Kaggle CPU 29 focused tests, exact 102 semantic rows, downloaded 15 output files independently verified. [V112](v112/RESULTS.md): 56 paired replays of actual archived 4B nominations and reused official policy keys; 13/13 useful effects retained with positive context and zero with negative.
+
+- [V113](v113/RESULTS.md): 14 new explicit runtime-context source assertions (13 positive/1 negative), all source labels match, 13 verified effects, 0/1 negative and 0/14 missing effects; 346 actual Checks. [V114](v114/RESULTS.md): five focused independent actual local-engine/transport fault tests, no effect, unknown delivery not replayed.
