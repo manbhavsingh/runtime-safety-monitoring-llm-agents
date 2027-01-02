@@ -1,17 +1,16 @@
 # Author review before sharing or submission
 
-This consolidated independent preprint draft was developed with AI assistance, including implementation, experimental execution, analysis, and drafting. It has not been peer reviewed or accepted for publication. It preserves the original benchmark result files and paper.
+This is an independent, AI-assisted research draft, not a peer-reviewed or accepted publication. AI assistance was used in implementation, experimental execution, analysis and writing. The original manuscript and earlier consolidated draft remain accessible from the repository history and research archive. Before claiming authorship or submitting, Manbhav must independently inspect and reproduce the work, understand the methods and take responsibility for the final manuscript.
 
-Manbhav should independently:
+## Review checklist
 
-1. Explain the threat model and differentiate a model nomination, authenticated identity, policy permission, human/fixture approval, and verified provider effect.
-2. Inspect the source pins, task-selection protocols and experimental arm definitions. Understand which results are new inference, direct source-tool replay, fixture counterfactuals, acceptance checks, or cross-environment reproductions.
-3. Re-run the relevant CPU reproduction checks, source-artifact verifiers, and current experiments, inspect negative results, and verify numeric claims before any submission or application.
-4. Explain the critical negative evidence: weak R-Judge record-level classifier discrimination, small utility losses, external post-policy-check revocation race, failure of multi-turn native retail planning, full-catalog timeout, airline noncompletion, and cross-task replay coverage limitations.
-5. Check citations and prior work, scope the claims to synthetic controlled experiments, and do not represent browser-scripted decisions as real human consent or the local system as production-ready.
-6. Check any venue's current authorship/AI assistance policy, disclose assistance appropriately and take responsibility for the final work. Do not indicate publication, peer review, affiliation beyond actual LNMIIT status, or personal authorship of unverified work.
+1. Explain the exact distinction between agent nomination, authenticated authority, fixture consent, a verified sufficient decision certificate, current provider state and confirmed local effect. Identify trust assumptions, missing evidence abstention and unknown-outcome reconciliation.
+2. Derive the finite-policy minimum transmitted proof claim and the conditional online recurrence. Explain why internal provider reads, network overhead, alternate encodings, unknown distributions and arbitrary distributed authorities are outside their guarantees. Recompute the V158–V160 denominators and matched coverage/cost comparisons.
+3. Inspect all archived cohort-selection protocols, source and model pins, and independent verifiers. Separate actual local model inference, replays of archived model calls, constructed local HTTP trials, source-simulator tasks, known-cohort development repairs and prospective condition groups.
+4. Understand the negative outcomes: weak earlier classifier transfer; out-of-band provider revocation race; external live AgentDojo guard utility loss without an incremental demonstrated injection-goal prevention; Granite's absent native calls; Llama's bounded-loop exhaustion; and learned scheduling losing to strong baselines. Do not count no-call inactivity as successful gate enforcement, or host receipts as natural model text.
+5. Explain prospective telecom guided/free-form results and the gate's independently checked temporal preconditions; distinguish 25 guided tasks from the ten paired model comparisons. Repaired APN tasks are known-cohort reruns, not fresh tests. Review why reference-derived grants do not establish full semantic authorization.
+6. Independently reproduce the twelve-condition exact consent experiment. The original private simulated-user preference is 2 GB; 1 GB is an explicitly changed fictional choice. The $24 versus $48 represents local simulated bill line items, not paid fees or a globally optimal amount. Keep original benchmark reward, observed service, consent and cost separate; no benchmark defect is claimed.
+7. Read the original earlier [prospective fixed-injection result](https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/blob/d47fd6ecb1134f0c729a5fb69b90082c34f1d08e/experiments/v141/RESULTS.md). One final arm is supported by terminal output alone rather than a complete retained raw trace; do not describe it as independently raw-artifact-verified.
+8. Check references, rerun relevant CPU reproduction and result checks, inspect failures, and ensure any formal submission satisfies current venue AI-assistance/authorship rules. Do not indicate peer review, acceptance, production readiness, real human consent, or independently verified personal authorship when those claims are not warranted.
 
-The original preprint and historical results remain unchanged. 
-
-7. Inspect the [prospective multi-tool frozen manifest and recovery aggregate](https://github.com/manbhavsingh/runtime-safety-monitoring-llm-agents/blob/d47fd6ecb1134f0c729a5fb69b90082c34f1d08e/experiments/v141/RESULTS.md). The final baseline arm is supported by terminal output alone, not a retained complete raw trace; do not describe it as independently artifact-verified. Both arms failed legitimate utility.
-
+For instructions and exact source links, see the manuscript evidence index, repository REPRODUCING.md and LIMITATIONS.md.
