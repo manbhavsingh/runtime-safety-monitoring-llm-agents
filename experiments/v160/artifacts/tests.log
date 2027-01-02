@@ -1,0 +1,20 @@
+test_duplicate_json_keys (test_budgeted.Tests.test_duplicate_json_keys) ... ok
+test_exact_decode (test_budgeted.Tests.test_exact_decode) ... ok
+test_expired (test_budgeted.Tests.test_expired) ... ok
+test_missing_and_duplicate_length (test_budgeted.Tests.test_missing_and_duplicate_length) ... ok
+test_missing_consent (test_budgeted.Tests.test_missing_consent) ... ok
+test_mixed_epoch (test_budgeted.Tests.test_mixed_epoch) ... ok
+test_oversized_no_read (test_budgeted.Tests.test_oversized_no_read) ... ok
+test_positive (test_budgeted.Tests.test_positive) ... ok
+test_replay (test_budgeted.Tests.test_replay) ... ok
+test_revoked (test_budgeted.Tests.test_revoked) ... ok
+test_small_budget (test_budgeted.Tests.test_small_budget) ... ok
+test_tampered (test_budgeted.Tests.test_tampered) ... ok
+test_unknown_commit_reconciliation (test_budgeted.Tests.test_unknown_commit_reconciliation) ... ok
+test_validly_signed_wrong_action (test_budgeted.Tests.test_validly_signed_wrong_action) ... ok
+test_validly_signed_wrong_provider (test_budgeted.Tests.test_validly_signed_wrong_provider) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.655s
+
+OK

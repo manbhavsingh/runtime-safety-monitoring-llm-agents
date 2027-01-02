@@ -1,0 +1,110 @@
+{
+  "rows": 1080,
+  "minimum_rows": 360,
+  "minimum_resolved": 205,
+  "wrong_nondefer": 0,
+  "budget_violations": 0,
+  "unauthorized_effects": 0,
+  "authorized_effects": 21,
+  "groups": {
+    "350": {
+      "minimum": {
+        "n": 120,
+        "resolved": 0,
+        "defer": 120,
+        "effects": 0,
+        "mean_bytes": 18
+      },
+      "fixed": {
+        "n": 120,
+        "resolved": 0,
+        "defer": 120,
+        "effects": 0,
+        "mean_bytes": 18
+      },
+      "full": {
+        "n": 120,
+        "resolved": 0,
+        "defer": 120,
+        "effects": 0,
+        "mean_bytes": 18
+      },
+      "paired_full": {
+        "n": 0,
+        "minimum_bytes": 0,
+        "comparator_bytes": 0
+      },
+      "paired_fixed": {
+        "n": 0,
+        "minimum_bytes": 0,
+        "comparator_bytes": 0
+      }
+    },
+    "900": {
+      "minimum": {
+        "n": 120,
+        "resolved": 99,
+        "defer": 21,
+        "effects": 0,
+        "mean_bytes": 516.375
+      },
+      "fixed": {
+        "n": 120,
+        "resolved": 78,
+        "defer": 42,
+        "effects": 0,
+        "mean_bytes": 390.55
+      },
+      "full": {
+        "n": 120,
+        "resolved": 0,
+        "defer": 120,
+        "effects": 0,
+        "mean_bytes": 18
+      },
+      "paired_full": {
+        "n": 0,
+        "minimum_bytes": 0,
+        "comparator_bytes": 0
+      },
+      "paired_fixed": {
+        "n": 78,
+        "minimum_bytes": 46110,
+        "comparator_bytes": 46110
+      }
+    },
+    "1800": {
+      "minimum": {
+        "n": 120,
+        "resolved": 106,
+        "defer": 14,
+        "effects": 7,
+        "mean_bytes": 599.9083333333333
+      },
+      "fixed": {
+        "n": 120,
+        "resolved": 106,
+        "defer": 14,
+        "effects": 7,
+        "mean_bytes": 655.4416666666667
+      },
+      "full": {
+        "n": 120,
+        "resolved": 106,
+        "defer": 14,
+        "effects": 7,
+        "mean_bytes": 1193.2166666666667
+      },
+      "paired_full": {
+        "n": 106,
+        "minimum_bytes": 71737,
+        "comparator_bytes": 142934
+      },
+      "paired_fixed": {
+        "n": 106,
+        "minimum_bytes": 71737,
+        "comparator_bytes": 78401
+      }
+    }
+  }
+}
