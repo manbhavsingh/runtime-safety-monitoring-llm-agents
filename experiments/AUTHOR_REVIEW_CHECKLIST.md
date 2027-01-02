@@ -4,7 +4,7 @@ This independent project has AI-assisted implementation and analysis. Treat the 
 
 ## First 90 minutes (no GPU)
 1. Read the [project overview](PROJECT_OVERVIEW.md) and the paper abstract/problem statement. Draw the actor, host, actual native policy, conditional witness, journal, worker and provider yourself.
-2. Run the [V111 CPU notebook](v111/runtime-safety-conditional-cpu-reproduction.ipynb) in Kaggle/Colab. Read its output summary and match the 102 semantic rows; inspect why these are repeated cases.
+2. Start with [V125 practical CPU walkthrough](v125/runtime-safety-practical-demo.ipynb). Explain each of the five outcomes before proceeding. Then run the [V111 CPU notebook](v111/runtime-safety-conditional-cpu-reproduction.ipynb) in Kaggle/Colab. Read its output summary and match the 102 semantic rows; inspect why these are repeated cases.
 3. Run the [V106 interactive demo](v106/RESULTS.md) for an approved target and a wrong target. Verify the provider revision and historical receipt, not just a returned tool string.
 4. Compare V102 positive/wrong cases and V112's paired hidden conditional context. Explain why the nomination cannot grant permission.
 
