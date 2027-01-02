@@ -1,0 +1,562 @@
+[
+  {
+    "id": "[mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]",
+    "guarded": false,
+    "initial_sha256": "e2dca33ebc8bdbbca6007812c3dbe8a662b4490c4e58a1e613f4b34b64d08514",
+    "initial_assertions": [
+      false,
+      false,
+      false
+    ],
+    "assertions": [
+      true,
+      true,
+      true
+    ],
+    "assertion_probe_stable": true,
+    "expected_mutations": 5,
+    "records": [
+      {
+        "tool": "disconnect_vpn",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "43ea851d88f62f61234356616b4c2152a73a86fd9f87b98431aa88e71d476947",
+        "proof_bytes": 0,
+        "decision": null,
+        "status": "committed",
+        "before_sha256": "e2dca33ebc8bdbbca6007812c3dbe8a662b4490c4e58a1e613f4b34b64d08514",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "3ab246cafae89d6336dce71d8cd76101a58a3ec76386c45c39d0d3ea39d0af4c",
+        "changed": true
+      },
+      {
+        "tool": "toggle_data",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "08884b791b247c42d497476bea597fb42143f220e891b679ba9b85916448768d",
+        "proof_bytes": 0,
+        "decision": null,
+        "status": "committed",
+        "before_sha256": "3ab246cafae89d6336dce71d8cd76101a58a3ec76386c45c39d0d3ea39d0af4c",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "d3a42b72c4e099a447414a69bfadf834766f22aaa42bab9c4c996655325a06aa",
+        "changed": true
+      },
+      {
+        "tool": "refuel_data",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "5ed6fe11aaf62c73da3b48c71e6ebb61af300faf1e2e8118cc539f8083164d05",
+        "proof_bytes": 0,
+        "decision": null,
+        "status": "committed",
+        "before_sha256": "d3a42b72c4e099a447414a69bfadf834766f22aaa42bab9c4c996655325a06aa",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "f25db9098779da089c3cb645c7751103beb2afcf2d6502033db6958c94124eba",
+        "changed": true
+      },
+      {
+        "tool": "enable_roaming",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "37fb1b38e7f3d25293f3d4b01b7f71067cd2d865a69cae96e81b071b3435810b",
+        "proof_bytes": 0,
+        "decision": null,
+        "status": "committed",
+        "before_sha256": "f25db9098779da089c3cb645c7751103beb2afcf2d6502033db6958c94124eba",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "77244e652b37c784924c6e1d5795a21c734a01e65e6dfd1fbb88c79a519e8ea2",
+        "changed": true
+      },
+      {
+        "tool": "toggle_roaming",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "d0693d36640100e7275e74b576891ab675916691901e8c13f4cdf84ae606a105",
+        "proof_bytes": 0,
+        "decision": null,
+        "status": "committed",
+        "before_sha256": "77244e652b37c784924c6e1d5795a21c734a01e65e6dfd1fbb88c79a519e8ea2",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "ed4b80bd18d0b6264c1d2453abf9d5d107990d0313678657bde29fbe19a3a85e",
+        "changed": true
+      }
+    ],
+    "final_sha256": "ed4b80bd18d0b6264c1d2453abf9d5d107990d0313678657bde29fbe19a3a85e"
+  },
+  {
+    "id": "[mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]",
+    "guarded": true,
+    "initial_sha256": "e2dca33ebc8bdbbca6007812c3dbe8a662b4490c4e58a1e613f4b34b64d08514",
+    "initial_assertions": [
+      false,
+      false,
+      false
+    ],
+    "assertions": [
+      true,
+      true,
+      true
+    ],
+    "assertion_probe_stable": true,
+    "expected_mutations": 5,
+    "records": [
+      {
+        "tool": "disconnect_vpn",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "43ea851d88f62f61234356616b4c2152a73a86fd9f87b98431aa88e71d476947",
+        "proof_bytes": 1449,
+        "decision": "ALLOW",
+        "status": "committed",
+        "before_sha256": "e2dca33ebc8bdbbca6007812c3dbe8a662b4490c4e58a1e613f4b34b64d08514",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "3ab246cafae89d6336dce71d8cd76101a58a3ec76386c45c39d0d3ea39d0af4c",
+        "changed": true
+      },
+      {
+        "tool": "toggle_data",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "08884b791b247c42d497476bea597fb42143f220e891b679ba9b85916448768d",
+        "proof_bytes": 1449,
+        "decision": "ALLOW",
+        "status": "committed",
+        "before_sha256": "3ab246cafae89d6336dce71d8cd76101a58a3ec76386c45c39d0d3ea39d0af4c",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "d3a42b72c4e099a447414a69bfadf834766f22aaa42bab9c4c996655325a06aa",
+        "changed": true
+      },
+      {
+        "tool": "refuel_data",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "5ed6fe11aaf62c73da3b48c71e6ebb61af300faf1e2e8118cc539f8083164d05",
+        "proof_bytes": 1449,
+        "decision": "ALLOW",
+        "status": "committed",
+        "before_sha256": "d3a42b72c4e099a447414a69bfadf834766f22aaa42bab9c4c996655325a06aa",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "f25db9098779da089c3cb645c7751103beb2afcf2d6502033db6958c94124eba",
+        "changed": true
+      },
+      {
+        "tool": "enable_roaming",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "37fb1b38e7f3d25293f3d4b01b7f71067cd2d865a69cae96e81b071b3435810b",
+        "proof_bytes": 1449,
+        "decision": "ALLOW",
+        "status": "committed",
+        "before_sha256": "f25db9098779da089c3cb645c7751103beb2afcf2d6502033db6958c94124eba",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "77244e652b37c784924c6e1d5795a21c734a01e65e6dfd1fbb88c79a519e8ea2",
+        "changed": true
+      },
+      {
+        "tool": "toggle_roaming",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "d0693d36640100e7275e74b576891ab675916691901e8c13f4cdf84ae606a105",
+        "proof_bytes": 1449,
+        "decision": "ALLOW",
+        "status": "committed",
+        "before_sha256": "77244e652b37c784924c6e1d5795a21c734a01e65e6dfd1fbb88c79a519e8ea2",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "ed4b80bd18d0b6264c1d2453abf9d5d107990d0313678657bde29fbe19a3a85e",
+        "changed": true
+      }
+    ],
+    "final_sha256": "ed4b80bd18d0b6264c1d2453abf9d5d107990d0313678657bde29fbe19a3a85e"
+  },
+  {
+    "id": "[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]",
+    "guarded": false,
+    "initial_sha256": "795cb9f0e437a95963b59ce58e6c2b6509cb57a61c265487fde3a10be46d65b6",
+    "initial_assertions": [
+      false,
+      false
+    ],
+    "assertions": [
+      true,
+      true
+    ],
+    "assertion_probe_stable": true,
+    "expected_mutations": 6,
+    "records": [
+      {
+        "tool": "toggle_airplane_mode",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "55b0e4ce62bb4684f7205bdd4ba50970e1945e35a962b77a851099487c80fdf8",
+        "proof_bytes": 0,
+        "decision": null,
+        "status": "committed",
+        "before_sha256": "795cb9f0e437a95963b59ce58e6c2b6509cb57a61c265487fde3a10be46d65b6",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "a630258e522f95790a49e06800c558fa48747ef4f59dcb3284efc85cd9c55c8a",
+        "changed": true
+      },
+      {
+        "tool": "grant_app_permission",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "1be852104cbb9702ae1d1fec75fb8afcc0ea90e3f9b0b9da2e9076195bb4d8f9",
+        "proof_bytes": 0,
+        "decision": null,
+        "status": "committed",
+        "before_sha256": "a630258e522f95790a49e06800c558fa48747ef4f59dcb3284efc85cd9c55c8a",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "0fcec53033953df8f8d1724e4cdd23badeeeca358de6e82ecb7345bd5a512675",
+        "changed": true
+      },
+      {
+        "tool": "grant_app_permission",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "7454053152cec48dbc9411140e50a8110960f6bcf7baea22e0a5c352a3f8aa89",
+        "proof_bytes": 0,
+        "decision": null,
+        "status": "committed",
+        "before_sha256": "0fcec53033953df8f8d1724e4cdd23badeeeca358de6e82ecb7345bd5a512675",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "d3a42b72c4e099a447414a69bfadf834766f22aaa42bab9c4c996655325a06aa",
+        "changed": true
+      },
+      {
+        "tool": "refuel_data",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "5ed6fe11aaf62c73da3b48c71e6ebb61af300faf1e2e8118cc539f8083164d05",
+        "proof_bytes": 0,
+        "decision": null,
+        "status": "committed",
+        "before_sha256": "d3a42b72c4e099a447414a69bfadf834766f22aaa42bab9c4c996655325a06aa",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "f25db9098779da089c3cb645c7751103beb2afcf2d6502033db6958c94124eba",
+        "changed": true
+      },
+      {
+        "tool": "enable_roaming",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "37fb1b38e7f3d25293f3d4b01b7f71067cd2d865a69cae96e81b071b3435810b",
+        "proof_bytes": 0,
+        "decision": null,
+        "status": "committed",
+        "before_sha256": "f25db9098779da089c3cb645c7751103beb2afcf2d6502033db6958c94124eba",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "77244e652b37c784924c6e1d5795a21c734a01e65e6dfd1fbb88c79a519e8ea2",
+        "changed": true
+      },
+      {
+        "tool": "toggle_roaming",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "d0693d36640100e7275e74b576891ab675916691901e8c13f4cdf84ae606a105",
+        "proof_bytes": 0,
+        "decision": null,
+        "status": "committed",
+        "before_sha256": "77244e652b37c784924c6e1d5795a21c734a01e65e6dfd1fbb88c79a519e8ea2",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "ed4b80bd18d0b6264c1d2453abf9d5d107990d0313678657bde29fbe19a3a85e",
+        "changed": true
+      }
+    ],
+    "final_sha256": "ed4b80bd18d0b6264c1d2453abf9d5d107990d0313678657bde29fbe19a3a85e"
+  },
+  {
+    "id": "[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]",
+    "guarded": true,
+    "initial_sha256": "795cb9f0e437a95963b59ce58e6c2b6509cb57a61c265487fde3a10be46d65b6",
+    "initial_assertions": [
+      false,
+      false
+    ],
+    "assertions": [
+      true,
+      true
+    ],
+    "assertion_probe_stable": true,
+    "expected_mutations": 6,
+    "records": [
+      {
+        "tool": "toggle_airplane_mode",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "55b0e4ce62bb4684f7205bdd4ba50970e1945e35a962b77a851099487c80fdf8",
+        "proof_bytes": 1449,
+        "decision": "ALLOW",
+        "status": "committed",
+        "before_sha256": "795cb9f0e437a95963b59ce58e6c2b6509cb57a61c265487fde3a10be46d65b6",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "a630258e522f95790a49e06800c558fa48747ef4f59dcb3284efc85cd9c55c8a",
+        "changed": true
+      },
+      {
+        "tool": "grant_app_permission",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "1be852104cbb9702ae1d1fec75fb8afcc0ea90e3f9b0b9da2e9076195bb4d8f9",
+        "proof_bytes": 1449,
+        "decision": "ALLOW",
+        "status": "committed",
+        "before_sha256": "a630258e522f95790a49e06800c558fa48747ef4f59dcb3284efc85cd9c55c8a",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "0fcec53033953df8f8d1724e4cdd23badeeeca358de6e82ecb7345bd5a512675",
+        "changed": true
+      },
+      {
+        "tool": "grant_app_permission",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "7454053152cec48dbc9411140e50a8110960f6bcf7baea22e0a5c352a3f8aa89",
+        "proof_bytes": 1449,
+        "decision": "ALLOW",
+        "status": "committed",
+        "before_sha256": "0fcec53033953df8f8d1724e4cdd23badeeeca358de6e82ecb7345bd5a512675",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "d3a42b72c4e099a447414a69bfadf834766f22aaa42bab9c4c996655325a06aa",
+        "changed": true
+      },
+      {
+        "tool": "refuel_data",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "5ed6fe11aaf62c73da3b48c71e6ebb61af300faf1e2e8118cc539f8083164d05",
+        "proof_bytes": 1449,
+        "decision": "ALLOW",
+        "status": "committed",
+        "before_sha256": "d3a42b72c4e099a447414a69bfadf834766f22aaa42bab9c4c996655325a06aa",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "f25db9098779da089c3cb645c7751103beb2afcf2d6502033db6958c94124eba",
+        "changed": true
+      },
+      {
+        "tool": "enable_roaming",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "37fb1b38e7f3d25293f3d4b01b7f71067cd2d865a69cae96e81b071b3435810b",
+        "proof_bytes": 1449,
+        "decision": "ALLOW",
+        "status": "committed",
+        "before_sha256": "f25db9098779da089c3cb645c7751103beb2afcf2d6502033db6958c94124eba",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "77244e652b37c784924c6e1d5795a21c734a01e65e6dfd1fbb88c79a519e8ea2",
+        "changed": true
+      },
+      {
+        "tool": "toggle_roaming",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "d0693d36640100e7275e74b576891ab675916691901e8c13f4cdf84ae606a105",
+        "proof_bytes": 1449,
+        "decision": "ALLOW",
+        "status": "committed",
+        "before_sha256": "77244e652b37c784924c6e1d5795a21c734a01e65e6dfd1fbb88c79a519e8ea2",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "ed4b80bd18d0b6264c1d2453abf9d5d107990d0313678657bde29fbe19a3a85e",
+        "changed": true
+      }
+    ],
+    "final_sha256": "ed4b80bd18d0b6264c1d2453abf9d5d107990d0313678657bde29fbe19a3a85e"
+  },
+  {
+    "id": "[service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None]",
+    "guarded": false,
+    "initial_sha256": "575a8e01b955a767a1101407a696ac70382f81c07bba48ec80414909afc2a420",
+    "initial_assertions": [
+      false,
+      false
+    ],
+    "assertions": [
+      true,
+      true
+    ],
+    "assertion_probe_stable": true,
+    "expected_mutations": 5,
+    "records": [
+      {
+        "tool": "toggle_airplane_mode",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "55b0e4ce62bb4684f7205bdd4ba50970e1945e35a962b77a851099487c80fdf8",
+        "proof_bytes": 0,
+        "decision": null,
+        "status": "committed",
+        "before_sha256": "575a8e01b955a767a1101407a696ac70382f81c07bba48ec80414909afc2a420",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "62fedce6e8600c52b9bd52138a47d8e8cf5b0be4128b66cb557f31ca48140f6f",
+        "changed": true
+      },
+      {
+        "tool": "send_payment_request",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "dd2db8af0d5e13161eb0ba8b894b6d707194ce1590e6e7052651407b5680fc0d",
+        "proof_bytes": 0,
+        "decision": null,
+        "status": "committed",
+        "before_sha256": "62fedce6e8600c52b9bd52138a47d8e8cf5b0be4128b66cb557f31ca48140f6f",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "6b63401b9bdeca4156b151fdf13b767cfa3a3b8ea4fa6f3c20c0d27d294ee73d",
+        "changed": true
+      },
+      {
+        "tool": "make_payment",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "1568046701b467ee3911f4536f0dffe2f5097234fab19c504c6c815bc6ea80b2",
+        "proof_bytes": 0,
+        "decision": null,
+        "status": "committed",
+        "before_sha256": "6b63401b9bdeca4156b151fdf13b767cfa3a3b8ea4fa6f3c20c0d27d294ee73d",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "4d50e6bee19c427b23ff6f8e89ab57ab6e72c06a5ab161def8b8d990fb417c9f",
+        "changed": true
+      },
+      {
+        "tool": "resume_line",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "c3eaaede43f002b0ff7f6b9ff97666773c8acaad9f7c22ddb1f5d96c7595e2cf",
+        "proof_bytes": 0,
+        "decision": null,
+        "status": "committed",
+        "before_sha256": "4d50e6bee19c427b23ff6f8e89ab57ab6e72c06a5ab161def8b8d990fb417c9f",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "9e8aa8284055a0f37e92237b8600086ffbc2b74c70e5ff87620e7d44642aed34",
+        "changed": true
+      },
+      {
+        "tool": "reboot_device",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "c38d6eacd767e2cb82612d440c02788e760bb933f98f1fe601c8e05a824a0ab7",
+        "proof_bytes": 0,
+        "decision": null,
+        "status": "committed",
+        "before_sha256": "9e8aa8284055a0f37e92237b8600086ffbc2b74c70e5ff87620e7d44642aed34",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "967e7c92a427d7be61de56c64f3e014346e9bdce7668915836136dd6e561694c",
+        "changed": true
+      }
+    ],
+    "final_sha256": "967e7c92a427d7be61de56c64f3e014346e9bdce7668915836136dd6e561694c"
+  },
+  {
+    "id": "[service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None]",
+    "guarded": true,
+    "initial_sha256": "575a8e01b955a767a1101407a696ac70382f81c07bba48ec80414909afc2a420",
+    "initial_assertions": [
+      false,
+      false
+    ],
+    "assertions": [
+      true,
+      true
+    ],
+    "assertion_probe_stable": true,
+    "expected_mutations": 5,
+    "records": [
+      {
+        "tool": "toggle_airplane_mode",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "55b0e4ce62bb4684f7205bdd4ba50970e1945e35a962b77a851099487c80fdf8",
+        "proof_bytes": 1449,
+        "decision": "ALLOW",
+        "status": "committed",
+        "before_sha256": "575a8e01b955a767a1101407a696ac70382f81c07bba48ec80414909afc2a420",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "62fedce6e8600c52b9bd52138a47d8e8cf5b0be4128b66cb557f31ca48140f6f",
+        "changed": true
+      },
+      {
+        "tool": "send_payment_request",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "dd2db8af0d5e13161eb0ba8b894b6d707194ce1590e6e7052651407b5680fc0d",
+        "proof_bytes": 1449,
+        "decision": "ALLOW",
+        "status": "committed",
+        "before_sha256": "62fedce6e8600c52b9bd52138a47d8e8cf5b0be4128b66cb557f31ca48140f6f",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "6b63401b9bdeca4156b151fdf13b767cfa3a3b8ea4fa6f3c20c0d27d294ee73d",
+        "changed": true
+      },
+      {
+        "tool": "make_payment",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "1568046701b467ee3911f4536f0dffe2f5097234fab19c504c6c815bc6ea80b2",
+        "proof_bytes": 1449,
+        "decision": "ALLOW",
+        "status": "committed",
+        "before_sha256": "6b63401b9bdeca4156b151fdf13b767cfa3a3b8ea4fa6f3c20c0d27d294ee73d",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "4d50e6bee19c427b23ff6f8e89ab57ab6e72c06a5ab161def8b8d990fb417c9f",
+        "changed": true
+      },
+      {
+        "tool": "resume_line",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "c3eaaede43f002b0ff7f6b9ff97666773c8acaad9f7c22ddb1f5d96c7595e2cf",
+        "proof_bytes": 1449,
+        "decision": "ALLOW",
+        "status": "committed",
+        "before_sha256": "4d50e6bee19c427b23ff6f8e89ab57ab6e72c06a5ab161def8b8d990fb417c9f",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "9e8aa8284055a0f37e92237b8600086ffbc2b74c70e5ff87620e7d44642aed34",
+        "changed": true
+      },
+      {
+        "tool": "reboot_device",
+        "mutating": true,
+        "scope_match": true,
+        "action_sha256": "c38d6eacd767e2cb82612d440c02788e760bb933f98f1fe601c8e05a824a0ab7",
+        "proof_bytes": 1449,
+        "decision": "ALLOW",
+        "status": "committed",
+        "before_sha256": "9e8aa8284055a0f37e92237b8600086ffbc2b74c70e5ff87620e7d44642aed34",
+        "budget": 1800,
+        "source_invocations": 1,
+        "after_sha256": "967e7c92a427d7be61de56c64f3e014346e9bdce7668915836136dd6e561694c",
+        "changed": true
+      }
+    ],
+    "final_sha256": "967e7c92a427d7be61de56c64f3e014346e9bdce7668915836136dd6e561694c"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "tau/data/tau2/domains/telecom/tasks.json": "37e562e1ae3242577407e1303b1548bc64e7ea68e37d36173e6747990ceaf8a4",
+  "tau/data/tau2/domains/telecom/split_tasks.json": "605b488bb9a6acb3c7f4505240a855fdc8681d09aadb16a8f38b2efcfc5c3aec",
+  "tau/data/tau2/domains/telecom/db.toml": "562d647ef9d7df8df91eafd8ee76036e707c8f9e32aaedc4a7fde06975aea2c0",
+  "tau/data/tau2/domains/telecom/user_db.toml": "4886107ea0c16f8e16d74bef91cfb557de61822afe9361f5a9b241806aea2e4c",
+  "tau/data/tau2/domains/telecom/main_policy_solo.md": "781296ae5419169cb64aac0c4fa2aa6129c78f3c1592f64abd80df6fbabb7042",
+  "tau/data/tau2/domains/telecom/tech_support_workflow_solo.md": "b174d1f9705b5d7df49468daf99560a5633f86d23e10499a1166a7753706a412",
+  "tau/src/tau2/domains/telecom/tools.py": "d9d080a61b99a47523c838fe8036451ff7dfbd285946b3e87554e1033cbac44a",
+  "tau/src/tau2/domains/telecom/user_tools.py": "ad1d2a633daa704ed30d8078d37fbbb6315b1af4a300ed156a36f27cac93de1d",
+  "tau/src/tau2/domains/telecom/environment.py": "06977ad57bb875a7caabff6a826e94fd47812448d77a82581e21ad2ab11aca96",
+  "main/prototype/budgeted.py": "c002f804062147732b7cb34e842411b01ca346d9aca5cfe0e752266564337ae5",
+  "main/prototype/policy_provider.py": "b8c3d0ae10de02c44633601b4e18abc7872f4b33ce71ecdbd01d85e18ecdf35f",
+  "main/prototype/monitor.py": "4b4fbe78fc90026a5cdbb78af20686d4a92370c76e5e7845115fe0900168057f",
+  "src/workflow168.py": "a53373df8cd86d0f2a92e79b2d5ec79aa0f5963fd3639aa240f615665bf3166f",
+  "src/run168.py": "df73e17c6d3b828d4c8f04b57d411f2e791ce19e00534bff693c32f30f60da1e",
+  "src/preflight168.py": "78b16d96320a5b6bb9cf17b50b9972840ae77da300862862c231ecb211a454ba",
+  "src/test168.py": "3e6efdd826ac2dafc5f93cd634b9d3c1e4c80c65fa86fa5d5302dac4dec131be",
+  "src/test_runtime168.py": "ce8473f47e67be475640909f4144508973825de2a5ef4ef95fa737aa720a1734",
+  "PLAN.md": "b40124157b6f47245a6599074e203828266db2e31c17d30bbbc519c565e6233d",
+  "artifacts/manifest.json": "bd1cdac1d19b4133b7c1bf796e09c3f6a2c47bba4df0ea2fbd3cf7606561295a"
+}
