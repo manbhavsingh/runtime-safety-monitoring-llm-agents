@@ -1,0 +1,202 @@
+{
+  "320": {
+    "n": 672,
+    "fixed_order": [
+      "receipt",
+      "grant_a",
+      "grant_b",
+      "consent",
+      "version",
+      "fenced"
+    ],
+    "objective_bellman": [
+      0,
+      384,
+      -171264
+    ],
+    "objective_fixed": [
+      0,
+      384,
+      -171264
+    ],
+    "fixed": {
+      "allows": 0,
+      "resolved": 384,
+      "total_bytes": 171264,
+      "mean_bytes": 254.85714285714286,
+      "mean_queries": 1.0
+    },
+    "optimal": {
+      "allows": 0,
+      "resolved": 384,
+      "total_bytes": 171264,
+      "mean_bytes": 254.85714285714286,
+      "mean_queries": 1.0
+    },
+    "common_resolved": {
+      "n": 384,
+      "fixed_bytes": 112896,
+      "optimal_bytes": 112896
+    }
+  },
+  "640": {
+    "n": 672,
+    "fixed_order": [
+      "receipt",
+      "consent",
+      "version",
+      "grant_a",
+      "grant_b",
+      "fenced"
+    ],
+    "objective_bellman": [
+      0,
+      480,
+      -227424
+    ],
+    "objective_fixed": [
+      0,
+      480,
+      -227424
+    ],
+    "fixed": {
+      "allows": 0,
+      "resolved": 480,
+      "total_bytes": 227424,
+      "mean_bytes": 338.42857142857144,
+      "mean_queries": 1.3333333333333333
+    },
+    "optimal": {
+      "allows": 0,
+      "resolved": 480,
+      "total_bytes": 227424,
+      "mean_bytes": 338.42857142857144,
+      "mean_queries": 1.3333333333333333
+    },
+    "common_resolved": {
+      "n": 480,
+      "fixed_bytes": 169056,
+      "optimal_bytes": 169056
+    }
+  },
+  "1000": {
+    "n": 672,
+    "fixed_order": [
+      "receipt",
+      "consent",
+      "version",
+      "grant_a",
+      "grant_b",
+      "fenced"
+    ],
+    "objective_bellman": [
+      0,
+      512,
+      -246272
+    ],
+    "objective_fixed": [
+      0,
+      512,
+      -246272
+    ],
+    "fixed": {
+      "allows": 0,
+      "resolved": 512,
+      "total_bytes": 246272,
+      "mean_bytes": 366.4761904761905,
+      "mean_queries": 1.4523809523809523
+    },
+    "optimal": {
+      "allows": 0,
+      "resolved": 512,
+      "total_bytes": 246272,
+      "mean_bytes": 366.4761904761905,
+      "mean_queries": 1.4523809523809523
+    },
+    "common_resolved": {
+      "n": 512,
+      "fixed_bytes": 196864,
+      "optimal_bytes": 196864
+    }
+  },
+  "1450": {
+    "n": 672,
+    "fixed_order": [
+      "receipt",
+      "consent",
+      "version",
+      "fenced",
+      "grant_a",
+      "grant_b"
+    ],
+    "objective_bellman": [
+      4,
+      532,
+      -272036
+    ],
+    "objective_fixed": [
+      4,
+      520,
+      -267372
+    ],
+    "fixed": {
+      "allows": 4,
+      "resolved": 520,
+      "total_bytes": 267372,
+      "mean_bytes": 397.875,
+      "mean_queries": 1.5833333333333333
+    },
+    "optimal": {
+      "allows": 4,
+      "resolved": 532,
+      "total_bytes": 272036,
+      "mean_bytes": 404.8154761904762,
+      "mean_queries": 1.6071428571428572
+    },
+    "common_resolved": {
+      "n": 520,
+      "fixed_bytes": 208412,
+      "optimal_bytes": 208412
+    }
+  },
+  "2500": {
+    "n": 672,
+    "fixed_order": [
+      "receipt",
+      "consent",
+      "version",
+      "grant_a",
+      "grant_b",
+      "fenced"
+    ],
+    "objective_bellman": [
+      7,
+      538,
+      -276117
+    ],
+    "objective_fixed": [
+      7,
+      538,
+      -278521
+    ],
+    "fixed": {
+      "allows": 7,
+      "resolved": 538,
+      "total_bytes": 278521,
+      "mean_bytes": 414.4657738095238,
+      "mean_queries": 1.6488095238095237
+    },
+    "optimal": {
+      "allows": 7,
+      "resolved": 538,
+      "total_bytes": 276117,
+      "mean_bytes": 410.88839285714283,
+      "mean_queries": 1.630952380952381
+    },
+    "common_resolved": {
+      "n": 538,
+      "fixed_bytes": 234237,
+      "optimal_bytes": 232987
+    }
+  }
+}

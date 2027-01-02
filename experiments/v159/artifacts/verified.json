@@ -1,0 +1,57 @@
+{
+  "actual_rows": 1152,
+  "wrong_nondefer": 0,
+  "unauthorized_effects": 0,
+  "budget_violations": 0,
+  "actual": {
+    "640": {
+      "fixed": {
+        "n": 192,
+        "resolved": 160,
+        "effects": 0,
+        "bytes": 74784,
+        "mean_queries": 1.3333333333333333
+      },
+      "optimal": {
+        "n": 192,
+        "resolved": 160,
+        "effects": 0,
+        "bytes": 74784,
+        "mean_queries": 1.3333333333333333
+      }
+    },
+    "1450": {
+      "fixed": {
+        "n": 192,
+        "resolved": 180,
+        "effects": 2,
+        "bytes": 91116,
+        "mean_queries": 1.6666666666666667
+      },
+      "optimal": {
+        "n": 192,
+        "resolved": 182,
+        "effects": 2,
+        "bytes": 88820,
+        "mean_queries": 1.625
+      }
+    },
+    "2500": {
+      "fixed": {
+        "n": 192,
+        "resolved": 188,
+        "effects": 5,
+        "bytes": 94007,
+        "mean_queries": 1.71875
+      },
+      "optimal": {
+        "n": 192,
+        "resolved": 188,
+        "effects": 5,
+        "bytes": 92853,
+        "mean_queries": 1.6979166666666667
+      }
+    }
+  },
+  "independent_root_check": true
+}
